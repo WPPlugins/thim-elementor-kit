@@ -1,0 +1,64 @@
+/*!*******************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[3].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[3].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[3].use[3]!./src/dashboard.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************/
+.thim-ekit-dashboard {
+  margin: 30px;
+}
+.thim-ekit-dashboard__banner img {
+  margin-bottom: 60px;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.thim-ekit-dashboard__inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 60px;
+}
+.thim-ekit-dashboard__content {
+  display: flex;
+  flex-direction: column;
+  row-gap: 60px;
+}
+.thim-ekit-dashboard__content__inner {
+  background-color: #fff;
+  padding: 30px;
+  display: grid;
+  row-gap: 30px;
+  border-radius: 3px;
+}
+.thim-ekit-dashboard__content__inner > * {
+  margin: 0;
+}
+.thim-ekit-dashboard__content__inner__button > a {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: #007cba;
+  color: #fff;
+  text-decoration: none;
+  border: none;
+}
+.thim-ekit-dashboard__content__inner h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.thim-ekit-dashboard__changelog {
+  font-size: 14px;
+}
+.thim-ekit-dashboard__changelog h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+.thim-ekit-dashboard__changelog ul {
+  padding-left: 2em;
+  list-style: disc;
+}
+.thim-ekit-dashboard__changelog__inner {
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+/*# sourceMappingURL=dashboard.css.map*/

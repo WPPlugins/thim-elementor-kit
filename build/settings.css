@@ -1,0 +1,117 @@
+/*!******************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[3].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[3].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[3].use[3]!./src/settings.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************/
+.thim-ekit-settings {
+  text-align: center;
+  margin: 30px;
+}
+.thim-ekit-settings > h2 {
+  margin-bottom: 60px;
+}
+.thim-ekit-settings .components-tab-panel__tabs {
+  overflow-x: hidden;
+  justify-content: center;
+}
+.thim-ekit-settings .components-tab-panel__tabs > button {
+  display: inline-flex;
+  justify-content: center;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  color: #666;
+  letter-spacing: 1px;
+  min-width: 200px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.thim-ekit-settings .components-tab-panel__tabs > .active-tab {
+  position: relative;
+  border-color: #dfdfdf;
+  border-bottom: none;
+  color: #222;
+}
+.thim-ekit-settings .components-tab-panel__tabs > .active-tab::after, .thim-ekit-settings .components-tab-panel__tabs > .active-tab::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 0;
+  width: 999em;
+  border-bottom: 1px solid #dfdfdf;
+  visibility: visible;
+}
+.thim-ekit-settings .components-tab-panel__tabs > .active-tab::after {
+  left: 100%;
+}
+.thim-ekit-settings .components-tab-panel__tabs > .active-tab::before {
+  right: 100%;
+}
+.thim-ekit-settings__tab-content {
+  min-height: calc(100vh - 300px);
+  margin-top: 30px;
+}
+.thim-ekit-settings__widgets__content__modules h3 {
+  text-transform: uppercase;
+  text-align: left;
+  color: #666;
+  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 400;
+  margin: 30px 0;
+}
+.thim-ekit-settings__widgets__content__widgets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.thim-ekit-settings__save {
+  position: sticky;
+  bottom: 0;
+  padding: 20px;
+  background: #eee;
+  margin-left: -60px;
+  margin-right: -30px;
+  text-align: left;
+  padding-left: 60px;
+  border-top: 1px solid #d9d9d9;
+  margin-top: 30px;
+}
+.thim-ekit-settings__toast {
+  position: fixed;
+  z-index: 300;
+  bottom: 97px;
+  background: #333;
+  color: #fff;
+  padding: 30px;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  transform: translateY(200px);
+  animation: slide-in, slide-out;
+  animation-delay: 0.3s, 3s;
+  animation-duration: 0.6s;
+  animation-fill-mode: forwards;
+}
+@keyframes slide-in {
+  0% {
+    transform: translateY(200px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes slide-out {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(200px);
+  }
+  100% {
+    transform: translateY(200px);
+  }
+}
+
+/*# sourceMappingURL=settings.css.map*/
