@@ -3,7 +3,7 @@
  * Plugin Name: Thim Elementor Kit
  * Description: It is page builder for the Elementor page builder.
  * Author: ThimPress
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author URI: http://thimpress.com
  * Requires at least: 5.2
  * Tested up to: 6.0
@@ -14,12 +14,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THIM_EKIT_VERSION', '1.0.0' );
+const THIM_EKIT_VERSION = '1.0.0';
 define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_FILE', __FILE__ );
 define( 'THIM_EKIT_PLUGIN_BASE', plugin_basename( __FILE__ ) );
-define( 'THIM_EKIT_DEV', false );
+const THIM_EKIT_DEV = true;
 
 /**
  * Class Thim Elementor Kits Plugin

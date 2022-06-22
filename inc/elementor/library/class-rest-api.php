@@ -96,7 +96,7 @@ class Rest_API {
 			$api_body = json_decode( wp_remote_retrieve_body( $response ), true );
 
 			if ( $api_body['code'] === 'no_code' ) {
-				throw new \Exception( 'Please register your site to use this feature.' );
+				throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-dashboard' ) . '" target="_blank" rel="noopener">Login with Envato</a> to continue' : 'Please register your site to use this feature.' );
 			}
 
 			$import = new Import();

@@ -6,8 +6,6 @@ use Thim_EL_Kit\Modules\SinglePost\Init as SinglePost;
 use Thim_EL_Kit\Modules\ArchivePost\Init as ArchivePost;
 use Thim_EL_Kit\Modules\ArchiveProduct\Init as ArchiveProduct;
 use Thim_EL_Kit\Modules\SingleProduct\Init as SingleProduct;
-use Thim_EL_Kit\Modules\ArchiveCourse\Init as ArchiveCourse;
-use Thim_EL_Kit\Modules\SingleCourse\Init as SingleCourse;
 use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Controls_Manager;
 
 class Elementor {
@@ -18,8 +16,6 @@ class Elementor {
 	const CATEGORY_SINGLE_POST     = 'thim_ekit_single_post';
 	const CATEGORY_ARCHIVE_PRODUCT = 'thim_ekit_archive_product';
 	const CATEGORY_SINGLE_PRODUCT  = 'thim_ekit_single_product';
-	const CATEGORY_ARCHIVE_COURSE  = 'thim_ekit_archive_course';
-	const CATEGORY_SINGLE_COURSE   = 'thim_ekit_single_course';
 
 	const WIDGETS = array(
 		'global'          => array(
@@ -57,23 +53,6 @@ class Elementor {
 			'product-related',
 			'product-upsell',
 		),
-		'archive-course'  => array( 'archive-course' ),
-		'single-course'   => array(
-			'course-title',
-			'course-instructor',
-			'course-meta',
-			'course-category',
-			'course-tags',
-			'course-image',
-			'course-price',
-			'course-graduation',
-			'course-user-time',
-			'course-user-progress',
-			'course-tabs',
-			'course-extra',
-			'course-buttons',
-			'course-related',
-		),
 	);
 
 	public function __construct() {
@@ -85,7 +64,6 @@ class Elementor {
 		add_action( 'elementor/documents/register_controls', array( $this, 'register_documents' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_category' ) );
 		add_action( 'elementor/widgets/widgets_registered', array( $this, 'register_widgets' ), 10, 1 );
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_learnpress_scripts' ) );
 	}
 
 	public function widgets() {
@@ -114,14 +92,6 @@ class Elementor {
 				if ( $key === 'single-product' && ( ! class_exists( 'WooCommerce' ) || $type !== SingleProduct::instance()->tab ) ) {
 					unset( $widgets['single-product'] );
 				}
-
-				if ( $key === 'archive-course' && ( ! class_exists( 'LearnPress' ) || $type !== ArchiveCourse::instance()->tab ) ) {
-					unset( $widgets['archive-course'] );
-				}
-
-				if ( $key === 'single-course' && ( ! class_exists( 'LearnPress' ) || $type !== SingleCourse::instance()->tab ) ) {
-					unset( $widgets['single-course'] );
-				}
 			}
 		}
 
@@ -132,8 +102,6 @@ class Elementor {
 		}
 
 		if ( ! class_exists( 'LearnPress' ) ) {
-			unset( $widgets['archive-course'] );
-			unset( $widgets['single-course'] );
 			unset( $widgets['global'][ array_search( 'list-course', $widgets['global'] ) ] );
 		}
 
@@ -150,20 +118,21 @@ class Elementor {
 		if ( get_the_ID() ) {
 			$type = get_post_meta( get_the_ID(), Custom_Post_Type::TYPE, true );
 
-			$post_type = 'post';
+			$preview = array(
+				'type'      => SinglePost::instance()->tab,
+				'post_type' => 'post',
+			);
 
-			$is_single_product = class_exists( 'WooCommerce' ) && $type === SingleProduct::instance()->tab;
-			$is_single_course  = class_exists( 'LearnPress' ) && $type === SingleCourse::instance()->tab;
-
-			if ( $is_single_product ) {
-				$post_type = 'product';
+			if ( class_exists( 'WooCommerce' ) ) {
+				$preview = array(
+					'type'      => SingleProduct::instance()->tab,
+					'post_type' => 'product',
+				);
 			}
 
-			if ( $is_single_course ) {
-				$post_type = 'lp_course';
-			}
+			$preview = apply_filters( 'thim_ekit/elementor/documents/preview_item', $preview );
 
-			if ( $type === SinglePost::instance()->tab || $is_single_product || $is_single_course ) {
+			if ( $type === $preview['type'] ) {
 				$document->start_controls_section(
 					'preview_settings',
 					array(
@@ -177,7 +146,7 @@ class Elementor {
 					array(
 						'label'       => esc_html__( 'Search & Select', 'thim-elementor-kit' ),
 						'type'        => Thim_Controls_Manager::AUTOCOMPLETE,
-						'rest_action' => 'get-posts?post_type=' . $post_type,
+						'rest_action' => 'get-posts?post_type=' . $preview['post_type'],
 						'label_block' => true,
 					)
 				);
@@ -199,35 +168,30 @@ class Elementor {
 	}
 
 	public function register_category( \Elementor\Elements_Manager $elements_manager ) {
-		$categories = array(
-			self::CATEGORY_ARCHIVE_POST    => array(
-				'title' => esc_html__( 'Thim Archive Post', 'thim-elementor-kit' ),
-				'icon'  => 'fa fa-plug',
-			),
-			self::CATEGORY_SINGLE_POST     => array(
-				'title' => esc_html__( 'Thim Single Post', 'thim-elementor-kit' ),
-				'icon'  => 'fa fa-plug',
-			),
-			self::CATEGORY_ARCHIVE_PRODUCT => array(
-				'title' => esc_html__( 'Thim Archive Product', 'thim-elementor-kit' ),
-				'icon'  => 'fa fa-plug',
-			),
-			self::CATEGORY_SINGLE_PRODUCT  => array(
-				'title' => esc_html__( 'Thim Single Product', 'thim-elementor-kit' ),
-				'icon'  => 'fa fa-plug',
-			),
-			self::CATEGORY_ARCHIVE_COURSE  => array(
-				'title' => esc_html__( 'Thim Archive Course', 'thim-elementor-kit' ),
-				'icon'  => 'fa fa-plug',
-			),
-			self::CATEGORY_SINGLE_COURSE   => array(
-				'title' => esc_html__( 'Thim Single Course', 'thim-elementor-kit' ),
-				'icon'  => 'fa fa-plug',
-			),
-			self::CATEGORY                 => array(
-				'title' => esc_html__( 'Thim Basic', 'thim-elementor-kit' ),
-				'icon'  => 'fa fa-plug',
-			),
+		$categories = apply_filters(
+			'thim_ekit_elementor_category',
+			array(
+				self::CATEGORY_ARCHIVE_POST    => array(
+					'title' => esc_html__( 'Thim Archive Post', 'thim-elementor-kit' ),
+					'icon'  => 'fa fa-plug',
+				),
+				self::CATEGORY_SINGLE_POST     => array(
+					'title' => esc_html__( 'Thim Single Post', 'thim-elementor-kit' ),
+					'icon'  => 'fa fa-plug',
+				),
+				self::CATEGORY_ARCHIVE_PRODUCT => array(
+					'title' => esc_html__( 'Thim Archive Product', 'thim-elementor-kit' ),
+					'icon'  => 'fa fa-plug',
+				),
+				self::CATEGORY_SINGLE_PRODUCT  => array(
+					'title' => esc_html__( 'Thim Single Product', 'thim-elementor-kit' ),
+					'icon'  => 'fa fa-plug',
+				),
+				self::CATEGORY                 => array(
+					'title' => esc_html__( 'Thim Basic', 'thim-elementor-kit' ),
+					'icon'  => 'fa fa-plug',
+				),
+			)
 		);
 
 		$old_categories = $elements_manager->get_categories();
@@ -263,7 +227,7 @@ class Elementor {
 		if ( ! class_exists( $class ) ) {
 			$file_url = $widget . '/' . $widget . '.php';
 
-			$file       = THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/' . $base . '/' . $file_url;
+			$file       = apply_filters( 'thim_ekit/elementor/widget/file_path', THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/' . $base . '/' . $file_url, $widget );
 			$file_theme = locate_template( 'thim-elementor-kit/' . $file_url );
 
 			if ( file_exists( $file_theme ) ) {
@@ -342,61 +306,6 @@ class Elementor {
 
 		return apply_filters( 'learn-thim-kits-lp-meta-data', $opt );
 	}
-
-	/** Nhamdv */
-	public function get_tab_options() {
-		$tab_options = array(
-			'overview'   => esc_html__( 'Overview', 'thim-elementor-kit' ),
-			'curriculum' => esc_html__( 'Curriculum', 'thim-elementor-kit' ),
-			'faqs'       => esc_html__( 'FAQs', 'thim-elementor-kit' ),
-			'instructor' => esc_html__( 'Instructor', 'thim-elementor-kit' ),
-		);
-
-		if ( class_exists( '\LP_Addon_Announcements' ) ) {
-			$tab_options['announcements'] = esc_html__( 'Announcements', 'thim-elementor-kit' );
-		}
-
-		if ( class_exists( '\LP_Addon_Course_Review' ) ) {
-			$tab_options['reviews'] = esc_html__( 'Reviews', 'thim-elementor-kit' );
-		}
-
-		if ( class_exists( '\LP_Addon_Students_List' ) ) {
-			$tab_options['students-list'] = esc_html__( 'Students List', 'thim-elementor-kit' );
-		}
-
-		return apply_filters( 'thim_ekits_learnpress_tab_options', $tab_options );
-	}
-
-	public function enqueue_learnpress_scripts() {
-		if ( class_exists( 'LearnPress' ) ) {
-			if ( ! wp_script_is( 'lp-global' ) ) {
-				wp_enqueue_script( 'lp-global', LP_PLUGIN_URL . 'assets/src/js/global.js', array( 'jquery', 'underscore', 'utils' ) );
-			}
-			if ( ! wp_script_is( 'lp-utils' ) ) {
-				wp_enqueue_script( 'lp-utils', LP_PLUGIN_URL . 'assets/js/dist/utils.js', array( 'jquery' ) );
-			}
-			if ( ! wp_script_is( 'lp-single-course' ) ) {
-				wp_enqueue_script(
-					'lp-single-course',
-					LP_PLUGIN_URL . 'assets/js/dist/frontend/single-course.js',
-					array(
-						'jquery',
-						'wp-element',
-						'wp-compose',
-						'wp-data',
-						'wp-hooks',
-						'wp-api-fetch',
-						'lodash',
-						'lp-global',
-						'lp-utils',
-					),
-					false,
-					true
-				);
-			}
-		}
-	}
-
 }
 
 Elementor::instance();

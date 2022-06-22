@@ -23,12 +23,6 @@ class Init {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-product/class-init.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-product/class-init.php';
 		}
-
-		if ( is_plugin_active( 'learnpress/learnpress.php' ) ) {
-			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-course/class-init.php';
-			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-course/class-rest-api.php';
-			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-course/class-init.php';
-		}
 	}
 }
 
