@@ -28,7 +28,7 @@ class Dashboard {
 			'thim-ekit-dashboard',
 			'thim_ekit_dashboard',
 			array(
-				'banner' => THIM_EKIT_PLUGIN_URL . 'build/libraries/banner.jpg',
+				'banner' => THIM_EKIT_PLUGIN_URL . 'build/libraries/banner.png',
 			)
 		);
 	}

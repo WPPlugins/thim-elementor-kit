@@ -59,11 +59,11 @@ class Elementor {
 		$this->include_controls();
 
 		// Register Controls
-		add_action( 'elementor/controls/controls_registered', array( $this, 'register_controls' ), 11 );
+		add_action( 'elementor/controls/register', array( $this, 'register_controls' ), 11 );
 
 		add_action( 'elementor/documents/register_controls', array( $this, 'register_documents' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_category' ) );
-		add_action( 'elementor/widgets/widgets_registered', array( $this, 'register_widgets' ), 10, 1 );
+		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ), 10, 1 );
 	}
 
 	public function widgets() {
@@ -252,7 +252,7 @@ class Elementor {
 						$class = $this->register_widget_class( $base, $widget );
 
 						if ( class_exists( $class ) && ! Settings::instance()->disable_widgets_settings( $widget ) ) {
-							$widgets_manager->register_widget_type( new $class() );
+							$widgets_manager->register( new $class() );
 						}
 					}
 				}

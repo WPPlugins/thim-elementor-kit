@@ -382,40 +382,33 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 	}
 
 	protected function render() {
-		?>
-		<div class="header-info-swapper">
-			<?php $this->render_raw(); ?>
-		</div>
-		<?php
-	}
-
-	protected function render_raw() {
 		$settings = $this->get_settings_for_display();
 		?>
-
-		<ul class="thim-header-info">
-			<?php
-			if ( $settings['group'] ) {
-				foreach ( $settings['group'] as $key => $item ) {
-					if ( ! empty( $item['link']['url'] ) ) {
-						$this->add_link_attributes( 'button-' . esc_attr( $key ), $item['link'] );
+		<div class="header-info-swapper">
+			<ul class="thim-header-info">
+				<?php
+				if ( $settings['group'] ) {
+					foreach ( $settings['group'] as $key => $item ) {
+						if ( ! empty( $item['link']['url'] ) ) {
+							$this->add_link_attributes( 'button-' . esc_attr( $key ), $item['link'] );
+						}
+						?>
+						<li>
+							<?php if ( ! empty( $item['link']['url'] ) ) : ?>
+								<a <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'button-' . esc_attr( $key ) ) ); ?>>
+							<?php endif; ?>
+									<?php Icons_Manager::render_icon( $item['icons'], array( 'aria-hidden' => 'true' ) ); ?>
+									<?php echo esc_html( $item['text'] ); ?>
+							<?php if ( ! empty( $item['link']['url'] ) ) : ?>
+								</a>
+							<?php endif; ?>
+						</li>
+						<?php
 					}
-					?>
-					<li>
-						<?php if ( ! empty( $item['link']['url'] ) ) : ?>
-							<a <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'button-' . esc_attr( $key ) ) ); ?>>
-						<?php endif; ?>
-								<?php Icons_Manager::render_icon( $item['icons'], array( 'aria-hidden' => 'true' ) ); ?>
-								<?php echo esc_html( $item['text'] ); ?>
-						<?php if ( ! empty( $item['link']['url'] ) ) : ?>
-							</a>
-						<?php endif; ?>
-					</li>
-					<?php
 				}
-			}
-			?>
-		</ul>
+				?>
+			</ul>
+		</div>
 		<?php
 	}
 }
