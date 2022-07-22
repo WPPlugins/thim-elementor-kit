@@ -185,6 +185,11 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 
 		<?php
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			$theme = wp_get_theme();
+
+			if ( is_child_theme() ) {
+				$theme = wp_get_theme( $theme->parent()->template );
+			}
 			?>
 			<script>
 				jQuery( '.woocommerce-product-gallery' ).each( function() {
@@ -192,7 +197,7 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 				} );
 			</script>
 
-			<?php if ( wp_get_theme()->get( 'TextDomain' ) === 'eduma' ) { ?>
+			<?php if ( $theme->get( 'TextDomain' ) === 'eduma' ) { ?>
 				<script>
 					jQuery('#carousel').flexslider({
 						animation: "slide",

@@ -43,6 +43,12 @@ class WooCommerce {
 		if ( ! empty( $id ) && ( \Elementor\Plugin::instance()->preview->is_preview_mode( $id ) || is_preview() || isset( $_GET['thim_elementor_kit'] ) ) ) {
 			global $product;
 
+			$theme = wp_get_theme();
+
+			if ( is_child_theme() ) {
+				$theme = wp_get_theme( $theme->parent()->template );
+			}
+
 			if ( is_singular( 'product' ) ) {
 				$product = wc_get_product();
 			}
@@ -51,7 +57,7 @@ class WooCommerce {
 				wp_enqueue_script( 'zoom' );
 			}
 
-			if ( current_theme_supports( 'wc-product-gallery-slider' ) || wp_get_theme()->get( 'TextDomain' ) === 'eduma' ) {
+			if ( current_theme_supports( 'wc-product-gallery-slider' ) || $theme->get( 'TextDomain' ) === 'eduma' ) {
 				wp_enqueue_script( 'flexslider' );
 			}
 

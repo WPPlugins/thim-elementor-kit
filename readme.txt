@@ -5,7 +5,7 @@ Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,8 +50,13 @@ Powerful as Elementor but free, Thim-Kit is the best choice for your website, es
 
 == Changelog ==
 
+= 1.0.3 =
+~ Fixed: library don't load on child theme.
+~ Fixed: header, footer conflict with another plugins.
+~ Fixed: responsive thim list courses.
+
 = 1.0.2 =
-- Fix style error in mobile
+- Fix style error in mobile.
 - Fix library change order.
 - Change action deprecated in Elementor.
 - Fix some style for Library.

@@ -125,6 +125,8 @@ class FrontEnd {
 			),
 		);
 
+		$condition = false;
+
 		if ( ( is_archive() || is_author() || is_category() || is_home() || is_tag() ) && 'post' == get_post_type() ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
@@ -141,6 +143,8 @@ class FrontEnd {
 					),
 				),
 			);
+
+			$condition = true;
 		} elseif ( class_exists( 'WooCommerce' ) && ( is_shop() || is_product_taxonomy() ) ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
@@ -157,6 +161,8 @@ class FrontEnd {
 					),
 				),
 			);
+
+			$condition = true;
 		} elseif ( class_exists( 'LearnPress' ) && \LP_Page_Controller::page_current() === LP_PAGE_COURSES ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
@@ -173,6 +179,8 @@ class FrontEnd {
 					),
 				),
 			);
+
+			$condition = true;
 		} elseif ( is_singular( array( 'post', 'product', 'lp_course' ) ) ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
@@ -189,6 +197,8 @@ class FrontEnd {
 					),
 				),
 			);
+
+			$condition = true;
 		} elseif ( is_404() ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
@@ -197,6 +207,8 @@ class FrontEnd {
 					'value' => true,
 				),
 			);
+
+			$condition = true;
 		} elseif ( is_page() ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
@@ -205,11 +217,11 @@ class FrontEnd {
 					'value' => true,
 				),
 			);
+
+			$condition = true;
 		}
 
-		$posts = get_posts( $arg );
-
-		if ( empty( $posts ) ) {
+		if ( ! $condition ) {
 			$posts = get_posts(
 				array(
 					'posts_per_page' => -1,
@@ -230,6 +242,18 @@ class FrontEnd {
 					),
 				)
 			);
+
+			if ( ! empty( $posts ) ) {
+				$condition = true;
+			}
+		}
+
+		if ( ! $condition ) {
+			return;
+		}
+
+		if ( ! isset( $posts ) ) {
+			$posts = get_posts( $arg );
 		}
 
 		$output = array();

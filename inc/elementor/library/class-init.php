@@ -23,13 +23,19 @@ class Library {
 		wp_enqueue_script( 'thim-elementor-kit-elementor-library', THIM_EKIT_PLUGIN_URL . 'build/library.js', $file_info['dependencies'], $file_info['version'], true );
 		wp_enqueue_style( 'thim-elementor-kit-elementor-library', THIM_EKIT_PLUGIN_URL . 'build/library.css', array(), THIM_EKIT_VERSION );
 
+		$theme = wp_get_theme();
+
+		if ( is_child_theme() ) {
+			$theme = wp_get_theme( $theme->parent()->template );
+		}
+
 		wp_localize_script(
 			'thim-elementor-kit-elementor-library',
 			'ThimElementorLibrary',
 			array(
 				'logo'   => THIM_EKIT_PLUGIN_URL . 'build/libraries/logo.png',
 				'postID' => get_the_ID(),
-				'theme'  => wp_get_theme()->get( 'TextDomain' ),
+				'theme'  => $theme->get( 'TextDomain' ),
 			)
 		);
 	}

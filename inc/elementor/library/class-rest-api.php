@@ -41,6 +41,10 @@ class Rest_API {
 	public function get_templates( $request ) {
 		$theme = wp_get_theme();
 
+		if ( is_child_theme() ) {
+			$theme = wp_get_theme( $theme->parent()->template );
+		}
+
 		$response = wp_remote_get( 'https://updates.thimpress.com/wp-json/thim_em/v1/thim-kit/get-library?theme=' . $theme->get( 'TextDomain' ) );
 
 		$raw = ! is_wp_error( $response ) ? json_decode( wp_remote_retrieve_body( $response ), true ) : array();
