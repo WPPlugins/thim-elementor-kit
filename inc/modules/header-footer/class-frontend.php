@@ -221,42 +221,56 @@ class FrontEnd {
 			$condition = true;
 		}
 
-		if ( ! $condition ) {
-			$posts = get_posts(
-				array(
-					'posts_per_page' => -1,
-					'orderby'        => 'id',
-					'order'          => 'ASC',
-					'post_status'    => 'publish',
-					'post_type'      => Custom_Post_Type::CPT,
-					'meta_query'     => array(
-						array(
-							'key'     => 'thim_elementor_type',
-							'value'   => array( 'header', 'footer' ),
-							'compare' => 'IN',
-						),
-						array(
-							'key'   => 'thim_ekits_cond_entire',
-							'value' => true,
-						),
+		$output = array();
+
+		// Entire page.
+		$entire_posts = get_posts(
+			array(
+				'posts_per_page' => -1,
+				'orderby'        => 'id',
+				'order'          => 'ASC',
+				'post_status'    => 'publish',
+				'post_type'      => Custom_Post_Type::CPT,
+				'meta_query'     => array(
+					array(
+						'key'     => 'thim_elementor_type',
+						'value'   => array( 'header', 'footer' ),
+						'compare' => 'IN',
 					),
-				)
-			);
+					array(
+						'key'   => 'thim_ekits_cond_entire',
+						'value' => true,
+					),
+				),
+			)
+		);
 
-			if ( ! empty( $posts ) ) {
-				$condition = true;
-			}
-		}
-
-		if ( ! $condition ) {
+		if ( empty( $entire_posts ) && ! $condition ) {
 			return;
 		}
 
-		if ( ! isset( $posts ) ) {
-			$posts = get_posts( $arg );
+		if ( ! empty( $entire_posts ) ) {
+			foreach ( $entire_posts as $post ) {
+				$type = get_post_meta( $post->ID, 'thim_elementor_type', true );
+
+				if ( $type === 'header' ) {
+					$output['header'] = $post->ID;
+					continue;
+				}
+
+				if ( $type === 'footer' ) {
+					$output['footer'] = $post->ID;
+					continue;
+				}
+			}
 		}
 
-		$output = array();
+		// If header and footer set entire page.
+		if ( ! empty( $output['header'] ) && ! empty( $output['footer'] ) ) {
+			return $output;
+		}
+
+		$posts = get_posts( $arg );
 
 		if ( ! empty( $posts ) ) {
 			foreach ( $posts as $post ) {
@@ -278,12 +292,12 @@ class FrontEnd {
 					}
 				}
 
-				if ( $type === 'header' ) {
+				if ( $type === 'header' && empty( $output['header'] ) ) {
 					$output['header'] = $post->ID;
 					continue;
 				}
 
-				if ( $type === 'footer' ) {
+				if ( $type === 'footer' && empty( $output['footer'] ) ) {
 					$output['footer'] = $post->ID;
 					continue;
 				}

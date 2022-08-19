@@ -361,8 +361,8 @@ class Thim_Ekit_Widget_Contact_Form_7 extends Widget_Base {
 				'default'   => 'left',
 				'toggle'    => true,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-submit' => 'margin-left: auto; margin-right:auto; display: block;float: {{VALUE}};',
-				),
+					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-submit' => 'margin-left: auto; margin-right:auto; display: block;margin-{{VALUE}}: 0;',
+ 				),
 			)
 		);
 
