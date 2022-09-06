@@ -181,7 +181,25 @@ class FrontEnd {
 			);
 
 			$condition = true;
-		} elseif ( is_singular( array( 'post', 'product', 'lp_course' ) ) ) {
+		} elseif ( class_exists( 'RealPress\RealPress' ) && ( is_post_type_archive( 'realpress-property' ) || is_page( \RealPress\Helpers\Settings::get_page_id( 'agent_list_page' ) ) ) ) {
+			$arg['meta_query'][] = array(
+				'relation' => 'AND',
+				array(
+					'key'   => 'thim_ekits_cond_archive',
+					'value' => true,
+				),
+				array(
+					'relation' => 'AND',
+					array(
+						'key'     => 'thim_ekits_cond_archiveList',
+						'value'   => REALPRESS_PROPERTY_CPT,
+						'compare' => 'LIKE',
+					),
+				),
+			);
+
+			$condition = true;
+		} elseif ( is_singular( array( 'post', 'product', 'lp_course', 'realpress-property' ) ) ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
 				array(
@@ -192,7 +210,7 @@ class FrontEnd {
 					'relation' => 'AND',
 					array(
 						'key'     => 'thim_ekits_cond_singularList',
-						'value'   => is_singular( 'post' ) ? 'post' : ( is_singular( 'product' ) ? 'product' : 'lp_course' ),
+						'value'   => is_singular( 'post' ) ? 'post' : ( is_singular( 'product' ) ? 'product' : ( is_singular( 'realpress-property' ) ? 'realpress-property' : 'lp_course' ) ),
 						'compare' => 'LIKE',
 					),
 				),
@@ -265,11 +283,6 @@ class FrontEnd {
 			}
 		}
 
-		// If header and footer set entire page.
-		if ( ! empty( $output['header'] ) && ! empty( $output['footer'] ) ) {
-			return $output;
-		}
-
 		$posts = get_posts( $arg );
 
 		if ( ! empty( $posts ) ) {
@@ -292,12 +305,12 @@ class FrontEnd {
 					}
 				}
 
-				if ( $type === 'header' && empty( $output['header'] ) ) {
+				if ( $type === 'header' ) {
 					$output['header'] = $post->ID;
 					continue;
 				}
 
-				if ( $type === 'footer' && empty( $output['footer'] ) ) {
+				if ( $type === 'footer' ) {
 					$output['footer'] = $post->ID;
 					continue;
 				}

@@ -3,7 +3,7 @@ namespace Thim_EL_Kit\Modules\MegaMenu;
 
 class Main_Walker extends \Walker_Nav_Menu {
 
-	public function thim_is_mega_menu( int $menu_id ) : bool {
+	public function thim_is_mega_menu( $menu_id ) : bool {
 		if ( ! class_exists( 'Elementor\Plugin' ) ) {
 			return false;
 		}
@@ -17,7 +17,7 @@ class Main_Walker extends \Walker_Nav_Menu {
 		return true;
 	}
 
-	public function thim_is_mega_menu_item( int $menu_id, int $menu_item_id ) : bool {
+	public function thim_is_mega_menu_item( $menu_id, $menu_item_id ) : bool {
 		if ( ! $this->thim_is_mega_menu( $menu_id ) ) {
 			return false;
 		}
@@ -27,7 +27,7 @@ class Main_Walker extends \Walker_Nav_Menu {
 		return $options['enableMegaMenu'] ?? false;
 	}
 
-	public function thim_get_options( int $menu_item_id ) {
+	public function thim_get_options( $menu_item_id ) {
 		static $output;
 
 		if ( ! isset( $output[ $menu_item_id ] ) ) {

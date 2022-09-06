@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Thim Elementor Kit plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Thim Elementor Kit 1.0.4\n"
+"Project-Id-Version: Thim Elementor Kit 1.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thim-elementor-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-08-19T06:27:47+03:00\n"
+"POT-Creation-Date: 2022-09-06T06:48:39+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: thim-elementor-kit\n"
@@ -2217,7 +2217,7 @@ msgid "Category Icon"
 msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:667
-#: inc/modules/header-footer/class-init.php:192
+#: inc/modules/header-footer/class-init.php:194
 msgid "Post"
 msgstr ""
 
@@ -2771,7 +2771,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/product-base/product-base.php:469
 #: inc/elementor/widgets/global/search-form/search-form.php:63
-#: inc/modules/header-footer/class-init.php:200
+#: inc/modules/header-footer/class-init.php:202
 msgid "Product"
 msgstr ""
 
@@ -3612,7 +3612,7 @@ msgstr ""
 
 #: inc/elementor/widgets/single-product/product-meta/product-meta.php:53
 #: inc/elementor/widgets/single-product/product-meta/product-meta.php:80
-#: inc/modules/header-footer/class-init.php:174
+#: inc/modules/header-footer/class-init.php:176
 msgid "Singular"
 msgstr ""
 
@@ -3760,25 +3760,29 @@ msgstr ""
 msgid "Conditions"
 msgstr ""
 
-#: inc/modules/header-footer/class-init.php:164
+#: inc/modules/header-footer/class-init.php:166
 msgid "Entire Site"
 msgstr ""
 
-#: inc/modules/header-footer/class-init.php:169
+#: inc/modules/header-footer/class-init.php:171
 msgid "Archive"
 msgstr ""
 
-#: inc/modules/header-footer/class-init.php:179
-#: src/components/AddNewTemplateModal.js:348
+#: inc/modules/header-footer/class-init.php:181
+#: src/components/AddNewTemplateModal.js:354
 msgid "Select Page"
 msgstr ""
 
-#: inc/modules/header-footer/class-init.php:184
+#: inc/modules/header-footer/class-init.php:186
 msgid "404 Page"
 msgstr ""
 
-#: inc/modules/header-footer/class-init.php:208
+#: inc/modules/header-footer/class-init.php:210
 msgid "LearnPress Course"
+msgstr ""
+
+#: inc/modules/header-footer/class-init.php:218
+msgid "RealPress Property"
 msgstr ""
 
 #: inc/modules/mega-menu/class-init.php:187
@@ -3858,55 +3862,55 @@ msgstr ""
 msgid "Contact us"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:276
+#: src/components/AddNewTemplateModal.js:279
 msgid "Edit template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:276
+#: src/components/AddNewTemplateModal.js:279
 msgid "Add new template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:294
+#: src/components/AddNewTemplateModal.js:297
 msgid "Select the type"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:302
+#: src/components/AddNewTemplateModal.js:305
 msgid "Template name"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:303
+#: src/components/AddNewTemplateModal.js:306
 msgid "Enter template name…"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:310
+#: src/components/AddNewTemplateModal.js:313
 msgid "Enable sticky"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:318
+#: src/components/AddNewTemplateModal.js:321
 msgid "Select Conditions"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:328
+#: src/components/AddNewTemplateModal.js:331
 msgid "Select Archive Post Type"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:338
+#: src/components/AddNewTemplateModal.js:341
 msgid "Select Singular Post Type"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:353
+#: src/components/AddNewTemplateModal.js:359
 msgid "Start typing to search page…"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:368
+#: src/components/AddNewTemplateModal.js:376
 msgid "Update template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:368
+#: src/components/AddNewTemplateModal.js:376
 msgid "Create template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:374
+#: src/components/AddNewTemplateModal.js:382
 msgid "No data available"
 msgstr ""
 

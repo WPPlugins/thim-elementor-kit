@@ -104,11 +104,13 @@ class Init {
 						$keys           = array_search( $key, array_column( $condi['conditions'], 'value' ) );
 						$output[ $key ] = '<li>' . esc_html( $condi['conditions'][ $keys ]['label'] ) . '</li>';
 					} elseif ( in_array( $key, array( 'archiveList', 'singularList' ) ) ) {
+						$output[ $key ] = '';
 						foreach ( $condition as $post_type ) {
-							$keys           = array_search( $key, array_column( $condi['condition']['post_type'], 'value' ) );
-							$output[ $key ] = '<li style="margin-left: 1.8em">' . esc_html( $condi['condition']['post_type'][ $keys ]['label'] ) . '</li>';
+							$keys            = array_search( $post_type, array_column( $condi['condition']['post_type'], 'value' ) );
+							$output[ $key ] .= '<li style="margin-left: 1.8em">' . esc_html( $condi['condition']['post_type'][ $keys ]['label'] ) . '</li>';
 						}
 					} elseif ( $key === 'pageList' ) {
+						$output[ $key ] = '';
 						foreach ( $condition as $slug ) {
 							$page = get_page_by_path( $slug );
 
@@ -116,7 +118,7 @@ class Init {
 								continue;
 							}
 
-							$output[ $key ] = '<li style="margin-left: 1.8em"><a href="' . get_the_permalink( $page->ID ) . '">' . esc_html( $page->post_title ) . '</a></li>';
+							$output[ $key ] .= '<li style="margin-left: 1.8em"><a href="' . get_the_permalink( $page->ID ) . '">' . esc_html( $page->post_title ) . '</a></li>';
 						}
 					}
 				}
@@ -206,6 +208,14 @@ class Init {
 				'key'   => 'lp_course',
 				'value' => 'lp_course',
 				'label' => esc_html__( 'LearnPress Course', 'thim-elementor-kit' ),
+			);
+		}
+
+		if ( class_exists( 'RealPress\RealPress' ) ) {
+			$data['condition']['post_type'][] = array(
+				'key'   => REALPRESS_PROPERTY_CPT,
+				'value' => REALPRESS_PROPERTY_CPT,
+				'label' => esc_html__( 'RealPress Property', 'thim-elementor-kit' ),
 			);
 		}
 
