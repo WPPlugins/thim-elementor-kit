@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Thim Elementor Kit plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Thim Elementor Kit 1.0.5\n"
+"Project-Id-Version: Thim Elementor Kit 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thim-elementor-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-09-06T06:48:39+03:00\n"
+"POT-Creation-Date: 2022-09-19T05:12:32+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: thim-elementor-kit\n"
@@ -3769,7 +3769,7 @@ msgid "Archive"
 msgstr ""
 
 #: inc/modules/header-footer/class-init.php:181
-#: src/components/AddNewTemplateModal.js:354
+#: src/components/AddNewTemplateModal.js:364
 msgid "Select Page"
 msgstr ""
 
@@ -3783,6 +3783,10 @@ msgstr ""
 
 #: inc/modules/header-footer/class-init.php:218
 msgid "RealPress Property"
+msgstr ""
+
+#: inc/modules/header-footer/class-init.php:224
+msgid "RealPress Agent"
 msgstr ""
 
 #: inc/modules/mega-menu/class-init.php:187
@@ -3862,55 +3866,55 @@ msgstr ""
 msgid "Contact us"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:279
+#: src/components/AddNewTemplateModal.js:289
 msgid "Edit template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:279
+#: src/components/AddNewTemplateModal.js:289
 msgid "Add new template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:297
+#: src/components/AddNewTemplateModal.js:307
 msgid "Select the type"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:305
+#: src/components/AddNewTemplateModal.js:315
 msgid "Template name"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:306
+#: src/components/AddNewTemplateModal.js:316
 msgid "Enter template name…"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:313
+#: src/components/AddNewTemplateModal.js:323
 msgid "Enable sticky"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:321
+#: src/components/AddNewTemplateModal.js:331
 msgid "Select Conditions"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:331
+#: src/components/AddNewTemplateModal.js:341
 msgid "Select Archive Post Type"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:341
+#: src/components/AddNewTemplateModal.js:351
 msgid "Select Singular Post Type"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:359
+#: src/components/AddNewTemplateModal.js:369
 msgid "Start typing to search page…"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:376
+#: src/components/AddNewTemplateModal.js:386
 msgid "Update template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:376
+#: src/components/AddNewTemplateModal.js:386
 msgid "Create template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:382
+#: src/components/AddNewTemplateModal.js:392
 msgid "No data available"
 msgstr ""
 

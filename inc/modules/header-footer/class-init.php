@@ -217,6 +217,12 @@ class Init {
 				'value' => REALPRESS_PROPERTY_CPT,
 				'label' => esc_html__( 'RealPress Property', 'thim-elementor-kit' ),
 			);
+
+			$data['conditions'][] = array(
+				'key'   => 'realpress-agent',
+				'value' => 'realpress-agent',
+				'label' => esc_html__( 'RealPress Agent', 'thim-elementor-kit' ),
+			);
 		}
 
 		return $data;

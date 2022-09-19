@@ -5,7 +5,7 @@ Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ Powerful as Elementor but free, Thim-Kit is the best choice for your website, es
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.0.6 =
+- Update: support header for RealPress Agent Detail.
 
 = 1.0.5 =
 - Fixed: header footer cache css in server.

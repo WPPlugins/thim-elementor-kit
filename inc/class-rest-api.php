@@ -9,7 +9,7 @@ class Rest_API {
 
 	const NAMESPACE = 'thim-ekit';
 
-	const META_KEY_CONDITIONS = array( 'entire', 'archive', 'archiveList', 'singular', 'singularList', 'page', 'pageList', '404' ); // Cannot change stt
+	const META_KEY_CONDITIONS = array( 'entire', 'archive', 'archiveList', 'singular', 'singularList', 'page', 'pageList', '404', 'realpress-agent' ); // Cannot change stt
 
 	public function __construct() {
 		add_action( 'rest_api_init', array( $this, 'register_endpoints' ) );

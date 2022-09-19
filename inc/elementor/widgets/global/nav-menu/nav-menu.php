@@ -511,7 +511,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 				'container_id'    => 'thim-ekits-menu-' . esc_attr( $settings['menu_id'] ),
 				'container_class' => 'thim-ekits-menu__container',
 				'menu'            => $settings['menu_id'],
-				'menu_class'      => 'thim-ekits-menu__nav',
+				'menu_class'      => 'thim-ekits-menu__nav navbar-main-menu',
 				'depth'           => 4,
 				'echo'            => true,
 				'fallback_cb'     => 'wp_page_menu',

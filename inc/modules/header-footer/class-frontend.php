@@ -181,7 +181,7 @@ class FrontEnd {
 			);
 
 			$condition = true;
-		} elseif ( class_exists( 'RealPress\RealPress' ) && ( is_post_type_archive( 'realpress-property' ) || is_page( \RealPress\Helpers\Settings::get_page_id( 'agent_list_page' ) ) ) ) {
+		} elseif ( class_exists( 'RealPress\RealPress' ) && ( is_post_type_archive( 'realpress-property' ) || is_tax( get_object_taxonomies( REALPRESS_PROPERTY_CPT ) ) || is_page( \RealPress\Helpers\Settings::get_page_id( 'agent_list_page' ) ) ) ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
 				array(
@@ -227,6 +227,16 @@ class FrontEnd {
 			);
 
 			$condition = true;
+		} elseif ( class_exists( 'RealPress\RealPress' ) && \RealPress\Helpers\Page::is_agent_detail_page() ) {
+			$arg['meta_query'][] = array(
+				'relation' => 'AND',
+				array(
+					'key'   => 'thim_ekits_cond_realpress-agent',
+					'value' => true,
+				),
+			);
+
+			$condition = true;
 		} elseif ( is_page() ) {
 			$arg['meta_query'][] = array(
 				'relation' => 'AND',
@@ -263,10 +273,6 @@ class FrontEnd {
 			)
 		);
 
-		if ( empty( $entire_posts ) && ! $condition ) {
-			return;
-		}
-
 		if ( ! empty( $entire_posts ) ) {
 			foreach ( $entire_posts as $post ) {
 				$type = get_post_meta( $post->ID, 'thim_elementor_type', true );
@@ -281,6 +287,10 @@ class FrontEnd {
 					continue;
 				}
 			}
+		}
+
+		if ( ! $condition ) {
+			return $output;
 		}
 
 		$posts = get_posts( $arg );
