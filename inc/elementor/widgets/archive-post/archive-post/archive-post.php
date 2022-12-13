@@ -19,11 +19,11 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Archive Post', 'thim-elementor-kit' );
+		return esc_html__( 'Archive Post', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-archive-posts';
+		return 'thim-eicon eicon-archive-posts';
 	}
 
 	public function get_categories() {

@@ -16,11 +16,11 @@ class Thim_Ekit_Widget_Product_Tabs extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Product Tabs', 'thim-elementor-kit' );
+		return esc_html__( 'Product Tabs', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-product-tabs';
+		return 'thim-eicon eicon-product-tabs';
 	}
 
 	public function get_categories() {

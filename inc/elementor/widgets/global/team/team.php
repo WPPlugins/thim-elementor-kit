@@ -13,15 +13,24 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Team', 'thim-elementor-kit' );
+		return esc_html__( 'Team', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-image-box';
+		return 'thim-eicon eicon-image-box';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
+	}
+
+	public function get_keywords() {
+		return [
+			'thim',
+			'team',
+			'member',
+			'teams',
+		];
 	}
 
 	public function get_base() {

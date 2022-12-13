@@ -16,11 +16,11 @@ class Thim_Ekit_Widget_Product_Upsell extends Thim_Ekit_Products_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Product Upsells', 'thim-elementor-kit' );
+		return esc_html__( 'Product Upsells', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-product-upsell';
+		return 'thim-eicon eicon-product-upsell';
 	}
 
 	public function get_categories() {

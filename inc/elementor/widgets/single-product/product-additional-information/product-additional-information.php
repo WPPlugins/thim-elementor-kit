@@ -16,7 +16,7 @@ class Thim_Ekit_Widget_Product_Additional_Information extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Product Additional Information', 'thim-elementor-kit' );
+		return esc_html__( 'Product Additional Information', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {

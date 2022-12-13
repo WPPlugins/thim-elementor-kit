@@ -16,11 +16,11 @@ class Thim_Ekit_Widget_Product_Add_To_Cart extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Product Add to Cart', 'thim-elementor-kit' );
+		return esc_html__( 'Product Add to Cart', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-product-add-to-cart';
+		return 'thim-eicon eicon-product-add-to-cart';
 	}
 
 	public function get_categories() {

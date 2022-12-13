@@ -18,19 +18,23 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Breadcrumb', 'thim-elementor-kit' );
+		return esc_html__( 'Breadcrumb', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-product-breadcrumbs';
+		return 'thim-eicon eicon-product-breadcrumbs';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
 
-	public function get_help_url() {
-		return '';
+	public function get_keywords() {
+		return [
+			'thim',
+			'breadcrumb',
+			'breadcrumbs',
+		];
 	}
 
 	protected function register_controls() {
@@ -40,16 +44,22 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
 			)
 		);
-
 		$this->add_control(
 			'delimiter',
+			[
+				'label'       => esc_html__( 'Delimiter', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::ICONS,
+				'label_block' => false,
+				'skin'        => 'inline',
+			]
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
 			array(
-				'label'   => esc_html__( 'Delimiter', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => ' / ',
+				'name'     => 'text_typography',
+				'selector' => '{{WRAPPER}} .thim-ekit-breadcrumb , {{WRAPPER}} .thim-ekit-breadcrumb  a',
 			)
 		);
-
 		$this->add_control(
 			'text_color',
 			array(
@@ -73,22 +83,56 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 		);
 
 		$this->add_control(
+			'link_color_hover',
+			array(
+				'label'     => esc_html__( 'Link Color Hover', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-breadcrumb  > a:hover' => 'color: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->add_control(
 			'delimiter_color',
 			array(
 				'label'     => esc_html__( 'Delimiter Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-breadcrumb  > .thim-ekit-breadcrumb __delimiter' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekit-breadcrumb  > .thim-ekit-breadcrumb__delimiter' => 'color: {{VALUE}}',
 				),
 			)
 		);
 
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => 'text_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-breadcrumb , {{WRAPPER}} .thim-ekit-breadcrumb  a',
-			)
+		$this->add_responsive_control(
+			'delimiter_size',
+			[
+				'label'     => esc_html__( 'Delimiter Size', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekit-breadcrumb  > .thim-ekit-breadcrumb__delimiter i'   => 'font-size: {{SIZE}}px;',
+					'{{WRAPPER}} .thim-ekit-breadcrumb  > .thim-ekit-breadcrumb__delimiter svg' => 'width: {{SIZE}}px;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'delimiter_margin',
+			[
+				'label'      => esc_html__( 'Margin Delimiter', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', 'em', '%' ],
+				'selectors'  => [
+					'{{WRAPPER}} .thim-ekit-breadcrumb  > .thim-ekit-breadcrumb__delimiter' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
 		);
 
 		$this->add_responsive_control(
@@ -126,27 +170,35 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 
 		$breadcrumb = $this->generate();
 
-		$delimiter = ! empty( $settings['delimiter'] ) ? $settings['delimiter'] : '&nbsp;&#47;&nbsp;';
+//		$delimiter = ! empty( $settings['delimiter'] ) ? $settings['delimiter'] : '&nbsp;&#47;&nbsp;';
+
+		do_action( 'thim_ekit/elementor/widgets/breadcrumb', $breadcrumb );
 
 		if ( ! empty( $breadcrumb ) ) {
 			?>
 
-			<div class="thim-ekit-breadcrumb ">
+			<div class="thim-ekit-breadcrumb">
 
-			<?php
-			foreach ( $breadcrumb as $key => $crumb ) {
+				<?php
+				foreach ( $breadcrumb as $key => $crumb ) {
 
-				if ( ! empty( $crumb[1] ) && sizeof( $breadcrumb ) !== $key + 1 ) {
-					echo '<a href="' . esc_url( $crumb[1] ) . '">' . esc_html( $crumb[0] ) . '</a>';
-				} else {
-					echo esc_html( $crumb[0] );
+					if ( ! empty( $crumb[1] ) && sizeof( $breadcrumb ) !== $key + 1 ) {
+						echo '<a href="' . esc_url( $crumb[1] ) . '">' . esc_html( $crumb[0] ) . '</a>';
+					} else {
+						echo esc_html( $crumb[0] );
+					}
+
+					if ( sizeof( $breadcrumb ) !== $key + 1 ) {
+						echo '<span class="thim-ekit-breadcrumb__delimiter">';
+						if ( ! empty( $settings['delimiter'] ) ) {
+							Icons_Manager::render_icon( $settings ['delimiter'], [ 'aria-hidden' => 'true' ] );
+						} else {
+							echo '&nbsp;&#47;&nbsp;';
+						}
+						echo '</span>';
+					}
 				}
-
-				if ( sizeof( $breadcrumb ) !== $key + 1 ) {
-					echo '<span class="thim-ekit-breadcrumb __delimiter">' . esc_html( $delimiter ) . '</span>';
-				}
-			}
-			?>
+				?>
 
 			</div>
 

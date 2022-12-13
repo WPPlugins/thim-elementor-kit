@@ -18,11 +18,11 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Archive Product', 'thim-elementor-kit' );
+		return esc_html__( 'Archive Product', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-archive-posts';
+		return 'thim-eicon eicon-archive-posts';
 	}
 
 	public function get_categories() {

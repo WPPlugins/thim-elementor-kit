@@ -16,19 +16,23 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Nav Menu', 'thim-elementor-kit' );
+		return esc_html__( 'Nav Menu', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-nav-menu';
+		return 'thim-eicon eicon-nav-menu';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
 
-	public function get_help_url() {
-		return '';
+	public function get_keywords() {
+		return [
+			'thim',
+			'menu',
+			'nav menu',
+		];
 	}
 
 	public function get_list_menus() {

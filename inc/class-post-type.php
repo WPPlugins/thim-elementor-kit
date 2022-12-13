@@ -89,9 +89,9 @@ class Custom_Post_Type {
 
 		unset( $columns['date'] );
 
-		$columns['type']      = esc_html__( 'Type', 'thim-elementor-kit' );
-		$columns['shortcode'] = esc_html__( 'Shortcode', 'thim-elementor-kit' );
-		$columns['date']      = $date_column;
+		$columns['thim-ekit-type']      = esc_html__( 'Type', 'thim-elementor-kit' );
+		$columns['thim-ekit-shortcode'] = esc_html__( 'Shortcode', 'thim-elementor-kit' );
+		$columns['date']                = $date_column;
 
 		return apply_filters( 'thim_ekit/post_type/admin_columns_headers', $columns );
 	}
@@ -99,7 +99,7 @@ class Custom_Post_Type {
 	/** Add Tab content in table column Type */
 	public function admin_columns_content( string $column_name, int $post_id ) {
 		switch ( $column_name ) {
-			case 'type':
+			case 'thim-ekit-type':
 				$type = get_post_meta( $post_id, 'thim_elementor_type', true );
 
 				$is_active = apply_filters( 'thim_ekit/modules/show_label_active', false, $post_id );
@@ -109,7 +109,7 @@ class Custom_Post_Type {
 				echo ! empty( $this->tabs[ $type ] ) ? sprintf( '<a href="%1s">%2s%3s</a>', esc_url( $this->tabs[ $type ]['url'] ), esc_html( $this->tabs[ $type ]['name'] ), $label ) : esc_html__( 'Unsupported', 'thim-elementor-kit' );
 				break;
 
-			case 'shortcode':
+			case 'thim-ekit-shortcode':
 				$shortcode = sprintf( '[%s id="%d"]', Shortcode::SHORTCODE_NAME, $post_id );
 				?>
 				<span class="thim-ekit-shortcode-column">

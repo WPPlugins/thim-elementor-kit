@@ -16,11 +16,11 @@ class Thim_Ekit_Widget_Product_Meta extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Product Meta', 'thim-elementor-kit' );
+		return esc_html__( 'Product Meta', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-product-meta';
+		return 'thim-eicon eicon-product-meta';
 	}
 
 	public function get_categories() {

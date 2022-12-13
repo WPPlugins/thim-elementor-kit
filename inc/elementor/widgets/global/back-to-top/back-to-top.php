@@ -14,15 +14,23 @@ class Thim_Ekit_Widget_Back_To_TOp extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Back To Top', 'thim-elementor-kit' );
+		return esc_html__( 'Back To Top', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-arrow-up';
+		return 'thim-eicon eicon-arrow-up';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
+	}
+
+	public function get_keywords() {
+		return [
+			'thim',
+			'back to top',
+			'to top',
+		];
 	}
 
 	public function get_base() {

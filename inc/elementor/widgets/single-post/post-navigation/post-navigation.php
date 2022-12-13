@@ -17,11 +17,11 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Post Navigation', 'thim-elementor-kit' );
+		return esc_html__( 'Post Navigation', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-post-navigation';
+		return 'thim-eicon eicon-post-navigation';
 	}
 
 	public function get_categories() {

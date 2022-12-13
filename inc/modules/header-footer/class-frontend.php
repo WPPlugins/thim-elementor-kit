@@ -301,7 +301,8 @@ class FrontEnd {
 
 				if ( is_page() ) {
 					$pages = get_post_meta( $post->ID, 'thim_ekits_cond_pageList', true );
-
+					$pages = maybe_unserialize( $pages );
+					
 					if ( ! empty( $pages ) ) {
 						$get_page_id = get_the_ID();
 

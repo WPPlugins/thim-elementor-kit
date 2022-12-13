@@ -17,6 +17,10 @@ class Init extends Modules {
 	}
 
 	public function template_include( $template ) {
+		if ( ! class_exists( '\WooCommerce' ) ) {
+			return $template;
+		}
+
 		$this->template_include = is_shop() || is_product_taxonomy();
 
 		return parent::template_include( $template );

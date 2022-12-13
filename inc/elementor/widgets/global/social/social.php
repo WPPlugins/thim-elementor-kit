@@ -13,17 +13,23 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Social', 'thim-elementor-kit' );
+		return esc_html__( 'Social', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-social-icons';
+		return 'thim-eicon eicon-social-icons';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
-
+	public function get_keywords() {
+		return [
+			'thim',
+			'social',
+			'socials'
+		];
+	}
 	public function get_base() {
 		return basename( __FILE__, '.php' );
 	}

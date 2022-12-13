@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 use Elementor\Controls_Manager;
@@ -11,11 +12,11 @@ use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Controls_Manager;
 class Elementor {
 	use SingletonTrait;
 
-	const CATEGORY                 = 'thim_ekit';
-	const CATEGORY_ARCHIVE_POST    = 'thim_ekit_archive_post';
-	const CATEGORY_SINGLE_POST     = 'thim_ekit_single_post';
+	const CATEGORY = 'thim_ekit';
+	const CATEGORY_ARCHIVE_POST = 'thim_ekit_archive_post';
+	const CATEGORY_SINGLE_POST = 'thim_ekit_single_post';
 	const CATEGORY_ARCHIVE_PRODUCT = 'thim_ekit_archive_product';
-	const CATEGORY_SINGLE_PRODUCT  = 'thim_ekit_single_product';
+	const CATEGORY_SINGLE_PRODUCT = 'thim_ekit_single_product';
 
 	const WIDGETS = array(
 		'global'          => array(
@@ -34,6 +35,13 @@ class Elementor {
 			'contact-form-7',
 			'breadcrumb',
 			'search-form',
+			'categories',
+			'image-accordion',
+			'heading',
+			'button',
+			'tab',
+			'accordion',
+			'slider',
 		),
 		'archive-post'    => array( 'archive-post' ),
 		'single-post'     => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info' ),
@@ -98,15 +106,15 @@ class Elementor {
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			unset( $widgets['archive-product'] );
 			unset( $widgets['single-product'] );
-			unset( $widgets['global'][ array_search( 'minicart', $widgets['global'] ) ] );
+			unset( $widgets['global'][array_search( 'minicart', $widgets['global'] )] );
 		}
 
 		if ( ! class_exists( 'LearnPress' ) ) {
-			unset( $widgets['global'][ array_search( 'list-course', $widgets['global'] ) ] );
+			unset( $widgets['global'][array_search( 'list-course', $widgets['global'] )] );
 		}
 
 		if ( ! class_exists( 'WPCF7' ) ) {
-			unset( $widgets['global'][ array_search( 'contact-form-7', $widgets['global'] ) ] );
+			unset( $widgets['global'][array_search( 'contact-form-7', $widgets['global'] )] );
 		}
 
 		$widgets = apply_filters( 'thim_ekit/elementor/widgets/list', $widgets );
@@ -284,7 +292,7 @@ class Elementor {
 					if ( $term->parent > 0 ) {
 						$prefix = '--';
 					}
-					$cats[ $term->term_id ] = $prefix . $term->name;
+					$cats[$term->term_id] = $prefix . $term->name;
 				}
 			}
 		}

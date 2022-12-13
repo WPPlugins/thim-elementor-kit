@@ -16,11 +16,11 @@ class Thim_Ekit_Widget_Author_Box extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Author Box', 'thim-elementor-kit' );
+		return esc_html__( 'Author Box', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-person';
+		return 'thim-eicon eicon-person';
 	}
 
 	public function get_categories() {

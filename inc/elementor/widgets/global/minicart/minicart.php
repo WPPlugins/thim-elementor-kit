@@ -13,22 +13,26 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Mini Cart', 'thim-elementor-kit' );
+		return esc_html__( 'Mini Cart', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-cart';
+		return 'thim-eicon eicon-cart';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
 
-	public function get_help_url() {
-		return '';
+	public function get_keywords() {
+		return [
+			'thim',
+			'minicart',
+			'cart',
+ 		];
 	}
 
-	protected function register_controls() {
+ 	protected function register_controls() {
 
 		$this->start_controls_section(
 			'section_menu_icon_content',

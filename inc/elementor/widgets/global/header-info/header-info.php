@@ -14,15 +14,24 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Header Info', 'thim-elementor-kit' );
+		return esc_html__( 'Header Info', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-form-vertical';
+		return 'thim-eicon eicon-form-vertical';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
+	}
+
+	public function get_keywords() {
+		return [
+			'thim',
+			'header info',
+			'list info',
+			'info',
+		];
 	}
 
 	public function get_base() {

@@ -16,11 +16,11 @@ class Thim_Ekit_Widget_Post_Image extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Post Featured Image', 'thim-elementor-kit' );
+		return esc_html__( 'Post Featured Image', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-archive-posts';
+		return 'thim-eicon eicon-archive-posts';
 	}
 
 	public function get_categories() {

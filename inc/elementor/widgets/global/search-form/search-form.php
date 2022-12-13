@@ -20,15 +20,23 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Search Form', 'thim-elementor-kit' );
+		return esc_html__( 'Search Form', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-search';
+		return 'thim-eicon eicon-search';
+	}
+
+	public function get_keywords() {
+		return [
+			'thim',
+			'search from',
+			'search',
+		];
 	}
 
 	public function get_categories() {
-		return array( Elementor::CATEGORY );
+		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
 
 	protected function register_controls() {
@@ -308,11 +316,11 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px' ),
 
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-search-form .thim-ekits-search' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 
 				),
-				'condition'  => array(
+				'condition' => array(
 					'border_style_input_search!' => '',
 				),
 			)
@@ -439,11 +447,11 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px' ),
 
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-search-form .button-search' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 
 				),
-				'condition'  => array(
+				'condition' => array(
 					'border_style_button!' => '',
 				),
 			)
@@ -541,12 +549,15 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		?>
 
 		<div class="thim-ekits-search-form">
-			<form action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'search_form' ) ); ?>>
+			<form action="<?php echo esc_url( home_url( '/' ) ); ?>"
+				  method="get" <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'search_form' ) ); ?>>
 				<div class="input-group">
-					<input type="text" placeholder="<?php echo esc_attr( $settings['placeholder_text'] ); ?>" name="s" class="thim-ekits-search"/>
+					<input type="text" placeholder="<?php echo esc_attr( $settings['placeholder_text'] ); ?>" name="s"
+						   class="thim-ekits-search"/>
 
 					<?php if ( $settings['search_type'] != 'all' ) : ?>
-						<input type="hidden" name="post_type" value="<?php echo esc_attr( $settings['search_type'] ); ?>"/>
+						<input type="hidden" name="post_type"
+							   value="<?php echo esc_attr( $settings['search_type'] ); ?>"/>
 					<?php endif; ?>
 
 					<button type="submit" class="button-search">

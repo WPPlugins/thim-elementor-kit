@@ -64,16 +64,16 @@ class Init {
 			return $columns;
 		}
 
-		$column      = $columns['shortcode'];
+		$column      = $columns['thim-ekit-shortcode'];
 		$date_column = $columns['date'];
 
-		unset( $columns['shortcode'] );
+		unset( $columns['thim-ekit-shortcode'] );
 
 		unset( $columns['date'] );
 
-		$columns['conditions'] = esc_html__( 'Conditions', 'thim-elementor-kit' );
-		$columns['shortcode']  = $column;
-		$columns['date']       = $date_column;
+		$columns['thim-ekit-conditions'] = esc_html__( 'Conditions', 'thim-elementor-kit' );
+		$columns['thim-ekit-shortcode']  = $column;
+		$columns['date']                 = $date_column;
 
 		return $columns;
 	}
@@ -84,7 +84,7 @@ class Init {
 		}
 
 		switch ( $column_name ) {
-			case 'conditions':
+			case 'thim-ekit-conditions':
 				$conditions = Rest_API::instance()->get_condition_meta( $post_id );
 				$output     = $this->admin_columns_content_html( $conditions );
 

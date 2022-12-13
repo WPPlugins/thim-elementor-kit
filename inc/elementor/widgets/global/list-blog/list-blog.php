@@ -20,19 +20,24 @@ class Thim_Ekit_Widget_List_Blog extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim List Blog', 'thim-elementor-kit' );
+		return esc_html__( 'List Blog', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-post-list';
+		return 'thim-eicon eicon-post-list';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
 
-	public function get_help_url() {
-		return '';
+	public function get_keywords() {
+		return [
+			'thim',
+			'blog',
+			'list blog',
+			'blogs',
+		];
 	}
 
 	protected function register_controls() {

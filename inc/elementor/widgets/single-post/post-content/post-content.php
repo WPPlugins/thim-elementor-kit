@@ -16,11 +16,11 @@ class Thim_Ekit_Widget_Post_Content extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Post Content', 'thim-elementor-kit' );
+		return esc_html__( 'Post Content', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-post-content';
+		return 'thim-eicon eicon-post-content';
 	}
 
 	public function get_categories() {

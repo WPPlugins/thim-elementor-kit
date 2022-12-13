@@ -9,8 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'THIM_ELEMENTOR_TESTIMONIAL_STYLE_PATH', THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/testimonial/' );
-
 class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 
 	public function get_name() {
@@ -18,15 +16,23 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Testimonial', 'thim-elementor-kit' );
+		return esc_html__( 'Testimonial', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-testimonial';
+		return 'thim-eicon eicon-testimonial';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
+	}
+
+	public function get_keywords() {
+		return [
+			'thim',
+			'testimonial',
+			'testimonials',
+		];
 	}
 
 	public function get_base() {
@@ -207,9 +213,9 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		$this->add_control(
 			'data',
 			array(
-				'label'       => esc_html__( 'Testimonial', 'thim-elementor-kit' ),
-				'type'        => Controls_Manager::REPEATER,
-				'default'     => array(
+				'label'   => esc_html__( 'Testimonial', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::REPEATER,
+				'default' => array(
 					array( 'client_name' => esc_html__( 'Tony Chester', 'thim-elementor-kit' ) ),
 					array( 'client_name' => esc_html__( 'Jay Adams', 'thim-elementor-kit' ) ),
 					array( 'client_name' => esc_html__( 'Jay Johnson ', 'thim-elementor-kit' ) ),
@@ -263,7 +269,7 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 				'devices'            => array( 'widescreen', 'desktop', 'tablet', 'mobile' ),
 				'selectors'          => array(
 					'{{WRAPPER}} .thim-ekits-testimonial__avatars .thim-ekits-testimonial__avatar' => 'width: calc(100%/{{VALUE}} - {{spaceBetween.VALUE}}px);',
-					'{{WRAPPER}}' => '--thim-ekits-slider-show: {{VALUE}}',
+					'{{WRAPPER}}'                                                                  => '--thim-ekits-slider-show: {{VALUE}}',
 				),
 			)
 		);
@@ -2248,8 +2254,9 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 
 		if ( $settings['slider_show_pagination'] != 'none' ) : ?>
-			<div class="thim-slider-pagination <?php echo 'thim-' . esc_attr( $settings['slider_show_pagination'] ); ?>"></div>
-			<?php
+			<div
+				class="thim-slider-pagination <?php echo 'thim-' . esc_attr( $settings['slider_show_pagination'] ); ?>"></div>
+		<?php
 		endif;
 
 		if ( $settings['slider_show_arrow'] ) :
@@ -2261,7 +2268,7 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 			<div class="thim-slider-nav thim-slider-nav-next">
 				<?php Icons_Manager::render_icon( $settings['slider_arrows_right'], array( 'aria-hidden' => 'true' ) ); ?>
 			</div>
-			<?php
+		<?php
 		endif;
 
 		if ( $settings['layout'] == 'thumbs-gallery' ) {
@@ -2301,16 +2308,16 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 							?>
 
 							<?php if ( $show_avatar ) : ?>
-								<div class="wrapper-client-info">
+							<div class="wrapper-client-info">
 								<?php $this->render_client_avatar( $settings, $testimonial ); ?>
-							<?php endif; ?>
+								<?php endif; ?>
 								<div class="thim-ekits-testimonial__client-info">
 									<?php $this->render_client_name( $key, $testimonial ); ?>
 									<?php $this->render_client_position( $testimonial ); ?>
 								</div>
-							<?php if ( $show_avatar ) : ?>
-								</div>
-							<?php endif; ?>
+								<?php if ( $show_avatar ) : ?>
+							</div>
+						<?php endif; ?>
 
 							<?php
 							if ( $settings['client_content_position'] == 'bottom' || $settings['client_content_position'] == '' ) {
@@ -2410,7 +2417,7 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		if ( ! empty( $settings['client_name'] ) ) {
 			if ( ! empty( $settings['link']['url'] ) ) {
 				$this->add_link_attributes( 'client_name-url-' . esc_attr( $key ), $settings['link'] );
-				$before_client_name = '<a ' . Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'client_name-url-' . esc_attr( $key ) ) ) . ' class="thim-ekits-testimonial__name">';
+				$before_client_name = '<a ' . $this->get_render_attribute_string( 'client_name-url-' . esc_attr( $key ) ) . ' class="thim-ekits-testimonial__name">';
 				$after_client_name  = '</a>';
 			} else {
 				$before_client_name = '<p class="thim-ekits-testimonial__name">';

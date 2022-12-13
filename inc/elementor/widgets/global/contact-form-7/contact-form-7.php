@@ -18,11 +18,20 @@ class Thim_Ekit_Widget_Contact_Form_7 extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'eicon-mail';
+		return 'thim-eicon eicon-mail';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
+	}
+
+	public function get_keywords() {
+		return [
+			'thim',
+			'contact from',
+			'from 7',
+			'contact',
+		];
 	}
 
 	public function get_base() {

@@ -10,24 +10,30 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
 	}
+
 	public function get_name() {
 		return 'thim-ekits-list-course';
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Course', 'thim-elementor-kit' );
+		return esc_html__( 'Course', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-archive-posts';
+		return 'thim-eicon eicon-archive-posts';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
 
-	public function get_help_url() {
-		return '';
+	public function get_keywords() {
+		return [
+			'thim',
+			'course',
+			'list course',
+			'courses',
+		];
 	}
 
 	protected function register_controls() {
@@ -190,6 +196,7 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 
 		$this->end_controls_section();
 	}
+
 	protected function _register_style_course_tab() {
 		$this->start_controls_section(
 			'section_style_course_tab',
@@ -1391,15 +1398,16 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 
 			if ( $the_query->have_posts() ) {
 				if ( isset( $settings['course_skin'] ) && $settings['course_skin'] == 'slider' ) {
-					$class      .= ' thim-ekits-sliders swiper-container';
+					$class       .= ' thim-ekits-sliders swiper-container';
 					$class_inner = 'swiper-wrapper';
-					$class_item .= ' swiper-slide';
+					$class_item  .= ' swiper-slide';
 
 					if ( $settings['slider_show_pagination'] != 'none' ) :
 						$hiden_nav_mobile = ' hidden-nav-mobile';
 						?>
 
-						<div class="thim-slider-pagination <?php echo esc_attr( 'thim-' . $settings['slider_show_pagination'] ); ?>"></div>
+						<div
+							class="thim-slider-pagination <?php echo esc_attr( 'thim-' . $settings['slider_show_pagination'] ); ?>"></div>
 					<?php endif; ?>
 
 					<?php if ( $settings['slider_show_arrow'] ) : ?>
@@ -1409,7 +1417,7 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 						<div class="thim-slider-nav thim-slider-nav-next<?php echo esc_attr( $hiden_nav_mobile ); ?>">
 							<?php Icons_Manager::render_icon( $settings['slider_arrows_right'], array( 'aria-hidden' => 'true' ) ); ?>
 						</div>
-						<?php
+					<?php
 					endif;
 				}
 				?>
@@ -1476,7 +1484,7 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 						$content_class = ' in active';
 					}
 
-					$list_tab    .= '<li' . esc_attr( $tab_class ) . '><a href="#tab-course-' . esc_attr( $random ) . '-' . esc_attr( $tab ) . '" data-toggle="tab">' . esc_html( $term->name ) . '</a></li>';
+					$list_tab    .= '<li' . $tab_class . '><a href="#tab-course-' . esc_attr( $random ) . '-' . esc_attr( $tab ) . '" data-toggle="tab">' . esc_html( $term->name ) . '</a></li>';
 					$content_tab .= '<div role="tabpanel" class="tab-pane fade' . esc_attr( $content_class ) . '" id="tab-course-' . esc_attr( $random ) . '-' . esc_attr( $tab ) . '">';
 
 					ob_start();
@@ -1491,10 +1499,10 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 		?>
 		<div class="thim-course-tabs">
 			<ul class="nav nav-tabs">
-				<?php echo wp_kses_post( ent2ncr( $list_tab ) ); ?>
+				<?php echo wp_kses_post( $list_tab ); ?>
 			</ul>
 			<div class="tab-content">
-				<?php echo wp_kses_post( ent2ncr( $content_tab ) ); ?>
+				<?php echo wp_kses_post( $content_tab ); ?>
 			</div>
 		</div>
 		<?php

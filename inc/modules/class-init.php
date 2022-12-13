@@ -17,6 +17,7 @@ class Init {
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-modules.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-post/class-init.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-post/class-init.php';
+		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/slider/class-init.php';
 
 		if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-woocommerce.php';

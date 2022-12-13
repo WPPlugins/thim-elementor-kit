@@ -17,19 +17,23 @@ class Thim_Ekit_Widget_Site_Logo extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Thim Site Logo', 'thim-elementor-kit' );
+		return esc_html__( 'Site Logo', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
-		return 'eicon-site-logo';
+		return 'thim-eicon eicon-site-logo';
 	}
 
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
 
-	public function get_help_url() {
-		return '';
+	public function get_keywords() {
+		return [
+			'thim',
+			'site logo',
+			'logo',
+		];
 	}
 
 	protected function register_controls() {
