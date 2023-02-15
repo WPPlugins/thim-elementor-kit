@@ -11,7 +11,6 @@ class Init extends Modules {
 	public function __construct() {
 		$this->tab      = 'single-product';
 		$this->tab_name = esc_html__( 'Single Product', 'thim-elementor-kit' );
-		$this->option   = 'thim_ekits_single_product';
 
 		parent::__construct();
 
@@ -94,17 +93,24 @@ class Init extends Modules {
 			return;
 		}
 
-		$type   = get_post_meta( get_the_ID(), Custom_Post_Type::TYPE, true );
-		$option = get_option( $this->option, false );
+		if ( ! is_product() ) {
+			return;
+		}
 
-		if ( $type === $this->tab || ! empty( $option ) && is_product() ) {
-			global $product;
+		$type = get_post_meta( get_the_ID(), Custom_Post_Type::TYPE, true );
 
-			if ( ! is_object( $product ) ) {
-				$product = wc_get_product( get_the_ID() );
+		if ( $type === $this->tab || ! empty( $option ) ) {
+			$option = $this->get_layout_id( $this->tab );
+
+			if ( ! empty( $option ) ) {
+				global $product;
+
+				if ( ! is_object( $product ) ) {
+					$product = wc_get_product( get_the_ID() );
+				}
+
+				do_action( 'woocommerce_before_single_product' );
 			}
-
-			do_action( 'woocommerce_before_single_product' );
 		}
 	}
 
@@ -113,14 +119,96 @@ class Init extends Modules {
 			return;
 		}
 
-		$type   = get_post_meta( get_the_ID(), Custom_Post_Type::TYPE, true );
-		$option = get_option( $this->option, false );
-
-		if ( $type === $this->tab || ! empty( $option ) && is_product() ) {
-			wp_reset_postdata();
-
-			do_action( 'woocommerce_after_single_product' );
+		if ( ! is_product() ) {
+			return;
 		}
+
+		$type = get_post_meta( get_the_ID(), Custom_Post_Type::TYPE, true );
+
+		if ( $type === $this->tab ) {
+			$option = $this->get_layout_id( $this->tab );
+
+			if ( ! empty( $option ) ) {
+				wp_reset_postdata();
+
+				do_action( 'woocommerce_after_single_product' );
+			}
+		}
+	}
+
+	public function is( $condition ) {
+		switch ( $condition['type'] ) {
+			case 'all':
+				return is_singular( 'product' );
+			case 'product_id':
+				return is_singular( 'product' ) && get_the_ID() === (int) $condition['query'];
+			case 'product_category':
+				$terms = get_the_terms( get_the_ID(), 'product_cat' );
+				if ( ! $terms ) {
+					return false;
+				}
+
+				$term_ids = wp_list_pluck( $terms, 'term_id' );
+
+				return in_array( (int) $condition['query'], $term_ids );
+			case 'product_tag':
+				$terms = get_the_terms( get_the_ID(), 'product_tag' );
+				if ( ! $terms ) {
+					return false;
+				}
+
+				$term_ids = wp_list_pluck( $terms, 'term_id' );
+
+				return in_array( (int) $condition['query'], $term_ids );
+		}
+
+		return false;
+	}
+
+	public function priority( $type ) {
+		$priority = 100;
+
+		switch ( $type ) {
+			case 'all':
+				$priority = 10;
+				break;
+			case 'product_category':
+				$priority = 20;
+				break;
+			case 'product_tag':
+				$priority = 30;
+				break;
+			case 'product_id':
+				$priority = 40;
+				break;
+		}
+
+		return apply_filters( 'thim_ekit/condition/priority', $priority, $type );
+	}
+
+	public function get_conditions() {
+		return array(
+			array(
+				'label'    => esc_html__( 'All products', 'thim-elementor-kit-pro' ),
+				'value'    => 'all',
+				'is_query' => false,
+			),
+			array(
+				'label'    => esc_html__( 'Select product', 'thim-elementor-kit-pro' ),
+				'value'    => 'product_id',
+				'is_query' => true,
+			),
+			array(
+				'label'    => esc_html__( 'Product category', 'thim-elementor-kit-pro' ),
+				'value'    => 'product_category',
+				'is_query' => true,
+			),
+			array(
+				'label'    => esc_html__( 'Product tag', 'thim-elementor-kit-pro' ),
+				'value'    => 'product_tag',
+				'is_query' => true,
+			),
+		);
 	}
 }
 

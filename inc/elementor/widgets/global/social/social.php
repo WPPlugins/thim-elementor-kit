@@ -630,7 +630,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 					}
 					?>
 					<li class="elementor-repeater-item-<?php echo esc_attr( $icon['_id'] ); ?>">
-						<a <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'button-' . esc_attr( $key ) ) ); ?>>
+						<a <?php $this->print_render_attribute_string( 'button-' . esc_attr( $key ) ); ?>>
 							<?php if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'before' ) : ?>
 								<?php Icons_Manager::render_icon( $icon['social_icon_icons'], array( 'aria-hidden' => 'true' ) ); ?>
 							<?php endif; ?>

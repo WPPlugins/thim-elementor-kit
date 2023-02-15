@@ -14,7 +14,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Button', 'estatesy' );
+		return esc_html__( 'Button', 'thim-elementor-kit' );
 	}
 
 	public function get_icon() {
@@ -32,52 +32,52 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 	protected function register_controls() {
 		$this->start_controls_section(
 			'content',
-			[
-				'label' => __( 'Content', 'estatesy' ),
-			]
+			array(
+				'label' => __( 'Content', 'thim-elementor-kit' ),
+			)
 		);
 
 		$this->add_control(
 			'title',
-			[
-				'label'       => esc_html__( 'Text', 'estatesy' ),
+			array(
+				'label'       => esc_html__( 'Text', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
-				'placeholder' => esc_html__( 'Add your text here', 'estatesy' ),
-				'default'     => esc_html__( 'Click here', 'estatesy' ),
-			]
+				'placeholder' => esc_html__( 'Add your text here', 'thim-elementor-kit' ),
+				'default'     => esc_html__( 'Click here', 'thim-elementor-kit' ),
+			)
 		);
 
 		$this->add_control(
 			'link_url',
-			[
-				'label'       => __( 'Link', 'estatesy' ),
+			array(
+				'label'       => __( 'Link', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::URL,
-				'default'     => [
+				'default'     => array(
 					'url'         => '#',
 					'is_external' => true,
 					'nofollow'    => true,
-				],
-				'placeholder' => __( 'https://your-link.com', 'estatesy' ),
-			]
+				),
+				'placeholder' => __( 'https://your-link.com', 'thim-elementor-kit' ),
+			)
 		);
 
 		$this->add_responsive_control(
 			'button_align',
-			[
-				'label'     => esc_html__( 'Alignment', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => array(
 					'left'   => array(
-						'title' => esc_html__( 'Left', 'estatesy' ),
+						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-text-align-left',
 					),
 					'center' => array(
-						'title' => esc_html__( 'Center', 'estatesy' ),
+						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-text-align-center',
 					),
 					'right'  => array(
-						'title' => esc_html__( 'Right', 'estatesy' ),
+						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-text-align-right',
 					),
 				),
@@ -86,47 +86,47 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button' => 'text-align: {{VALUE}};',
 				),
-			]
+			)
 		);
 
 		$this->add_control(
 			'icon',
-			[
+			array(
 				'label'       => esc_html__( 'Icon', 'elementor' ),
 				'type'        => Controls_Manager::ICONS,
 				'skin'        => 'inline',
 				'label_block' => false,
-			]
+			)
 		);
 		$this->add_control(
 			'icon_align',
-			[
+			array(
 				'label'     => esc_html__( 'Icon Position', 'elementor' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'left',
-				'options'   => [
+				'options'   => array(
 					'left'  => esc_html__( 'Before', 'elementor' ),
 					'right' => esc_html__( 'After', 'elementor' ),
-				],
-				'condition' => [ 'icon[value]!' => '' ],
-			]
+				),
+				'condition' => array( 'icon[value]!' => '' ),
+			)
 		);
 
 		$this->add_control(
 			'icon_spacing',
-			[
+			array(
 				'label'     => esc_html__( 'Icon Spacing', 'elementor' ),
 				'type'      => Controls_Manager::SLIDER,
-				'range'     => [
-					'px' => [
+				'range'     => array(
+					'px' => array(
 						'max' => 50,
-					],
-				],
-				'selectors' => [
+					),
+				),
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button span' => 'gap: {{SIZE}}{{UNIT}};',
-				],
-				'condition' => [ 'icon[value]!' => '' ],
-			]
+				),
+				'condition' => array( 'icon[value]!' => '' ),
+			)
 		);
 		$this->end_controls_section();
 
@@ -138,59 +138,59 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 	protected function register_style_button() {
 		$this->start_controls_section(
 			'button_settings',
-			[
-				'label' => esc_html__( 'Button', 'estatesy' ),
+			array(
+				'label' => esc_html__( 'Button', 'thim-elementor-kit' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
-			]
+			)
 		);
 		$this->add_control(
 			'style_hover_effect',
-			[
-				'label'   => esc_html__( 'Hover Effect', 'estatesy' ),
+			array(
+				'label'   => esc_html__( 'Hover Effect', 'thim-elementor-kit' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'no',
-			]
+			)
 		);
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			[
+			array(
 				'name'     => 'button_typography',
-				'label'    => esc_html__( 'Typography', 'estatesy' ),
+				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
 				'selector' => '{{WRAPPER}} .thim-ekits-button a',
-			]
+			)
 		);
 		$this->add_control(
 			'icon_size',
-			[
+			array(
 				'label'      => esc_html__( 'Icon Size', 'elementor' ),
 				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'em' ],
-				'range'      => [
-					'px' => [
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
 						'max' => 150,
-					],
-				],
-				'selectors'  => [
+					),
+				),
+				'selectors'  => array(
 					'{{WRAPPER}}  .thim-ekits-button a i' => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .elementor-button a svg' => 'width: {{SIZE}}{{UNIT}};',
-				],
-				'condition'  => [ 'icon[value]!' => '' ],
-			]
+				),
+				'condition'  => array( 'icon[value]!' => '' ),
+			)
 		);
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
-			[
+			array(
 				'name'     => 'button_border',
 				'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
 				'selector' => '{{WRAPPER}} .thim-ekits-button a',
-				'exclude'  => [ 'color' ],
-			]
+				'exclude'  => array( 'color' ),
+			)
 		);
 
 		$this->add_responsive_control(
 			'button_padding',
 			array(
-				'label'      => esc_html__( 'Padding', 'estatesy' ),
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'default'    => array(
@@ -209,7 +209,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		$this->add_responsive_control(
 			'button_border_radius',
 			array(
-				'label'      => esc_html__( 'Border Radius', 'estatesy' ),
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
@@ -223,39 +223,39 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 
 		$this->start_controls_tab(
 			'button_style_tab_normal',
-			[
-				'label' => esc_html__( 'Normal', 'estatesy' ),
-			]
+			array(
+				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+			)
 		);
 
 		$this->add_control(
 			'button_color',
-			[
-				'label'     => esc_html__( 'Color', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => [
-					'{{WRAPPER}} .thim-ekits-button a' => 'color: {{VALUE}};'
-				],
-			]
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekits-button a' => 'color: {{VALUE}};',
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_bg_color',
-			[
-				'label'     => esc_html__( 'Background Color', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button a' => 'background-color: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_border_color',
 			array(
-				'label'     => esc_html__( 'Border Color', 'estatesy' ),
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array(
 					'button_border_border!' => 'none',
@@ -267,56 +267,56 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		);
 		$this->add_control(
 			'button_icon_color',
-			[
-				'label'     => esc_html__( 'Icon Color', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button a i' => 'color: {{VALUE}};',
-				],
-				'condition' => [ 'icon[value]!' => '' ],
-			]
+				),
+				'condition' => array( 'icon[value]!' => '' ),
+			)
 		);
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
 			'button_style_tab_hover',
 			array(
-				'label' => esc_html__( 'Hover', 'estatesy' ),
+				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
 			)
 		);
 
 		$this->add_control(
 			'button_color_hover',
-			[
-				'label'     => esc_html__( 'Color', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => [
-					'{{WRAPPER}} .thim-ekits-button a:hover' => 'color: {{VALUE}};'
-				],
-			]
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekits-button a:hover' => 'color: {{VALUE}};',
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_bg_color_hover',
-			[
-				'label'     => esc_html__( 'Background Color', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'condition' => array(
 					'style_hover_effect!' => 'yes',
 				),
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button:not(.custom-button-hover) a:hover' => 'background-color: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_border_color_hover',
 			array(
-				'label'     => esc_html__( 'Border Color', 'estatesy' ),
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array(
 					'button_border_border!' => 'none',
@@ -331,12 +331,12 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		$this->add_control(
 			'button_icon_hover',
 			array(
-				'label'     => esc_html__( 'Icon Color', 'estatesy' ),
+				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button a:hover i' => 'color: {{VALUE}};',
 				),
-				'condition' => [ 'icon[value]!' => '' ],
+				'condition' => array( 'icon[value]!' => '' ),
 			)
 		);
 
@@ -351,13 +351,13 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 	protected function register_style_button_hover() {
 		$this->start_controls_section(
 			'style_hover_settings',
-			[
-				'label'     => esc_html__( 'Dot Hover Effect', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Dot Hover Effect', 'thim-elementor-kit' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'style_hover_effect' => 'yes',
 				),
-			]
+			)
 		);
 
 		$this->add_control(
@@ -436,14 +436,14 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 
 		$this->start_controls_tab(
 			'button_style_hover_tab_normal',
-			[
-				'label' => esc_html__( 'Normal', 'estatesy' ),
-			]
+			array(
+				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+			)
 		);
 		$this->add_responsive_control(
 			'dot_with',
 			array(
-				'label'      => esc_html__( 'Width', 'estatesy' ),
+				'label'      => esc_html__( 'Width', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', '%' ),
 				'range'      => array(
@@ -465,7 +465,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		$this->add_responsive_control(
 			'dot_height',
 			array(
-				'label'      => esc_html__( 'Height', 'estatesy' ),
+				'label'      => esc_html__( 'Height', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', '%' ),
 				'range'      => array(
@@ -486,14 +486,14 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		);
 		$this->add_control(
 			'dot_color',
-			[
-				'label'     => esc_html__( 'Color', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button.custom-button-hover a:before' => 'background-color: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_tab();
@@ -501,14 +501,14 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		$this->start_controls_tab(
 			'button_style_hover_tab_hover',
 			array(
-				'label' => esc_html__( 'Hover', 'estatesy' ),
+				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
 			)
 		);
 
 		$this->add_responsive_control(
 			'dot_with_hover',
 			array(
-				'label'      => esc_html__( 'Width', 'estatesy' ),
+				'label'      => esc_html__( 'Width', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', '%' ),
 				'range'      => array(
@@ -530,7 +530,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		$this->add_responsive_control(
 			'dot_height_hover',
 			array(
-				'label'      => esc_html__( 'Height', 'estatesy' ),
+				'label'      => esc_html__( 'Height', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', '%' ),
 				'range'      => array(
@@ -551,48 +551,49 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		);
 		$this->add_control(
 			'dot_color_hover',
-			[
-				'label'     => esc_html__( 'Color', 'estatesy' ),
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button.custom-button-hover a:hover:before' => 'background-color: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
-
 
 		$this->end_controls_section();
 	}
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$this->add_render_attribute( 'button', 'class', "thim-ekits-button" );
+
+		$this->add_render_attribute( 'button', 'class', 'thim-ekits-button' );
 
 		if ( isset( $settings['style_hover_effect'] ) && $settings['style_hover_effect'] == 'yes' ) {
-			$this->add_render_attribute( 'button', 'class', "custom-button-hover" );
+			$this->add_render_attribute( 'button', 'class', 'custom-button-hover' );
 		}
 		if ( ! empty( $settings['link_url'] ) ) {
 			$this->add_link_attributes( 'button-link', $settings['link_url'] );
 		}
 		?>
 
-		<div <?php echo $this->get_render_attribute_string( 'button' ); ?>>
-			<a <?php echo $this->get_render_attribute_string( 'button-link' ); ?> role="button">
+		<div <?php $this->print_render_attribute_string( 'button' ); ?>>
+			<a <?php $this->print_render_attribute_string( 'button-link' ); ?> role="button">
 				<span class="button-content-wrapper">
 					<?php
 					if ( ! empty( $settings['icon'] ) ) {
 						Icons_Manager::render_icon(
-							$settings['icon'], [
+							$settings['icon'],
+							array(
 								'aria-hidden' => 'true',
-								'class'       => 'icon-align-' . $settings['icon_align']
-							]
+								'class'       => 'icon-align-' . esc_attr( $settings['icon_align'] ),
+							)
 						);
 					}
-					echo esc_attr( $settings['title'] );
+					echo esc_html( $settings['title'] );
 					?>
 				</span>
 			</a>

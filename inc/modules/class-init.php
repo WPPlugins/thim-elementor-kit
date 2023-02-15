@@ -11,10 +11,14 @@ class Init {
 	}
 
 	public function includes() {
-		include_once ABSPATH . 'wp-admin/includes/plugin.php';
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			include_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-modules.php';
+		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-cache.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/mega-menu/class-init.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/header-footer/class-init.php';
-		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-modules.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-post/class-init.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-post/class-init.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/slider/class-init.php';

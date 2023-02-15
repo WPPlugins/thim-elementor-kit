@@ -10,7 +10,6 @@ class Init extends Modules {
 	public function __construct() {
 		$this->tab      = 'single-post';
 		$this->tab_name = esc_html__( 'Single Post', 'thim-elementor-kit' );
-		$this->option   = 'thim_ekits_single_post';
 
 		parent::__construct();
 
@@ -80,6 +79,63 @@ class Init extends Modules {
 		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
 			\Elementor\Plugin::instance()->db->restore_current_query();
 		}
+	}
+
+	public function is( $condition ) {
+		switch ( $condition['type'] ) {
+			case 'all':
+				return is_single() && 'post' === get_post_type();
+			case 'post_category':
+				return is_single() && has_category( $condition['query'] );
+			case 'post_tag':
+				return is_single() && has_tag( $condition['query'] );
+			case 'select_post':
+				return is_single() && get_the_ID() === (int) $condition['query'];
+		}
+	}
+
+	public function priority( $type ) {
+		$priority = 100;
+
+		switch ( $type ) {
+			case 'all':
+				$priority = 10;
+				break;
+			case 'post_category':
+			case 'post_tag':
+				$priority = 20;
+				break;
+			case 'select_post':
+				$priority = 30;
+				break;
+		}
+
+		return apply_filters( 'thim_ekit/condition/priority', $priority, $type );
+	}
+
+	public function get_conditions() {
+		return array(
+			array(
+				'label'    => esc_html__( 'All posts', 'thim-elementor-kit' ),
+				'value'    => 'all',
+				'is_query' => false,
+			),
+			array(
+				'label'    => esc_html__( 'Select post', 'thim-elementor-kit' ),
+				'value'    => 'select_post',
+				'is_query' => true,
+			),
+			array(
+				'label'    => esc_html__( 'Select category', 'thim-elementor-kit' ),
+				'value'    => 'post_category',
+				'is_query' => true,
+			),
+			array(
+				'label'    => esc_html__( 'Select tag', 'thim-elementor-kit' ),
+				'value'    => 'post_tag',
+				'is_query' => true,
+			),
+		);
 	}
 }
 

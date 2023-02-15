@@ -8,9 +8,12 @@ use Thim_EL_Kit\Modules\ArchivePost\Init as ArchivePost;
 use Thim_EL_Kit\Modules\ArchiveProduct\Init as ArchiveProduct;
 use Thim_EL_Kit\Modules\SingleProduct\Init as SingleProduct;
 use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Controls_Manager;
-
+use Thim_EL_Kit\LoginRegisterTrait;
+//use Thim_EL_Kit\Ajax_Handler;
 class Elementor {
 	use SingletonTrait;
+	use LoginRegisterTrait;
+//	use Ajax_Handler;
 
 	const CATEGORY = 'thim_ekit';
 	const CATEGORY_ARCHIVE_POST = 'thim_ekit_archive_post';
@@ -29,6 +32,7 @@ class Elementor {
 			'minicart',
 			'list-blog',
 			'list-course',
+//			'list-product',
 			'team',
 			'testimonial',
 			'back-to-top',
@@ -42,6 +46,11 @@ class Elementor {
 			'tab',
 			'accordion',
 			'slider',
+			'icon-box',
+			'login-popup',
+			'login-form',
+			'instagram',
+			'video',
 		),
 		'archive-post'    => array( 'archive-post' ),
 		'single-post'     => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info' ),
@@ -66,14 +75,49 @@ class Elementor {
 	public function __construct() {
 		$this->include_controls();
 
-		// Register Controls
+		// Widget register | Login form
+		$this->addHook_login_register_from();
+//		$this->init_ajax_hooks();
+ 		// Register Controls
 		add_action( 'elementor/controls/register', array( $this, 'register_controls' ), 11 );
 
 		add_action( 'elementor/documents/register_controls', array( $this, 'register_documents' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_category' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ), 10, 1 );
 	}
+	public function addHook_login_register_from() {
+		// end
+		// redirect after login success
+		add_filter( 'login_redirect', array( $this, 'login_success_redirect' ), 99999, 3 );
 
+		// redirect if login false
+		add_filter( 'authenticate', array( $this, 'login_authenticate' ), 99999, 2 );
+		/*** End login user */
+
+		/*** Register user */
+		// Check extra register if set auto login when register
+		add_action( 'register_post', array( $this, 'check_extra_register_fields' ), 10, 3 );
+
+		// Update password if set auto login when register
+		add_action( 'user_register', array( $this, 'register_update_pass_and_login' ), 99999 );
+
+		// redirect if register false
+		add_action( 'registration_errors', array( $this, 'register_failed' ), 99999, 3 );
+
+		// redirect if register success if not set auto login when register
+		add_action( 'register_new_user', array( $this, 'register_verify_mail_success_redirect' ), 999999 );
+
+		add_filter( 'wp_new_user_notification_email', array( $this, 'message_set_password_when_not_auto_login' ), 999999, 2 );
+		/*** End register user */
+
+		/*** Reset password */
+		add_action( 'lostpassword_post', array( $this, 'check_field_to_reset_password' ), 99999, 1 );
+		add_filter( 'login_form_rp', array( $this, 'validate_password_reset' ), 99999 );
+		add_filter( 'login_form_resetpass', array( $this, 'validate_password_reset' ), 99999 );
+
+		/*** Override message send mail with case auto-login */
+ 		add_filter( 'password_change_email', array( $this, 'message_when_user_register_auto_login' ), 999999, 1 );
+	}
 	public function widgets() {
 		// Include Elementor widget in here.
 		$widgets = self::WIDGETS;
@@ -107,6 +151,7 @@ class Elementor {
 			unset( $widgets['archive-product'] );
 			unset( $widgets['single-product'] );
 			unset( $widgets['global'][array_search( 'minicart', $widgets['global'] )] );
+//			unset( $widgets['global'][array_search( 'list-product', $widgets['global'] )] );
 		}
 
 		if ( ! class_exists( 'LearnPress' ) ) {
@@ -215,6 +260,8 @@ class Elementor {
 	public function include_controls() {
 		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/controls/control-manager.php';
 		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/controls/autocomplete.php';
+		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/controls/image-select.php';
+		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/controls/select2.php';
 
 		// Custom Css Control
 		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/custom-css/class-custom-css.php';
@@ -224,7 +271,10 @@ class Elementor {
 	}
 
 	public function register_controls( $controls_manager ) {
-		$controls_manager->register_control( 'autocomplete', new \Thim_EL_Kit\Elementor\Controls\Autocomplete() );
+		$controls_manager->unregister( 'select2' );
+		$controls_manager->register( new \Thim_EL_Kit\Elementor\Controls\Autocomplete() );
+		$controls_manager->register( new \Thim_EL_Kit\Elementor\Controls\Image_Select() );
+		$controls_manager->register( new \Thim_EL_Kit\Elementor\Controls\Select2() );
 	}
 
 	public function register_widget_class( $base, $widget ) {

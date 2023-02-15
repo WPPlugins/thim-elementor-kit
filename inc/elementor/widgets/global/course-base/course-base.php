@@ -1,5 +1,6 @@
 <?php
 namespace Elementor;
+
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
 abstract class Thim_Ekits_Course_Base extends Widget_Base {
@@ -137,6 +138,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 				'type'        => Controls_Manager::SELECT2,
 				'default'     => array( 'duration', 'level' ),
 				'multiple'    => true,
+				'sortable'    => true,
 				'options'     => \Thim_EL_Kit\Elementor::register_options_courses_meta_data(),
 				'condition'   => array(
 					'key' => 'meta_data',
@@ -1823,32 +1825,36 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		?>
 		<div class="thim-ekits-course__meta elementor-repeater-item-<?php echo esc_attr( $item['_id'] ); ?><?php echo ' m-psi-' . esc_attr( $item['meta_data_display'] ); ?>">
 			<?php
-			if ( in_array( 'duration', $meta_data ) ) {
-				$this->render_duration( $item );
-			}
-			if ( in_array( 'level', $meta_data ) ) {
-				$this->render_level( $item );
-			}
-			if ( in_array( 'instructor', $meta_data ) ) {
-				$this->render_instructor( $settings, $course );
-			}
-			if ( in_array( 'count_lesson', $meta_data ) ) {
-				$this->render_count_lesson( $item, $course );
-			}
-			if ( in_array( 'count_quiz', $meta_data ) ) {
-				$this->render_count_quiz( $item, $course );
-			}
-			if ( in_array( 'count_student', $meta_data ) ) {
-				$this->render_count_student( $item, $course );
-			}
-			if ( in_array( 'price', $meta_data ) ) {
-				$this->render_price( $course, 'span' );
-			}
-			if ( in_array( 'category', $meta_data ) ) {
-				$this->render_categories( $item );
-			}
-			if ( in_array( 'tag', $meta_data ) ) {
-				$this->render_tags( $item );
+			foreach ( $meta_data as $key => $data ) {
+				switch ( $data ) {
+					case 'duration':
+						$this->render_duration( $item );
+						break;
+					case 'level':
+						$this->render_level( $item );
+						break;
+					case 'instructor':
+						$this->render_instructor( $settings, $course );
+						break;
+					case 'count_lesson':
+						$this->render_count_lesson( $item, $course );
+						break;
+					case 'count_quiz':
+						$this->render_count_quiz( $item, $course );
+						break;
+					case 'count_student':
+						$this->render_count_student( $item, $course );
+						break;
+					case 'price':
+						$this->render_price( $course, 'span' );
+						break;
+					case 'category':
+						$this->render_categories( $item );
+						break;
+					case 'tag':
+						$this->render_tags( $item );
+						break;
+				}
 			}
 			echo wp_kses_post( apply_filters( 'thim-kits-extral-meta-data', '', $meta_data, $item ) );
 			?>

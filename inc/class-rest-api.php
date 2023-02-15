@@ -3,13 +3,13 @@ namespace Thim_EL_Kit;
 
 use Thim_EL_Kit\Utilities\Rest_Response;
 use Thim_EL_Kit\Custom_Post_Type;
+use \Thim_EL_Kit\Modules\Cache;
 
 class Rest_API {
+
 	use SingletonTrait;
 
 	const NAMESPACE = 'thim-ekit';
-
-	const META_KEY_CONDITIONS = array( 'entire', 'archive', 'archiveList', 'singular', 'singularList', 'page', 'pageList', '404', 'realpress-agent' ); // Cannot change stt
 
 	public function __construct() {
 		add_action( 'rest_api_init', array( $this, 'register_endpoints' ) );
@@ -22,33 +22,7 @@ class Rest_API {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'create_template' ),
-				'permission_callback' => function() {
-					return current_user_can( 'edit_posts' );
-				},
-			)
-		);
-
-		register_rest_route(
-			self::NAMESPACE,
-			'/update-template',
-			array(
-				'methods'             => \WP_REST_Server::CREATABLE,
-				'callback'            => array( $this, 'update_template' ),
-				'permission_callback' => function() {
-					return current_user_can( 'edit_posts' );
-				},
-			)
-		);
-
-		register_rest_route(
-			self::NAMESPACE,
-			'/get-template',
-			array(
-				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'get_template' ),
-				'permission_callback' => function() {
-					return current_user_can( 'edit_posts' );
-				},
+				'permission_callback' => array( $this, 'permission_callback' ),
 			)
 		);
 
@@ -58,15 +32,316 @@ class Rest_API {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_posts' ),
-				'permission_callback' => function() {
-					return current_user_can( 'edit_posts' );
-				},
+				'permission_callback' => array( $this, 'permission_callback' ),
+			)
+		);
+		register_rest_route(
+			self::NAMESPACE,
+			'/select-query-conditions',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'select_query_conditions' ),
+				'permission_callback' => array( $this, 'permission_callback' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/get-conditions',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'get_conditions' ),
+				'permission_callback' => array( $this, 'permission_callback' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/save-conditions',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'save_conditions' ),
+				'permission_callback' => array( $this, 'permission_callback' ),
 			)
 		);
 
 		do_action( 'thim_ekit/rest_api/register_endpoints', self::NAMESPACE );
 	}
 
+	public function permission_callback() {
+		return current_user_can( 'edit_posts' );
+	}
+
+	public function select_query_conditions( $request ) {
+		$type   = $request->get_param( 'type' );
+		$search = $request->get_param( 'search' );
+
+		$output = array();
+
+		switch ( $type ) {
+			case 'course_category':
+			case 'course_tag':
+			case 'course_term':
+				$taxonomy = array();
+
+				if ( $type === 'course_category' || 'course_term' === $type ) {
+					$taxonomy[] = 'course_category';
+				}
+
+				if ( $type === 'course_tag' || 'course_term' === $type ) {
+					$taxonomy[] = 'course_tag';
+				}
+
+				$terms = get_terms(
+					array(
+						'hide_empty' => false,
+						'fields'     => 'all',
+						'taxonomy'   => $taxonomy,
+						'search'     => $search,
+					)
+				);
+
+				if ( count( $terms ) > 0 ) {
+					foreach ( $terms as $term ) {
+						$output[] = array(
+							'id'    => $term->term_id,
+							'title' => htmlspecialchars_decode( $term->name ) . ' (ID: ' . $term->term_id . ', Tax: ' . $term->taxonomy . ')',
+						);
+					}
+				}
+				break;
+
+			case 'course_id':
+				$courses = get_posts(
+					array(
+						'post_type'      => 'lp_course',
+						'posts_per_page' => 100,
+						's'              => $search,
+					)
+				);
+
+				if ( count( $courses ) > 0 ) {
+					foreach ( $courses as $course ) {
+						$output[] = array(
+							'id'    => $course->ID,
+							'title' => htmlspecialchars_decode( $course->post_title ) . ' (ID: ' . $course->ID . ')',
+						);
+					}
+				}
+				break;
+
+			case 'post_category':
+			case 'post_tag':
+			case 'post_term':
+				$taxonomy = array();
+
+				if ( $type === 'post_category' || 'post_term' === $type ) {
+					$taxonomy[] = 'category';
+				}
+
+				if ( $type === 'post_tag' || 'post_term' === $type ) {
+					$taxonomy[] = 'post_tag';
+				}
+				$terms = get_terms(
+					array(
+						'hide_empty' => false,
+						'fields'     => 'all',
+						'taxonomy'   => $taxonomy,
+						'search'     => $search,
+					)
+				);
+
+				if ( count( $terms ) > 0 ) {
+					foreach ( $terms as $term ) {
+						$output[] = array(
+							'id'    => $term->term_id,
+							'title' => htmlspecialchars_decode( $term->name ) . ' (ID: ' . $term->term_id . ', Tax: ' . $term->taxonomy . ')',
+						);
+					}
+				}
+				break;
+
+			case 'select_post_author':
+				// Get all post authors.
+				$authors = get_users(
+					array(
+						'who' => 'authors',
+					)
+				);
+
+				if ( count( $authors ) > 0 ) {
+					foreach ( $authors as $author ) {
+						$output[] = array(
+							'id'    => $author->ID,
+							'title' => htmlspecialchars_decode( $author->display_name ) . ' (ID: ' . $author->ID . ')',
+						);
+					}
+				}
+				break;
+
+			case 'select_post':
+				$posts = get_posts(
+					array(
+						'post_type'      => 'post',
+						'posts_per_page' => 100,
+						's'              => $search,
+					)
+				);
+
+				if ( count( $posts ) > 0 ) {
+					foreach ( $posts as $post ) {
+						$output[] = array(
+							'id'    => $post->ID,
+							'title' => htmlspecialchars_decode( $post->post_title ) . ' (ID: ' . $post->ID . ')',
+						);
+					}
+				}
+				break;
+
+			case 'product_category':
+			case 'product_tag':
+			case 'product_term':
+				$taxonomy = array();
+
+				if ( $type === 'product_category' || 'product_term' === $type ) {
+					$taxonomy[] = 'product_cat';
+				}
+
+				if ( $type === 'product_tag' || 'product_term' === $type ) {
+					$taxonomy[] = 'product_tag';
+				}
+				$terms = get_terms(
+					array(
+						'hide_empty' => false,
+						'fields'     => 'all',
+						'taxonomy'   => $taxonomy,
+						'search'     => $search,
+					)
+				);
+
+				if ( count( $terms ) > 0 ) {
+					foreach ( $terms as $term ) {
+						$output[] = array(
+							'id'    => $term->term_id,
+							'title' => htmlspecialchars_decode( $term->name ) . ' (ID: ' . $term->term_id . ', Tax: ' . $term->taxonomy . ')',
+						);
+					}
+				}
+				break;
+
+			case 'product_id':
+				$products = get_posts(
+					array(
+						'post_type'      => 'product',
+						'posts_per_page' => 100,
+						's'              => $search,
+					)
+				);
+
+				if ( count( $products ) > 0 ) {
+					foreach ( $products as $product ) {
+						$output[] = array(
+							'id'    => $product->ID,
+							'title' => htmlspecialchars_decode( $product->post_title ) . ' (ID: ' . $product->ID . ')',
+						);
+					}
+				}
+				break;
+
+			// Use in header footer builder.
+			case 'archive_post_type':
+			case 'singular_post_type':
+				$post_types = get_post_types(
+					array(
+						'public'      => true,
+						'has_archive' => true,
+
+					),
+					'objects'
+				);
+
+				if ( count( $post_types ) > 0 ) {
+					foreach ( $post_types as $post_type ) {
+						$output[] = array(
+							'id'    => $post_type->name,
+							'title' => htmlspecialchars_decode( $post_type->label ) . ' (' . $post_type->name . ')',
+						);
+					}
+				}
+
+				// Check if has "post" post type, if not, add it.
+				if ( ! in_array( 'post', array_column( $output, 'id' ), true ) ) {
+					$output[] = array(
+						'id'    => 'post',
+						'title' => 'Post (post)',
+					);
+				}
+				break;
+
+			case 'select_page':
+				$pages = get_posts(
+					array(
+						'post_type'      => 'page',
+						'posts_per_page' => 100,
+						's'              => $search,
+					)
+				);
+
+				if ( count( $pages ) > 0 ) {
+					foreach ( $pages as $page ) {
+						$output[] = array(
+							'id'    => $page->post_name,
+							'title' => htmlspecialchars_decode( $page->post_title ) . ' (ID: ' . $page->ID . ')',
+						);
+					}
+				}
+				break;
+		}
+
+		return rest_ensure_response( $output );
+	}
+
+	public function get_conditions( $request ) {
+		$post_id = $request->get_param( 'postID' );
+
+		$conditions = get_post_meta( $post_id, 'thim_ekits_conditions', true );
+
+		if ( ! $conditions ) {
+			return rest_ensure_response( false );
+		}
+
+		return rest_ensure_response( $conditions );
+	}
+
+	public function save_conditions( $request ) {
+		$conditions = $request->get_param( 'conditions' );
+		$post_id    = $request->get_param( 'postID' );
+
+		try {
+			if ( ! $post_id ) {
+				throw new \Exception( 'Invalid data' );
+			}
+
+			$this->update_conditions( $post_id, $conditions );
+
+			return rest_ensure_response( array( 'success' => true ) );
+
+		} catch ( \Throwable $th ) {
+			return rest_ensure_response(
+				array(
+					'success' => false,
+					'message' => $th->getMessage(),
+				)
+			);
+		}
+	}
+
+	private function update_conditions( $post_id, $conditions ) {
+		update_post_meta( $post_id, 'thim_ekits_conditions', $conditions );
+		Cache::instance()->regenerate();
+	}
+
+	// Use in Select Post Preview in Elementor.
 	public function get_posts( \WP_REST_Request $request ) {
 		$query_args = array(
 			'post_type'      => $request['post_type'] ?? 'post',
@@ -102,71 +377,13 @@ class Rest_API {
 		return array( 'results' => $options );
 	}
 
-	public function get_condition_meta( $id ) {
-		$lists = self::META_KEY_CONDITIONS;
-
-		$output = array();
-		foreach ( $lists as $list ) {
-			$meta = get_post_meta( $id, 'thim_ekits_cond_' . $list, true );
-
-			if ( $meta ) {
-				$output[ $list ] = $meta;
-			}
-		}
-
-		return $output;
-	}
-
-	public function update_condition_meta( $id, $conditions ) {
-		$lists = self::META_KEY_CONDITIONS;
-
-		foreach ( $lists as $list ) {
-			$meta = get_post_meta( $id, 'thim_ekits_cond_' . $list, true );
-
-			if ( isset( $conditions[ $list ] ) ) {
-				update_post_meta( $id, 'thim_ekits_cond_' . $list, $conditions[ $list ] );
-			} elseif ( $meta ) {
-				delete_post_meta( $id, 'thim_ekits_cond_' . $list );
-			}
-		}
-	}
-
-	public function get_template( \WP_REST_Request $request ) {
-		$response = new Rest_Response();
-
-		$id = ! empty( $request['id'] ) ? absint( $request['id'] ) : '';
-
-		try {
-			if ( empty( $id ) ) {
-				throw new \Exception( esc_html__( 'No ID params', 'thim-elementor-kit' ) );
-			}
-
-			$post = get_post( $id );
-
-			if ( ! $post ) {
-				throw new \Exception( esc_html__( 'Template is not available', 'thim-elementor-kit' ) );
-			}
-
-			$conditions = $this->get_condition_meta( $id );
-
-			$response->status           = 'success';
-			$response->data->title      = $post->post_title ?? '';
-			$response->data->sticky     = get_post_meta( $id, 'thim_elementor_sticky', true );
-			$response->data->conditions = $conditions;
-		} catch ( \Throwable $th ) {
-			$response->message = $th->getMessage();
-		}
-
-		return rest_ensure_response( $response );
-	}
-
 	public function create_template( \WP_REST_Request $request ) {
 		$response = new Rest_Response();
 
-		$type      = ! empty( $request['type'] ) ? $request['type'] : '';
-		$name      = ! empty( $request['name'] ) ? $request['name'] : '';
-		$condition = ! empty( $request['condition'] ) ? $request['condition'] : '';
-		$sticky    = ! empty( $request['sticky'] ) ? $request['sticky'] : false;
+		$type       = ! empty( $request['type'] ) ? $request['type'] : '';
+		$name       = ! empty( $request['name'] ) ? $request['name'] : '';
+		$conditions = ! empty( $request['conditions'] ) ? $request['conditions'] : '';
+		$sticky     = ! empty( $request['sticky'] ) ? $request['sticky'] : false;
 
 		try {
 			if ( empty( $name ) ) {
@@ -199,9 +416,7 @@ class Rest_API {
 				update_post_meta( $id, 'thim_elementor_sticky', $sticky );
 			}
 
-			if ( ! empty( $condition ) ) {
-				$this->update_condition_meta( $id, $condition );
-			}
+			$this->update_conditions( $id, $conditions );
 
 			$url = add_query_arg(
 				array(
@@ -215,57 +430,6 @@ class Rest_API {
 			$response->data->id       = $id;
 			$response->data->redirect = $url;
 			$response->message        = esc_html__( 'Create template successfully, Redirecting...', 'thim-elementor-kit' );
-		} catch ( \Throwable $th ) {
-			$response->message = $th->getMessage();
-		}
-
-		return rest_ensure_response( $response );
-	}
-
-	public function update_template( \WP_REST_Request $request ) {
-		$response = new Rest_Response();
-
-		$id        = ! empty( $request['id'] ) ? absint( $request['id'] ) : '';
-		$name      = ! empty( $request['name'] ) ? $request['name'] : '';
-		$condition = ! empty( $request['condition'] ) ? $request['condition'] : '';
-		$sticky    = ! empty( $request['sticky'] ) ? $request['sticky'] : false;
-
-		try {
-			if ( empty( $name ) || empty( $id ) ) {
-				throw new \Exception( esc_html__( 'Invalid params', 'thim-elementor-kit' ) );
-			}
-
-			$args = apply_filters(
-				'thim_ekit/rest_api/update_template/args',
-				array(
-					'ID'         => $id,
-					'post_title' => $name,
-					'post_type'  => Custom_Post_Type::CPT,
-				)
-			);
-
-			$update_id = wp_update_post( $args );
-
-			if ( is_wp_error( $update_id ) ) {
-				throw new \Exception( esc_html__( 'Cannot insert template', 'thim-elementor-kit' ) );
-			}
-
-			update_post_meta( $update_id, 'thim_elementor_sticky', $sticky );
-
-			$this->update_condition_meta( $update_id, $condition );
-
-			$url = add_query_arg(
-				array(
-					'post'   => $id,
-					'action' => 'elementor',
-				),
-				admin_url( 'post.php' )
-			);
-
-			$response->status   = 'success';
-			$response->data->id = $update_id;
-			// $response->data->redirect = $url;
-			$response->message = esc_html__( 'Update template successfully', 'thim-elementor-kit' );
 		} catch ( \Throwable $th ) {
 			$response->message = $th->getMessage();
 		}

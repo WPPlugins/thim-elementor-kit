@@ -209,7 +209,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .ekit-heading__description' => 'max-width: {{SIZE}}{{UNIT}};'
+					'{{WRAPPER}} .desc' => 'max-width: {{SIZE}}{{UNIT}};'
 				],
 				'condition'  => [
 					'show_desc' => 'yes'
@@ -231,7 +231,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 			'show_seperator', [
 				'label'     => esc_html__( 'Show Separator', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SWITCHER,
-				'default'   => 'yes',
+				'default'   => 'no',
 				'label_on'  => esc_html__( 'Yes', 'thim-elementor-kit' ),
 				'label_off' => esc_html__( 'No', 'thim-elementor-kit' ),
 			]
@@ -312,6 +312,20 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 		);
 		$this->end_controls_section();
 
+		$this->register_section_style_general();
+
+		$this->register_section_style_title();
+
+		$this->register_section_style_sub_title();
+
+		$this->register_section_style_desc();
+
+		$this->register_section_style_focused_title();
+
+		$this->register_section_style_separator();
+	}
+
+	protected function register_section_style_general() {
 		$this->start_controls_section(
 			'ekit_heading_section_general',
 			array(
@@ -319,24 +333,23 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
 			)
 		);
-
 		$this->add_responsive_control(
-			'text_align',
+			'horizon_align',
 			array(
-				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Horizontal Align', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => array(
 					'flex-start' => array(
-						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-left',
+						'title' => esc_html__( 'Start', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-h-align-left',
 					),
 					'center'     => array(
 						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-center',
+						'icon'  => ' eicon-h-align-center',
 					),
 					'flex-end'   => array(
-						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-right',
+						'title' => esc_html__( 'End', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-h-align-right',
 					),
 				),
 				'default'   => 'flex-start',
@@ -346,19 +359,34 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				),
 			)
 		);
+		$this->add_responsive_control(
+			'text_align',
+			array(
+				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => array(
+					'left'   => array(
+						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-text-align-left',
+					),
+					'center' => array(
+						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-text-align-center',
+					),
+					'right'  => array(
+						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-text-align-right',
+					),
+				),
+				'default'   => 'left',
+				'toggle'    => true,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekits-heading' => 'text-align: {{VALUE}};',
+				),
+			)
+		);
 
 		$this->end_controls_section();
-
-		$this->register_section_style_title();
-
-		$this->register_section_style_sub_title();
-
-
-		$this->register_section_style_desc();
-
-		$this->register_section_style_focused_title();
-
-		$this->register_section_style_separator();
 	}
 
 	protected function register_section_style_title() {
@@ -474,7 +502,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'w_separator',
 			[
 				'label'     => esc_html__( 'Width (px)', 'thim-elementor-kit' ),
@@ -491,7 +519,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				],
 			]
 		);
-		$this->add_control(
+		$this->add_responsive_control(
 			'h_separator',
 			[
 				'label'     => esc_html__( 'Height (px)', 'thim-elementor-kit' ),
@@ -604,7 +632,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 			[
 				'name'     => 'desc_typography',
 				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
-				'selector' => '{{WRAPPER}} .thim-ekits-heading .desc ',
+				'selector' => '{{WRAPPER}} .thim-ekits-heading .desc',
 			]
 		);
 		$this->add_control(
@@ -613,7 +641,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .thim-ekits-heading .desc *' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-heading .desc *,{{WRAPPER}} .thim-ekits-heading .desc' => 'color: {{VALUE}};',
 				]
 			]
 		);
@@ -649,17 +677,19 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				'selector' => '{{WRAPPER}} .thim-ekits-heading .title > span',
 			]
 		);
-
-
 		$this->end_controls_section();
 	}
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		echo '<div class="thim-ekits-heading thim-ekit__heading">';
+		$this->render_title( $settings );
+		echo '</div>';
+	}
+
+	protected function render_title( $settings, $open_url = '', $close_url = '' ) {
 		$seperator   = '';
 		$class_title = 'title';
-
 		$class_title .= $settings['show_title_border'] == 'yes' ? ' has_border-title' : '';
 		if ( $settings['show_seperator'] ) {
 			$seperator .= '<span class="seperator ' . esc_attr( $settings['seperator_style'] ) . '">';
@@ -667,8 +697,6 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				ob_start();
 				Icons_Manager::render_icon( $settings['seperator_icons'], [ 'aria-hidden' => 'true' ] );
 				$seperator .= ob_get_clean();
-				ob_end_clean();
-
 			}
 			$seperator .= '</span>';
 		}
@@ -678,36 +706,38 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 		}
 
 		if ( $settings['sub_position'] == 'before_title' && isset( $settings['sub_heading'] ) && $settings['sub_heading'] <> '' ) {
-			echo '<' . $settings['sub_tag'] . ' class="sub-heading">' . wpautop( $settings['sub_heading'] ) . '</' . $settings['sub_tag'] . '>';
+			echo '<' . $settings['sub_tag'] . ' class="sub-heading">' . wp_kses_post( $settings['sub_heading'] ) . '</' .
+				$settings['sub_tag'] . '>';
 		}
 
-		if ( isset( $settings['title'] ) ) {
+		if ( isset( $settings['title'] ) && $settings['title'] ) {
 			//seperator
 			if ( $settings ['seperator_position'] == 'before' ) {
 				print_r( $seperator );
 			}
 
-			echo '<' . $settings['size'] . ' class="' . esc_attr( $class_title ) . '">' . str_replace( array( '{{', '}}' ), array( '<span>', '</span>' ), $settings['title'] ) . '</' . $settings['size'] . '>';
+			echo '<' . $settings['size'] . ' class="' . esc_attr( $class_title ) . '">' . $open_url . str_replace(
+					array( '{{', '}}' ), array( '<span>', '</span>' ), $settings['title'] ) . $close_url . '</' .
+				$settings['size']
+				. '>';
 			//seperator
 			if ( $settings ['seperator_position'] == 'after' ) {
 				print_r( $seperator );
 			}
 		}
 		if ( $settings['sub_position'] == 'after_title' && isset( $settings['sub_heading'] ) && $settings['sub_heading'] <> '' ) {
-			echo '<' . $settings['sub_tag'] . ' class="sub-heading">' . wpautop( $settings['sub_heading'] ) . '</' . $settings['sub_tag'] . '>';
+			echo '<' . $settings['sub_tag'] . ' class="sub-heading">' . wp_kses_post( $settings['sub_heading'] ) . '</' . $settings['sub_tag'] . '>';
 		}
 
 		if ( ( ! empty( $settings['desc'] ) ) && ( $settings['show_desc'] == 'yes' ) ):
-
 			?>
 			<div class='desc'>
-				<?php echo wpautop( $settings['desc'] ); ?>
+				<?php echo wp_kses_post( $settings['desc'] ); ?>
 			</div>
 		<?php endif;
 		//seperator
 		if ( $settings ['seperator_position'] == 'bottom' ) {
 			print_r( $seperator );
 		}
-		echo '</div>';
 	}
 }

@@ -14,6 +14,8 @@ class Post_Type {
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
+		add_action( 'restrict_manage_posts', array( $this, 'filter_slider_by_taxonomy' ) );
+		add_filter( 'parse_query', array( $this, 'convert_id_to_term_in_query' ) );
 	}
 
 	public function register_post_type() {
@@ -48,7 +50,7 @@ class Post_Type {
 			'menu_position'       => 58,
 			'exclude_from_search' => true,
 			'menu_icon'           => 'dashicons-images-alt2',
-			'hierarchical'        => false,
+			'hierarchical'        => true,
 			'supports'            => array( 'title', 'editor', 'elementor' ),
 		);
 
@@ -75,12 +77,12 @@ class Post_Type {
 		$args = array(
 			'labels'            => $labels,
 			'public'            => true,
-			'show_in_nav_menus' => true,
-			'show_admin_column' => false,
+			'show_in_nav_menus' => false,
+			'show_admin_column' => true,
 			'hierarchical'      => true,
 			'show_tagcloud'     => false,
 			'show_ui'           => true,
-			'query_var'         => false,
+			'query_var'         => true,
 			'rewrite'           => array( 'slug' => 'thim_ekits_slider' ),
 			'capabilities'      => array(),
 		);
@@ -88,6 +90,35 @@ class Post_Type {
 		register_taxonomy( self::TAXONOMY, array( self::CPT ), $args );
 	}
 
+	function filter_slider_by_taxonomy() {
+		global $typenow;
+		$post_type = self::CPT;
+		$taxonomy  = self::TAXONOMY;
+		if ( $typenow == $post_type ) {
+			$selected      = isset( $_GET[$taxonomy] ) ? $_GET[$taxonomy] : '';
+			$info_taxonomy = get_taxonomy( $taxonomy );
+			wp_dropdown_categories( array(
+				'show_option_all' => sprintf( __( 'All %s', 'thim-elementor-kit' ), $info_taxonomy->label ),
+				'taxonomy'        => $taxonomy,
+				'name'            => $taxonomy,
+				'orderby'         => 'name',
+				'selected'        => $selected,
+				'show_count'      => false,
+				'hide_empty'      => false,
+			) );
+		};
+	}
+
+	function convert_id_to_term_in_query( $query ) {
+		global $pagenow;
+		$post_type = self::CPT;
+		$taxonomy  = self::TAXONOMY;
+		$q_vars    = &$query->query_vars;
+		if ( $pagenow == 'edit.php' && isset( $q_vars['post_type'] ) && $q_vars['post_type'] == $post_type && isset( $q_vars[$taxonomy] ) && is_numeric( $q_vars[$taxonomy] ) && $q_vars[$taxonomy] != 0 ) {
+			$term              = get_term_by( 'id', $q_vars[$taxonomy], $taxonomy );
+			$q_vars[$taxonomy] = $term->slug;
+		}
+	}
 }
 
 Post_Type::instance();

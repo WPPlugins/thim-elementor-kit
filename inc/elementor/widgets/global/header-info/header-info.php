@@ -404,10 +404,15 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 						?>
 						<li>
 							<?php if ( ! empty( $item['link']['url'] ) ) : ?>
-								<a <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'button-' . esc_attr( $key ) ) ); ?>>
+								<a <?php $this->print_render_attribute_string( 'button-' . esc_attr( $key ) ); ?>>
 							<?php endif; ?>
+							<?php
+							if ( ! empty( $item['icons']['value'] ) ) : ?>
+								<span>
 									<?php Icons_Manager::render_icon( $item['icons'], array( 'aria-hidden' => 'true' ) ); ?>
-									<?php echo esc_html( $item['text'] ); ?>
+								</span>
+							<?php endif; ?>
+								<?php echo esc_html( $item['text'] ); ?>
 							<?php if ( ! empty( $item['link']['url'] ) ) : ?>
 								</a>
 							<?php endif; ?>

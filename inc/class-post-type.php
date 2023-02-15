@@ -89,24 +89,34 @@ class Custom_Post_Type {
 
 		unset( $columns['date'] );
 
-		$columns['thim-ekit-type']      = esc_html__( 'Type', 'thim-elementor-kit' );
-		$columns['thim-ekit-shortcode'] = esc_html__( 'Shortcode', 'thim-elementor-kit' );
-		$columns['date']                = $date_column;
+		$columns['thim-ekit-type']       = esc_html__( 'Type', 'thim-elementor-kit' );
+		$columns['thim-ekit-conditions'] = esc_html__( 'Conditions', 'thim-elementor-kit' );
+		$columns['thim-ekit-shortcode']  = esc_html__( 'Shortcode', 'thim-elementor-kit' );
+		$columns['date']                 = $date_column;
 
 		return apply_filters( 'thim_ekit/post_type/admin_columns_headers', $columns );
 	}
 
 	/** Add Tab content in table column Type */
 	public function admin_columns_content( string $column_name, int $post_id ) {
+		$type = get_post_meta( $post_id, 'thim_elementor_type', true );
+
 		switch ( $column_name ) {
 			case 'thim-ekit-type':
-				$type = get_post_meta( $post_id, 'thim_elementor_type', true );
+				echo ! empty( $this->tabs[ $type ] ) ? sprintf( '<a href="%1s">%2s</a>', esc_url( $this->tabs[ $type ]['url'] ), esc_html( $this->tabs[ $type ]['name'] ) ) : esc_html__( 'Unsupported', 'thim-elementor-kit' );
+				break;
 
-				$is_active = apply_filters( 'thim_ekit/modules/show_label_active', false, $post_id );
+			case 'thim-ekit-conditions':
+				if ( ! empty( $type ) ) {
+					$args = array(
+						'post_type' => self::CPT,
+						self::TYPE  => $type,
+					);
 
-				$label = $is_active ? sprintf( '<span class="thim-ekit__table__badge">%s</span>', esc_html__( 'Active', 'thim-elementor-kit' ) ) : '';
+					$url = add_query_arg( $args, admin_url( 'edit.php' ) );
 
-				echo ! empty( $this->tabs[ $type ] ) ? sprintf( '<a href="%1s">%2s%3s</a>', esc_url( $this->tabs[ $type ]['url'] ), esc_html( $this->tabs[ $type ]['name'] ), $label ) : esc_html__( 'Unsupported', 'thim-elementor-kit' );
+					echo '<a href="' . esc_url( $url ) . '#edit_condition_' . absint( $post_id ) . '" class="button button-primary button-small">' . esc_html__( 'EDIT CONDITIONS' ) . '</a>';
+				}
 				break;
 
 			case 'thim-ekit-shortcode':

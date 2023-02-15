@@ -3,9 +3,9 @@ Author URI: https://thimpress.com
 Contributors: thimpress
 Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
-Tested up to: 6.0
+Tested up to: 6.1
 Requires PHP: 7.0
-Stable tag: 1.0.7
+Stable tag: 1.1.0
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,19 +50,34 @@ Powerful as Elementor but free, Thim-Kit is the best choice for your website, es
 
 == Changelog ==
 
-= 1.0.7 (2022-12-12) =
-~ Added: Structured_Data class handle breadcrumb widget.
-~ Fixed: Submenus.
-~ Fixed: Check class exists of woocommerce.
-~ Fixed: Conflict with pricing table plus.
-~ Added: Widget Thim Categories.
-~ Added: Widget Tab
-~ Added: Widget Image-Accordion
-~ Added: Widget Accordion
-~ Added: Widget Button
-~ Added: Widget Heading
-~ Added: Widget Slider
-~ Added: post_type Slider
+= 1.1.0 =
+- Added: Widget Icon Box.
+- Added: Widget Login Icon
+- Added: Widget Login Form
+- Added: Widget Video Popup
+- Added: Widget Intagram
+- Added: Option config layout for widget Archive Product.
+- Added: Image select control, Select2 control.
+- Update: New Conditions for header, footer, archive post...
+- New: UI design for conditions.
+- Update: Optimize performance.
+- Fix: Deprecated Elementor function.
+- Added: Settings metabox for header, footer.
+- Update: Support for RealPress plugin.
+
+= 1.0.7 =
+- Added: Structured_Data class handle breadcrumb widget.
+- Fixed: Submenus.
+- Fixed: Check class exists of woocommerce.
+- Fixed: Conflict with pricing table plus.
+- Added: Widget Thim Categories.
+- Added: Widget Tab
+- Added: Widget Image-Accordion
+- Added: Widget Accordion
+- Added: Widget Button
+- Added: Widget Heading
+- Added: Widget Slider
+- Added: post_type Slider
 
 = 1.0.6 =
 - Update: support header for RealPress Agent Detail.

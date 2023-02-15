@@ -3,10 +3,10 @@
  * Plugin Name: Thim Elementor Kit
  * Description: It is page builder for the Elementor page builder.
  * Author: ThimPress
- * Version: 1.0.7
+ * Version: 1.1.0
  * Author URI: http://thimpress.com
  * Requires at least: 5.2
- * Tested up to: 6.0
+ * Tested up to: 6.1
  * Requires PHP: 7.0
  * Text Domain: thim-elementor-kit
  * Domain Path: /languages/
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THIM_EKIT_VERSION', '1.0.7' );
+define( 'THIM_EKIT_VERSION', '1.1.0' );
 define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_FILE', __FILE__ );
@@ -46,7 +46,10 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/singleton-trait.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/class-response.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/class-elementor.php';
-
+			// Group Add Control
+			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/group-control-trait.php';
+			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/login-register-trait.php';
+//			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/Ajax-Handler.php';
 			// Include
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-dashboard.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-settings.php';
@@ -61,6 +64,9 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 
 			// Modules
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-init.php';
+
+			// Upgrade.
+			require_once THIM_EKIT_PLUGIN_PATH . 'inc/upgrade/class-init.php';
 		}
 
 		public function load_textdomain() {
