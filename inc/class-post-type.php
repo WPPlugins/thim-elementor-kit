@@ -8,6 +8,7 @@
 namespace Thim_EL_Kit;
 
 use Thim_EL_Kit\Shortcode;
+use Thim_EL_Kit\Modules\Cache;
 
 class Custom_Post_Type {
 	use SingletonTrait;
@@ -31,6 +32,9 @@ class Custom_Post_Type {
 		add_filter( 'single_template', array( $this, 'load_canvas_template' ) );
 		add_action( 'admin_menu', array( $this, 'change_admin_menu' ), 900 );
 		add_action( 'admin_menu', array( $this, 'add_admin_menu' ), 800 );
+		add_action( 'wp_trash_post', array( $this, 'remove_post_from_cache' ) );
+		add_action( 'untrashed_post', array( $this, 'revert_post_to_cache' ) );
+		add_action( 'save_post_' . self::CPT, array( $this, 'regenerate_cache_save_post' ) );
 	}
 
 	public function register_tabs() {
@@ -252,6 +256,24 @@ class Custom_Post_Type {
 			'manage_options',
 			self::ADMIN_MENU_SLUG . '#add_new'
 		);
+	}
+
+	public function revert_post_to_cache( $post_id ) {
+		$post_id    = absint( $post_id );
+		$type       = get_post_meta( $post_id, 'thim_elementor_type', true );
+		$conditions = get_post_meta( $post_id, 'thim_ekits_conditions', true );
+
+		$cache = Cache::instance()->add( $type, $conditions, $post_id )->save();
+	}
+
+	public function remove_post_from_cache( $post_id ) {
+		$post_id = absint( $post_id );
+
+		$cache = Cache::instance()->remove( $post_id )->save();
+	}
+
+	public function regenerate_cache_save_post() {
+		Cache::instance()->regenerate();
 	}
 }
 

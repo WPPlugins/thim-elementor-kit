@@ -1757,8 +1757,9 @@ class Thim_Ekit_Widget_List_Blog extends Widget_Base {
 
 		if ( $query_vars->have_posts() ) { // It's the global `wp_query` it self. and the loop was started from the theme.
 			if ( isset( $settings['blog_layout'] ) && $settings['blog_layout'] == 'slider' ) {
-				$class       .= ' thim-ekits-sliders swiper-container';
-				$class_inner = 'swiper-wrapper';
+				$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+				$class       .= ' thim-ekits-sliders ' . $swiper_class;
+				$class_inner  = 'swiper-wrapper';
 				$class_item  .= ' swiper-slide';
 
 				$this->render_nav_pagination_slider( $settings );

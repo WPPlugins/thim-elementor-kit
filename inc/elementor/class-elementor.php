@@ -9,11 +9,11 @@ use Thim_EL_Kit\Modules\ArchiveProduct\Init as ArchiveProduct;
 use Thim_EL_Kit\Modules\SingleProduct\Init as SingleProduct;
 use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Controls_Manager;
 use Thim_EL_Kit\LoginRegisterTrait;
-//use Thim_EL_Kit\Ajax_Handler;
+use Thim_EL_Kit\Ajax_Handler;
 class Elementor {
 	use SingletonTrait;
 	use LoginRegisterTrait;
-//	use Ajax_Handler;
+	use Ajax_Handler;
 
 	const CATEGORY = 'thim_ekit';
 	const CATEGORY_ARCHIVE_POST = 'thim_ekit_archive_post';
@@ -32,7 +32,7 @@ class Elementor {
 			'minicart',
 			'list-blog',
 			'list-course',
-//			'list-product',
+// 			'list-product',
 			'team',
 			'testimonial',
 			'back-to-top',
@@ -77,7 +77,7 @@ class Elementor {
 
 		// Widget register | Login form
 		$this->addHook_login_register_from();
-//		$this->init_ajax_hooks();
+ 		$this->init_ajax_hooks();
  		// Register Controls
 		add_action( 'elementor/controls/register', array( $this, 'register_controls' ), 11 );
 
@@ -308,8 +308,8 @@ class Elementor {
 				if ( ! empty( $widgets ) ) {
 					foreach ( $widgets as $widget ) {
 						$class = $this->register_widget_class( $base, $widget );
-
-						if ( class_exists( $class ) && ! Settings::instance()->disable_widgets_settings( $widget ) ) {
+						$class = apply_filters( 'thim_ekit/elementor/widget/register_widget_class', $class, $widget );
+ 						if ( class_exists( $class ) && ! Settings::instance()->disable_widgets_settings( $widget ) ) {
 							$widgets_manager->register( new $class() );
 						}
 					}
@@ -318,7 +318,7 @@ class Elementor {
 		}
 	}
 
-	public static function get_cat_taxonomy( $taxomony = 'category', $cats = false ) {
+	public static function get_cat_taxonomy( $taxomony = 'category', $cats = false, $id = true) {
 		if ( ! $cats ) {
 			$cats = array();
 		}
@@ -342,7 +342,12 @@ class Elementor {
 					if ( $term->parent > 0 ) {
 						$prefix = '--';
 					}
-					$cats[$term->term_id] = $prefix . $term->name;
+					if($id){
+						$cats[$term->term_id] = $prefix . $term->name;
+					}else{
+						$cats[$term->slug] = $prefix . $term->name;
+					}
+
 				}
 			}
 		}

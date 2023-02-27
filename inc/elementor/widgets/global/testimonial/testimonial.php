@@ -1535,10 +1535,12 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		}
 
 		$class_article = ( $settings['avatar_layout'] == 'avatar_left_client_name' ) ? '-avatar-left_client_name' : '';
-		$class_wrapper = ( $settings['avatar_layout'] == 'avatar_left_content' ) ? ' thim-ekits-testimonial__avatar-left-content' : '';
+		$swiper_class  = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+		$class_wrapper = ' thim-ekits-sliders ' . $swiper_class;
+		$class_wrapper .= ( $settings['avatar_layout'] == 'avatar_left_content' ) ? ' thim-ekits-testimonial__avatar-left-content' : '';
 		?>
 		<div
-			class="thim-ekits-testimonial__inner thim-ekits-sliders swiper-container<?php echo esc_attr( $class_wrapper ); ?>">
+			class="thim-ekits-testimonial__inner<?php echo esc_attr( $class_wrapper ); ?>">
 			<div class="thim-ekits-testimonial__content swiper-wrapper">
 				<?php foreach ( $testimonials as $key => $testimonial ) : ?>
 					<div class="thim-ekits-testimonial__article<?php echo esc_attr( $class_article ); ?> swiper-slide">
@@ -1588,9 +1590,11 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		if ( ! is_array( $testimonials ) && empty( $testimonials ) ) {
 			return;
 		}
+		$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+		$slider_class       = ' thim-ekits-sliders ' . $swiper_class;
 		?>
 		<div class="thim-ekits-testimonial__inner thim-ekits-thumb-gallery">
-			<div class="thim-ekits-testimonial__avatars thim-ekits-sliders swiper-container">
+			<div class="thim-ekits-testimonial__avatars<?php echo esc_attr($slider_class); ?>>">
 				<div class="thim-ekits-testimonial__avatars-swapper swiper-wrapper">
 					<?php
 					foreach ( $testimonials as $testimonial ) {

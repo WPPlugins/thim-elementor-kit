@@ -3,7 +3,8 @@ namespace Thim_EL_Kit;
 
 use Thim_EL_Kit\Utilities\Rest_Response;
 use Thim_EL_Kit\Custom_Post_Type;
-use \Thim_EL_Kit\Modules\Cache;
+use Thim_EL_Kit\Modules\Cache;
+use Thim_EL_Kit\Elementor\Library\Import;
 
 class Rest_API {
 
@@ -61,6 +62,16 @@ class Rest_API {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'save_conditions' ),
+				'permission_callback' => array( $this, 'permission_callback' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/get-layout-libraries',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'get_layout_libraries' ),
 				'permission_callback' => array( $this, 'permission_callback' ),
 			)
 		);
@@ -301,6 +312,7 @@ class Rest_API {
 		return rest_ensure_response( $output );
 	}
 
+	// When click "Edit conditions" button.
 	public function get_conditions( $request ) {
 		$post_id = $request->get_param( 'postID' );
 
@@ -313,6 +325,7 @@ class Rest_API {
 		return rest_ensure_response( $conditions );
 	}
 
+	// When "Save" button.
 	public function save_conditions( $request ) {
 		$conditions = $request->get_param( 'conditions' );
 		$post_id    = $request->get_param( 'postID' );
@@ -337,7 +350,12 @@ class Rest_API {
 	}
 
 	private function update_conditions( $post_id, $conditions ) {
-		update_post_meta( $post_id, 'thim_ekits_conditions', $conditions );
+		if ( ! empty( $conditions ) ) {
+			update_post_meta( $post_id, 'thim_ekits_conditions', $conditions );
+		} else {
+			delete_post_meta( $post_id, 'thim_ekits_conditions' );
+		}
+
 		Cache::instance()->regenerate();
 	}
 
@@ -384,6 +402,7 @@ class Rest_API {
 		$name       = ! empty( $request['name'] ) ? $request['name'] : '';
 		$conditions = ! empty( $request['conditions'] ) ? $request['conditions'] : '';
 		$sticky     = ! empty( $request['sticky'] ) ? $request['sticky'] : false;
+		$layout     = ! empty( $request['layout'] ) ? $request['layout'] : false;
 
 		try {
 			if ( empty( $name ) ) {
@@ -418,6 +437,47 @@ class Rest_API {
 
 			$this->update_conditions( $id, $conditions );
 
+			if ( ! empty( $layout['id'] ) ) {
+				$theme = wp_get_theme();
+
+				if ( $theme->parent() ) {
+					$theme = $theme->parent();
+				}
+
+				$body = array(
+					'id'    => absint( $layout['id'] ),
+					'type'  => 'layouts',
+					'theme' => $layout['isPro'] ? $theme->get( 'TextDomain' ) : '',
+				);
+
+				if ( class_exists( '\Thim_Product_Registration' ) ) {
+					$site_key      = \Thim_Product_Registration::get_site_key();
+					$code          = thim_core_generate_code_by_site_key( $site_key );
+					$body['code'] = $code ? $code : '';
+				}
+
+				$fetch = wp_remote_post(
+					'https://updates.thimpress.com/wp-json/thim_em/v1/thim-kit/import-library',
+					array(
+						'timeout' => 60,
+						'body' => $body,
+					)
+				);
+
+				if ( ! is_wp_error( $fetch ) ) {
+					$api_body = json_decode( wp_remote_retrieve_body( $fetch ), true );
+
+					if ( isset( $api_body['code'] ) && $api_body['code'] === 'no_code' ) {
+						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-dashboard' ) . '" target="_blank" rel="noopener">Login with Envato</a> to continue' : 'Please register your site to use this feature.' );
+					}
+
+					if ( ! empty( $api_body['content'] ) ) {
+						$import = new Import();
+						$import->import( $id, $api_body['content'] );
+					}
+				}
+			}
+
 			$url = add_query_arg(
 				array(
 					'post'   => $id,
@@ -435,6 +495,21 @@ class Rest_API {
 		}
 
 		return rest_ensure_response( $response );
+	}
+
+	// Use for chooses layout for create template from Thim Elementor Kit.
+	public function get_layout_libraries( \WP_REST_Request $request  ) {
+		$theme = wp_get_theme();
+
+		if ( $theme->parent() ) {
+			$theme = $theme->parent();
+		}
+
+		$response = wp_remote_get( 'https://updates.thimpress.com/wp-json/thim_em/v1/thim-kit/get-layout-libraries?theme=' . $theme->get( 'TextDomain' ) );
+
+		$raw = ! is_wp_error( $response ) ? json_decode( wp_remote_retrieve_body( $response ), true ) : array();
+
+		return rest_ensure_response( $raw );
 	}
 }
 

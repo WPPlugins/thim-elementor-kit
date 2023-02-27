@@ -2,6 +2,7 @@
 namespace Thim_EL_Kit\Elementor\Library;
 
 use Elementor\TemplateLibrary\Source_Local;
+use Elementor\Plugin;
 
 class Import extends Source_Local {
 
@@ -20,9 +21,10 @@ class Import extends Source_Local {
 			$data = json_decode( $data, true );
 
 			// Import the data.
+			$data = $this->replace_elements_ids( $data );
 			$data = $this->process_export_import_content( $data, 'on_import' );
 
-			update_metadata( 'post', $post_id, '_elementor_data', $data );
+			update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
 
 			// !important, Clear the cache after images import.
 			\Elementor\Plugin::$instance->files_manager->clear_cache();

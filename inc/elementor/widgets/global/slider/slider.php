@@ -230,9 +230,11 @@ class Thim_Ekit_Widget_Slider extends Widget_Base {
 		}
 
 		$this->render_nav_pagination_slider( $settings );
+		$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+		$class       = 'thim-ekits-sliders ' . $swiper_class;
 		?>
 
-		<div class="thim-ekits-sliders swiper-container">
+		<div class="<?php echo esc_attr($class); ?>>">
 			<div class="swiper-wrapper">
 				<?php
 				foreach ( $slides as $slide ) :

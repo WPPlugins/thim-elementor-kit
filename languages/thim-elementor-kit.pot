@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Thim Elementor Kit 1.1.0\n"
-"Report-Msgid-Bugs-To: dev@thimpress.com\n"
-"Last-Translator: dev@thimpress.com\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thim-elementor-kit\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-15T14:59:47+00:00\n"
+"POT-Creation-Date: 2023-02-27T14:18:45+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: thim-elementor-kit\n"
@@ -33,19 +33,19 @@ msgstr ""
 
 #: inc/class-dashboard.php:38
 #: inc/class-dashboard.php:39
-#: inc/class-post-type.php:206
-#: inc/class-post-type.php:217
+#: inc/class-post-type.php:210
+#: inc/class-post-type.php:221
 msgid "Thim Elementor"
 msgstr ""
 
-#: inc/class-post-type.php:60
-#: inc/class-post-type.php:211
-#: inc/class-post-type.php:242
-#: inc/class-post-type.php:243
+#: inc/class-post-type.php:64
+#: inc/class-post-type.php:215
+#: inc/class-post-type.php:246
+#: inc/class-post-type.php:247
 msgid "All Templates"
 msgstr ""
 
-#: inc/class-post-type.php:92
+#: inc/class-post-type.php:96
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:123
 #: inc/elementor/widgets/global/course-base/course-base.php:97
 #: inc/elementor/widgets/global/list-blog/list-blog.php:213
@@ -54,68 +54,68 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: inc/class-post-type.php:93
-#: src/components/AddNewTemplateModal.js:99
+#: inc/class-post-type.php:97
+#: src/components/AddNewTemplateModal.js:145
 msgid "Conditions"
 msgstr ""
 
-#: inc/class-post-type.php:94
+#: inc/class-post-type.php:98
 msgid "Shortcode"
 msgstr ""
 
-#: inc/class-post-type.php:106
+#: inc/class-post-type.php:110
 msgid "Unsupported"
 msgstr ""
 
-#: inc/class-post-type.php:205
+#: inc/class-post-type.php:209
 #: src/admin.js:54
 msgid "Thim Elementor Templates"
 msgstr ""
 
-#: inc/class-post-type.php:207
+#: inc/class-post-type.php:211
 #: inc/modules/slider/class-post-type.php:25
 msgid "Add New"
 msgstr ""
 
-#: inc/class-post-type.php:208
-#: inc/class-post-type.php:250
-#: inc/class-post-type.php:251
+#: inc/class-post-type.php:212
+#: inc/class-post-type.php:254
+#: inc/class-post-type.php:255
 msgid "Add New Template"
 msgstr ""
 
-#: inc/class-post-type.php:209
+#: inc/class-post-type.php:213
 msgid "Edit Template"
 msgstr ""
 
-#: inc/class-post-type.php:210
+#: inc/class-post-type.php:214
 msgid "New Template"
 msgstr ""
 
-#: inc/class-post-type.php:212
+#: inc/class-post-type.php:216
 msgid "View Template"
 msgstr ""
 
-#: inc/class-post-type.php:213
+#: inc/class-post-type.php:217
 msgid "Search Template"
 msgstr ""
 
-#: inc/class-post-type.php:214
+#: inc/class-post-type.php:218
 msgid "No Templates found"
 msgstr ""
 
-#: inc/class-post-type.php:215
+#: inc/class-post-type.php:219
 msgid "No Templates found in Trash"
 msgstr ""
 
-#: inc/class-rest-api.php:390
+#: inc/class-rest-api.php:409
 msgid "Please enter template name"
 msgstr ""
 
-#: inc/class-rest-api.php:412
+#: inc/class-rest-api.php:431
 msgid "Cannot insert template"
 msgstr ""
 
-#: inc/class-rest-api.php:432
+#: inc/class-rest-api.php:492
 msgid "Create template successfully, Redirecting..."
 msgstr ""
 
@@ -203,37 +203,37 @@ msgstr ""
 msgid "Thim Basic"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:355
+#: inc/elementor/class-elementor.php:360
 msgid "Duration"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:356
+#: inc/elementor/class-elementor.php:361
 msgid "Level"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:357
+#: inc/elementor/class-elementor.php:362
 #: inc/elementor/widgets/global/course-base/course-base.php:265
 msgid "Count Lesson"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:358
+#: inc/elementor/class-elementor.php:363
 #: inc/elementor/widgets/global/course-base/course-base.php:280
 msgid "Count Quiz"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:359
+#: inc/elementor/class-elementor.php:364
 #: inc/elementor/widgets/global/course-base/course-base.php:295
 msgid "Count Student"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:360
+#: inc/elementor/class-elementor.php:365
 #: inc/elementor/widgets/global/course-base/course-base.php:55
 #: inc/elementor/widgets/global/course-base/course-base.php:825
 #: inc/elementor/widgets/global/course-base/course-base.php:1287
 msgid "Instructor"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:361
+#: inc/elementor/class-elementor.php:366
 #: inc/elementor/widgets/global/course-base/course-base.php:56
 #: inc/elementor/widgets/global/course-base/course-base.php:310
 #: inc/elementor/widgets/global/course-base/course-base.php:903
@@ -247,7 +247,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:362
+#: inc/elementor/class-elementor.php:367
 #: inc/elementor/widgets/global/course-base/course-base.php:325
 #: inc/elementor/widgets/single-post/post-info/post-info.php:188
 #: inc/elementor/widgets/single-product/product-meta/product-meta.php:71
@@ -256,15 +256,15 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:363
+#: inc/elementor/class-elementor.php:368
 #: inc/elementor/widgets/global/course-base/course-base.php:57
 #: inc/elementor/widgets/global/course-base/course-base.php:102
 #: inc/elementor/widgets/global/course-base/course-base.php:747
 #: inc/elementor/widgets/global/course-base/course-base.php:1360
 #: inc/elementor/widgets/global/product-base/product-base.php:34
 #: inc/elementor/widgets/global/product-base/product-base.php:102
-#: inc/elementor/widgets/global/product-base/product-base.php:631
-#: inc/elementor/widgets/global/product-base/product-base.php:1109
+#: inc/elementor/widgets/global/product-base/product-base.php:636
+#: inc/elementor/widgets/global/product-base/product-base.php:1114
 #: inc/elementor/widgets/single-product/product-price/product-price.php:38
 #: inc/elementor/widgets/single-product/product-related/product-related.php:78
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:79
@@ -302,7 +302,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1192
 #: inc/elementor/widgets/global/product-base/product-base.php:18
 #: inc/elementor/widgets/global/product-base/product-base.php:33
-#: inc/elementor/widgets/global/product-base/product-base.php:930
+#: inc/elementor/widgets/global/product-base/product-base.php:935
 #: inc/elementor/widgets/global/tab/tab.php:152
 #: inc/elementor/widgets/global/tab/tab.php:517
 #: inc/elementor/widgets/single-post/post-comment/post-comment.php:38
@@ -311,6 +311,8 @@ msgstr ""
 #: inc/elementor/widgets/single-post/post-title/post-title.php:38
 #: inc/elementor/widgets/single-product/product-meta/product-meta.php:167
 #: inc/elementor/widgets/single-product/product-related/product-related.php:38
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:118
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:356
 #: inc/elementor/widgets/single-product/product-title/product-title.php:38
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:38
 msgid "Content"
@@ -318,7 +320,7 @@ msgstr ""
 
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:48
 #: inc/elementor/widgets/global/list-course/list-course.php:52
-#: inc/elementor/widgets/global/list-product/list-product.php:98
+#: inc/elementor/widgets/global/list-product/list-product.php:96
 #: inc/elementor/widgets/single-post/post-comment/post-comment.php:45
 msgid "Skin"
 msgstr ""
@@ -340,8 +342,8 @@ msgstr ""
 #: inc/elementor/widgets/global/instagram/instagram.php:161
 #: inc/elementor/widgets/global/list-blog/list-blog.php:88
 #: inc/elementor/widgets/global/list-course/list-course.php:112
-#: inc/elementor/widgets/global/list-product/list-product.php:382
-#: inc/elementor/widgets/global/team/team.php:69
+#: inc/elementor/widgets/global/list-product/list-product.php:350
+#: inc/elementor/widgets/global/team/team.php:70
 #: inc/elementor/widgets/single-product/product-related/product-related.php:56
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:57
 msgid "Columns"
@@ -374,8 +376,8 @@ msgstr ""
 #: inc/elementor/widgets/global/product-base/product-base.php:191
 #: inc/elementor/widgets/global/product-base/product-base.php:320
 #: inc/elementor/widgets/global/tab/tab.php:66
-#: inc/elementor/widgets/global/team/team.php:967
-#: inc/elementor/widgets/global/team/team.php:1187
+#: inc/elementor/widgets/global/team/team.php:977
+#: inc/elementor/widgets/global/team/team.php:1197
 #: inc/elementor/widgets/global/testimonial/testimonial.php:124
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1057
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1121
@@ -408,7 +410,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1118
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1204
 #: inc/elementor/widgets/global/list-course/list-course.php:239
-#: inc/elementor/widgets/global/list-product/list-product.php:178
+#: inc/elementor/widgets/global/list-product/list-product.php:197
 #: inc/elementor/widgets/global/login-form/login-form.php:396
 #: inc/elementor/widgets/global/login-form/login-form.php:653
 #: inc/elementor/widgets/global/minicart/minicart.php:84
@@ -418,15 +420,15 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:1529
 #: inc/elementor/widgets/global/product-base/product-base.php:195
 #: inc/elementor/widgets/global/product-base/product-base.php:353
-#: inc/elementor/widgets/global/product-base/product-base.php:941
-#: inc/elementor/widgets/global/product-base/product-base.php:1600
-#: inc/elementor/widgets/global/product-base/product-base.php:1878
+#: inc/elementor/widgets/global/product-base/product-base.php:946
+#: inc/elementor/widgets/global/product-base/product-base.php:1605
+#: inc/elementor/widgets/global/product-base/product-base.php:1883
 #: inc/elementor/widgets/global/site-logo/site-logo.php:91
 #: inc/elementor/widgets/global/social/social.php:138
 #: inc/elementor/widgets/global/tab/tab.php:71
 #: inc/elementor/widgets/global/team/team.php:391
-#: inc/elementor/widgets/global/team/team.php:924
-#: inc/elementor/widgets/global/team/team.php:1075
+#: inc/elementor/widgets/global/team/team.php:934
+#: inc/elementor/widgets/global/team/team.php:1085
 #: inc/elementor/widgets/global/testimonial/testimonial.php:94
 #: inc/elementor/widgets/global/testimonial/testimonial.php:506
 #: inc/elementor/widgets/global/testimonial/testimonial.php:594
@@ -442,6 +444,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:160
 #: inc/elementor/widgets/single-product/product-related/product-related.php:161
 #: inc/elementor/widgets/single-product/product-short-description/product-short-description.php:50
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:148
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:427
 #: inc/elementor/widgets/single-product/product-title/product-title.php:69
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:162
 #: inc/utilities/group-control-trait.php:647
@@ -474,7 +478,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1122
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1212
 #: inc/elementor/widgets/global/list-course/list-course.php:247
-#: inc/elementor/widgets/global/list-product/list-product.php:186
+#: inc/elementor/widgets/global/list-product/list-product.php:205
 #: inc/elementor/widgets/global/login-form/login-form.php:404
 #: inc/elementor/widgets/global/login-form/login-form.php:661
 #: inc/elementor/widgets/global/minicart/minicart.php:92
@@ -484,15 +488,15 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:1537
 #: inc/elementor/widgets/global/product-base/product-base.php:199
 #: inc/elementor/widgets/global/product-base/product-base.php:361
-#: inc/elementor/widgets/global/product-base/product-base.php:949
-#: inc/elementor/widgets/global/product-base/product-base.php:1608
-#: inc/elementor/widgets/global/product-base/product-base.php:1882
+#: inc/elementor/widgets/global/product-base/product-base.php:954
+#: inc/elementor/widgets/global/product-base/product-base.php:1613
+#: inc/elementor/widgets/global/product-base/product-base.php:1887
 #: inc/elementor/widgets/global/site-logo/site-logo.php:99
 #: inc/elementor/widgets/global/social/social.php:146
 #: inc/elementor/widgets/global/tab/tab.php:75
 #: inc/elementor/widgets/global/team/team.php:399
-#: inc/elementor/widgets/global/team/team.php:932
-#: inc/elementor/widgets/global/team/team.php:1083
+#: inc/elementor/widgets/global/team/team.php:942
+#: inc/elementor/widgets/global/team/team.php:1093
 #: inc/elementor/widgets/global/testimonial/testimonial.php:514
 #: inc/elementor/widgets/single-post/author-box/author-box.php:141
 #: inc/elementor/widgets/single-post/author-box/author-box.php:165
@@ -506,6 +510,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:168
 #: inc/elementor/widgets/single-product/product-related/product-related.php:169
 #: inc/elementor/widgets/single-product/product-short-description/product-short-description.php:58
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:156
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:435
 #: inc/elementor/widgets/single-product/product-title/product-title.php:77
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:170
 #: inc/utilities/group-control-trait.php:651
@@ -573,7 +579,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:258
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1044
 #: inc/elementor/widgets/global/list-course/list-course.php:79
-#: inc/elementor/widgets/global/list-product/list-product.php:126
+#: inc/elementor/widgets/global/list-product/list-product.php:124
 #: inc/elementor/widgets/single-post/post-info/post-info.php:52
 #: inc/elementor/widgets/single-product/product-related/product-related.php:76
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:77
@@ -705,7 +711,7 @@ msgstr ""
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:275
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:763
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:981
-#: inc/elementor/widgets/global/product-base/product-base.php:1585
+#: inc/elementor/widgets/global/product-base/product-base.php:1590
 #: inc/utilities/group-control-trait.php:203
 msgid "Pagination"
 msgstr ""
@@ -765,22 +771,22 @@ msgstr ""
 #: inc/elementor/widgets/global/icon-box/icon-box.php:114
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1200
 #: inc/elementor/widgets/global/list-course/list-course.php:235
-#: inc/elementor/widgets/global/list-product/list-product.php:174
+#: inc/elementor/widgets/global/list-product/list-product.php:193
 #: inc/elementor/widgets/global/login-form/login-form.php:392
 #: inc/elementor/widgets/global/login-form/login-form.php:649
 #: inc/elementor/widgets/global/minicart/minicart.php:80
 #: inc/elementor/widgets/global/minicart/minicart.php:1525
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:72
 #: inc/elementor/widgets/global/product-base/product-base.php:349
-#: inc/elementor/widgets/global/product-base/product-base.php:937
-#: inc/elementor/widgets/global/product-base/product-base.php:1596
+#: inc/elementor/widgets/global/product-base/product-base.php:942
+#: inc/elementor/widgets/global/product-base/product-base.php:1601
 #: inc/elementor/widgets/global/site-logo/site-logo.php:87
 #: inc/elementor/widgets/global/social/social.php:134
 #: inc/elementor/widgets/global/tab/tab.php:92
 #: inc/elementor/widgets/global/tab/tab.php:122
 #: inc/elementor/widgets/global/team/team.php:387
-#: inc/elementor/widgets/global/team/team.php:920
-#: inc/elementor/widgets/global/team/team.php:1071
+#: inc/elementor/widgets/global/team/team.php:930
+#: inc/elementor/widgets/global/team/team.php:1081
 #: inc/elementor/widgets/global/testimonial/testimonial.php:502
 #: inc/elementor/widgets/single-post/author-box/author-box.php:153
 #: inc/elementor/widgets/single-post/post-content/post-content.php:45
@@ -793,6 +799,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-price/product-price.php:46
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:156
 #: inc/elementor/widgets/single-product/product-short-description/product-short-description.php:46
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:144
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:423
 #: inc/elementor/widgets/single-product/product-title/product-title.php:65
 msgid "Alignment"
 msgstr ""
@@ -815,7 +823,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:282
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1208
 #: inc/elementor/widgets/global/list-course/list-course.php:243
-#: inc/elementor/widgets/global/list-product/list-product.php:182
+#: inc/elementor/widgets/global/list-product/list-product.php:201
 #: inc/elementor/widgets/global/login-form/login-form.php:400
 #: inc/elementor/widgets/global/login-form/login-form.php:657
 #: inc/elementor/widgets/global/minicart/minicart.php:88
@@ -823,15 +831,15 @@ msgstr ""
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:80
 #: inc/elementor/widgets/global/product-base/product-base.php:324
 #: inc/elementor/widgets/global/product-base/product-base.php:357
-#: inc/elementor/widgets/global/product-base/product-base.php:945
-#: inc/elementor/widgets/global/product-base/product-base.php:1604
+#: inc/elementor/widgets/global/product-base/product-base.php:950
+#: inc/elementor/widgets/global/product-base/product-base.php:1609
 #: inc/elementor/widgets/global/site-logo/site-logo.php:95
 #: inc/elementor/widgets/global/social/social.php:142
 #: inc/elementor/widgets/global/tab/tab.php:100
 #: inc/elementor/widgets/global/tab/tab.php:130
 #: inc/elementor/widgets/global/team/team.php:395
-#: inc/elementor/widgets/global/team/team.php:928
-#: inc/elementor/widgets/global/team/team.php:1079
+#: inc/elementor/widgets/global/team/team.php:938
+#: inc/elementor/widgets/global/team/team.php:1089
 #: inc/elementor/widgets/global/testimonial/testimonial.php:510
 #: inc/elementor/widgets/single-post/author-box/author-box.php:161
 #: inc/elementor/widgets/single-post/post-content/post-content.php:53
@@ -845,6 +853,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:164
 #: inc/elementor/widgets/single-product/product-related/product-related.php:165
 #: inc/elementor/widgets/single-product/product-short-description/product-short-description.php:54
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:152
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:431
 #: inc/elementor/widgets/single-product/product-title/product-title.php:73
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:166
 msgid "Center"
@@ -853,13 +863,14 @@ msgstr ""
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:393
 #: inc/elementor/widgets/global/list-blog/list-blog.php:632
 #: inc/elementor/widgets/global/list-course/list-course.php:168
-#: inc/elementor/widgets/global/list-product/list-product.php:374
+#: inc/elementor/widgets/global/list-product/list-product.php:342
 #: inc/elementor/widgets/global/login-form/login-form.php:304
 #: inc/elementor/widgets/global/login-popup/login-popup.php:51
 #: inc/elementor/widgets/global/minicart/minicart.php:1146
 #: inc/elementor/widgets/global/tab/tab.php:48
 #: inc/elementor/widgets/global/team/team.php:331
 #: inc/elementor/widgets/global/testimonial/testimonial.php:434
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:47
 msgid "Layout"
 msgstr ""
 
@@ -867,9 +878,9 @@ msgstr ""
 #: inc/elementor/widgets/global/instagram/instagram.php:180
 #: inc/elementor/widgets/global/list-blog/list-blog.php:643
 #: inc/elementor/widgets/global/list-course/list-course.php:179
-#: inc/elementor/widgets/global/list-product/list-product.php:406
-#: inc/elementor/widgets/global/product-base/product-base.php:421
-#: inc/elementor/widgets/global/product-base/product-base.php:1622
+#: inc/elementor/widgets/global/list-product/list-product.php:374
+#: inc/elementor/widgets/global/product-base/product-base.php:426
+#: inc/elementor/widgets/global/product-base/product-base.php:1627
 #: inc/elementor/widgets/global/team/team.php:340
 msgid "Columns Gap"
 msgstr ""
@@ -877,8 +888,8 @@ msgstr ""
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:421
 #: inc/elementor/widgets/global/list-blog/list-blog.php:663
 #: inc/elementor/widgets/global/list-course/list-course.php:200
-#: inc/elementor/widgets/global/list-product/list-product.php:428
-#: inc/elementor/widgets/global/product-base/product-base.php:432
+#: inc/elementor/widgets/global/list-product/list-product.php:396
+#: inc/elementor/widgets/global/product-base/product-base.php:437
 #: inc/elementor/widgets/global/team/team.php:363
 msgid "Rows Gap"
 msgstr ""
@@ -890,7 +901,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:139
 #: inc/elementor/widgets/global/list-blog/list-blog.php:811
 #: inc/elementor/widgets/global/product-base/product-base.php:186
-#: inc/elementor/widgets/global/product-base/product-base.php:865
+#: inc/elementor/widgets/global/product-base/product-base.php:870
 #: inc/elementor/widgets/global/site-logo/site-logo.php:43
 #: inc/elementor/widgets/global/site-logo/site-logo.php:146
 #: inc/elementor/widgets/single-post/author-box/author-box.php:184
@@ -922,7 +933,6 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1458
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1714
 #: inc/elementor/widgets/global/list-course/list-course.php:410
-#: inc/elementor/widgets/global/list-product/list-product.php:349
 #: inc/elementor/widgets/global/login-form/login-form.php:363
 #: inc/elementor/widgets/global/login-form/login-form.php:547
 #: inc/elementor/widgets/global/login-form/login-form.php:740
@@ -932,13 +942,13 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:718
 #: inc/elementor/widgets/global/minicart/minicart.php:1204
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:455
-#: inc/elementor/widgets/global/product-base/product-base.php:828
-#: inc/elementor/widgets/global/product-base/product-base.php:873
-#: inc/elementor/widgets/global/product-base/product-base.php:1288
-#: inc/elementor/widgets/global/product-base/product-base.php:1469
-#: inc/elementor/widgets/global/product-base/product-base.php:1838
-#: inc/elementor/widgets/global/product-base/product-base.php:2011
-#: inc/elementor/widgets/global/product-base/product-base.php:2170
+#: inc/elementor/widgets/global/product-base/product-base.php:833
+#: inc/elementor/widgets/global/product-base/product-base.php:878
+#: inc/elementor/widgets/global/product-base/product-base.php:1293
+#: inc/elementor/widgets/global/product-base/product-base.php:1474
+#: inc/elementor/widgets/global/product-base/product-base.php:1843
+#: inc/elementor/widgets/global/product-base/product-base.php:2016
+#: inc/elementor/widgets/global/product-base/product-base.php:2175
 #: inc/elementor/widgets/global/search-form/search-form.php:222
 #: inc/elementor/widgets/global/search-form/search-form.php:346
 #: inc/elementor/widgets/global/search-form/search-form.php:416
@@ -959,7 +969,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:536
 #: inc/elementor/widgets/single-product/product-image/product-image.php:80
 #: inc/elementor/widgets/single-product/product-image/product-image.php:134
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:155
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:188
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:398
 #: inc/utilities/group-control-trait.php:801
 msgid "Border Radius"
 msgstr ""
@@ -983,19 +994,18 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1492
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1541
 #: inc/elementor/widgets/global/list-course/list-course.php:262
-#: inc/elementor/widgets/global/list-product/list-product.php:201
 #: inc/elementor/widgets/global/minicart/minicart.php:149
 #: inc/elementor/widgets/global/minicart/minicart.php:1001
 #: inc/elementor/widgets/global/minicart/minicart.php:1116
-#: inc/elementor/widgets/global/product-base/product-base.php:841
-#: inc/elementor/widgets/global/product-base/product-base.php:885
-#: inc/elementor/widgets/global/product-base/product-base.php:1003
-#: inc/elementor/widgets/global/product-base/product-base.php:1049
-#: inc/elementor/widgets/global/product-base/product-base.php:1093
-#: inc/elementor/widgets/global/product-base/product-base.php:1138
-#: inc/elementor/widgets/global/product-base/product-base.php:1237
-#: inc/elementor/widgets/global/product-base/product-base.php:1319
-#: inc/elementor/widgets/global/product-base/product-base.php:1655
+#: inc/elementor/widgets/global/product-base/product-base.php:846
+#: inc/elementor/widgets/global/product-base/product-base.php:890
+#: inc/elementor/widgets/global/product-base/product-base.php:1008
+#: inc/elementor/widgets/global/product-base/product-base.php:1054
+#: inc/elementor/widgets/global/product-base/product-base.php:1098
+#: inc/elementor/widgets/global/product-base/product-base.php:1143
+#: inc/elementor/widgets/global/product-base/product-base.php:1242
+#: inc/elementor/widgets/global/product-base/product-base.php:1324
+#: inc/elementor/widgets/global/product-base/product-base.php:1660
 #: inc/elementor/widgets/global/team/team.php:612
 #: inc/elementor/widgets/single-post/post-info/post-info.php:450
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:253
@@ -1003,6 +1013,7 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-image/product-image.php:92
 #: inc/elementor/widgets/single-product/product-image/product-image.php:157
 #: inc/elementor/widgets/single-product/product-related/product-related.php:185
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:275
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:186
 #: inc/utilities/group-control-trait.php:257
 msgid "Spacing"
@@ -1028,7 +1039,6 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1446
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1557
 #: inc/elementor/widgets/global/list-course/list-course.php:300
-#: inc/elementor/widgets/global/list-product/list-product.php:239
 #: inc/elementor/widgets/global/login-form/login-form.php:344
 #: inc/elementor/widgets/global/login-form/login-form.php:527
 #: inc/elementor/widgets/global/login-form/login-form.php:709
@@ -1040,12 +1050,12 @@ msgstr ""
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:281
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:418
 #: inc/elementor/widgets/global/product-base/product-base.php:384
-#: inc/elementor/widgets/global/product-base/product-base.php:804
-#: inc/elementor/widgets/global/product-base/product-base.php:964
-#: inc/elementor/widgets/global/product-base/product-base.php:1264
-#: inc/elementor/widgets/global/product-base/product-base.php:1481
-#: inc/elementor/widgets/global/product-base/product-base.php:1675
-#: inc/elementor/widgets/global/product-base/product-base.php:2187
+#: inc/elementor/widgets/global/product-base/product-base.php:809
+#: inc/elementor/widgets/global/product-base/product-base.php:969
+#: inc/elementor/widgets/global/product-base/product-base.php:1269
+#: inc/elementor/widgets/global/product-base/product-base.php:1486
+#: inc/elementor/widgets/global/product-base/product-base.php:1680
+#: inc/elementor/widgets/global/product-base/product-base.php:2192
 #: inc/elementor/widgets/global/search-form/search-form.php:190
 #: inc/elementor/widgets/global/search-form/search-form.php:263
 #: inc/elementor/widgets/global/search-form/search-form.php:392
@@ -1054,8 +1064,8 @@ msgstr ""
 #: inc/elementor/widgets/global/tab/tab.php:554
 #: inc/elementor/widgets/global/team/team.php:416
 #: inc/elementor/widgets/global/team/team.php:544
-#: inc/elementor/widgets/global/team/team.php:949
-#: inc/elementor/widgets/global/team/team.php:1155
+#: inc/elementor/widgets/global/team/team.php:959
+#: inc/elementor/widgets/global/team/team.php:1165
 #: inc/elementor/widgets/global/testimonial/testimonial.php:460
 #: inc/elementor/widgets/global/testimonial/testimonial.php:541
 #: inc/elementor/widgets/global/testimonial/testimonial.php:763
@@ -1084,7 +1094,6 @@ msgstr ""
 #: inc/elementor/widgets/global/image-accordion/image-accordion.php:300
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1238
 #: inc/elementor/widgets/global/list-course/list-course.php:281
-#: inc/elementor/widgets/global/list-product/list-product.php:220
 #: inc/elementor/widgets/global/login-form/login-form.php:436
 #: inc/elementor/widgets/global/login-form/login-form.php:720
 #: inc/elementor/widgets/global/login-popup/login-popup.php:220
@@ -1095,12 +1104,13 @@ msgstr ""
 #: inc/elementor/widgets/global/tab/tab.php:377
 #: inc/elementor/widgets/global/tab/tab.php:565
 #: inc/elementor/widgets/global/team/team.php:430
-#: inc/elementor/widgets/global/team/team.php:1169
+#: inc/elementor/widgets/global/team/team.php:1179
 #: inc/elementor/widgets/global/testimonial/testimonial.php:529
 #: inc/elementor/widgets/global/testimonial/testimonial.php:898
 #: inc/elementor/widgets/global/testimonial/testimonial.php:982
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1071
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1506
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:196
 msgid "Margin"
 msgstr ""
 
@@ -1118,12 +1128,13 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:116
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1250
 #: inc/elementor/widgets/global/list-course/list-course.php:80
-#: inc/elementor/widgets/global/list-product/list-product.php:127
+#: inc/elementor/widgets/global/list-product/list-product.php:125
 #: inc/elementor/widgets/global/login-form/login-form.php:384
 #: inc/elementor/widgets/global/product-base/product-base.php:31
-#: inc/elementor/widgets/global/product-base/product-base.php:976
+#: inc/elementor/widgets/global/product-base/product-base.php:981
 #: inc/elementor/widgets/single-post/post-title/post-title.php:97
 #: inc/elementor/widgets/single-product/product-related/product-related.php:77
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:413
 #: inc/elementor/widgets/single-product/product-title/product-title.php:97
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:78
 msgid "Title"
@@ -1176,18 +1187,18 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:967
 #: inc/elementor/widgets/global/minicart/minicart.php:1043
 #: inc/elementor/widgets/global/minicart/minicart.php:1082
-#: inc/elementor/widgets/global/product-base/product-base.php:640
-#: inc/elementor/widgets/global/product-base/product-base.php:670
-#: inc/elementor/widgets/global/product-base/product-base.php:984
-#: inc/elementor/widgets/global/product-base/product-base.php:1028
-#: inc/elementor/widgets/global/product-base/product-base.php:1074
-#: inc/elementor/widgets/global/product-base/product-base.php:1117
-#: inc/elementor/widgets/global/product-base/product-base.php:1164
-#: inc/elementor/widgets/global/product-base/product-base.php:1704
-#: inc/elementor/widgets/global/product-base/product-base.php:1735
-#: inc/elementor/widgets/global/product-base/product-base.php:1766
-#: inc/elementor/widgets/global/product-base/product-base.php:2037
-#: inc/elementor/widgets/global/product-base/product-base.php:2081
+#: inc/elementor/widgets/global/product-base/product-base.php:645
+#: inc/elementor/widgets/global/product-base/product-base.php:675
+#: inc/elementor/widgets/global/product-base/product-base.php:989
+#: inc/elementor/widgets/global/product-base/product-base.php:1033
+#: inc/elementor/widgets/global/product-base/product-base.php:1079
+#: inc/elementor/widgets/global/product-base/product-base.php:1122
+#: inc/elementor/widgets/global/product-base/product-base.php:1169
+#: inc/elementor/widgets/global/product-base/product-base.php:1709
+#: inc/elementor/widgets/global/product-base/product-base.php:1740
+#: inc/elementor/widgets/global/product-base/product-base.php:1771
+#: inc/elementor/widgets/global/product-base/product-base.php:2042
+#: inc/elementor/widgets/global/product-base/product-base.php:2086
 #: inc/elementor/widgets/global/search-form/search-form.php:285
 #: inc/elementor/widgets/global/search-form/search-form.php:331
 #: inc/elementor/widgets/global/search-form/search-form.php:462
@@ -1198,9 +1209,10 @@ msgstr ""
 #: inc/elementor/widgets/global/team/team.php:684
 #: inc/elementor/widgets/global/team/team.php:703
 #: inc/elementor/widgets/global/team/team.php:751
-#: inc/elementor/widgets/global/team/team.php:1003
-#: inc/elementor/widgets/global/team/team.php:1112
-#: inc/elementor/widgets/global/team/team.php:1136
+#: inc/elementor/widgets/global/team/team.php:908
+#: inc/elementor/widgets/global/team/team.php:1013
+#: inc/elementor/widgets/global/team/team.php:1122
+#: inc/elementor/widgets/global/team/team.php:1146
 #: inc/elementor/widgets/global/testimonial/testimonial.php:847
 #: inc/elementor/widgets/global/testimonial/testimonial.php:875
 #: inc/elementor/widgets/global/testimonial/testimonial.php:963
@@ -1233,6 +1245,10 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-price/product-price.php:99
 #: inc/elementor/widgets/single-product/product-related/product-related.php:132
 #: inc/elementor/widgets/single-product/product-short-description/product-short-description.php:71
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:129
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:164
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:221
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:449
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:133
 #: inc/utilities/group-control-trait.php:443
 #: inc/utilities/group-control-trait.php:555
@@ -1242,7 +1258,7 @@ msgid "Color"
 msgstr ""
 
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:616
-#: inc/elementor/widgets/global/product-base/product-base.php:1019
+#: inc/elementor/widgets/global/product-base/product-base.php:1024
 msgid "Meta"
 msgstr ""
 
@@ -1253,7 +1269,7 @@ msgstr ""
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:671
 #: inc/elementor/widgets/global/course-base/course-base.php:1127
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1304
-#: inc/elementor/widgets/global/product-base/product-base.php:1065
+#: inc/elementor/widgets/global/product-base/product-base.php:1070
 msgid "Excerpt"
 msgstr ""
 
@@ -1288,7 +1304,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:717
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1606
 #: inc/elementor/widgets/global/list-course/list-course.php:325
-#: inc/elementor/widgets/global/list-product/list-product.php:264
+#: inc/elementor/widgets/global/list-product/list-product.php:273
 #: inc/elementor/widgets/global/login-form/login-form.php:559
 #: inc/elementor/widgets/global/login-form/login-form.php:752
 #: inc/elementor/widgets/global/login-popup/login-popup.php:332
@@ -1299,11 +1315,11 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:1401
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:139
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:311
-#: inc/elementor/widgets/global/product-base/product-base.php:702
-#: inc/elementor/widgets/global/product-base/product-base.php:1340
-#: inc/elementor/widgets/global/product-base/product-base.php:1495
-#: inc/elementor/widgets/global/product-base/product-base.php:1697
-#: inc/elementor/widgets/global/product-base/product-base.php:2030
+#: inc/elementor/widgets/global/product-base/product-base.php:707
+#: inc/elementor/widgets/global/product-base/product-base.php:1345
+#: inc/elementor/widgets/global/product-base/product-base.php:1500
+#: inc/elementor/widgets/global/product-base/product-base.php:1702
+#: inc/elementor/widgets/global/product-base/product-base.php:2035
 #: inc/elementor/widgets/global/search-form/search-form.php:479
 #: inc/elementor/widgets/global/site-logo/site-logo.php:286
 #: inc/elementor/widgets/global/social/social.php:206
@@ -1311,7 +1327,7 @@ msgstr ""
 #: inc/elementor/widgets/global/team/team.php:458
 #: inc/elementor/widgets/global/team/team.php:559
 #: inc/elementor/widgets/global/team/team.php:677
-#: inc/elementor/widgets/global/team/team.php:1104
+#: inc/elementor/widgets/global/team/team.php:1114
 #: inc/elementor/widgets/global/testimonial/testimonial.php:840
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1294
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1417
@@ -1323,7 +1339,7 @@ msgstr ""
 #: inc/elementor/widgets/single-post/post-title/post-title.php:135
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:115
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:308
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:48
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:261
 #: inc/elementor/widgets/single-product/product-title/product-title.php:135
 #: inc/utilities/group-control-trait.php:863
 msgid "Normal"
@@ -1351,18 +1367,18 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:1446
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:162
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:333
-#: inc/elementor/widgets/global/product-base/product-base.php:757
-#: inc/elementor/widgets/global/product-base/product-base.php:1398
-#: inc/elementor/widgets/global/product-base/product-base.php:1537
-#: inc/elementor/widgets/global/product-base/product-base.php:1728
-#: inc/elementor/widgets/global/product-base/product-base.php:2075
+#: inc/elementor/widgets/global/product-base/product-base.php:762
+#: inc/elementor/widgets/global/product-base/product-base.php:1403
+#: inc/elementor/widgets/global/product-base/product-base.php:1542
+#: inc/elementor/widgets/global/product-base/product-base.php:1733
+#: inc/elementor/widgets/global/product-base/product-base.php:2080
 #: inc/elementor/widgets/global/search-form/search-form.php:509
 #: inc/elementor/widgets/global/site-logo/site-logo.php:321
 #: inc/elementor/widgets/global/social/social.php:260
 #: inc/elementor/widgets/global/team/team.php:485
 #: inc/elementor/widgets/global/team/team.php:578
 #: inc/elementor/widgets/global/team/team.php:696
-#: inc/elementor/widgets/global/team/team.php:1128
+#: inc/elementor/widgets/global/team/team.php:1138
 #: inc/elementor/widgets/global/testimonial/testimonial.php:868
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1323
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1438
@@ -1379,13 +1395,13 @@ msgstr ""
 #: inc/elementor/widgets/archive-post/archive-post/archive-post.php:830
 #: inc/elementor/widgets/global/accordion/accordion.php:351
 #: inc/elementor/widgets/global/list-course/list-course.php:367
-#: inc/elementor/widgets/global/list-product/list-product.php:306
+#: inc/elementor/widgets/global/list-product/list-product.php:305
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:184
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:354
-#: inc/elementor/widgets/global/product-base/product-base.php:1759
+#: inc/elementor/widgets/global/product-base/product-base.php:1764
 #: inc/elementor/widgets/global/tab/tab.php:449
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1199
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:92
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:305
 #: inc/utilities/group-control-trait.php:484
 msgid "Active"
 msgstr ""
@@ -1486,8 +1502,6 @@ msgstr ""
 #: inc/elementor/widgets/global/image-accordion/image-accordion.php:348
 #: inc/elementor/widgets/global/list-course/list-course.php:355
 #: inc/elementor/widgets/global/list-course/list-course.php:397
-#: inc/elementor/widgets/global/list-product/list-product.php:294
-#: inc/elementor/widgets/global/list-product/list-product.php:336
 #: inc/elementor/widgets/global/nav-menu/nav-menu.php:387
 #: inc/elementor/widgets/global/social/social.php:240
 #: inc/elementor/widgets/global/social/social.php:294
@@ -1510,8 +1524,8 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:881
 #: inc/elementor/widgets/global/social/social.php:467
 #: inc/elementor/widgets/global/tab/tab.php:296
-#: inc/elementor/widgets/global/team/team.php:1015
-#: inc/elementor/widgets/global/team/team.php:1223
+#: inc/elementor/widgets/global/team/team.php:1025
+#: inc/elementor/widgets/global/team/team.php:1233
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1377
 #: inc/elementor/widgets/single-post/post-navigation/post-navigation.php:409
 msgid "Icon Size"
@@ -1545,7 +1559,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1686
 #: inc/elementor/widgets/global/list-course/list-course.php:343
 #: inc/elementor/widgets/global/list-course/list-course.php:385
-#: inc/elementor/widgets/global/list-product/list-product.php:282
+#: inc/elementor/widgets/global/list-product/list-product.php:291
 #: inc/elementor/widgets/global/list-product/list-product.php:324
 #: inc/elementor/widgets/global/login-form/login-form.php:312
 #: inc/elementor/widgets/global/login-form/login-form.php:575
@@ -1562,20 +1576,20 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:1325
 #: inc/elementor/widgets/global/minicart/minicart.php:1419
 #: inc/elementor/widgets/global/minicart/minicart.php:1464
-#: inc/elementor/widgets/global/product-base/product-base.php:722
-#: inc/elementor/widgets/global/product-base/product-base.php:776
-#: inc/elementor/widgets/global/product-base/product-base.php:1039
-#: inc/elementor/widgets/global/product-base/product-base.php:1360
-#: inc/elementor/widgets/global/product-base/product-base.php:1417
-#: inc/elementor/widgets/global/product-base/product-base.php:1510
-#: inc/elementor/widgets/global/product-base/product-base.php:1552
-#: inc/elementor/widgets/global/product-base/product-base.php:1715
-#: inc/elementor/widgets/global/product-base/product-base.php:1746
-#: inc/elementor/widgets/global/product-base/product-base.php:1777
-#: inc/elementor/widgets/global/product-base/product-base.php:1819
-#: inc/elementor/widgets/global/product-base/product-base.php:2062
-#: inc/elementor/widgets/global/product-base/product-base.php:2105
-#: inc/elementor/widgets/global/product-base/product-base.php:2261
+#: inc/elementor/widgets/global/product-base/product-base.php:727
+#: inc/elementor/widgets/global/product-base/product-base.php:781
+#: inc/elementor/widgets/global/product-base/product-base.php:1044
+#: inc/elementor/widgets/global/product-base/product-base.php:1365
+#: inc/elementor/widgets/global/product-base/product-base.php:1422
+#: inc/elementor/widgets/global/product-base/product-base.php:1515
+#: inc/elementor/widgets/global/product-base/product-base.php:1557
+#: inc/elementor/widgets/global/product-base/product-base.php:1720
+#: inc/elementor/widgets/global/product-base/product-base.php:1751
+#: inc/elementor/widgets/global/product-base/product-base.php:1782
+#: inc/elementor/widgets/global/product-base/product-base.php:1824
+#: inc/elementor/widgets/global/product-base/product-base.php:2067
+#: inc/elementor/widgets/global/product-base/product-base.php:2110
+#: inc/elementor/widgets/global/product-base/product-base.php:2266
 #: inc/elementor/widgets/global/search-form/search-form.php:496
 #: inc/elementor/widgets/global/search-form/search-form.php:526
 #: inc/elementor/widgets/global/social/social.php:228
@@ -1595,8 +1609,10 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:509
 #: inc/elementor/widgets/single-product/product-additional-information/product-additional-information.php:106
 #: inc/elementor/widgets/single-product/product-additional-information/product-additional-information.php:154
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:66
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:110
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:234
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:279
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:323
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:363
 #: inc/utilities/group-control-trait.php:431
 #: inc/utilities/group-control-trait.php:543
 #: inc/utilities/group-control-trait.php:881
@@ -1623,8 +1639,8 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1666
 #: inc/elementor/widgets/global/list-course/list-course.php:331
 #: inc/elementor/widgets/global/list-course/list-course.php:373
-#: inc/elementor/widgets/global/list-product/list-product.php:270
-#: inc/elementor/widgets/global/list-product/list-product.php:312
+#: inc/elementor/widgets/global/list-product/list-product.php:279
+#: inc/elementor/widgets/global/list-product/list-product.php:311
 #: inc/elementor/widgets/global/login-popup/login-popup.php:338
 #: inc/elementor/widgets/global/login-popup/login-popup.php:410
 #: inc/elementor/widgets/global/minicart/minicart.php:325
@@ -1632,12 +1648,12 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:1314
 #: inc/elementor/widgets/global/minicart/minicart.php:1408
 #: inc/elementor/widgets/global/minicart/minicart.php:1453
-#: inc/elementor/widgets/global/product-base/product-base.php:709
-#: inc/elementor/widgets/global/product-base/product-base.php:764
-#: inc/elementor/widgets/global/product-base/product-base.php:1347
-#: inc/elementor/widgets/global/product-base/product-base.php:1405
-#: inc/elementor/widgets/global/product-base/product-base.php:1808
-#: inc/elementor/widgets/global/product-base/product-base.php:2236
+#: inc/elementor/widgets/global/product-base/product-base.php:714
+#: inc/elementor/widgets/global/product-base/product-base.php:769
+#: inc/elementor/widgets/global/product-base/product-base.php:1352
+#: inc/elementor/widgets/global/product-base/product-base.php:1410
+#: inc/elementor/widgets/global/product-base/product-base.php:1813
+#: inc/elementor/widgets/global/product-base/product-base.php:2241
 #: inc/elementor/widgets/global/tab/tab.php:415
 #: inc/elementor/widgets/global/tab/tab.php:465
 #: inc/elementor/widgets/global/tab/tab.php:536
@@ -1647,8 +1663,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:164
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:315
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:357
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:55
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:99
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:268
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:312
 #: inc/elementor/widgets/single-product/product-title/product-title.php:105
 msgid "Text Color"
 msgstr ""
@@ -1707,15 +1723,15 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:1336
 #: inc/elementor/widgets/global/minicart/minicart.php:1430
 #: inc/elementor/widgets/global/minicart/minicart.php:1475
-#: inc/elementor/widgets/global/product-base/product-base.php:734
-#: inc/elementor/widgets/global/product-base/product-base.php:788
-#: inc/elementor/widgets/global/product-base/product-base.php:1372
-#: inc/elementor/widgets/global/product-base/product-base.php:1429
-#: inc/elementor/widgets/global/product-base/product-base.php:1521
-#: inc/elementor/widgets/global/product-base/product-base.php:1563
-#: inc/elementor/widgets/global/product-base/product-base.php:2048
-#: inc/elementor/widgets/global/product-base/product-base.php:2092
-#: inc/elementor/widgets/global/product-base/product-base.php:2247
+#: inc/elementor/widgets/global/product-base/product-base.php:739
+#: inc/elementor/widgets/global/product-base/product-base.php:793
+#: inc/elementor/widgets/global/product-base/product-base.php:1377
+#: inc/elementor/widgets/global/product-base/product-base.php:1434
+#: inc/elementor/widgets/global/product-base/product-base.php:1526
+#: inc/elementor/widgets/global/product-base/product-base.php:1568
+#: inc/elementor/widgets/global/product-base/product-base.php:2053
+#: inc/elementor/widgets/global/product-base/product-base.php:2097
+#: inc/elementor/widgets/global/product-base/product-base.php:2252
 #: inc/elementor/widgets/global/tab/tab.php:491
 #: inc/elementor/widgets/global/team/team.php:844
 #: inc/elementor/widgets/global/video/video.php:328
@@ -1723,8 +1739,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:186
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:337
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:379
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:78
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:123
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:291
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:336
 #: inc/utilities/group-control-trait.php:457
 #: inc/utilities/group-control-trait.php:569
 msgid "Border Color"
@@ -1753,7 +1769,7 @@ msgstr ""
 #: inc/elementor/widgets/global/heading/heading.php:590
 #: inc/elementor/widgets/global/heading/heading.php:634
 #: inc/elementor/widgets/global/list-course/list-course.php:423
-#: inc/elementor/widgets/global/list-product/list-product.php:362
+#: inc/elementor/widgets/global/list-product/list-product.php:260
 #: inc/elementor/widgets/global/login-form/login-form.php:429
 #: inc/elementor/widgets/global/login-form/login-form.php:476
 #: inc/elementor/widgets/global/login-form/login-form.php:493
@@ -1766,8 +1782,10 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-additional-information/product-additional-information.php:75
 #: inc/elementor/widgets/single-product/product-additional-information/product-additional-information.php:118
 #: inc/elementor/widgets/single-product/product-additional-information/product-additional-information.php:166
-#: inc/elementor/widgets/single-product/product-stock/product-stock.php:69
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:147
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:144
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:188
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:173
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:460
 msgid "Typography"
 msgstr ""
 
@@ -1881,8 +1899,8 @@ msgstr ""
 
 #: inc/elementor/widgets/global/button/button.php:17
 #: inc/elementor/widgets/global/button/button.php:142
-#: inc/elementor/widgets/global/product-base/product-base.php:691
-#: inc/elementor/widgets/global/product-base/product-base.php:1255
+#: inc/elementor/widgets/global/product-base/product-base.php:696
+#: inc/elementor/widgets/global/product-base/product-base.php:1260
 #: inc/elementor/widgets/global/search-form/search-form.php:363
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:38
 msgid "Button"
@@ -1900,6 +1918,9 @@ msgstr ""
 #: inc/elementor/widgets/global/button/button.php:46
 #: inc/elementor/widgets/global/heading/heading.php:111
 #: inc/elementor/widgets/global/icon-box/icon-box.php:531
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:58
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:71
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:84
 msgid "Add your text here"
 msgstr ""
 
@@ -1925,11 +1946,11 @@ msgstr ""
 #: inc/elementor/widgets/global/login-form/login-form.php:118
 #: inc/elementor/widgets/global/login-form/login-form.php:239
 #: inc/elementor/widgets/global/site-logo/site-logo.php:129
-#: inc/elementor/widgets/global/team/team.php:101
-#: inc/elementor/widgets/global/team/team.php:190
-#: inc/elementor/widgets/global/team/team.php:208
-#: inc/elementor/widgets/global/team/team.php:226
-#: inc/elementor/widgets/global/team/team.php:244
+#: inc/elementor/widgets/global/team/team.php:102
+#: inc/elementor/widgets/global/team/team.php:191
+#: inc/elementor/widgets/global/team/team.php:209
+#: inc/elementor/widgets/global/team/team.php:227
+#: inc/elementor/widgets/global/team/team.php:245
 #: inc/elementor/widgets/single-post/author-box/author-box.php:106
 msgid "https://your-link.com"
 msgstr ""
@@ -1997,8 +2018,8 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:522
 #: inc/elementor/widgets/global/product-base/product-base.php:328
 #: inc/elementor/widgets/global/tab/tab.php:79
-#: inc/elementor/widgets/global/team/team.php:975
-#: inc/elementor/widgets/global/team/team.php:1195
+#: inc/elementor/widgets/global/team/team.php:985
+#: inc/elementor/widgets/global/team/team.php:1205
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1061
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1125
 #: inc/utilities/group-control-trait.php:229
@@ -2013,9 +2034,9 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:372
 #: inc/elementor/widgets/global/minicart/minicart.php:639
 #: inc/elementor/widgets/global/minicart/minicart.php:689
-#: inc/elementor/widgets/global/product-base/product-base.php:1300
-#: inc/elementor/widgets/global/product-base/product-base.php:1850
-#: inc/elementor/widgets/global/product-base/product-base.php:1958
+#: inc/elementor/widgets/global/product-base/product-base.php:1305
+#: inc/elementor/widgets/global/product-base/product-base.php:1855
+#: inc/elementor/widgets/global/product-base/product-base.php:1963
 #: inc/elementor/widgets/global/search-form/search-form.php:315
 #: inc/elementor/widgets/global/search-form/search-form.php:446
 #: inc/elementor/widgets/global/site-logo/site-logo.php:154
@@ -2026,6 +2047,7 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1461
 #: inc/elementor/widgets/single-post/post-image/post-image.php:89
 #: inc/elementor/widgets/single-product/product-add-to-cart/product-add-to-cart.php:424
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:247
 #: inc/utilities/group-control-trait.php:378
 #: inc/utilities/group-control-trait.php:491
 #: inc/utilities/group-control-trait.php:813
@@ -2037,13 +2059,14 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:392
 #: inc/elementor/widgets/global/minicart/minicart.php:981
 #: inc/elementor/widgets/global/minicart/minicart.php:1096
-#: inc/elementor/widgets/global/product-base/product-base.php:1862
-#: inc/elementor/widgets/global/product-base/product-base.php:1980
+#: inc/elementor/widgets/global/product-base/product-base.php:1867
+#: inc/elementor/widgets/global/product-base/product-base.php:1985
 #: inc/elementor/widgets/global/site-logo/site-logo.php:224
 #: inc/elementor/widgets/global/social/social.php:549
 #: inc/elementor/widgets/global/testimonial/testimonial.php:653
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1483
 #: inc/elementor/widgets/single-post/post-image/post-image.php:159
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:261
 #: inc/utilities/group-control-trait.php:404
 #: inc/utilities/group-control-trait.php:517
 #: inc/utilities/group-control-trait.php:836
@@ -2137,12 +2160,12 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:60
 #: inc/elementor/widgets/global/list-blog/list-blog.php:449
 #: inc/elementor/widgets/global/list-course/list-course.php:56
-#: inc/elementor/widgets/global/list-product/list-product.php:102
+#: inc/elementor/widgets/global/list-product/list-product.php:100
 #: inc/elementor/widgets/global/minicart/minicart.php:416
 #: inc/elementor/widgets/global/site-logo/site-logo.php:261
 #: inc/elementor/widgets/global/social/social.php:372
-#: inc/elementor/widgets/global/team/team.php:59
-#: inc/elementor/widgets/global/team/team.php:1052
+#: inc/elementor/widgets/global/team/team.php:60
+#: inc/elementor/widgets/global/team/team.php:1062
 #: inc/elementor/widgets/global/testimonial/testimonial.php:60
 #: inc/elementor/widgets/global/testimonial/testimonial.php:733
 #: inc/elementor/widgets/global/testimonial/testimonial.php:817
@@ -2150,6 +2173,7 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1154
 #: inc/elementor/widgets/single-post/post-image/post-image.php:196
 #: inc/elementor/widgets/single-post/post-info/post-info.php:277
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:48
 #: inc/utilities/group-control-trait.php:371
 #: src/components/AddNewTemplateModal.js:12
 msgid "Default"
@@ -2401,7 +2425,7 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:1097
 #: inc/elementor/widgets/global/minicart/minicart.php:352
 #: inc/elementor/widgets/global/minicart/minicart.php:1031
-#: inc/elementor/widgets/global/product-base/product-base.php:1935
+#: inc/elementor/widgets/global/product-base/product-base.php:1940
 #: inc/utilities/group-control-trait.php:778
 msgid "Font Size"
 msgstr ""
@@ -2493,19 +2517,19 @@ msgstr ""
 msgid "Lifetime access"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base/course-base.php:1932
+#: inc/elementor/widgets/global/course-base/course-base.php:1939
 msgid "%d lesson"
 msgid_plural "%d lessons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/elementor/widgets/global/course-base/course-base.php:1950
+#: inc/elementor/widgets/global/course-base/course-base.php:1964
 msgid "%d quiz"
 msgid_plural "%d quizzes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/elementor/widgets/global/course-base/course-base.php:1967
+#: inc/elementor/widgets/global/course-base/course-base.php:1989
 msgid "%d student"
 msgid_plural "%d students"
 msgstr[0] ""
@@ -2532,7 +2556,7 @@ msgstr ""
 #: inc/elementor/widgets/global/header-info/header-info.php:123
 #: inc/elementor/widgets/global/search-form/search-form.php:167
 #: inc/elementor/widgets/global/social/social.php:368
-#: inc/elementor/widgets/global/team/team.php:1048
+#: inc/elementor/widgets/global/team/team.php:1058
 #: inc/elementor/widgets/global/testimonial/testimonial.php:813
 #: inc/elementor/widgets/global/testimonial/testimonial.php:940
 msgid "Display"
@@ -2543,7 +2567,7 @@ msgstr ""
 #: inc/elementor/widgets/global/product-base/product-base.php:288
 #: inc/elementor/widgets/global/search-form/search-form.php:171
 #: inc/elementor/widgets/global/social/social.php:376
-#: inc/elementor/widgets/global/team/team.php:1056
+#: inc/elementor/widgets/global/team/team.php:1066
 #: inc/elementor/widgets/global/testimonial/testimonial.php:821
 #: inc/elementor/widgets/global/testimonial/testimonial.php:948
 msgid "Inline"
@@ -2684,6 +2708,8 @@ msgstr ""
 #: inc/elementor/widgets/global/login-popup/login-popup.php:44
 #: inc/elementor/widgets/global/slider/slider.php:40
 #: inc/elementor/widgets/single-post/post-info/post-info.php:348
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:39
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:100
 #: src/components/MegaMenuModal.js:168
 msgid "General"
 msgstr ""
@@ -2714,8 +2740,8 @@ msgid "Vertical Align"
 msgstr ""
 
 #: inc/elementor/widgets/global/icon-box/icon-box.php:66
-#: inc/elementor/widgets/global/team/team.php:971
-#: inc/elementor/widgets/global/team/team.php:1191
+#: inc/elementor/widgets/global/team/team.php:981
+#: inc/elementor/widgets/global/team/team.php:1201
 #: inc/utilities/group-control-trait.php:746
 msgid "Middle"
 msgstr ""
@@ -2958,7 +2984,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/instagram/instagram.php:154
 #: inc/elementor/widgets/global/list-course/list-course.php:45
-#: inc/elementor/widgets/global/list-product/list-product.php:91
+#: inc/elementor/widgets/global/list-product/list-product.php:89
 msgid "Options"
 msgstr ""
 
@@ -2975,16 +3001,16 @@ msgid "List Blog Settings"
 msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:56
-#: inc/elementor/widgets/global/team/team.php:55
+#: inc/elementor/widgets/global/team/team.php:56
 msgid "Select Layout"
 msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:61
 #: inc/elementor/widgets/global/list-course/list-course.php:58
-#: inc/elementor/widgets/global/list-product/list-product.php:104
+#: inc/elementor/widgets/global/list-product/list-product.php:102
 #: inc/elementor/widgets/global/slider/slider.php:16
 #: inc/elementor/widgets/global/slider/slider.php:47
-#: inc/elementor/widgets/global/team/team.php:60
+#: inc/elementor/widgets/global/team/team.php:61
 #: inc/modules/slider/class-post-type.php:61
 #: inc/modules/slider/class-taxonomy-metabox.php:31
 #: inc/modules/slider/class-taxonomy-metabox.php:57
@@ -2993,7 +3019,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:69
 #: inc/elementor/widgets/global/list-course/list-course.php:66
-#: inc/elementor/widgets/global/list-product/list-product.php:112
+#: inc/elementor/widgets/global/list-product/list-product.php:110
 msgid "Select Category"
 msgstr ""
 
@@ -3004,7 +3030,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:79
 #: inc/elementor/widgets/global/list-course/list-course.php:103
-#: inc/elementor/widgets/global/list-product/list-product.php:150
+#: inc/elementor/widgets/global/list-product/list-product.php:169
 msgid "Number Post"
 msgstr ""
 
@@ -3012,8 +3038,8 @@ msgstr ""
 #: inc/elementor/widgets/global/list-blog/list-blog.php:126
 #: inc/elementor/widgets/global/list-course/list-course.php:76
 #: inc/elementor/widgets/global/list-course/list-course.php:90
-#: inc/elementor/widgets/global/list-product/list-product.php:123
-#: inc/elementor/widgets/global/list-product/list-product.php:137
+#: inc/elementor/widgets/global/list-product/list-product.php:121
+#: inc/elementor/widgets/global/list-product/list-product.php:135
 msgid "Order by"
 msgstr ""
 
@@ -3023,7 +3049,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:117
 #: inc/elementor/widgets/global/list-course/list-course.php:81
-#: inc/elementor/widgets/global/list-product/list-product.php:128
+#: inc/elementor/widgets/global/list-product/list-product.php:126
 #: inc/elementor/widgets/single-product/product-related/product-related.php:81
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:82
 msgid "Random"
@@ -3031,7 +3057,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:129
 #: inc/elementor/widgets/global/list-course/list-course.php:93
-#: inc/elementor/widgets/global/list-product/list-product.php:140
+#: inc/elementor/widgets/global/list-product/list-product.php:138
 #: inc/elementor/widgets/single-product/product-related/product-related.php:94
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:95
 msgid "ASC"
@@ -3039,7 +3065,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/list-blog/list-blog.php:130
 #: inc/elementor/widgets/global/list-course/list-course.php:94
-#: inc/elementor/widgets/global/list-product/list-product.php:141
+#: inc/elementor/widgets/global/list-product/list-product.php:139
 #: inc/elementor/widgets/single-product/product-related/product-related.php:95
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:96
 msgid "DESC"
@@ -3085,16 +3111,16 @@ msgstr ""
 msgid "Extra"
 msgstr ""
 
-#: inc/elementor/widgets/global/list-blog/list-blog.php:1781
-#: inc/elementor/widgets/global/list-course/list-course.php:491
-#: inc/elementor/widgets/global/list-course/list-course.php:583
-#: inc/elementor/widgets/global/list-product/list-product.php:528
-#: inc/elementor/widgets/global/list-product/list-product.php:652
+#: inc/elementor/widgets/global/list-blog/list-blog.php:1782
+#: inc/elementor/widgets/global/list-course/list-course.php:492
+#: inc/elementor/widgets/global/list-course/list-course.php:584
+#: inc/elementor/widgets/global/list-product/list-product.php:497
+#: inc/elementor/widgets/global/list-product/list-product.php:619
 msgid "No data were found matching your selection, you need to create Post or select Category of Widget."
 msgstr ""
 
 #: inc/elementor/widgets/global/list-course/list-course.php:57
-#: inc/elementor/widgets/global/list-product/list-product.php:103
+#: inc/elementor/widgets/global/list-product/list-product.php:101
 #: inc/elementor/widgets/global/tab/tab.php:16
 msgid "Tab"
 msgstr ""
@@ -3107,12 +3133,27 @@ msgstr ""
 msgid "List Product"
 msgstr ""
 
-#: inc/elementor/widgets/global/list-product/list-product.php:163
+#: inc/elementor/widgets/global/list-product/list-product.php:147
+msgid "Title show more tabs"
+msgstr ""
+
+#: inc/elementor/widgets/global/list-product/list-product.php:158
+msgid "Limit show item tab"
+msgstr ""
+
+#: inc/elementor/widgets/global/list-product/list-product.php:182
 msgid "Product Tab"
 msgstr ""
 
-#: inc/elementor/widgets/global/list-product/list-product.php:590
-msgid "More"
+#: inc/elementor/widgets/global/list-product/list-product.php:220
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:216
+msgid "Horizontal spacing"
+msgstr ""
+
+#: inc/elementor/widgets/global/list-product/list-product.php:240
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:110
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:238
+msgid "Vertical spacing"
 msgstr ""
 
 #: inc/elementor/widgets/global/login-form/login-form.php:24
@@ -3423,7 +3464,7 @@ msgid "Items Indicator"
 msgstr ""
 
 #: inc/elementor/widgets/global/minicart/minicart.php:412
-#: inc/elementor/widgets/global/product-base/product-base.php:1874
+#: inc/elementor/widgets/global/product-base/product-base.php:1879
 #: inc/elementor/widgets/global/testimonial/testimonial.php:180
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1052
 msgid "Position"
@@ -3489,7 +3530,7 @@ msgid "Groove"
 msgstr ""
 
 #: inc/elementor/widgets/global/minicart/minicart.php:756
-#: inc/elementor/widgets/global/product-base/product-base.php:413
+#: inc/elementor/widgets/global/product-base/product-base.php:418
 msgid "Products"
 msgstr ""
 
@@ -3526,7 +3567,7 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-meta/product-meta.php:131
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:38
 #: inc/elementor/widgets/single-product/product-short-description/product-short-description.php:38
-#: inc/elementor/widgets/single-product/product-stock/product-stock.php:38
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:111
 msgid "Style"
 msgstr ""
 
@@ -3654,11 +3695,15 @@ msgid "Add To Cart"
 msgstr ""
 
 #: inc/elementor/widgets/global/product-base/product-base.php:95
-#: inc/elementor/widgets/global/product-base/product-base.php:1184
-#: inc/elementor/widgets/global/team/team.php:269
+#: inc/elementor/widgets/global/product-base/product-base.php:1189
+#: inc/elementor/widgets/global/team/team.php:270
 #: inc/elementor/widgets/single-product/product-related/product-related.php:80
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:81
 msgid "Rating"
+msgstr ""
+
+#: inc/elementor/widgets/global/product-base/product-base.php:99
+msgid "Attributes"
 msgstr ""
 
 #: inc/elementor/widgets/global/product-base/product-base.php:100
@@ -3671,6 +3716,23 @@ msgstr ""
 
 #: inc/elementor/widgets/global/product-base/product-base.php:227
 msgid "Select Item"
+msgstr ""
+
+#: inc/elementor/widgets/global/product-base/product-base.php:247
+msgid "Style Cart"
+msgstr ""
+
+#: inc/elementor/widgets/global/product-base/product-base.php:251
+msgid "Only Text"
+msgstr ""
+
+#: inc/elementor/widgets/global/product-base/product-base.php:252
+msgid "Only Icon"
+msgstr ""
+
+#: inc/elementor/widgets/global/product-base/product-base.php:253
+#: inc/elementor/widgets/global/social/social.php:56
+msgid "Both"
 msgstr ""
 
 #: inc/elementor/widgets/global/product-base/product-base.php:265
@@ -3690,56 +3752,60 @@ msgstr ""
 msgid "Position Vertical"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:661
-#: inc/elementor/widgets/global/product-base/product-base.php:1155
+#: inc/elementor/widgets/global/product-base/product-base.php:397
+msgid "Item In Thumbnail"
+msgstr ""
+
+#: inc/elementor/widgets/global/product-base/product-base.php:666
+#: inc/elementor/widgets/global/product-base/product-base.php:1160
 msgid "Regular Price"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:1193
+#: inc/elementor/widgets/global/product-base/product-base.php:1198
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:46
 msgid "Star Color"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:1204
+#: inc/elementor/widgets/global/product-base/product-base.php:1209
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:57
 msgid "Empty Star Color"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:1215
+#: inc/elementor/widgets/global/product-base/product-base.php:1220
 #: inc/elementor/widgets/single-product/product-rating/product-rating.php:68
 msgid "Star Size"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:1452
+#: inc/elementor/widgets/global/product-base/product-base.php:1457
 #: inc/elementor/widgets/global/search-form/search-form.php:71
 msgid "Product"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:1796
+#: inc/elementor/widgets/global/product-base/product-base.php:1801
 msgid "Sale Badge"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:1899
+#: inc/elementor/widgets/global/product-base/product-base.php:1904
 msgid "Distance"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:2123
+#: inc/elementor/widgets/global/product-base/product-base.php:2128
 msgid "Countdown"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:2131
+#: inc/elementor/widgets/global/product-base/product-base.php:2136
 msgid "Number Size"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:2154
+#: inc/elementor/widgets/global/product-base/product-base.php:2159
 msgid "Typography Text"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:2204
+#: inc/elementor/widgets/global/product-base/product-base.php:2209
 msgid "Spacing item"
 msgstr ""
 
-#: inc/elementor/widgets/global/product-base/product-base.php:2226
+#: inc/elementor/widgets/global/product-base/product-base.php:2231
 msgid "Number Color"
 msgstr ""
 
@@ -3917,6 +3983,7 @@ msgid "Bullets"
 msgstr ""
 
 #: inc/elementor/widgets/global/slider/slider.php:158
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:210
 #: inc/utilities/group-control-trait.php:176
 msgid "Progress"
 msgstr ""
@@ -3939,7 +4006,7 @@ msgid "Enable Loop?"
 msgstr ""
 
 #: inc/elementor/widgets/global/social/social.php:16
-#: inc/elementor/widgets/global/team/team.php:1038
+#: inc/elementor/widgets/global/team/team.php:1048
 msgid "Social"
 msgstr ""
 
@@ -3949,10 +4016,6 @@ msgstr ""
 
 #: inc/elementor/widgets/global/social/social.php:50
 msgid "Choose Style"
-msgstr ""
-
-#: inc/elementor/widgets/global/social/social.php:56
-msgid "Both"
 msgstr ""
 
 #: inc/elementor/widgets/global/social/social.php:64
@@ -4087,126 +4150,126 @@ msgstr ""
 msgid "Tab Gap"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:19
+#: inc/elementor/widgets/global/team/team.php:20
 msgid "Team"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:48
+#: inc/elementor/widgets/global/team/team.php:49
 msgid "Our Team"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:90
+#: inc/elementor/widgets/global/team/team.php:91
 msgid "Enable Link To Member?"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:99
+#: inc/elementor/widgets/global/team/team.php:100
 msgid "Member Link"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:128
+#: inc/elementor/widgets/global/team/team.php:129
 msgid "Choose Member Image"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:140
-#: inc/elementor/widgets/global/team/team.php:143
+#: inc/elementor/widgets/global/team/team.php:141
+#: inc/elementor/widgets/global/team/team.php:144
 #: inc/elementor/widgets/global/team/team.php:657
 msgid "Member Name"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:142
-#: inc/elementor/widgets/global/team/team.php:294
+#: inc/elementor/widgets/global/team/team.php:143
+#: inc/elementor/widgets/global/team/team.php:295
 msgid "Jane Doe"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:150
-#: inc/elementor/widgets/global/team/team.php:153
+#: inc/elementor/widgets/global/team/team.php:151
+#: inc/elementor/widgets/global/team/team.php:154
 #: inc/elementor/widgets/global/team/team.php:735
 msgid "Member Position"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:152
+#: inc/elementor/widgets/global/team/team.php:153
 msgid "Designer"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:161
+#: inc/elementor/widgets/global/team/team.php:162
 #: inc/elementor/widgets/global/team/team.php:791
 msgid "Member Description"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:163
+#: inc/elementor/widgets/global/team/team.php:164
 msgid "I came to Eduma ten years ago. I really enjoy teaching here as it’s..."
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:171
+#: inc/elementor/widgets/global/team/team.php:172
 msgid "Icon Data"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:177
+#: inc/elementor/widgets/global/team/team.php:178
 msgid "FaceBook"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:178
+#: inc/elementor/widgets/global/team/team.php:179
 msgid "Twitter"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:179
+#: inc/elementor/widgets/global/team/team.php:180
 #: inc/elementor/widgets/global/video/video.php:95
 msgid "Youtube"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:180
+#: inc/elementor/widgets/global/team/team.php:181
 msgid "Linked In"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:188
+#: inc/elementor/widgets/global/team/team.php:189
 msgid "Facebook Link"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:206
+#: inc/elementor/widgets/global/team/team.php:207
 msgid "Twitter Link"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:224
+#: inc/elementor/widgets/global/team/team.php:225
 msgid "Youtube Link"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:242
+#: inc/elementor/widgets/global/team/team.php:243
 msgid "Linked In Link"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:260
+#: inc/elementor/widgets/global/team/team.php:261
 msgid "Show Rating?"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:273
+#: inc/elementor/widgets/global/team/team.php:274
 msgid "5"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:274
+#: inc/elementor/widgets/global/team/team.php:275
 msgid "4"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:275
+#: inc/elementor/widgets/global/team/team.php:276
 msgid "3"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:276
+#: inc/elementor/widgets/global/team/team.php:277
 msgid "2"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:277
+#: inc/elementor/widgets/global/team/team.php:278
 msgid "1"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:289
+#: inc/elementor/widgets/global/team/team.php:290
 msgid "List Member"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:297
+#: inc/elementor/widgets/global/team/team.php:298
 msgid "Stevan kate"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:300
+#: inc/elementor/widgets/global/team/team.php:301
 msgid "Hander Ronay"
 msgstr ""
 
@@ -4231,19 +4294,19 @@ msgstr ""
 msgid "Description More"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:912
+#: inc/elementor/widgets/global/team/team.php:922
 msgid "Member Rating"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:961
-#: inc/elementor/widgets/global/team/team.php:1181
+#: inc/elementor/widgets/global/team/team.php:971
+#: inc/elementor/widgets/global/team/team.php:1191
 #: inc/utilities/group-control-trait.php:219
 #: inc/utilities/group-control-trait.php:736
 msgid "Vertical Position"
 msgstr ""
 
-#: inc/elementor/widgets/global/team/team.php:988
-#: inc/elementor/widgets/global/team/team.php:1208
+#: inc/elementor/widgets/global/team/team.php:998
+#: inc/elementor/widgets/global/team/team.php:1218
 #: inc/utilities/group-control-trait.php:242
 #: inc/utilities/group-control-trait.php:763
 msgid "Vertical align"
@@ -4787,20 +4850,82 @@ msgstr ""
 msgid "Product Stock"
 msgstr ""
 
-#: inc/elementor/widgets/single-product/product-stock/product-stock.php:46
-msgid "Stock Color"
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:44
+msgid "Style stock"
 msgstr ""
 
-#: inc/elementor/widgets/single-product/product-stock/product-stock.php:57
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:49
+msgid "Text + Number product stock"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:56
+msgid "Content Before Number Product Stock"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:59
+msgid "Only"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:69
+msgid "Content After Number Product Stock"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:72
+msgid "item(s) left in stock!"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:82
+msgid "Notify when there are no more products in stock"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:85
+msgid "There are no items available at this time."
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:155
+msgid "Stock"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-stock/product-stock.php:174
 msgid "Out of stock Color"
 msgstr ""
 
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:19
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:20
 msgid "Product Tabs"
 msgstr ""
 
-#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:38
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:50
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:133
 msgid "Tabs"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:51
+msgid "All open"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:52
+msgid "Accordion (cooming soon)"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:61
+msgid "Enable description tab"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:72
+msgid "Enable additional info tab"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:82
+msgid "Enable reviews tab"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:199
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:374
+msgid "Padding Item"
+msgstr ""
+
+#: inc/elementor/widgets/single-product/product-tabs/product-tabs.php:467
+msgid "spacing"
 msgstr ""
 
 #: inc/elementor/widgets/single-product/product-upsell/product-upsell.php:19
@@ -4900,7 +5025,7 @@ msgid "Sticky Header"
 msgstr ""
 
 #: inc/modules/header-footer/class-init.php:194
-#: src/components/AddNewTemplateModal.js:106
+#: src/components/AddNewTemplateModal.js:138
 msgid "Enable sticky"
 msgstr ""
 
@@ -5159,27 +5284,35 @@ msgstr ""
 msgid "Contact us"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:76
+#: src/components/AddNewTemplateModal.js:114
 msgid "Add new template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:85
+#: src/components/AddNewTemplateModal.js:123
 msgid "Select the type"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:92
+#: src/components/AddNewTemplateModal.js:130
 msgid "Template name"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:93
+#: src/components/AddNewTemplateModal.js:131
 msgid "Enter template name…"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:117
+#: src/components/AddNewTemplateModal.js:155
+msgid "Select Layouts"
+msgstr ""
+
+#: src/components/AddNewTemplateModal.js:178
+msgid "Pro"
+msgstr ""
+
+#: src/components/AddNewTemplateModal.js:200
 msgid "Create template"
 msgstr ""
 
-#: src/components/AddNewTemplateModal.js:124
+#: src/components/AddNewTemplateModal.js:207
 msgid "No data available"
 msgstr ""
 

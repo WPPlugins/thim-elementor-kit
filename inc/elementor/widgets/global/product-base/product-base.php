@@ -96,7 +96,7 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 //						'compare'    => esc_html__( 'Compare', 'thim-elementor-kit' ),
 //						'wishlist'   => esc_html__( 'Wishlist', 'thim-elementor-kit' ),
 //						'quick_view' => esc_html__( 'Qucik View', 'thim-elementor-kit' ),
-//						'attributes' => esc_html__( 'Attributes', 'thim-elementor-kit' ),
+						'attributes' => esc_html__( 'Attributes', 'thim-elementor-kit' ),
 						'cart'       => esc_html__( 'Icon Cart', 'thim-elementor-kit' ),
 //						'countdown'  => esc_html__( 'Countdown', 'thim-elementor-kit' ),
 						'price'      => esc_html__( 'Price', 'thim-elementor-kit' ),
@@ -122,7 +122,7 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 						'key' => 'price',
 					),
 					array(
-						'key' => 'cart',
+						'key' => 'meta_data',
 					),
 				),
 				'title_field' => '<span style="text-transform: capitalize;">{{{ key.replace("_", " ") }}}</span>',
@@ -148,11 +148,11 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 //			]
 //		);
 //		$this->register_style_countdown();
-//
+
 //		$this->register_style_meta_item_thumbnail( esc_html__( 'Quick View', 'thim-elementor-kit' ), 'quick-view' );
 //		$this->register_style_meta_item_thumbnail( esc_html__( 'Compare', 'thim-elementor-kit' ), 'compare' );
 //		$this->register_style_meta_item_thumbnail( esc_html__( 'WishList', 'thim-elementor-kit' ), 'wishlist' );
-//
+
 //		$this->end_controls_section();
 	}
 
@@ -234,29 +234,29 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 					apply_filters( 'thim-kits/meta-data-thumb/product', array(
 //							'compare'    => esc_html__( 'Compare', 'thim-elementor-kit' ),
 //							'wishlist'   => esc_html__( 'Wishlist', 'thim-elementor-kit' ),
-//							'quick_view' => esc_html__( 'Qucik View', 'thim-elementor-kit' ),
+//							'quick_view' => esc_html__( 'Quick View', 'thim-elementor-kit' ),
 							'cart'       => esc_html__( 'Cart', 'thim-elementor-kit' ),
 //							'countdown'  => esc_html__( 'Countdown', 'thim-elementor-kit' ),
 						)
 					),
 			)
 		);
-//		$meta_thumbnail->add_control(
-//			'style_cart_thumb',
-//			array(
-//				'label'     => esc_html__( 'Style Cart', 'thim-elementor-kit' ),
-//				'type'      => Controls_Manager::SELECT,
-//				'default'   => 'only-text',
-//				'options'   => array(
-//					'only-text' => esc_html__( 'Only Text', 'thim-elementor-kit' ),
-//					'only-icon' => esc_html__( 'Only Icon', 'thim-elementor-kit' ),
-//					'both'      => esc_html__( 'Both', 'thim-elementor-kit' ),
-//				),
-//				'condition' => array(
-//					'meta_data_img' => 'cart',
-//				),
-//			)
-//		);
+		$meta_thumbnail->add_control(
+			'style_cart_thumb',
+			array(
+				'label'     => esc_html__( 'Style Cart', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'only-text',
+				'options'   => array(
+					'only-text' => esc_html__( 'Only Text', 'thim-elementor-kit' ),
+					'only-icon' => esc_html__( 'Only Icon', 'thim-elementor-kit' ),
+					'both'      => esc_html__( 'Both', 'thim-elementor-kit' ),
+				),
+				'condition' => array(
+					'meta_data_img' => 'cart',
+				),
+			)
+		);
 
 		$meta_thumbnail->add_control(
 			'meta_thumb_toggle',
@@ -391,19 +391,24 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 		);
 		$meta_thumbnail->end_popover();
 
-//		$this->add_control(
-//			'repeater_meta_inner',
-//			array(
-//				'label'       => esc_html__( 'Item In Thumbnail', 'thim-elementor-kit' ),
-//				'label_block' => true,
-//				'type'        => Controls_Manager::REPEATER,
-//				'fields'      => $meta_thumbnail->get_controls(),
-// 				'separator'   => 'after',
-//				'condition'   => array(
-//					'show_image' => 'yes',
-//				),
-//			)
-//		);
+		$this->add_control(
+			'repeater_meta_inner',
+			array(
+				'label'       => esc_html__( 'Item In Thumbnail', 'thim-elementor-kit' ),
+				'label_block' => true,
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $meta_thumbnail->get_controls(),
+				'default'     => array(
+					array(
+						'meta_data_img' => 'cart',
+					),
+				),
+				'separator'   => 'after',
+				'condition'   => array(
+					'show_image' => 'yes',
+				),
+			)
+		);
 	}
 
 	protected function register_style_products_controls() {
@@ -2341,28 +2346,31 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 			$class .= ' always-show';
 		}
 		echo '<div class="elementor-repeater-item-' . esc_attr( $item['_id'] . $class ) . '">';
-		foreach ( $meta_data as $data ) {
-			switch ( $data ) {
+		if(is_array($meta_data)){
+			foreach ( $meta_data as $data ) {
+				switch ( $data ) {
 
-				case 'compare':
-					$this->render_compare();
-					break;
-				case 'wishlist':
-					$this->render_wishlist();
-					break;
-				case 'quick_view':
-					$this->render_quick_view();
-					break;
-				case 'attributes':
-					$this->render_attributes();
-					break;
-				case 'cart':
-					$this->render_cart();
-				case 'countdown':
-					$this->render_countdown_timer();
-					break;
+					case 'compare':
+						$this->render_compare();
+						break;
+					case 'wishlist':
+						$this->render_wishlist();
+						break;
+					case 'quick_view':
+						$this->render_quick_view();
+						break;
+					case 'attributes':
+						$this->render_attributes();
+						break;
+					case 'cart':
+						$this->render_cart();
+					case 'countdown':
+						$this->render_countdown_timer();
+						break;
+				}
 			}
 		}
+
 		echo '</div>';
 	}
 

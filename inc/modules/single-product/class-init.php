@@ -89,6 +89,10 @@ class Init extends Modules {
 	}
 
 	public function before_get_content() {
+		if ( ! class_exists( '\WooCommerce' ) ) {
+			return;
+		}
+
 		if ( ! get_the_ID() ) {
 			return;
 		}
@@ -115,6 +119,10 @@ class Init extends Modules {
 	}
 
 	public function after_get_content() {
+		if ( ! class_exists( '\WooCommerce' ) ) {
+			return;
+		}
+
 		if ( ! get_the_ID() ) {
 			return;
 		}

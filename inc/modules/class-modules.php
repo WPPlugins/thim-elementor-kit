@@ -123,9 +123,11 @@ abstract class Modules {
 				continue;
 			}
 
-			foreach ( $conditions as $condition ) {
-				if ( $this->is( $condition ) && 'publish' === $post->post_status ) {
-					$sorted_data[ $layout_id ][ $condition['comparison'] ][] = $this->priority( $condition['type'] );
+			if ( ! empty( $conditions ) ) {
+				foreach ( $conditions as $condition ) {
+					if ( $this->is( $condition ) && 'publish' === $post->post_status ) {
+						$sorted_data[ $layout_id ][ $condition['comparison'] ][] = $this->priority( $condition['type'] );
+					}
 				}
 			}
 		}

@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 // Exit if accessed directly
@@ -322,7 +323,6 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		$this->_register_setting_slider_nav_style();
 
 	}
-
 
 	protected function register_style_layout() {
 		$this->start_controls_section(
@@ -902,6 +902,16 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'member_description_color',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-team__member-description' => 'color: {{VALUE}};',
+				),
+			)
+		);
 		$this->end_controls_section();
 	}
 
@@ -1250,11 +1260,11 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		$class_inner = 'thim-ekit-team__inner';
 		$class_item  = 'thim-ekit-team__article';
 
-
 		if ( isset( $settings['team_layout'] ) && $settings['team_layout'] == 'slider' ) {
-			$class       .= ' thim-ekits-sliders swiper-container';
-			$class_inner = ' swiper-wrapper';
-			$class_item  .= ' swiper-slide';
+			$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+			$class        = 'thim-ekits-sliders ' . $swiper_class;
+			$class_inner  = ' swiper-wrapper';
+			$class_item   .= ' swiper-slide';
 			$this->render_nav_pagination_slider( $settings );
 		}
 		?>
@@ -1262,12 +1272,14 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		<div class="<?php echo esc_attr( $class ); ?>">
 			<div class="<?php echo esc_attr( $class_inner ); ?>">
 				<?php
+
+
 				if ( $settings['repeater'] ) {
 					foreach ( $settings['repeater'] as $key => $item ) {
 						?>
 						<div <?php post_class( array( $class_item ) ); ?>>
 							<?php
-							$this->render_thumbnail( $settings, $item );
+							$this->render_thumbnail( $settings, $item, $key );
 
 							$this->render_text_header();
 
@@ -1292,7 +1304,7 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		<?php
 	}
 
-	protected function render_thumbnail( $settings, $item ) {
+	protected function render_thumbnail( $settings, $item, $key ) {
 		$settings['thumbnail_id'] = $item['member_image'];
 		$thumbnail_html           = Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail_size', 'thumbnail_id' );
 
@@ -1304,8 +1316,11 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 			<div class="thim-ekit-team__image">
 				<?php echo wp_kses_post( $thumbnail_html ); ?>
 			</div>
-
-			<?php $this->render_member_social( $item ); ?>
+			<?php
+			if ( apply_filters( 'thim-kits-team/thumbnail-social', true ) ) {
+				echo $this->render_member_social( $item, $key );
+			}
+			?>
 		</div>
 		<?php
 	}
@@ -1381,7 +1396,7 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		}
 	}
 
-	protected function render_member_social( $item ) {
+	protected function render_member_social( $item, $key ) {
 		$list_social = $item['icon_data'];
 
 		$icons = array(
@@ -1390,18 +1405,21 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 			'youtube'   => 'fab fa-youtube',
 			'linked_in' => 'fab fa-linkedin-in',
 		);
-		?>
-		<div class="thim-ekit-team__list-social">
-			<?php foreach ( $list_social as $key => $value ) : ?>
-				<div class="thim-ekit-team__social">
-					<a href="<?php echo ! empty( $item[$value . '_link'] ) ? esc_url( $item[$value . '_link']['url'] ) : ''; ?>"
-					   target="<?php echo ! empty( $item[$value . '_link']['is_external'] ) ? '_blank' : '_self'; ?>"
-					   rel="noopener noreferrer">
-						<i class="<?php echo esc_attr( $icons[$value] ); ?>"></i>
-					</a>
-				</div>
-			<?php endforeach; ?>
-		</div>
-		<?php
+
+		$html = '<div class="thim-ekit-team__list-social">';
+		foreach ( $list_social as $key_list => $value ) :
+			if ( ! empty( $item[$value . '_link']['url'] ) ) {
+				$this->add_link_attributes( 'link-' . esc_attr( $key . '_' . $key_list ), $item[$value . '_link'] );
+			}
+			$html .= '<div class="thim-ekit-team__social">';
+			$html .= '<a ' . $this->get_render_attribute_string( 'link-' . esc_attr( $key . '_' . $key_list ) ) . '>';
+			$html .= '<i class="' . esc_attr( $icons[$value] ) . '" aria-hidden="true"></i>';
+			$html .= '</a>
+				</div>';
+		endforeach;
+
+		$html .= '</div>';
+
+		return $html;
 	}
 }

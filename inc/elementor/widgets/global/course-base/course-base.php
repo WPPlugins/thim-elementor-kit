@@ -1918,9 +1918,16 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		<?php
 	}
 
+	/**
+	 * Count lesson
+	 *
+	 * @param $settings
+	 * @param \LP_Course $course
+	 *
+	 * @return void
+	 */
 	protected function render_count_lesson( $settings, $course ) {
-		$lessons = $course->get_items( LP_LESSON_CPT );
-		$lessons = count( $lessons );
+		$lessons = $course->count_items( LP_LESSON_CPT );
 		?>
 		<span
 			class="thim-ekits-course__count-lesson">
@@ -1936,9 +1943,16 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		<?php
 	}
 
+	/**
+	 * Count quiz
+	 *
+	 * @param $settings
+	 * @param \LP_Course $course
+	 *
+	 * @return void
+	 */
 	protected function render_count_quiz( $settings, $course ) {
-		$quizzes = $course->get_items( LP_QUIZ_CPT );
-		$quizzes = count( $quizzes );
+		$quizzes = $course->count_items( LP_QUIZ_CPT );
 		?>
 		<span
 			class="thim-ekits-course__count-quiz">
@@ -1954,6 +1968,14 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		<?php
 	}
 
+	/**
+	 * Count students enrolled.
+	 *
+	 * @param $settings
+	 * @param \LP_Course $course
+	 *
+	 * @return void
+	 */
 	protected function render_count_student( $settings, $course ) {
 		$students = $course->count_students();
 		?>

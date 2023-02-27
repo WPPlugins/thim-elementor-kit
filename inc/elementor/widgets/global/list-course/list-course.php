@@ -469,7 +469,8 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 
 			if ( $the_query->have_posts() ) {
 				if ( isset( $settings['course_skin'] ) && $settings['course_skin'] == 'slider' ) {
-					$class       .= ' thim-ekits-sliders swiper-container';
+					$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+					$class       .= ' thim-ekits-sliders ' . $swiper_class;
 					$class_inner = 'swiper-wrapper';
 					$class_item  .= ' swiper-slide';
 

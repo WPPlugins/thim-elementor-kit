@@ -52,6 +52,7 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 		$this->register_product_setting();
 
 		$this->register_style_layout();
+		$this->register_style_product_tab();
 		parent::register_style_image();
 		//
 		parent::register_style_content();
@@ -59,9 +60,6 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 		parent::register_layout_content();
 
 		parent::register_style_sale_controls();
-
-		$this->register_style_product_tab();
-
 		$this->_register_settings_slider(
 			array(
 				'style' => 'slider',
@@ -107,13 +105,13 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 		);
 
 		$this->add_control(
-			'cat_id',
+			'cat_slug',
 			array(
 				'label'    => esc_html__( 'Select Category', 'thim-elementor-kit' ),
 				'type'     => Controls_Manager::SELECT2,
 				'multiple' => true,
 				'sortable' => true,
-				'options'  => \Thim_EL_Kit\Elementor::get_cat_taxonomy( 'product_cat' ),
+				'options'  => \Thim_EL_Kit\Elementor::get_cat_taxonomy( 'product_cat', false , false ),
 			)
 		);
 
@@ -143,7 +141,28 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'default' => 'asc',
 			)
 		);
-
+		$this->add_control(
+			'text_more_tabs',
+			array(
+				'label'     => esc_html__( 'Title show more tabs', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => 'More',
+				'condition' => array(
+					'style' => 'tab',
+				),
+			)
+		);
+		$this->add_control(
+			'limit_item_tabs',
+			array(
+				'label'   => esc_html__( 'Limit show item tab', 'thim-elementor-kit' ),
+				'default' => '2',
+				'type'    => Controls_Manager::NUMBER,
+				'condition' => array(
+					'style' => 'tab',
+				),
+			)
+		);
 		$this->add_control(
 			'posts_per_page',
 			array(
@@ -174,7 +193,7 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => array(
-					'left'   => array(
+					'flex-start'   => array(
 						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-text-align-left',
 					),
@@ -182,15 +201,15 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-text-align-center',
 					),
-					'right'  => array(
+					'flex-end'  => array(
 						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-text-align-right',
 					),
 				),
-				'default'   => 'right',
+				'default'   => 'center',
 				'toggle'    => true,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs' => 'text-align: {{VALUE}};display: block;',
+					'{{WRAPPER}} .thim-product-tabs .nav-filter' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -198,7 +217,7 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 		$this->add_responsive_control(
 			'product_tab_item_spacing',
 			array(
-				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Horizontal spacing', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array(
 					'px' => array(
@@ -206,7 +225,27 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs' => 'margin: 0 auto {{SIZE}}{{UNIT}} auto',
+					'{{WRAPPER}} .thim-product-tabs .nav-tabs li' => 'margin-right:{{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .thim-product-tabs .cat-dropdown' => 'margin-left:{{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .thim-product-tabs .cat-item' => 'margin-bottom:{{SIZE}}{{UNIT}}',
+				),
+				'default'   => array(
+					'size' => 80,
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'product_spacing_tab_item',
+			array(
+				'label'     => esc_html__( 'Vertical spacing', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 120,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-product-tabs .nav-filter' => 'margin: 0 auto {{SIZE}}{{UNIT}} auto',
 				),
 				'default'   => array(
 					'size' => 80,
@@ -214,44 +253,14 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 			)
 		);
 
-		$this->add_responsive_control(
-			'product_tab_item_margin',
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
 			array(
-				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em' ),
-				'default'    => array(
-					'top'    => 0,
-					'right'  => 0,
-					'bottom' => 0,
-					'left'   => 50,
-					'unit'   => 'px',
-				),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
+				'name'     => 'tab_item_typography',
+				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
+				'selector' => '{{WRAPPER}} .thim-product-tabs .nav-tabs li a,{{WRAPPER}} .cat-more,{{WRAPPER}} .cat-item',
 			)
 		);
-
-		$this->add_responsive_control(
-			'product_tab_item_padding',
-			array(
-				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em' ),
-				'default'    => array(
-					'top'    => 0,
-					'right'  => 0,
-					'bottom' => 10,
-					'left'   => 0,
-					'unit'   => 'px',
-				),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-
 		// start tab for content
 		$this->start_controls_tabs(
 			'product_style_tabs_item'
@@ -271,7 +280,7 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a,{{WRAPPER}} .cat-more ,{{WRAPPER}} .cat-item a' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -282,20 +291,10 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a,{{WRAPPER}} .cat-more,{{WRAPPER}} .cat-item a' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
-
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			array(
-				'name'     => 'tab_item_border',
-				'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
-				'selector' => '{{WRAPPER}} .thim-product-tabs .nav-tabs li a',
-			)
-		);
-
 		$this->end_controls_tab();
 		// end normal tab
 
@@ -313,7 +312,8 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a:hover,{{WRAPPER}} .thim-product-tabs .nav-tabs li.active a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a:hover,{{WRAPPER}} .thim-product-tabs .nav-tabs li.active a,
+					{{WRAPPER}} .cat-item a:hover,{{WRAPPER}} .cat-more.active,{{WRAPPER}} .cat-item.active a,{{WRAPPER}} .cat-more:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -324,46 +324,14 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a:hover,{{WRAPPER}} .thim-product-tabs .nav-tabs li.active a' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a:hover,{{WRAPPER}} .thim-product-tabs .nav-tabs li.active a,
+					{{WRAPPER}} .cat-item a:hover,{{WRAPPER}} .cat-more.active,{{WRAPPER}} .cat-more:hover,{{WRAPPER}} .cat-item.active a' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
-
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			array(
-				'name'     => 'tab_item_border_active',
-				'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
-				'selector' => '{{WRAPPER}} .thim-product-tabs .nav-tabs li a:hover,{{WRAPPER}} .thim-product-tabs .nav-tabs li.active a',
-			)
-		);
-
 		$this->end_controls_tab();
 		// end hover tab
-
 		$this->end_controls_tabs();
-
-		$this->add_control(
-			'tab_item_border_radius',
-			array(
-				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-product-tabs .nav-tabs li a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => 'tab_item_typography',
-				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
-				'selector' => '{{WRAPPER}} .thim-product-tabs .nav-tabs li a',
-			)
-		);
-
 		$this->end_controls_section();
 	}
 
@@ -484,13 +452,13 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				default: // random
 					$query_args['order_by'] = 'rand';
 			}
-
-			if ( $settings['cat_id'] ) {
+			//var_dump($settings['cat_slug']);
+			if ( $settings['cat_slug'] ) {
 				$query_args['tax_query'] = array(
 					array(
 						'taxonomy' => 'product_cat',
-						'field'    => 'term_id',
-						'terms'    => $settings['cat_id'],
+						'field'    => 'slug',
+						'terms'    => $settings['cat_slug'],
 					),
 				);
 			}
@@ -502,7 +470,8 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 
 			if ( $the_query->have_posts() ) {
 				if ( isset( $settings['style'] ) && $settings['style'] == 'slider' ) {
-					$class       .= ' thim-ekits-sliders swiper-container';
+					$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+					$class       .= ' thim-ekits-sliders ' . $swiper_class;
 					$class_inner = 'swiper-wrapper';
 					$class_item  .= ' swiper-slide';
 
@@ -538,11 +507,11 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 			'widget_id' => $this->get_id()
 		);
 		$list_tab   = $list_dropdown = '';
-		$break_list = 2;
-		if ( $settings['cat_id'] ) {
-			$cat_ids = $settings['cat_id'];
+		$break_list = (!empty($settings['limit_item_tabs'])) ? $settings['limit_item_tabs'] : 2;
+		if ( $settings['cat_slug'] ) {
+			$cat_slugs = $settings['cat_slug'];
 		} else {
-			$cat_ids         = array();
+			$cat_slugs         = array();
 			$all_product_cat = get_terms(
 				'product_cat',
 				array(
@@ -552,30 +521,27 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 			);
 			if ( ! is_wp_error( $all_product_cat ) ) {
 				foreach ( $all_product_cat as $cat_id_df ) {
-					$cat_ids[] = esc_attr( $cat_id_df->term_id );
+					$cat_slugs[] = esc_attr( $cat_id_df->slug );
 				}
 			}
 		}
 
-		//			if ( isset( $params['category'] ) ) {
-		//				$list_tab .= '<li class="cat-item current"><a data-cat="' . $params['category'] . '">' . esc_html__( 'All', 'magazette' ) . '</a></li>';
-		//			}
 		echo '<div class="thim-product-tabs thim-block-filter" id="thim-filter-' . esc_attr( $this->get_id() ) . '" data-params="' . htmlentities( json_encode( $params ) ) . '">';
-		if ( $cat_ids ) {
-			$cat_default_active = $cat_ids;
-			foreach ( $cat_ids as $k => $tab ) {
-				$term = get_term_by( 'id', $tab, 'product_cat' );
+		if ( $cat_slugs ) {
+			$cat_default_active = $cat_slugs;
+			foreach ( $cat_slugs as $k => $tab ) {
+				$term = get_term_by( 'slug', $tab, 'product_cat' );
 				if ( $term ) {
 					$tab_class = ' class="cat-item"';
 					if ( $k == 0 ) {
 						$tab_class          = ' class="cat-item active"';
-						$cat_default_active = $term->term_id;
+						$cat_default_active = $term->slug;
 					}
 					if ( $k < $break_list ) {
-						$list_tab .= '<li' . $tab_class . '><a data-cat="' . $term->term_id . '">' .
+						$list_tab .= '<li' . $tab_class . '><a data-cat="' . $term->slug . '">' .
 							esc_html( $term->name ) . '</a></li>';
 					} else {
-						$list_dropdown .= '<li' . $tab_class . '><a data-cat="' . $term->term_id . '">' .
+						$list_dropdown .= '<li' . $tab_class . '><a data-cat="' . $term->slug . '">' .
 							$term->name . '</a></li>';
 					}
 				}
@@ -586,8 +552,9 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				echo '<ul class="nav nav-tabs">' . wp_kses_post( $list_tab ) . '</ul>';
 			}
 			if ( $list_dropdown ) {
+				$title_show_more = (!empty($settings['text_more_tabs']))  ? $settings['text_more_tabs'] :'More';
 				echo '<div class="cat-dropdown">';
-				echo '<div class="cat-more"><span>' . esc_html__( 'More', 'thim-elementor-kit' ) . '<i class="fa fa-caret-down"></i></span></div>';
+				echo '<div class="cat-more"><span>' . esc_html__( $title_show_more , 'thim-elementor-kit' ) . '<i class="fa fa-caret-down"></i></span></div>';
 				echo '<ul class="pulldown-list">' . $list_dropdown . '</ul>';
 				echo '</div>';
 			}
@@ -601,7 +568,7 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 		echo '</div>';
 	}
 
-	public function render_data_content_tab( $settings, $cat_id ) {
+	public function render_data_content_tab( $settings, $cat_slug ) {
 		$query_args = array(
 			'post_status'         => 'publish',
 			'post_type'           => 'product',
@@ -623,8 +590,8 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 		$query_args['tax_query'] = array(
 			array(
 				'taxonomy' => 'product_cat',
-				'field'    => 'term_id',
-				'terms'    => $cat_id,
+				'field'    => 'slug',
+				'terms'    => $cat_slug,
 			),
 		);
 

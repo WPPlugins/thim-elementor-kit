@@ -61,14 +61,17 @@ trait Ajax_Handler {
 	}
 
 	public function init_ajax_hooks() {
-		if ( class_exists( 'WooCommerce' ) ) {
-			add_action( 'wp_ajax_thim_load_content', array( $this, 'ajax_load_content_product' ) );
-			add_action( 'wp_ajax_nopriv_thim_load_content', array( $this, 'ajax_load_content_product' ) );
-		}
+		// if ( class_exists( 'WooCommerce' ) ) {
+		add_action( 'wp_ajax_thim_load_content', array( $this, 'ajax_load_content_product' ) );
+		add_action( 'wp_ajax_nopriv_thim_load_content', array( $this, 'ajax_load_content_product' ) );
+		// }
 	}
 
 	public function ajax_load_content_product() {
 		ob_start();
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
 		$params = htmlspecialchars_decode( $_POST['params'] );
 		$params = json_decode( str_replace( '\\', '', $params ), true );
 		$cat_id = $_POST['category'];
