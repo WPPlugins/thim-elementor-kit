@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Thim Elementor Kit plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Thim Elementor Kit 1.1.0\n"
+"Project-Id-Version: Thim Elementor Kit 1.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thim-elementor-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-27T14:18:45+03:00\n"
+"POT-Creation-Date: 2023-03-27T12:33:50+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: thim-elementor-kit\n"
@@ -651,11 +651,11 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:62
 #: inc/elementor/widgets/global/minicart/minicart.php:72
 #: inc/elementor/widgets/global/product-base/product-base.php:136
-#: inc/elementor/widgets/global/slider/slider.php:95
-#: inc/elementor/widgets/global/slider/slider.php:108
-#: inc/elementor/widgets/global/slider/slider.php:125
-#: inc/elementor/widgets/global/slider/slider.php:140
-#: inc/elementor/widgets/global/slider/slider.php:171
+#: inc/elementor/widgets/global/slider/slider.php:131
+#: inc/elementor/widgets/global/slider/slider.php:144
+#: inc/elementor/widgets/global/slider/slider.php:161
+#: inc/elementor/widgets/global/slider/slider.php:176
+#: inc/elementor/widgets/global/slider/slider.php:207
 #: inc/elementor/widgets/global/testimonial/testimonial.php:71
 #: inc/elementor/widgets/global/testimonial/testimonial.php:156
 #: inc/elementor/widgets/global/testimonial/testimonial.php:328
@@ -685,11 +685,11 @@ msgstr ""
 #: inc/elementor/widgets/global/minicart/minicart.php:63
 #: inc/elementor/widgets/global/minicart/minicart.php:73
 #: inc/elementor/widgets/global/product-base/product-base.php:137
-#: inc/elementor/widgets/global/slider/slider.php:96
-#: inc/elementor/widgets/global/slider/slider.php:109
-#: inc/elementor/widgets/global/slider/slider.php:126
-#: inc/elementor/widgets/global/slider/slider.php:141
-#: inc/elementor/widgets/global/slider/slider.php:172
+#: inc/elementor/widgets/global/slider/slider.php:132
+#: inc/elementor/widgets/global/slider/slider.php:145
+#: inc/elementor/widgets/global/slider/slider.php:162
+#: inc/elementor/widgets/global/slider/slider.php:177
+#: inc/elementor/widgets/global/slider/slider.php:208
 #: inc/elementor/widgets/global/testimonial/testimonial.php:72
 #: inc/elementor/widgets/global/testimonial/testimonial.php:157
 #: inc/elementor/widgets/global/testimonial/testimonial.php:329
@@ -2118,7 +2118,7 @@ msgstr ""
 #: inc/elementor/widgets/global/categories/categories.php:69
 #: inc/elementor/widgets/global/login-form/login-form.php:177
 #: inc/elementor/widgets/global/product-base/product-base.php:174
-#: inc/elementor/widgets/global/slider/slider.php:155
+#: inc/elementor/widgets/global/slider/slider.php:191
 #: inc/elementor/widgets/global/social/social.php:509
 #: inc/elementor/widgets/global/testimonial/testimonial.php:400
 #: inc/elementor/widgets/single-post/author-box/author-box.php:48
@@ -2752,7 +2752,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/icon-box/icon-box.php:162
 #: inc/elementor/widgets/global/icon-box/icon-box.php:205
-#: inc/elementor/widgets/global/slider/slider.php:157
+#: inc/elementor/widgets/global/slider/slider.php:193
 #: inc/elementor/widgets/global/testimonial/testimonial.php:402
 #: inc/utilities/group-control-trait.php:175
 msgid "Number"
@@ -3941,65 +3941,79 @@ msgid "Settings Slider"
 msgstr ""
 
 #: inc/elementor/widgets/global/slider/slider.php:80
+msgid "Show Item"
+msgstr ""
+
+#: inc/elementor/widgets/global/slider/slider.php:92
+msgid "Scroll Item"
+msgstr ""
+
+#: inc/elementor/widgets/global/slider/slider.php:104
+#: inc/elementor/widgets/global/testimonial/testimonial.php:297
+#: inc/utilities/group-control-trait.php:81
+msgid "Item Space"
+msgstr ""
+
+#: inc/elementor/widgets/global/slider/slider.php:116
 #: inc/elementor/widgets/global/testimonial/testimonial.php:313
 #: inc/utilities/group-control-trait.php:98
 msgid "Speed"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:93
+#: inc/elementor/widgets/global/slider/slider.php:129
 #: inc/elementor/widgets/global/testimonial/testimonial.php:326
 #: inc/utilities/group-control-trait.php:111
 msgid "Autoplay"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:106
+#: inc/elementor/widgets/global/slider/slider.php:142
 #: inc/elementor/widgets/global/testimonial/testimonial.php:339
 #: inc/utilities/group-control-trait.php:124
 msgid "Pause on Interaction"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:122
+#: inc/elementor/widgets/global/slider/slider.php:158
 #: inc/elementor/widgets/global/testimonial/testimonial.php:355
 #: inc/utilities/group-control-trait.php:140
 msgid "Pause on Hover"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:138
+#: inc/elementor/widgets/global/slider/slider.php:174
 #: inc/elementor/widgets/global/testimonial/testimonial.php:384
 #: inc/utilities/group-control-trait.php:156
 msgid "Show Arrow"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:151
+#: inc/elementor/widgets/global/slider/slider.php:187
 #: inc/elementor/widgets/global/testimonial/testimonial.php:396
 #: inc/utilities/group-control-trait.php:169
 msgid "Pagination Options"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:156
+#: inc/elementor/widgets/global/slider/slider.php:192
 #: inc/elementor/widgets/global/testimonial/testimonial.php:401
 #: inc/utilities/group-control-trait.php:174
 msgid "Bullets"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:158
+#: inc/elementor/widgets/global/slider/slider.php:194
 #: inc/elementor/widgets/single-product/product-stock/product-stock.php:210
 #: inc/utilities/group-control-trait.php:176
 msgid "Progress"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:159
+#: inc/elementor/widgets/global/slider/slider.php:195
 #: inc/utilities/group-control-trait.php:177
 msgid "Scrollbar"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:160
+#: inc/elementor/widgets/global/slider/slider.php:196
 #: inc/elementor/widgets/global/testimonial/testimonial.php:405
 #: inc/utilities/group-control-trait.php:178
 msgid "Fraction"
 msgstr ""
 
-#: inc/elementor/widgets/global/slider/slider.php:169
+#: inc/elementor/widgets/global/slider/slider.php:205
 #: inc/elementor/widgets/global/testimonial/testimonial.php:417
 #: inc/utilities/group-control-trait.php:187
 msgid "Enable Loop?"
@@ -4370,11 +4384,6 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial/testimonial.php:281
 #: inc/utilities/group-control-trait.php:68
 msgid "Item Scroll"
-msgstr ""
-
-#: inc/elementor/widgets/global/testimonial/testimonial.php:297
-#: inc/utilities/group-control-trait.php:81
-msgid "Item Space"
 msgstr ""
 
 #: inc/elementor/widgets/global/testimonial/testimonial.php:371
@@ -5212,10 +5221,6 @@ msgstr ""
 #: inc/modules/slider/class-taxonomy-metabox.php:30
 #: inc/modules/slider/class-taxonomy-metabox.php:56
 msgid "Carousel"
-msgstr ""
-
-#: inc/upgrade/class-init.php:75
-msgid "Thim Elementor Kit is updating the database in the background."
 msgstr ""
 
 #: inc/utilities/group-control-trait.php:601
