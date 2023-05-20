@@ -49,7 +49,7 @@ trait LoginRegisterTrait {
 			if ( $error_code == 'incorrect_password' ) {
 				$error_msg = __( 'The password is incorrect', 'thim-elementor-kit' );
 			} else {
-				$error_msg = str_replace( array( '<strong>', '</strong>' ), '', $user->errors[$error_code][0] );
+				$error_msg = str_replace( array( '<strong>', '</strong>' ), '', $user->errors[ $error_code ][0] );
 			}
 
 			$url = add_query_arg(
@@ -134,13 +134,11 @@ trait LoginRegisterTrait {
 		$user_data['ID']        = $user_id;
 		$user_data['user_pass'] = $pw;
 
-
 		$new_user_id = wp_update_user( $user_data );
 
 		if ( $new_user_id instanceof WP_Error ) {
 			return;
 		}
-
 
 		// Login after registered
 		if ( ! is_admin() ) {
@@ -178,7 +176,7 @@ trait LoginRegisterTrait {
 		if ( $error_code ) {
 			$error_msg = '';
 
-			$error_msg = str_replace( array( '<strong>', '</strong>' ), '', $errors->errors[$error_code][0] );
+			$error_msg = str_replace( array( '<strong>', '</strong>' ), '', $errors->errors[ $error_code ][0] );
 
 			$url = add_query_arg(
 				array(
@@ -226,14 +224,14 @@ trait LoginRegisterTrait {
 	 * @return array
 	 */
 	public function message_set_password_when_not_auto_login( $objectEmail = array(), $user = '' ) {
-		if ( wp_doing_ajax() || ! isset( $_POST['thim_register_user'] ) ) {
-			return;
+		if ( wp_doing_ajax() || ! isset( $_POST['thim_lostpass'] ) ) {
+			return $objectEmail;
 		}
 		$key = get_password_reset_key( $user );
 
 		$set_password_link = $this->thim_get_login_page_url() . "?action=rp&key=$key&login=" . rawurlencode( $user->user_login );
 
-		$message = sprintf( __( 'Username: ', 'thim-elementor-kit' ) . '%s', $user->user_login ) . "\r\n\r\n";
+		$message  = sprintf( __( 'Username: ', 'thim-elementor-kit' ) . '%s', $user->user_login ) . "\r\n\r\n";
 		$message .= __( 'To set your password, visit the following address:', 'thim-elementor-kit' ) . "\r\n\r\n";
 		$message .= $set_password_link . "\r\n\r\n";
 
@@ -260,7 +258,7 @@ trait LoginRegisterTrait {
 		$error_code = $errors->get_error_code();
 
 		if ( $errors instanceof WP_Error && $errors->has_errors() && $error_code ) {
-			$error_msg = str_replace( array( '<strong>', '</strong>' ), '', $errors->errors[$error_code][0] );
+			$error_msg = str_replace( array( '<strong>', '</strong>' ), '', $errors->errors[ $error_code ][0] );
 		} elseif ( $_POST['user_login'] ) {
 			$user_login = trim( wp_unslash( sanitize_text_field( $_POST['user_login'] ) ) );
 
@@ -314,7 +312,7 @@ trait LoginRegisterTrait {
 				$error_msg  = 'invalid key';
 				$error_code = $user->get_error_code();
 				if ( $user && $error_code ) {
-					$error_msg = $user->errors[$error_code][0];
+					$error_msg = $user->errors[ $error_code ][0];
 				}
 
 				wp_redirect(
@@ -375,7 +373,7 @@ trait LoginRegisterTrait {
 	 */
 	public function message_when_user_register_auto_login( $objectEmail = array() ) {
 		if ( wp_doing_ajax() || ! isset( $_POST['thim_register_user'] ) || ! isset( $_POST['thim_login_user'] ) ) {
-			return;
+			return $objectEmail;
 		}
 
 		$objectEmail['subject'] = 'Welcome to [%s]';
