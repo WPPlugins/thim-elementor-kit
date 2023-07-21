@@ -19,6 +19,7 @@ class Enqueue {
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'frontend_scripts' ), 100 );
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'register_icon_thim_ekits_elementor' ) );
+		add_action('elementor/editor/before_enqueue_scripts', array( $this, 'elementor_editor_scripts' ), 1000 );
 	}
 
 	public function admin_scripts() {
@@ -46,6 +47,12 @@ class Enqueue {
 //		wp_enqueue_style( 'thim-ekit-font-icon', THIM_EKIT_PLUGIN_URL . 'build/libraries/thim-ekits/css/thim-ekits-icons.min.css', $this->version );
 
 		do_action( 'thim_ekit/frontend/enqueue' );
+	}
+
+	public function elementor_editor_scripts() {
+		$info = include THIM_EKIT_PLUGIN_PATH . 'build/elementor-editor.asset.php';
+
+		wp_enqueue_script( 'thim-ekit-elementor-editor', THIM_EKIT_PLUGIN_URL . 'build/elementor-editor.js', array_merge( $info['dependencies'], array( 'nested-elements' ) ), $info['version'], true );
 	}
 
 	public function localize_admin() {

@@ -6,7 +6,7 @@ use Elementor\Group_Control_Image_Size;
 use Elementor\Core\Kits\Controls\Repeater as Global_Style_Repeater;
 use Elementor\Utils;
 
-class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
+class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 
 	protected $current_permalink;
 
@@ -35,10 +35,26 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_options();
+		parent::_register_content();
+
+		$this->register_style_layout();
+		$this->register_style_topbar();
+//		parent::register_controls();
+
+		parent::_register_style_blog();
+		parent::_register_style_image();
+
+		$this->register_pagination();
+		$this->register_style_contents();
+		$this->register_style_pagination();
+	}
+
+	protected function register_options() {
 		$this->start_controls_section(
-			'section_content',
+			'section_options',
 			array(
-				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
+				'label' => esc_html__( 'Options', 'thim-elementor-kit' ),
 			)
 		);
 
@@ -79,189 +95,94 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 			)
 		);
 
-		$this->add_control(
-			'thumbnail_enable',
-			array(
-				'label'   => esc_html__( 'Show Image', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			)
-		);
+		$repeater_header = new \Elementor\Repeater();
 
-		$this->add_responsive_control(
-			'thumbnail_position',
-			array(
-				'label'               => esc_html__( 'Image Position', 'thim-elementor-kit' ),
-				'type'                => Controls_Manager::SELECT,
-				'default'             => 'top',
-				'options'             => array(
-					'top'   => esc_html__( 'Top', 'thim-elementor-kit' ),
-					'left'  => esc_html__( 'Left', 'thim-elementor-kit' ),
-					'right' => esc_html__( 'Right', 'thim-elementor-kit' ),
-					'none'  => esc_html__( 'None', 'thim-elementor-kit' ),
-				),
-				'devices'             => array( 'desktop', 'tablet' ),
-				'prefix_class'        => 'thim-ekit-archive-post--thumbnail-position-%s',
-				'prefix_class_tablet' => 'thim-ekits-pos-%s',
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			array(
-				'name'         => 'thumbnail_size',
-				'default'      => 'medium',
-				'prefix_class' => 'thim-ekits-posts--thumbnail-size-',
-			)
-		);
-
-		$repeater = new \Elementor\Repeater();
-
-		$repeater->add_control(
-			'key',
+		$repeater_header->add_control(
+			'header_key',
 			array(
 				'label'   => esc_html__( 'Type', 'thim-elementor-kit' ),
 				'type'    => Controls_Manager::SELECT,
-				'default' => 'title',
+				'default' => 'grid_list',
 				'options' => array(
-					'title'     => 'Title',
-					'meta_data' => 'Meta Data',
-					'content'   => 'Content',
-					'read_more' => 'Read more',
+					'grid_list' => 'Grid/List',
+					'result'    => 'Result Count',
+					'page_title' => 'Page Title',
 				),
 			)
 		);
 
-		$repeater->add_control(
-			'title_tag',
+		$repeater_header->add_control(
+			'grid_icon',
 			array(
-				'label'     => __( 'Title HTML Tag', 'thim-elementor-kit' ),
+				'label'       => esc_html__( 'Grid Icon', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => array(
+					'value'   => 'fas fa-th',
+					'library' => 'fa-solid',
+				),
+				'skin'        => 'inline',
+				'label_block' => false,
+				'condition'   => array(
+					'header_key' => 'grid_list',
+				),
+			)
+		);
+
+		$repeater_header->add_control(
+			'list_icon',
+			array(
+				'label'       => esc_html__( 'List Icon', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => array(
+					'value'   => 'fas fa-list',
+					'library' => 'fa-solid',
+				),
+				'skin'        => 'inline',
+				'label_block' => false,
+				'condition'   => array(
+					'header_key' => 'grid_list',
+				),
+			)
+		);
+
+		$repeater_header->add_control(
+			'gridlist_default',
+			array(
+				'label'     => esc_html__( 'Default', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SELECT,
+				'default'   => 'grid',
 				'options'   => array(
-					'h1'   => 'H1',
-					'h2'   => 'H2',
-					'h3'   => 'H3',
-					'h4'   => 'H4',
-					'h5'   => 'H5',
-					'h6'   => 'H6',
-					'div'  => 'div',
-					'span' => 'span',
-					'p'    => 'p',
-				),
-				'default'   => 'h3',
-				'condition' => array(
-					'key' => 'title',
-				),
-			)
-		);
-
-		$repeater->add_control(
-			'meta_data',
-			array(
-				'label'       => esc_html__( 'Meta Data', 'thim-elementor-kit' ),
-				'label_block' => true,
-				'type'        => Controls_Manager::SELECT2,
-				'default'     => array( 'date', 'comments' ),
-				'multiple'    => true,
-				'options'     => array(
-					'author'   => esc_html__( 'Author', 'thim-elementor-kit' ),
-					'date'     => esc_html__( 'Date', 'thim-elementor-kit' ),
-					'comments' => esc_html__( 'Comments', 'thim-elementor-kit' ),
+					'grid' => esc_html__( 'Grid', 'thim-elementor-kit' ),
+					'list' => esc_html__( 'List', 'thim-elementor-kit' ),
 				),
 				'condition'   => array(
-					'key' => 'meta_data',
-				),
-			)
-		);
-
-		$repeater->add_control(
-			'separator',
-			array(
-				'label'     => esc_html__( 'Separator Between', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => '|',
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__meta span + span:before' => 'content: "{{VALUE}}"',
-				),
-				'condition' => array(
-					'key' => 'meta_data',
-				),
-			)
-		);
-
-		$repeater->add_control(
-			'excerpt_lenght',
-			array(
-				'label'     => esc_html__( 'Excerpt Lenght', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 25,
-				'condition' => array(
-					'key' => 'content',
-				),
-			)
-		);
-
-		$repeater->add_control(
-			'excerpt_more',
-			array(
-				'label'     => esc_html__( 'Excerpt More', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => '...',
-				'condition' => array(
-					'key' => 'content',
-				),
-			)
-		);
-
-		$repeater->add_control(
-			'read_more_text',
-			array(
-				'label'     => esc_html__( 'Read More Text', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Read More »', 'thim-elementor-kit' ),
-				'condition' => array(
-					'key' => 'read_more',
+					'header_key' => 'grid_list',
 				),
 			)
 		);
 
 		$this->add_control(
-			'repeater',
+			'thim_header_repeater',
 			array(
-				'label'       => esc_html__( 'Post Data', 'thim-elementor-kit' ),
+				'label'       => esc_html__( 'Top Bar', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::REPEATER,
-				'fields'      => $repeater->get_controls(),
+				'fields'      => $repeater_header->get_controls(),
 				'default'     => array(
 					array(
-						'key' => 'title',
+						'header_key' => 'grid_list',
 					),
 					array(
-						'key' => 'meta_data',
-					),
-					array(
-						'key' => 'content',
-					),
-					array(
-						'key' => 'read_more',
+						'header_key' => 'result',
 					),
 				),
-				'title_field' => '<span style="text-transform: capitalize;">{{{ key.replace("_", " ") }}}</span>',
-			)
-		);
-
-		$this->add_control(
-			'open_new_tab',
-			array(
-				'label'     => esc_html__( 'Open in new window', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SWITCHER,
-				'label_on'  => esc_html__( 'Yes', 'thim-elementor-kit' ),
-				'label_off' => esc_html__( 'No', 'thim-elementor-kit' ),
-				'default'   => 'no',
+				'title_field' => '<span style="text-transform: capitalize;">{{{ header_key.replace("_", " ") }}}</span>',
 			)
 		);
 
 		$this->end_controls_section();
+	}
 
+	protected function register_pagination() {
 		$this->start_controls_section(
 			'section_pagination',
 			array(
@@ -379,11 +300,402 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+	}
 
-		$this->register_style_layout();
-		$this->register_style_image();
-		$this->register_style_content();
-		$this->register_style_pagination();
+	protected function register_style_topbar() {
+		$this->start_controls_section(
+			'section_style_topbar',
+			array(
+				'label' => esc_html__( 'Top Bar', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$this->add_responsive_control(
+			'topbar_spacing',
+			array(
+				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'topbar_gap',
+			array(
+				'label'     => esc_html__( 'Gap', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 100,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar' => '--thim-ekit-archive-post-topbar-gap: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'gridlist_title_style',
+			array(
+				'label'     => esc_html__( 'Grid - List Button', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_control(
+			'gridlist_gap',
+			array(
+				'label'     => esc_html__( 'Gap', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 100,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__grid' => 'margin-right: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'gridlist_size',
+			array(
+				'label'     => esc_html__( 'Size', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 100,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__grid, .thim-ekit-archive-post__topbar__list' => '--thim-ekit-archive-post-gridlist-size: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->start_controls_tabs( 'gridlist_style_tabs' );
+
+		$this->start_controls_tab(
+			'gridlist_style_normal',
+			array(
+				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+			)
+		);
+
+		$this->add_control(
+			'gridlist_color',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist > a' => 'color: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->add_control(
+			'gridlist_bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist > a' => 'background-color: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'gridlist_style_hover',
+			array(
+				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
+			)
+		);
+
+		$this->add_control(
+			'gridlist_color_hover',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist > a:hover' => 'color: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->add_control(
+			'gridlist_bg_color_hover',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist > a:hover' => 'background-color: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'gridlist_style_active',
+			array(
+				'label' => esc_html__( 'Active', 'thim-elementor-kit' ),
+			)
+		);
+
+		$this->add_control(
+			'gridlist_color_active',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist.thim-ekit-archive-post__topbar--list > .thim-ekit-archive-post__topbar__list' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist.thim-ekit-archive-post__topbar--grid > .thim-ekit-archive-post__topbar__grid' => 'color: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->add_control(
+			'gridlist_bg_color_active',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist.thim-ekit-archive-post__topbar--list > .thim-ekit-archive-post__topbar__list,
+					{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist.thim-ekit-archive-post__topbar--grid > .thim-ekit-archive-post__topbar__grid' => 'background-color: {{VALUE}}',
+				),
+			)
+		);		
+
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+
+		$this->add_responsive_control(
+			'gridlist_padding',
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist > a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'gridlist_radius',
+			array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__topbar__gridlist > a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	protected function register_style_contents(){
+		$this->start_controls_section(
+			'section_style_content',
+			array(
+				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+		$this->start_controls_tabs( 'style_content_grid_tabs' );
+
+		$this->start_controls_tab(
+			'style_content_grid_tab',
+			array(
+				'label' => esc_html__( 'Grid', 'thim-elementor-kit' ),
+			)
+		);
+		parent::_register_style_content();
+
+		$this->end_controls_tab();
+		$this->start_controls_tab(
+			'style_content_list_tab',
+			array(
+				'label' => esc_html__( 'List', 'thim-elementor-kit' ),
+			)
+		);
+		$this->add_responsive_control(
+			'content_vertical_align',
+			array(
+				'label'     => esc_html__( 'Vertical Align', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => array(
+					'flex-start'   => array(
+						'title' => esc_html__( 'Start', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-v-align-top',
+					),
+					'center' => array(
+						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-v-align-middle',
+					),
+					'flex-end'  => array(
+						'title' => esc_html__( 'End', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-v-align-bottom',
+					),
+				),
+				'default'   => 'center',
+				'toggle'    => true,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article' => 'align-items: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'width_thumb_image',
+			array(
+				'label'      => esc_html__( 'Width Thumb Image', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'max' => 600,
+					),
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__thumbnail' => 'max-width: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'content_post_list_padding',
+			array(
+				'label'      => esc_html__( 'Padding Content', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list' => '--thim-ekits-post-content-padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'img_post_list_border_radius',
+			array(
+				'label'      => esc_html__( 'Border Radius Image', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article .thim-ekits-post__thumbnail .post-thumbnail' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'heading_title_list_style',
+			array(
+				'label'     => esc_html__( 'Title', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'title_list_typography',
+				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article .thim-ekits-post__title a',
+			)
+		);
+
+		$this->add_responsive_control(
+			'title_max_line_list',
+			array(
+				'label'       => esc_html__( 'Max Line', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::NUMBER,
+				'label_block' => false,
+				'min'         => 0,
+				'step'        => 1,
+				'selectors'   => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article .thim-ekits-post__title a' => 'display: -webkit-box; text-overflow: ellipsis; -webkit-line-clamp: {{VALUE}};-webkit-box-orient:vertical; overflow: hidden;',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'title_list_spacing',
+			array(
+				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 100,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article .thim-ekits-post__title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_control(
+			'heading_excerpt_list_style',
+			array(
+				'label'     => esc_html__( 'Excerpt', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'excerpt_list_typography',
+				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article .thim-ekits-post__excerpt',
+			)
+		);
+
+		$this->add_responsive_control(
+			'excerpt_max_line_list',
+			array(
+				'label'       => esc_html__( 'Max Line', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::NUMBER,
+				'label_block' => false,
+				'min'         => 0,
+				'step'        => 1,
+				'selectors'   => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article .thim-ekits-post__excerpt' => 'display: -webkit-box; text-overflow: ellipsis; -webkit-line-clamp: {{VALUE}};-webkit-box-orient:vertical; overflow: hidden;',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'excerpt_list_spacing',
+			array(
+				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 100,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list .thim-ekits-post__article .thim-ekits-post__excerpt' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+
+		parent::_register_style_meta_data();
+		parent::_register_style_read_more();
+
+		$this->end_controls_section();
 	}
 
 	protected function register_style_layout() {
@@ -392,6 +704,15 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 			array(
 				'label' => esc_html__( 'Layout', 'thim-elementor-kit' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$this->start_controls_tabs( 'layout_style_tabs' );
+
+		$this->start_controls_tab(
+			'layout_style_grid',
+			array(
+				'label' => esc_html__( 'Grid', 'thim-elementor-kit' ),
 			)
 		);
 
@@ -436,322 +757,39 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 			)
 		);
 
-		$this->end_controls_section();
-	}
+		$this->end_controls_tab();
 
-	protected function register_style_image() {
-		$this->start_controls_section(
-			'section_style_image',
+		$this->start_controls_tab(
+			'layout_style_list',
 			array(
-				'label' => esc_html__( 'Image', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label' => esc_html__( 'List', 'thim-elementor-kit' ),
 			)
 		);
 
 		$this->add_control(
-			'img_border_radius',
+			'row_gap_list',
 			array(
-				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__thumbnail > img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				'label'              => esc_html__( 'Rows Gap', 'thim-elementor-kit' ),
+				'type'               => Controls_Manager::SLIDER,
+				'default'            => array(
+					'size' => 35,
 				),
-				'condition'  => array(
-					'thumbnail_enable' => 'yes',
-				),
-			)
-		);
-
-		$this->add_control(
-			'image_spacing',
-			array(
-				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
+				'range'              => array(
 					'px' => array(
+						'min' => 0,
 						'max' => 100,
 					),
 				),
-				'selectors' => array(
-					'{{WRAPPER}}.thim-ekit-archive-post--thumbnail-position-left .thim-ekit-archive-post__thumbnail' => 'margin-right: {{SIZE}}{{UNIT}}',
-					'{{WRAPPER}}.thim-ekit-archive-post--thumbnail-position-right .thim-ekit-archive-post__thumbnail' => 'margin-left: {{SIZE}}{{UNIT}}',
-					'{{WRAPPER}}.thim-ekit-archive-post--thumbnail-position-top .thim-ekit-archive-post__thumbnail' => 'margin-bottom: {{SIZE}}{{UNIT}}',
-				),
-				'default'   => array(
-					'size' => 20,
-				),
-				'condition' => array(
-					'thumbnail_enable' => 'yes',
+				'frontend_available' => true,
+				'selectors'          => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__inner--list' => '--thim-ekits-archive-post-row-gap: {{SIZE}}{{UNIT}}',
 				),
 			)
 		);
 
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			array(
-				'name'      => 'image_border',
-				'selector'  => '{{WRAPPER}} .thim-ekit-archive-post__thumbnail > img',
-				'separator' => 'before',
-			)
-		);
+		$this->end_controls_tab();
 
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
-			array(
-				'name'     => 'image_box_shadow',
-				'exclude'  => array(
-					'box_shadow_position',
-				),
-				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__thumbnail > img',
-			)
-		);
-
-		$this->end_controls_section();
-	}
-
-	protected function register_style_content() {
-		$this->start_controls_section(
-			'section_style_content',
-			array(
-				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			)
-		);
-		$this->add_responsive_control(
-			'content_align',
-			array(
-				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::CHOOSE,
-				'options'   => array(
-					'left'   => array(
-						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-left',
-					),
-					'center' => array(
-						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-center',
-					),
-					'right'  => array(
-						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-right',
-					),
-				),
-				'default'   => 'left',
-				'toggle'    => true,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__content' => 'text-align: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_responsive_control(
-			'content_post_padding',
-			array(
-				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-		$this->add_responsive_control(
-			'content_post_margin',
-			array(
-				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-		$this->add_control(
-			'heading_title_style',
-			array(
-				'label' => esc_html__( 'Title', 'thim-elementor-kit' ),
-				'type'  => Controls_Manager::HEADING,
-			)
-		);
-
-		$this->add_control(
-			'title_color',
-			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__title a' => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__title a',
-			)
-		);
-
-		$this->add_control(
-			'title_spacing',
-			array(
-				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
-						'max' => 100,
-					),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_control(
-			'heading_meta_style',
-			array(
-				'label'     => esc_html__( 'Meta', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			)
-		);
-
-		$this->add_control(
-			'meta_color',
-			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__meta' => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_control(
-			'meta_separator_color',
-			array(
-				'label'     => esc_html__( 'Separator Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__meta span:before' => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => 'meta_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__meta',
-			)
-		);
-
-		$this->add_control(
-			'meta_spacing',
-			array(
-				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
-						'max' => 100,
-					),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__meta' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_control(
-			'heading_excerpt_style',
-			array(
-				'label'     => esc_html__( 'Excerpt', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			)
-		);
-
-		$this->add_control(
-			'excerpt_color',
-			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__excerpt' => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => 'excerpt_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__excerpt',
-			)
-		);
-
-		$this->add_control(
-			'excerpt_spacing',
-			array(
-				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
-						'max' => 100,
-					),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__excerpt' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_control(
-			'heading_readmore_style',
-			array(
-				'label'     => esc_html__( 'Read More', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			)
-		);
-
-		$this->add_control(
-			'read_more_color',
-			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__read-more' => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => 'read_more_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__read-more',
-			)
-		);
-
-		$this->add_control(
-			'read_more_spacing',
-			array(
-				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
-						'max' => 100,
-					),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__read-more' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
+		$this->end_controls_tabs();
 
 		$this->end_controls_section();
 	}
@@ -770,18 +808,85 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 			array(
 				'name'     => 'pagination_typography',
 				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__pagination',
+				'exclude'  => array( 'letter_spacing', 'font_style', 'text_decoration', 'line_height', 'text_transform', 'word_spacing' ),
 			)
 		);
-
-		$this->add_control(
-			'pagination_color_heading',
+		$this->add_responsive_control(
+			'pagination_margin',
 			array(
-				'label'     => esc_html__( 'Colors', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
+				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'pagination_padding',
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers:not(.dots)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+
 			)
 		);
 
+		$this->add_responsive_control(
+			'pagination_border_style',
+			array(
+				'label'     => esc_html_x( 'Border Type', 'Border Control', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
+					'none'   => esc_html__( 'None', 'thim-elementor-kit' ),
+					'solid'  => esc_html_x( 'Solid', 'Border Control', 'thim-elementor-kit' ),
+					'double' => esc_html_x( 'Double', 'Border Control', 'thim-elementor-kit' ),
+					'dotted' => esc_html_x( 'Dotted', 'Border Control', 'thim-elementor-kit' ),
+					'dashed' => esc_html_x( 'Dashed', 'Border Control', 'thim-elementor-kit' ),
+					'groove' => esc_html_x( 'Groove', 'Border Control', 'thim-elementor-kit' ),
+				),
+				'default'   => 'none',
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers:not(.dots)' => 'border-style: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'pagination_border_dimensions',
+			array(
+				'label'     => esc_html_x( 'Width', 'Border Control', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::DIMENSIONS,
+				'condition' => array(
+					'pagination_border_style!' => 'none',
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers:not(.dots)' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'pagination_border_radius',
+			array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers:not(.dots)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'     => 'pagination_box_shadow',
+				'selector' => '{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers:not(.dots)',
+			)
+		);
 		$this->start_controls_tabs( 'pagination_colors' );
 
 		$this->start_controls_tab(
@@ -801,7 +906,29 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 				),
 			)
 		);
-
+		$this->add_control(
+			'pagination_bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers:not(.dots)' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+		$this->add_control(
+			'pagination_border_color',
+			array(
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => array(
+					'pagination_border_style!' => 'none',
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers:not(.dots)' => 'border-color: {{VALUE}};',
+				),
+			)
+		);
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -817,31 +944,37 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__pagination a.page-numbers:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination a.page-numbers:hover,
+					{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers.current' => 'color: {{VALUE}};',
 				),
-			)
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'pagination_color_active',
-			array(
-				'label' => esc_html__( 'Active', 'thim-elementor-kit' ),
 			)
 		);
 
 		$this->add_control(
-			'pagination_active_color',
+			'pagination_hover_bg_color',
 			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers.current' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination a.page-numbers:hover,
+					{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers.current' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
-
+		$this->add_control(
+			'pagination_hover_border_color',
+			array(
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => array(
+					'pagination_border_style!' => 'none',
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-archive-post__pagination a.page-numbers:hover,
+					{{WRAPPER}} .thim-ekit-archive-post__pagination .page-numbers.current' => 'border-color: {{VALUE}};',
+				),
+			)
+		);
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
@@ -891,20 +1024,22 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 		}
 
 		$settings = $this->get_settings_for_display();
+		$class_item  = 'thim-ekits-post__article';
 		?>
 
 		<div class="thim-ekit-archive-post">
+			<?php $this->render_topbar(  $query, $settings ); ?>
 			<div class="thim-ekit-archive-post__inner">
 				<?php
 				if ( $query->in_the_loop ) { // It's the global `wp_query` it self. and the loop was started from the theme.
 					$this->current_permalink = get_permalink();
-					$this->render_post( $settings );
+					parent::render_post( $settings, $class_item );
 				} else {
 					while ( $query->have_posts() ) {
 						$query->the_post();
 
 						$this->current_permalink = get_permalink();
-						$this->render_post( $settings );
+						parent::render_post( $settings, $class_item );
 					}
 				}
 
@@ -917,6 +1052,106 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 
 		<?php
 	}
+
+	public function render_topbar( $query, $settings ) {
+		if ( $settings['thim_header_repeater'] ) {
+		?>
+			<div class="thim-ekit-archive-post__topbar">
+				<?php
+				foreach ( $settings['thim_header_repeater'] as $item ) {
+					switch ( $item['header_key'] ) {
+						case 'page_title':
+							$this->render_page_title( $item );
+							break;
+						case 'grid_list':
+							$this->render_grid_list( $item );
+							break;
+						case 'result':
+							$this->render_result_count( $query, $item );
+							break;
+					}
+				}
+				?>
+			</div>
+		<?php
+		}
+	}
+
+	protected function render_grid_list( $settings ) {
+		if ( ! empty( $settings['grid_icon']['value'] ) && ! empty( $settings['list_icon']['value'] ) ) {
+			$default = $settings['gridlist_default'] === 'grid' ? 'list' : 'grid';
+			?>
+			<span class="thim-ekit-archive-post__topbar__gridlist" data-default="<?php echo esc_attr( $default ); ?>">
+				<?php if ( ! empty( $settings['grid_icon']['value'] ) ) : ?>
+					<a href="#" class="thim-ekit-archive-post__topbar__grid">
+						<?php Icons_Manager::render_icon( $settings['grid_icon'] ); ?>
+					</a>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $settings['list_icon']['value'] ) ) : ?>
+					<a href="#" class="thim-ekit-archive-post__topbar__list">
+						<?php Icons_Manager::render_icon( $settings['list_icon'] ); ?>
+					</a>
+				<?php endif; ?>
+			</span>
+			<?php
+		}
+	}
+
+	protected function render_page_title() {
+		?> 
+		<div class="thim-ekit-archive__page_title">
+			<?php
+					if(is_home()) {
+						echo '<h1 class="page-title">';
+						echo single_post_title();
+						echo '</h1>';
+					} else {
+						the_archive_title('<h1 class="page-title">', '</h1>');
+					}
+				?>
+		</div>
+		<?php
+	}
+
+	public function render_result_count( $query, $settings ) {
+		$total = $query->found_posts;
+
+		if ( $total == 0 ) {
+			$message = '<p class="message message-error">' . esc_html__( 'No post found!', 'thim-elementor-kit' ) . '</p>';
+			$index   = esc_html__( 'There are no available post!', 'thim-elementor-kit' );
+		} elseif ( $total == 1 ) {
+			$index = esc_html__( 'Showing only one result', 'thim-elementor-kit' );
+		} else {
+			$post_per_page_get = get_option( 'posts_per_page' );
+			$post_per_page     = is_numeric( $post_per_page_get ) ? $post_per_page_get : 9;
+			$paged             = get_query_var( 'paged' ) ? intval( get_query_var( 'paged' ) ) : 1;
+
+			$from = 1 + ( $paged - 1 ) * $post_per_page;
+			$to   = ( $paged * $post_per_page > $total ) ? $total : $paged * $post_per_page;
+
+			if ( $from == $to ) {
+				$index = sprintf(
+					esc_html__( 'Showing last post of %s results', 'thim-elementor-kit' ),
+					$total
+				);
+			} else {
+				$index = sprintf(
+					esc_html__( 'Showing %s - %s of %s results', 'thim-elementor-kit' ),
+					$from,
+					$to,
+					$total
+				);
+			}
+		}
+		?>
+
+		<span class="thim-ekits-archive-post__topbar__result">
+			<?php echo( $index ); ?>
+		</span>
+		<?php
+	}
+
 
 	protected function render_loop_footer( $query, $settings ) {
 		$ajax_pagination = in_array( $settings['pagination_type'], array( 'load_more_on_click', 'load_more_infinite_scroll' ), true );
@@ -1049,158 +1284,5 @@ class Thim_Ekit_Widget_Archive_Post extends Widget_Base {
 
 		return $url;
 
-	}
-
-	public function render_post( $settings ) {
-		?>
-		<article <?php post_class( array( 'thim-ekit-archive-post__article' ) ); ?>>
-			<?php $this->render_thumbnail( $settings ); ?>
-
-			<?php
-			$this->render_text_header();
-
-			if ( $settings['repeater'] ) {
-				foreach ( $settings['repeater'] as $item ) {
-					switch ( $item['key'] ) {
-						case 'title':
-							$this->render_title( $settings, $item );
-							break;
-						case 'content':
-							$this->render_excerpt( $settings, $item );
-							break;
-						case 'meta_data':
-							$this->render_meta_data( $settings, $item );
-							break;
-						case 'read_more':
-							$this->render_read_more( $settings, $item );
-							break;
-					}
-				}
-			}
-
-			$this->render_text_footer();
-			?>
-		</article>
-		<?php
-	}
-
-	protected function render_text_header() {
-		?>
-		<div class="thim-ekit-archive-post__content">
-		<?php
-	}
-
-	protected function render_text_footer() {
-		?>
-		</div>
-		<?php
-	}
-
-	protected function render_thumbnail( $settings ) {
-		if ( ! $settings['thumbnail_enable'] ) {
-			return;
-		}
-
-		$settings['thumbnail_size'] = array(
-			'id' => get_post_thumbnail_id(),
-		);
-
-		$thumbnail_html = Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail_size' );
-
-		if ( empty( $thumbnail_html ) ) {
-			return;
-		}
-
-		$attributes_html = $this->get_optional_link_attributes_html( $settings );
-		?>
-		<a class="thim-ekit-archive-post__thumbnail" href="<?php echo esc_url( $this->current_permalink ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>>
-			<?php echo wp_kses_post( $thumbnail_html ); ?>
-		</a>
-		<?php
-	}
-
-	protected function render_title( $settings, $item ) {
-		$attributes_html = $this->get_optional_link_attributes_html( $settings );
-		?>
-		<<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?> class="thim-ekit-archive-post__title">
-			<a href="<?php echo esc_url( $this->current_permalink ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>>
-				<?php the_title(); ?>
-			</a>
-		</<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?>>
-		<?php
-	}
-
-	protected function get_optional_link_attributes_html( $settings ) {
-		$attributes_html = 'yes' === $settings['open_new_tab'] ? 'target="_blank" rel="noopener noreferrer"' : '';
-
-		return $attributes_html;
-	}
-
-	protected function render_excerpt( $settings, $item ) {
-		?>
-
-		<div class="thim-ekit-archive-post__excerpt">
-			<?php wp_kses_post( wp_trim_words( get_the_excerpt(), absint( $item['excerpt_lenght'] ), esc_html( $item['excerpt_more'] ) ) ); ?>
-		</div>
-
-		<?php
-	}
-
-	protected function render_meta_data( $settings, $item ) {
-		$meta_data = $item['meta_data'];
-		?>
-
-		<div class="thim-ekit-archive-post__meta">
-			<?php
-			if ( in_array( 'author', $meta_data ) ) {
-				$this->render_author();
-			}
-
-			if ( in_array( 'date', $meta_data ) ) {
-				$this->render_date_by_type();
-			}
-			if ( in_array( 'comments', $meta_data ) ) {
-				$this->render_comments();
-			}
-			?>
-		</div>
-
-		<?php
-	}
-
-	protected function render_author() {
-		?>
-		<span class="thim-ekit-archive-post__author">
-			<?php the_author(); ?>
-		</span>
-		<?php
-	}
-
-	protected function render_date_by_type() {
-		$date = get_the_date();
-		?>
-
-		<span class="thim-ekit-archive-post__date">
-			<?php echo esc_html( apply_filters( 'the_date', $date, get_option( 'date_format' ), '', '' ) ); ?>
-		</span>
-
-		<?php
-	}
-
-	protected function render_comments() {
-		?>
-		<span class="thim-ekit-archive-post__comments">
-			<?php comments_number(); ?>
-		</span>
-		<?php
-	}
-
-	protected function render_read_more( $settings, $item ) {
-		$attributes_html = $this->get_optional_link_attributes_html( $settings );
-		?>
-			<a class="thim-ekit-archive-post__read-more" href="<?php echo esc_url( $this->current_permalink ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>>
-				<?php echo esc_html( $item['read_more_text'] ); ?>
-			</a>
-		<?php
 	}
 }

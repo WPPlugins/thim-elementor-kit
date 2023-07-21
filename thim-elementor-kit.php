@@ -3,10 +3,10 @@
  * Plugin Name: Thim Elementor Kit
  * Description: It is page builder for the Elementor page builder.
  * Author: ThimPress
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author URI: http://thimpress.com
  * Requires at least: 5.2
- * Tested up to: 6.2
+ * Tested up to: 6.2.2
  * Requires PHP: 7.0
  * Text Domain: thim-elementor-kit
  * Domain Path: /languages/
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THIM_EKIT_VERSION', '1.1.4' );
+define( 'THIM_EKIT_VERSION', '1.1.5' );
 define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_FILE', __FILE__ );
@@ -36,6 +36,10 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 			if ( ! $this->elementor_is_active() ) {
 				add_action( 'admin_notices', array( $this, 'required_plugins_notice' ) );
 				return;
+			}
+
+			if ( defined( 'THIM_EKIT_PRO_VERSION' ) ) {
+				add_action( 'admin_notices', array( $this, 'notice_thim_elementor_kit_pro' ) );
 			}
 
 			$this->includes();
@@ -116,6 +120,23 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 			}
 
 			printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', wp_kses_post( $message ) );
+		}
+
+		public function notice_thim_elementor_kit_pro() {
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+
+			// Deactive Thim Elementor Kit Pro.
+			deactivate_plugins( 'thim-elementor-kit-pro/thim-elementor-kit-pro.php' );
+
+			$deactivate_url = wp_nonce_url( admin_url( 'plugins.php?action=deactivate&plugin=thim-elementor-kit-pro/thim-elementor-kit-pro.php' ), 'deactivate-plugin_thim-elementor-kit-pro/thim-elementor-kit-pro.php' );
+			?>
+			<div class="notice notice-error is-dismissible">
+				<p><?php esc_html_e( 'Thim Elementor Kit Pro is merged into Thim Elementor Kit. Please deactivate Thim Elementor Kit Pro to avoid conflicts.', 'thim-elementor-kit' ); ?></p>
+				<p><a href="<?php echo esc_url( $deactivate_url ); ?>" class="button-primary"><?php esc_html_e( 'Deactivate Thim Elementor Kit Pro', 'thim-elementor-kit' ); ?></a></p>
+			</div>
+			<?php
 		}
 
 		public static function instance() {

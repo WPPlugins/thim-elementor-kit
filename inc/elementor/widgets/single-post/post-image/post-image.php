@@ -335,7 +335,10 @@ class Thim_Ekit_Widget_Post_Image extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-post__featured-image">
-			<?php echo wp_kses_post( $thumbnail_html ); ?>
+			
+			<?php 
+				echo apply_filters( 'thim-ekit-single-post-thumbnail',  wp_kses_post( $thumbnail_html ))
+			?>
 		</div>
 
 		<?php

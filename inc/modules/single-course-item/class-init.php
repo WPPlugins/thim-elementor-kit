@@ -1,0 +1,198 @@
+<?php
+namespace Thim_EL_Kit\Modules\SingleCourseItem;
+
+use Thim_EL_Kit\Custom_Post_Type;
+use Thim_EL_Kit\Modules\Modules;
+use Thim_EL_Kit\SingletonTrait;
+
+class Init extends Modules {
+	use SingletonTrait;
+
+	public function __construct() {
+		$this->tab      = 'single-course-item';
+		$this->tab_name = esc_html__( 'Single Course Item', 'thim-elementor-kit' );
+
+		parent::__construct();
+
+		add_action( 'thim-ekit/modules/single-course-item/before-preview-query', array( $this, 'before_preview_query' ) );
+		add_action( 'thim-ekit/modules/single-course-item/after-preview-query', array( $this, 'after_preview_query' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 11 );
+	}
+
+	public function template_include( $template ) {
+		$this->template_include = is_singular( 'lp_course' ) && \LP_Global::course_item();
+
+		return parent::template_include( $template );
+	}
+
+	public function get_preview_id() {
+		global $post;
+
+		$output = false;
+
+		if ( $post ) {
+			$document = \Elementor\Plugin::$instance->documents->get( $post->ID );
+
+			if ( $document ) {
+				$preview_id = $document->get_settings( 'thim_ekits_preview_id' );
+
+				$output = ! empty( $preview_id ) ? absint( $preview_id ) : false;
+			}
+		}
+
+		return $output;
+	}
+
+	public function before_preview_query() {
+		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
+			$this->after_preview_query();
+
+			global $lp_course_item;
+
+			$course_preview_id = $this->get_preview_id();
+
+			if ( $course_preview_id ) {
+				$query = array(
+					'p'         => absint( $course_preview_id ),
+					'post_type' => 'lp_course',
+				);
+
+				$course = learn_press_get_course( $course_preview_id );
+			} else {
+				$query_vars = array(
+					'post_type'      => 'lp_course',
+					'posts_per_page' => 1,
+				);
+
+				$posts = get_posts( $query_vars );
+
+				if ( ! empty( $posts ) ) {
+					$query = array(
+						'p'         => $posts[0]->ID,
+						'post_type' => 'lp_course',
+					);
+
+					$course = learn_press_get_course( $posts[0]->ID );
+				}
+			}
+
+			if ( ! empty( $course ) ) {
+				$course_items = $course->get_items();
+
+				if ( ! empty( $course_items ) ) {
+					$lp_course_item = $course->get_item( $course_items[0] );
+				}
+			}
+
+			if ( ! empty( $query ) ) {
+				\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
+			}
+		}
+	}
+
+	public function after_preview_query() {
+		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
+			global $lp_course_item;
+
+			\Elementor\Plugin::instance()->db->restore_current_query();
+
+			if ( ! empty( $lp_course_item ) ) {
+				$lp_course_item = null;
+			}
+		}
+	}
+
+	public function is( $condition ) {
+		if ( ! class_exists( '\LearnPress' ) ) {
+			return false;
+		}
+
+		$is_single_item = is_singular( 'lp_course' ) && \LP_Global::course_item();
+
+		switch ( $condition['type'] ) {
+			case 'all':
+				return $is_single_item;
+			case 'all_quiz':
+				return $is_single_item && \LP_Global::course_item()->get_item_type() === 'lp_quiz';
+			case 'all_lesson':
+				return $is_single_item && \LP_Global::course_item()->get_item_type() === 'lp_lesson';
+			case 'all_assignment':
+				return $is_single_item && \LP_Global::course_item()->get_item_type() === 'lp_assignment';
+			case 'all_h5p':
+				return $is_single_item && \LP_Global::course_item()->get_item_type() === 'lp_h5p';
+		}
+
+		return false;
+	}
+
+	public function priority( $type ) {
+		$priority = 100;
+
+		switch ( $type ) {
+			case 'all':
+				$priority = 10;
+				break;
+			case 'all_quiz':
+			case 'all_lesson':
+			case 'all_assignment':
+			case 'all_h5p':
+				$priority = 20;
+				break;
+		}
+
+		return apply_filters( 'thim_ekit_pro/condition/priority', $priority, $type );
+	}
+
+	public function get_conditions() {
+		$conditions = array(
+			array(
+				'label'    => esc_html__( 'All item', 'thim-elementor-kit' ),
+				'value'    => 'all',
+				'is_query' => false,
+			),
+			array(
+				'label'    => esc_html__( 'All Quiz', 'thim-elementor-kit' ),
+				'value'    => 'all_quiz',
+				'is_query' => false,
+			),
+			array(
+				'label'    => esc_html__( 'All Lesson', 'thim-elementor-kit' ),
+				'value'    => 'all_lesson',
+				'is_query' => false,
+			),
+		);
+
+		if ( class_exists( '\LP_Addon_Assignment_Preload' ) ) {
+			$conditions[] = array(
+				'label'    => esc_html__( 'All Assignment', 'thim-elementor-kit' ),
+				'value'    => 'all_assignment',
+				'is_query' => false,
+			);
+		}
+
+		if ( class_exists( '\LP_Addon_H5p_Preload' ) ) {
+			$conditions[] = array(
+				'label'    => esc_html__( 'All H5P', 'thim-elementor-kit' ),
+				'value'    => 'all_h5p',
+				'is_query' => false,
+			);
+		}
+
+		return $conditions;
+	}
+
+	public function enqueue_scripts() {
+		$id = get_the_ID();
+
+		if ( empty( $id ) || ! class_exists( '\LearnPress' ) ) {
+			return;
+		}
+
+		$type = get_post_meta( $id, Custom_Post_Type::TYPE, true );
+
+		if ( ( \Elementor\Plugin::instance()->preview->is_preview_mode( $id ) || is_preview() || isset( $_GET['thim_elementor_kit'] ) ) && $type === $this->tab ) {
+			wp_enqueue_style( 'learnpress' );
+		}
+	}
+}
+Init::instance();

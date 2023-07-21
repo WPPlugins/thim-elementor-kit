@@ -36,7 +36,6 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			array(
 				'name'      => 'image_size',
 				'default'   => 'medium',
-				'exclude'   => array( 'custom' ),
 				'condition' => array(
 					'show_image' => 'yes',
 				),

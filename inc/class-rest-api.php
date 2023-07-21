@@ -309,6 +309,9 @@ class Rest_API {
 				break;
 		}
 
+		// filter for custom.
+		$output = apply_filters( 'thim_ekit/rest_api/select_query_conditions', $output, $type, $search );
+
 		return rest_ensure_response( $output );
 	}
 

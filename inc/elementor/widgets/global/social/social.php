@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 // Exit if accessed directly
@@ -23,6 +24,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 	public function get_categories() {
 		return array( \Thim_EL_Kit\Elementor::CATEGORY );
 	}
+
 	public function get_keywords() {
 		return [
 			'thim',
@@ -30,6 +32,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			'socials'
 		];
 	}
+
 	public function get_base() {
 		return basename( __FILE__, '.php' );
 	}
@@ -162,8 +165,10 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			'social_icon_icons',
 			array(
 				'label'            => esc_html__( 'Icon', 'thim-elementor-kit' ),
-				'label_block'      => true,
+				// 'label_block'      => true,
 				'type'             => Controls_Manager::ICONS,
+				'skin'             => 'inline',
+				'label_block'      => false,
 				'fa4compatibility' => 'social_icon_icon',
 				'default'          => array(
 					'value'   => 'fab fa-facebook-f',
@@ -172,6 +177,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
+		$this->social_icon_link_type( $social_repeater );
 		// set social icon label
 		$social_repeater->add_control(
 			'social_icon_label',
@@ -179,18 +185,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				'label'   => esc_html__( 'Label', 'thim-elementor-kit' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => 'Facebook',
-			)
-		);
-
-		// set social link
-		$social_repeater->add_control(
-			'social_icon_link',
-			array(
-				'label'   => esc_html__( 'Link', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::URL,
-				'default' => array(
-					'url' => 'https://facebook.com',
-				),
 			)
 		);
 
@@ -215,7 +209,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#222222',
 				'selectors' => array(
-					'{{WRAPPER}} {{CURRENT_ITEM}} > a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} {{CURRENT_ITEM}} > a'          => 'color: {{VALUE}};',
 					'{{WRAPPER}} {{CURRENT_ITEM}} > a svg path' => 'stroke: {{VALUE}}; fill: {{VALUE}};',
 				),
 			)
@@ -316,34 +310,8 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				'label'       => esc_html__( 'Add Social Media', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $social_repeater->get_controls(),
-				'default'     => array(
-					array(
-						'social_icon_icons'            => array(
-							'value'   => 'fab fa-facebook-f',
-							'library' => 'Font Awesome 5 Brands',
-						),
-						'social_icon_label'            => 'Facebook',
-						'social_icon_icon_hover_color' => '#3b5998',
-					),
-					array(
-						'social_icon_icons'            => array(
-							'value'   => 'fab fa-twitter',
-							'library' => 'Font Awesome 5 Brands',
-						),
-						'social_icon_label'            => 'Twitter',
-						'social_icon_icon_hover_color' => '#1da1f2',
-					),
-					array(
-						'social_icon_icons'            => array(
-							'value'   => 'fab fa-linkedin-in',
-							'library' => 'Font Awesome 5 Brands',
-						),
-						'social_icon_label'            => 'LinkedIn',
-						'social_icon_icon_hover_color' => '#0077b5',
-					),
-				),
+				'default'     => $this->thim_ekit_social_value_default(),
 				'title_field' => '{{{ social_icon_label }}}',
-
 			)
 		);
 
@@ -380,7 +348,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				'default'   => 'inline-block',
 				'toggle'    => true,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-social-media > li' => 'display: {{VALUE}};',
+					'{{WRAPPER}} .thim-social-media > li'   => 'display: {{VALUE}};',
 					'{{WRAPPER}} .thim-social-media > li a' => 'display: inline-block; text-align:center;',
 				),
 			)
@@ -538,7 +506,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				),
 				'condition'  => array(
 					'socialicon_list_style_use_height_and_width' => 'yes',
-					'social_icon_style' => 'icon',
+					'social_icon_style'                          => 'icon',
 				),
 			)
 		);
@@ -569,7 +537,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				),
 				'condition'  => array(
 					'socialicon_list_style_use_height_and_width' => 'yes',
-					'social_icon_style' => 'icon',
+					'social_icon_style'                          => 'icon',
 				),
 			)
 		);
@@ -608,6 +576,49 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 		$this->end_controls_section();
 
 	}
+
+	protected function social_icon_link_type( $social_repeater ) {
+		$social_repeater->add_control(
+			'social_icon_link',
+			array(
+				'label'   => esc_html__( 'Link', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::URL,
+				'default' => array(
+					'url' => 'https://facebook.com',
+				),
+			)
+		);
+	}
+
+	function thim_ekit_social_value_default() {
+		return array(
+			array(
+				'social_icon_icons'            => array(
+					'value'   => 'fab fa-facebook-f',
+					'library' => 'Font Awesome 5 Brands',
+				),
+				'social_icon_label'            => 'Facebook',
+				'social_icon_icon_hover_color' => '#3b5998',
+			),
+			array(
+				'social_icon_icons'            => array(
+					'value'   => 'fab fa-twitter',
+					'library' => 'Font Awesome 5 Brands',
+				),
+				'social_icon_label'            => 'Twitter',
+				'social_icon_icon_hover_color' => '#1da1f2',
+			),
+			array(
+				'social_icon_icons'            => array(
+					'value'   => 'fab fa-linkedin-in',
+					'library' => 'Font Awesome 5 Brands',
+				),
+				'social_icon_label'            => 'LinkedIn',
+				'social_icon_icon_hover_color' => '#0077b5',
+			),
+		);
+	}
+
 
 	protected function render() {
 		?>

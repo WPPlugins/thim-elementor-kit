@@ -3,9 +3,9 @@ Author URI: https://thimpress.com
 Contributors: thimpress
 Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
-Tested up to: 6.2
+Tested up to: 6.2.2
 Requires PHP: 7.0
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,8 +50,13 @@ Powerful as Elementor but free, Thim-Kit is the best choice for your website, es
 
 == Changelog ==
 
+= 1.1.5 (2023-07-21) =
+- Add new widget Page Title
+- Add new widget Social Share
+- Add options switch layout and sort for shortcode archive blog
+
 = 1.1.4 (2023-05-20) =
-~ Fixed: error not send mail when user register, forgot password.
+- Fixed: error not send mail when user register, forgot password.
 
 = 1.1.3 =
 - Fixed: error widget Nav Menu not show when disable setting Mega Menu.

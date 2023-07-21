@@ -469,22 +469,20 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 
 		$prev_icon = $settings['arrow_left'];
 		$next_icon = $settings['arrow_right'];
-
-		if ( $prev_icon === 'svg' ) {
-			$prev_icon_html = Icons_Manager::render_uploaded_svg_icon( $prev_icon['value'] );
-		} else {
-			$prev_icon_html = Icons_Manager::render_font_icon( $prev_icon );
-		}
-
-		if ( $next_icon === 'svg' ) {
-			$next_icon_html = Icons_Manager::render_uploaded_svg_icon( $next_icon['value'] );
-		} else {
-			$next_icon_html = Icons_Manager::render_font_icon( $next_icon );
-		}
+		
+		ob_start();
+		Icons_Manager::render_icon( $prev_icon, ['aria-hidden' => 'true'] );
+		$prev_icon_html = ob_get_contents();
+		ob_end_clean();
+		ob_start();
+		Icons_Manager::render_icon( $next_icon, ['aria-hidden' => 'true'] );
+		$next_icon_html = ob_get_contents();
+		ob_end_clean();
+		
 
 		if ( 'yes' === $settings['show_arrow'] ) {
-			$prev_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--prev">' . wp_kses_post( $prev_icon_html ) . '<span class="elementor-screen-only">' . esc_html__( 'Prev', 'thim-elementor-kit' ) . '</span></span>';
-			$next_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--next">' . wp_kses_post( $next_icon_html ) . '<span class="elementor-screen-only">' . esc_html__( 'Next', 'thim-elementor-kit' ) . '</span></span>';
+			$prev_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--prev">' . $prev_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Prev', 'thim-elementor-kit' ) . '</span></span>';
+			$next_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--next">' . $next_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Next', 'thim-elementor-kit' ) . '</span></span>';
 		}
 
 		if ( 'yes' === $settings['show_title'] ) {
@@ -495,11 +493,11 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 
 		<div class="thim-ekit-single-post__navigation">
 			<div class="thim-ekit-single-post__navigation__prev thim-ekit-single-post__navigation__link">
-				<?php previous_post_link( '%link', wp_kses_post( $prev_arrow ) . '<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $prev_label ) . wp_kses_post( $prev_title ) . '</span>', true, '' ); ?>
+				<?php previous_post_link( '%link', $prev_arrow . '<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $prev_label ) . wp_kses_post( $prev_title ) . '</span>', true, '' ); ?>
 			</div>
 
 			<div class="thim-ekit-single-post__navigation__next thim-ekit-single-post__navigation__link">
-				<?php next_post_link( '%link', '<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $next_label ) . wp_kses_post( $next_title ) . '</span>' . wp_kses_post( $next_arrow ), true, '' ); ?>
+				<?php next_post_link( '%link', '<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $next_label ) . wp_kses_post( $next_title ) . '</span>' . $next_arrow, true, '' ); ?>
 			</div>
 		</div>
 
