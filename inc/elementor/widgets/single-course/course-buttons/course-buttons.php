@@ -291,8 +291,6 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
-
-		$this->end_controls_section();
 	}
 	protected function register_start_now_style() {
 		$this->start_controls_section(

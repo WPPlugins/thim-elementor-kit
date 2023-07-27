@@ -5,7 +5,7 @@ Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
 Tested up to: 6.2.2
 Requires PHP: 7.0
-Stable tag: 1.1.5
+Stable tag: 1.1.5.1
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,10 @@ Powerful as Elementor but free, Thim-Kit is the best choice for your website, es
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.1.5.1 (2023-07-21) =
+- Fixed: minor bug.
+- Fixed: translate with WPML.
 
 = 1.1.5 (2023-07-21) =
 - Add new widget Page Title

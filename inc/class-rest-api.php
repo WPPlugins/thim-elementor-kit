@@ -438,6 +438,31 @@ class Rest_API {
 				update_post_meta( $id, 'thim_elementor_sticky', $sticky );
 			}
 
+			// Check if WPML is active.
+			if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
+				global $sitepress;
+
+				// Get the post type
+				$type = get_post_type( $id );
+
+				// Get the translation id (trid)
+				$trid = wpml_get_content_trid( 'post_' . $type, $id );
+
+				// Set the desired language
+				$language_code = $sitepress->get_default_language();
+
+				// Update the post language info
+				$language_args = [
+					'element_id' => $id,
+					'element_type' => 'post_' . $type,
+					'trid' => $trid,
+					'language_code' => $language_code,
+					'source_language_code' => null,
+				];
+
+				do_action( 'wpml_set_element_language_details', $language_args );
+			}
+
 			$this->update_conditions( $id, $conditions );
 
 			if ( ! empty( $layout['id'] ) ) {

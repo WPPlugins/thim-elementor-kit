@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Thim Elementor Kit plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Thim Elementor Kit 1.1.5\n"
+"Project-Id-Version: Thim Elementor Kit 1.1.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thim-elementor-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-07-21T10:19:35+03:00\n"
+"POT-Creation-Date: 2023-07-27T13:04:49+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: thim-elementor-kit\n"
@@ -123,7 +123,7 @@ msgstr ""
 msgid "Cannot insert template"
 msgstr ""
 
-#: inc/class-rest-api.php:495
+#: inc/class-rest-api.php:520
 msgid "Create template successfully, Redirecting..."
 msgstr ""
 
@@ -1051,12 +1051,12 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-search-form/course-item-search-form.php:183
 #: inc/elementor/widgets/single-course-item/course-item-search-form/course-item-search-form.php:332
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:207
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:359
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:500
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:641
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:782
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:923
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1064
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:357
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:498
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:639
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:780
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:921
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1062
 #: inc/elementor/widgets/single-course/course-image/course-image.php:209
 #: inc/elementor/widgets/single-course/course-tabs/course-tabs.php:247
 #: inc/elementor/widgets/single-course/course-tabs/course-tabs.php:745
@@ -1276,12 +1276,12 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-nav/course-item-nav.php:352
 #: inc/elementor/widgets/single-course-item/course-item-search-form/course-item-search-form.php:366
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:251
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:391
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:532
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:673
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:814
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:955
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1096
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:389
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:530
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:671
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:812
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:953
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1094
 #: inc/elementor/widgets/single-course/course-image/course-image.php:244
 #: inc/elementor/widgets/single-course/course-tabs/course-tabs.php:1197
 #: inc/elementor/widgets/single-post/post-image/post-image.php:256
@@ -1488,12 +1488,12 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-search-form/course-item-search-form.php:257
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:236
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:280
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:420
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:561
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:702
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:843
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:984
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1125
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:418
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:559
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:700
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:841
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:982
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1123
 #: inc/elementor/widgets/single-course/course-extra/course-extra.php:186
 #: inc/elementor/widgets/single-course/course-tabs/course-tabs.php:603
 #: inc/elementor/widgets/single-course/course-tabs/course-tabs.php:783
@@ -1738,12 +1738,12 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-data/course-item-data.php:95
 #: inc/elementor/widgets/single-course-item/course-item-data/course-item-data.php:136
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:193
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:345
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:486
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:627
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:768
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:909
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1050
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:343
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:484
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:625
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:766
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:907
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1048
 #: inc/elementor/widgets/single-course/course-extra/course-extra.php:259
 #: inc/elementor/widgets/single-course/course-extra/course-extra.php:394
 #: inc/elementor/widgets/single-course/course-instructor/course-instructor.php:557
@@ -1830,12 +1830,12 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-nav/course-item-nav.php:434
 #: inc/elementor/widgets/single-course-item/course-item-search-form/course-item-search-form.php:285
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:173
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:325
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:466
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:607
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:748
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:889
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1030
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:323
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:464
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:605
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:746
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:887
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1028
 #: inc/elementor/widgets/single-course/course-image/course-image.php:316
 #: inc/elementor/widgets/single-course/course-instructor/course-instructor.php:361
 #: inc/elementor/widgets/single-course/course-instructor/course-instructor.php:600
@@ -2053,7 +2053,7 @@ msgstr ""
 #: inc/elementor/widgets/global/tab/tab.php:96
 #: inc/elementor/widgets/global/tab/tab.php:126
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:87
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:301
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:299
 #: inc/elementor/widgets/single-course/course-extra/course-extra.php:288
 #: inc/elementor/widgets/single-course/course-meta/course-meta.php:310
 #: inc/elementor/widgets/single-post/post-info/post-info.php:385
@@ -2492,18 +2492,18 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-title/course-title.php:105
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:214
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:258
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:366
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:398
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:507
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:539
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:648
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:680
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:789
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:821
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:930
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:962
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1071
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1103
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:364
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:396
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:505
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:537
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:646
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:678
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:787
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:819
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:928
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:960
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1069
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1101
 #: inc/elementor/widgets/single-course/course-instructor/course-instructor.php:274
 #: inc/elementor/widgets/single-course/course-rating/course-rating.php:128
 #: inc/elementor/widgets/single-course/course-rating/course-rating.php:172
@@ -2594,18 +2594,18 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial/testimonial.php:1207
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:227
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:270
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:379
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:410
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:520
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:551
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:661
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:692
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:802
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:833
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:943
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:974
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1084
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1115
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:377
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:408
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:518
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:549
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:659
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:690
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:800
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:831
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:941
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:972
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1082
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1113
 #: inc/elementor/widgets/single-course/course-extra/course-extra.php:208
 #: inc/elementor/widgets/single-course/course-extra/course-extra.php:356
 msgid "Background"
@@ -5667,27 +5667,27 @@ msgid "Width %"
 msgstr ""
 
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:98
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:442
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:440
 msgid "Continue"
 msgstr ""
 
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:109
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:583
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:581
 msgid "Purchase"
 msgstr ""
 
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:120
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:724
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:722
 msgid "Finish"
 msgstr ""
 
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:131
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:865
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:863
 msgid "Retake"
 msgstr ""
 
 #: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:143
-#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1006
+#: inc/elementor/widgets/single-course/course-buttons/course-buttons.php:1004
 msgid "External link"
 msgstr ""
 
