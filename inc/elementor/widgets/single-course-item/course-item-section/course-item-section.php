@@ -2,10 +2,13 @@
 namespace Elementor;
 
 use Elementor\Controls_Manager;
-use Elementor\Icons_Manager;
 use Elementor\Modules\NestedElements\Base\Widget_Nested_Base;
 use Elementor\Modules\NestedElements\Controls\Control_Nested_Repeater;
 use Elementor\Repeater;
+
+if ( ! \Elementor\Plugin::instance()->experiments->is_feature_active( 'nested-elements' ) ) {
+	return;
+}
 
 class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 
@@ -29,30 +32,41 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 		return [ 'section', 'row', 'column', 'course' ];
 	}
 
+	/**
+	 * Undocumented function
+	 * !Important: When change this function, need change in inc/modules/single-course-item/class-init.php in function create_template.
+	 *
+	 * @return void
+	 */
 	protected function get_default_children_elements() {
 		return [
 			[
 				'elType' => 'container',
 				'settings' => [
-					'_title' => __( 'Field #1', 'thim-elementor-kit' ),
+					'_title' => __( 'Header', 'thim-elementor-kit' ),
+					'css_classes'=> 'ekit-popup-header'
 				],
 			],
 			[
 				'elType' => 'container',
 				'settings' => [
-					'_title' => __( 'Field #2', 'thim-elementor-kit' ),
+					'_title' => __( 'Sidebar', 'thim-elementor-kit' ),
+					'css_classes'=> 'ekit-popup-sidebar'
 				],
 			],
 			[
 				'elType' => 'container',
 				'settings' => [
-					'_title' => __( 'Field #3', 'thim-elementor-kit' ),
+					'_title' => __( 'Content', 'thim-elementor-kit' ),
+					'_element_id'=> 'popup-content',
+					'css_classes'=> 'ekit-popup-content'
 				],
 			],
 			[
 				'elType' => 'container',
 				'settings' => [
-					'_title' => __( 'Field #4', 'thim-elementor-kit' ),
+					'_title' => __( 'Footer', 'thim-elementor-kit' ),
+					'css_classes'=> 'ekit-popup-footer'
 				],
 			],
 		];
@@ -62,17 +76,10 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 		return 'popup_type';
 	}
 
-	protected function get_default_children_title() {
-		return esc_html__( 'Field #%d', 'thim-elementor-kit' );
-	}
-
 	protected function get_default_children_placeholder_selector() {
-		return '.thim-ekit-course-items__inner';
+		return '.thim-ekit-course-items';
 	}
 
-	protected function get_html_wrapper_class() {
-		return 'thim-ekit-course-item-section';
-	}
 
 	protected function register_controls() {
 		$this->start_controls_section(
@@ -92,7 +99,27 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 				'default' => 'sidebar',
 			]
 		);
-
+		$repeater->add_responsive_control(
+			'width_sidebar',
+			[
+				'label'      => __( 'Width Sidebar', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .thim-ekit-course-items-wrapper' => '--thim-width-sidebar-items: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => array(
+					'popup_type' => 'sidebar',
+				),
+			]
+		);
 		$this->add_control(
 			'popup_items',
 			[
@@ -119,7 +146,7 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 						'popup_type' => 'footer',
 					],
 				],
-				'frontend_available' => true,
+//				'frontend_available' => true,
 				'title_field' => '<span style="text-transform: capitalize;">{{{ popup_type.replace("_", " ") }}}</span>',
 			]
 		);
@@ -128,97 +155,32 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 	}
 
 	protected function render() {
-		$settings = $this->get_settings_for_display();
+		$settings    = $this->get_settings_for_display();
 		$popup_items = $settings['popup_items'];
-
-		$this->add_render_attribute( [
-			'popup-outside-wrapper' => [
-				'class' => 'thim-ekit-course-items',
-			],
-			'popup-inside-wrapper' => [
-				'class' => 'thim-ekit-course-items-wrapper'
-			],
-		] );
 		?>
-		<div <?php $this->print_render_attribute_string( 'popup-outside-wrapper' ); ?>>
-			<div <?php $this->print_render_attribute_string( 'popup-inside-wrapper' ); ?>>
-				<div id="popup-course" class="course-summary thim-ekit-course-items__inner">
-					<input type="checkbox" id="sidebar-toggle" title="Show/Hide curriculum" />
-					<?php
-					foreach ( $popup_items as $index => $item ) {
-						$id = '';
-						$item_setting_key = $this->get_repeater_setting_key( 'thim-ekit-course-items-wrapper', 'slide', $index );
-
-						if ( $item['popup_type'] === 'sidebar' ) {
-							$id = 'popup-sidebar';
-						} else if ( $item['popup_type'] === 'header' ) {
-							$id = 'popup-header';
-						} else if ( $item['popup_type'] === 'content' ) {
-							$id = 'popup-content';
-						} else if ( $item['popup_type'] === 'footer' ) {
-							$id = 'popup-footer';
-						}
-
-						$this->add_render_attribute( $item_setting_key, [
-							'id' => $id,
-						] );
-						?>
-							<div <?php $this->print_render_attribute_string( $item_setting_key ); ?>>
-								<?php $this->print_child( $index ); ?>
-							</div>
-						<?php
-					}
-					?>
-				</div>
-			</div>
+ 		<div id="popup-course" class="course-summary thim-ekit-course-items">
+			<?php
+			$this->print_child( 1 );
+ 			// group popup-header, popup-content, popup-footer
+			echo '<div class="wrapper-popup-content-right">';
+			foreach ( $popup_items as $index => $item ) {
+				if ( $index == 1 ) {
+					continue;
+				}
+				$this->print_child( $index );
+			}
+			echo '</div>';
+			?>
 		</div>
-
-		<?php
+ 		<?php
 	}
 
 	protected function content_template() {
 		?>
-			<# if ( settings['popup_items'] ) {
-			const elementUid = view.getIDInt().toString().substr( 0, 3 ),
-				popupOutsideWrapperKey = 'thim-ekit-course-items-' + elementUid,
-				popupInsideWrapperKey = 'thim-ekit-course-items-inside-' + elementUid;
-
-			view.addRenderAttribute( popupOutsideWrapperKey, {
-				'class': ['thim-ekit-course-items'],
-			} );
-
-			view.addRenderAttribute( popupInsideWrapperKey, {
-				'class': 'thim-ekit-course-items-wrapper',
-			} );
-			#>
-				<div {{{ view.getRenderAttributeString( popupOutsideWrapperKey ) }}}>
-					<div {{{ view.getRenderAttributeString( popupInsideWrapperKey ) }}}>
-						<div id="popup-course" class="course-summary thim-ekit-course-items__inner">
-							<input type="checkbox" id="sidebar-toggle" title="Show/Hide curriculum" />
-							<# _.each( settings['popup_items'], function( popup, index ) {
-								let ID = '';
-								const popupWrapperKey = elementUid + '-popup-' + index;
-
-								if ( popup['popup_type'] === 'sidebar' ) {
-									ID = 'popup-sidebar';
-								} else if ( popup['popup_type'] === 'header' ) {
-									ID = 'popup-header';
-								} else if ( popup['popup_type'] === 'content' ) {
-									ID = 'popup-content';
-								} else if ( popup['popup_type'] === 'footer' ) {
-									ID = 'popup-footer';
-								}
-
-								view.addRenderAttribute( popupWrapperKey, {
-									'id': ID,
-								} );
-							#>
-							<div {{{ view.getRenderAttributeString( popupWrapperKey ) }}}></div>
-						<# } ); #>
-						</div>
-					</div>
-				</div>
+			<# if ( settings['popup_items'] ) { #>
+				<div id="popup-course" class="course-summary thim-ekit-course-items"></div>
 			<# } #>
 		<?php
 	}
+
 }

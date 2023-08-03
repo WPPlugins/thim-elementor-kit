@@ -3,6 +3,7 @@ namespace Thim_EL_Kit\Modules\SingleCourse;
 
 use Thim_EL_Kit\Modules\Modules;
 use Thim_EL_Kit\SingletonTrait;
+use Thim_EL_Kit\Custom_Post_Type;
 
 class Init extends Modules {
 	use SingletonTrait;
@@ -15,6 +16,7 @@ class Init extends Modules {
 
 		add_action( 'thim-ekit/modules/single-course/before-preview-query', array( $this, 'before_preview_query' ) );
 		add_action( 'thim-ekit/modules/single-course/after-preview-query', array( $this, 'after_preview_query' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_learnpress_scripts' ) );
 	}
 
 	public function template_include( $template ) {
@@ -145,6 +147,48 @@ class Init extends Modules {
 				'is_query' => true,
 			),
 		);
+	}
+
+	public function enqueue_learnpress_scripts() {
+		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
+			$id = get_the_ID();
+
+			if ( ! $id ) {
+				return;
+			}
+
+			$type = get_post_meta( $id, Custom_Post_Type::TYPE, true );
+
+			if ( $type && $type !== $this->tab ) {
+				return;
+			}
+
+			if ( ! wp_script_is( 'lp-global' ) ) {
+				wp_enqueue_script( 'lp-global', LP_PLUGIN_URL . 'assets/src/js/global.js', array( 'jquery', 'underscore', 'utils' ) );
+			}
+			if ( ! wp_script_is( 'lp-utils' ) ) {
+				wp_enqueue_script( 'lp-utils', LP_PLUGIN_URL . 'assets/js/dist/utils.js', array( 'jquery' ) );
+			}
+			if ( ! wp_script_is( 'lp-single-course' ) ) {
+				wp_enqueue_script(
+					'lp-single-course',
+					LP_PLUGIN_URL . 'assets/js/dist/frontend/single-course.js',
+					array(
+						'jquery',
+						'wp-element',
+						'wp-compose',
+						'wp-data',
+						'wp-hooks',
+						'wp-api-fetch',
+						'lodash',
+						'lp-global',
+						'lp-utils',
+					),
+					false,
+					true
+				);
+			}
+		}
 	}
 }
 

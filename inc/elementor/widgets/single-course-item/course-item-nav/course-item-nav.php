@@ -344,6 +344,17 @@ class Thim_Ekit_Widget_Course_Item_Nav extends Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'arrow_background_color',
+			array(
+				'label'     => esc_html__( 'Background', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} span.thim-ekit-single-course-item__navigation__arrow' => 'background-color: {{VALUE}};',
+				),
+			)
+		);
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -360,6 +371,17 @@ class Thim_Ekit_Widget_Course_Item_Nav extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} span.thim-ekit-single-course-item__navigation__arrow:hover' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'arrow_background_hover_color',
+			array(
+				'label'     => esc_html__( 'Background', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} span.thim-ekit-single-course-item__navigation__arrow:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);

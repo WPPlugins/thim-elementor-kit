@@ -902,9 +902,6 @@ class Thim_Ekit_Widget_Login_Form extends Widget_Base {
 				<p class="login-password">
 					<input type="password" name="pwd" placeholder="<?php echo esc_attr( $pass_label ); ?>"
 						   class="input required" value="" size="20"/>
-					<span class="show-password-input">
-						<i class="tk tk-eye-slash"></i>
-					</span>
 				</p>
 				<?php
 				/**

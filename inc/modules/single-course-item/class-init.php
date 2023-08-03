@@ -4,6 +4,8 @@ namespace Thim_EL_Kit\Modules\SingleCourseItem;
 use Thim_EL_Kit\Custom_Post_Type;
 use Thim_EL_Kit\Modules\Modules;
 use Thim_EL_Kit\SingletonTrait;
+use Elementor\Utils;
+use Elementor\Modules\NestedElements\Module as NestedElementsModule;
 
 class Init extends Modules {
 	use SingletonTrait;
@@ -17,6 +19,8 @@ class Init extends Modules {
 		add_action( 'thim-ekit/modules/single-course-item/before-preview-query', array( $this, 'before_preview_query' ) );
 		add_action( 'thim-ekit/modules/single-course-item/after-preview-query', array( $this, 'after_preview_query' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 11 );
+		add_action( 'thim_ekit/rest_api/create_template/before', array( $this, 'before_create_template' ), 10 );
+		add_action( 'thim_ekit/rest_api/create_template/after', array( $this, 'create_template' ), 10, 2 );
 	}
 
 	public function template_include( $template ) {
@@ -192,6 +196,82 @@ class Init extends Modules {
 
 		if ( ( \Elementor\Plugin::instance()->preview->is_preview_mode( $id ) || is_preview() || isset( $_GET['thim_elementor_kit'] ) ) && $type === $this->tab ) {
 			wp_enqueue_style( 'learnpress' );
+		}
+	}
+
+	public function before_create_template( $request ) {
+		if ( $request['type'] === $this->tab ) {
+			$is_active = \Elementor\Plugin::instance()->experiments->is_feature_active( NestedElementsModule::EXPERIMENT_NAME );
+
+			if ( ! $is_active ) {
+				throw new \Exception( sprintf( __( 'Please enable Nested Elements in Elementor > Settings > Features: %s', 'thim-elementor-kit' ), '<a href="' . admin_url( 'admin.php?page=elementor#tab-experiments' ) . '" target="_blank" rel="noopener">' . __( 'Go to Settings', 'thim-elementor-kit' ) . '</a>' ) );
+			}
+		}
+	}
+
+	public function create_template( $post_id, $request ) {
+		if ( $request['type'] === $this->tab ) {
+			// Add widget thim-ekits-course-item-section when create template in elementor.
+			$elementor = \Elementor\Plugin::instance();
+
+			$document = $elementor->documents->get( $post_id );
+
+			if ( $document ) {
+				$default_widget = array(
+					array(
+						'id'       => Utils::generate_random_string(),
+						'elType'   => 'container',
+						'settings' => array(
+							'content_width' => 'full',
+						),
+						'elements' => array(
+							array(
+								'id'         => Utils::generate_random_string(),
+								'widgetType' => 'thim-ekits-course-item-section',
+								'elType'     => 'widget',
+								'settings'   => array(),
+								'elements'   => array(
+									array(
+										'id'       => Utils::generate_random_string(),
+										'elType'   => 'container',
+										'settings' => array(
+											'_title'      => __( 'Header', 'thim-elementor-kit' ),
+											'css_classes' => 'ekit-popup-header',
+										),
+									),
+									array(
+										'id'       => Utils::generate_random_string(),
+										'elType'   => 'container',
+										'settings' => array(
+											'_title'      => __( 'Sidebar', 'thim-elementor-kit' ),
+											'css_classes' => 'ekit-popup-sidebar',
+										),
+									),
+									array(
+										'id'       => Utils::generate_random_string(),
+										'elType'   => 'container',
+										'settings' => array(
+											'_title'      => __( 'Content', 'thim-elementor-kit' ),
+											'css_classes' => 'ekit-popup-content',
+											'_element_id' => 'popup-content',
+										),
+									),
+									array(
+										'id'       => Utils::generate_random_string(),
+										'elType'   => 'container',
+										'settings' => array(
+											'_title'      => __( 'Footer', 'thim-elementor-kit' ),
+											'css_classes' => 'ekit-popup-footer',
+										),
+									),
+								),
+							),
+						),
+					),
+				);
+
+				$document->save( array( 'elements' => $default_widget ) );
+			}
 		}
 	}
 }

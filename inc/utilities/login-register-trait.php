@@ -47,7 +47,7 @@ trait LoginRegisterTrait {
 			$error_msg  = '';
 
 			if ( $error_code == 'incorrect_password' ) {
-				$error_msg = __( 'The password is incorrect', 'thim-elementor-kit' );
+				$error_msg = __( 'Username or password is incorrect', 'thim-elementor-kit' );
 			} else {
 				$error_msg = str_replace( array( '<strong>', '</strong>' ), '', $user->errors[ $error_code ][0] );
 			}

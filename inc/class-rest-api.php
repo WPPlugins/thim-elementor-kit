@@ -401,8 +401,8 @@ class Rest_API {
 	public function create_template( \WP_REST_Request $request ) {
 		$response = new Rest_Response();
 
-		$type       = ! empty( $request['type'] ) ? $request['type'] : '';
-		$name       = ! empty( $request['name'] ) ? $request['name'] : '';
+		$type       = ! empty( $request['type'] ) ? sanitize_text_field( $request['type'] ) : '';
+		$name       = ! empty( $request['name'] ) ? sanitize_text_field( $request['name'] ) : '';
 		$conditions = ! empty( $request['conditions'] ) ? $request['conditions'] : '';
 		$sticky     = ! empty( $request['sticky'] ) ? $request['sticky'] : false;
 		$layout     = ! empty( $request['layout'] ) ? $request['layout'] : false;
@@ -411,6 +411,8 @@ class Rest_API {
 			if ( empty( $name ) ) {
 				throw new \Exception( esc_html__( 'Please enter template name', 'thim-elementor-kit' ) );
 			}
+
+			do_action( 'thim_ekit/rest_api/create_template/before', $request );
 
 			$args = apply_filters(
 				'thim_ekit/rest_api/create_template/args',
@@ -505,6 +507,8 @@ class Rest_API {
 					}
 				}
 			}
+
+			do_action( 'thim_ekit/rest_api/create_template/after', $id, $request );
 
 			$url = add_query_arg(
 				array(

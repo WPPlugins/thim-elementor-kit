@@ -5,7 +5,7 @@ Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
 Tested up to: 6.2.2
 Requires PHP: 7.0
-Stable tag: 1.1.5.1
+Stable tag: 1.1.6
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,9 +50,16 @@ Powerful as Elementor but free, Thim-Kit is the best choice for your website, es
 
 == Changelog ==
 
-= 1.1.5.1 (2023-07-21) =
+= 1.1.6 (2023-08-03) =
+- Fixed: Ajax load Course Curriculum in Single Course item.
+- Added: Default add template when create new template in Single Course item.
+- Fixed: Change page template in Elementor Editor not working in frontend.
+- Check is Nested Elements is active when creating new template.
+- Fixed some error log.
+
+= 1.1.5.1 (2023-07-27) =
 - Fixed: minor bug.
-- Fixed: translate with WPML.
+- Fixed: Create template conflict with WPML plugin.
 
 = 1.1.5 (2023-07-21) =
 - Add new widget Page Title

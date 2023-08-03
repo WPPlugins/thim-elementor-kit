@@ -98,15 +98,18 @@ class Elementor {
 			'course-rating',
 			'course-description',
 			'course-offer-end',
+			'course-comment',
 		),
 		'single-course-item' => array(
 			'course-item-section',
-			'course-title',
+//			'course-title',
 			'course-item-progress',
 			'course-item-search-form',
 			'course-item-data',
 			'course-curriculum',
 			'course-item-nav',
+			'course-close-sidebar',
+			'back-to-course',
 		),
 	);
 
@@ -122,7 +125,6 @@ class Elementor {
 		add_action( 'elementor/documents/register_controls', array( $this, 'register_documents' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_category' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ), 10, 1 );
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_learnpress_scripts' ) );
 	}
 
 	public function addHook_login_register_from() {
@@ -213,8 +215,8 @@ class Elementor {
 
 			unset( $widgets['global'][array_search( 'list-course', $widgets['global'] )] );
 		}
-		if ( ! class_exists( 'LP_Addon_Course_Review_Preload' ) ) {
-			unset( $widgets['course-rating'] );
+		if ( ! class_exists( 'LP_Addon_Course_Review_Preload' ) && ! empty( $widgets['single-course'] ) ) {
+ 			unset( $widgets['single-course'][array_search( 'course-rating', $widgets['single-course'] )] );
 		}
 		if ( ! class_exists( 'WPCF7' ) ) {
 			unset( $widgets['global'][array_search( 'contact-form-7', $widgets['global'] )] );
@@ -463,36 +465,6 @@ class Elementor {
 		}
 
 		return apply_filters( 'thim_ekits_learnpress_tab_options', $tab_options );
-	}
-
-	public function enqueue_learnpress_scripts() {
-		if ( class_exists( 'LearnPress' ) && ! in_array( \LP_Page_Controller::page_current(), array( LP_PAGE_COURSES, LP_PAGE_SINGLE_COURSE_CURRICULUM ) ) ) {
-			if ( ! wp_script_is( 'lp-global' ) ) {
-				wp_enqueue_script( 'lp-global', LP_PLUGIN_URL . 'assets/src/js/global.js', array( 'jquery', 'underscore', 'utils' ) );
-			}
-			if ( ! wp_script_is( 'lp-utils' ) ) {
-				wp_enqueue_script( 'lp-utils', LP_PLUGIN_URL . 'assets/js/dist/utils.js', array( 'jquery' ) );
-			}
-			if ( ! wp_script_is( 'lp-single-course' ) ) {
-				wp_enqueue_script(
-					'lp-single-course',
-					LP_PLUGIN_URL . 'assets/js/dist/frontend/single-course.js',
-					array(
-						'jquery',
-						'wp-element',
-						'wp-compose',
-						'wp-data',
-						'wp-hooks',
-						'wp-api-fetch',
-						'lodash',
-						'lp-global',
-						'lp-utils',
-					),
-					false,
-					true
-				);
-			}
-		}
 	}
 }
 

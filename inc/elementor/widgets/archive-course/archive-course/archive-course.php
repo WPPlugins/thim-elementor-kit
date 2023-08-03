@@ -4,9 +4,12 @@ namespace Elementor;
 use Elementor\Plugin;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
+use LP_Course;
+use LP_Course_Filter;
+use Thim_EL_Kit\GroupControlTrait;
 
 class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
-
+	use GroupControlTrait;
 	protected $current_permalink;
 
 	public $is_skeleton = false;
@@ -40,7 +43,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 
 		parent::_register_content();
 
-		$this->_register_pagiation();
+		$this->register_navigation_archive();
 
 		// Register Style
 		$this->register_style_layout();
@@ -55,9 +58,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 
 		parent::_register_style_meta_data();
 
-		$this->register_style_pagination();
+		$this->register_style_pagination_archive('.thim-ekits-archive-course__pagination');
 	}
-
 	protected function _register_options_topbar() {
 		$this->start_controls_section(
 			'section_options',
@@ -233,110 +235,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		$this->end_controls_section();
 	}
 
-	protected function _register_pagiation() {
-		$this->start_controls_section(
-			'section_pagination',
-			array(
-				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
-			)
-		);
 
-		$this->add_control(
-			'pagination_type',
-			array(
-				'label'              => esc_html__( 'Pagination', 'thim-elementor-kit' ),
-				'type'               => Controls_Manager::SELECT,
-				'default'            => '',
-				'options'            => array(
-					''                          => esc_html__( 'None', 'thim-elementor-kit' ),
-					'numbers'                   => esc_html__( 'Numbers', 'thim-elementor-kit' ),
-					'prev_next'                 => esc_html__( 'Previous/Next', 'thim-elementor-kit' ),
-					'numbers_and_prev_next'     => esc_html__( 'Numbers', 'thim-elementor-kit' ) . ' + ' . esc_html__( 'Previous/Next', 'thim-elementor-kit' ),
-					'load_more_on_click'        => esc_html__( 'Load on Click (Comming Soon)', 'thim-elementor-kit' ),
-					'load_more_infinite_scroll' => esc_html__( 'Infinite Scroll (Comming Soon)', 'thim-elementor-kit' ),
-				),
-				'frontend_available' => true,
-			)
-		);
-
-		$this->add_control(
-			'pagination_numbers_shorten',
-			array(
-				'label'     => esc_html__( 'Shorten', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SWITCHER,
-				'default'   => '',
-				'condition' => array(
-					'pagination_type' => array(
-						'numbers',
-						'numbers_and_prev_next',
-					),
-				),
-			)
-		);
-
-		$this->add_control(
-			'pagination_prev_label',
-			array(
-				'label'     => esc_html__( 'Previous Label', 'thim-elementor-kit' ),
-				'default'   => esc_html__( '&laquo; Previous', 'thim-elementor-kit' ),
-				'condition' => array(
-					'pagination_type' => array(
-						'prev_next',
-						'numbers_and_prev_next',
-					),
-				),
-			)
-		);
-
-		$this->add_control(
-			'pagination_next_label',
-			array(
-				'label'     => esc_html__( 'Next Label', 'thim-elementor-kit' ),
-				'default'   => esc_html__( 'Next &raquo;', 'thim-elementor-kit' ),
-				'condition' => array(
-					'pagination_type' => array(
-						'prev_next',
-						'numbers_and_prev_next',
-					),
-				),
-			)
-		);
-
-		$this->add_control(
-			'pagination_align',
-			array(
-				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::CHOOSE,
-				'options'   => array(
-					'left'   => array(
-						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-left',
-					),
-					'center' => array(
-						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-center',
-					),
-					'right'  => array(
-						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
-						'icon'  => 'eicon-text-align-right',
-					),
-				),
-				'default'   => 'center',
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination' => 'text-align: {{VALUE}};',
-				),
-				'condition' => array(
-					'pagination_type!' => array(
-						'load_more_on_click',
-						'load_more_infinite_scroll',
-						'',
-					),
-				),
-			)
-		);
-
-		$this->end_controls_section();
-	}
 
 	protected function register_style_layout() {
 		$this->start_controls_section(
@@ -1686,217 +1585,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 
 	}
 
-	protected function register_style_pagination() {
-		$this->start_controls_section(
-			'section_style_pagination',
-			array(
-				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			)
-		);
 
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => 'pagination_typography',
-				'selector' => '{{WRAPPER}} .thim-ekits-archive-course__pagination',
-				'exclude'  => array( 'letter_spacing', 'font_style', 'text_decoration', 'line_height', 'text_transform', 'word_spacing' ),
-			)
-		);
-		$this->add_responsive_control(
-			'pagination_margin',
-			array(
-				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em', '%' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-		$this->add_responsive_control(
-			'pagination_padding',
-			array(
-				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em', '%' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-
-			)
-		);
-
-		$this->add_responsive_control(
-			'pagination_border_style',
-			array(
-				'label'     => esc_html_x( 'Border Type', 'Border Control', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SELECT,
-				'options'   => array(
-					'none'   => esc_html__( 'None', 'thim-elementor-kit' ),
-					'solid'  => esc_html_x( 'Solid', 'Border Control', 'thim-elementor-kit' ),
-					'double' => esc_html_x( 'Double', 'Border Control', 'thim-elementor-kit' ),
-					'dotted' => esc_html_x( 'Dotted', 'Border Control', 'thim-elementor-kit' ),
-					'dashed' => esc_html_x( 'Dashed', 'Border Control', 'thim-elementor-kit' ),
-					'groove' => esc_html_x( 'Groove', 'Border Control', 'thim-elementor-kit' ),
-				),
-				'default'   => 'none',
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)' => 'border-style: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_responsive_control(
-			'pagination_border_dimensions',
-			array(
-				'label'     => esc_html_x( 'Width', 'Border Control', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::DIMENSIONS,
-				'condition' => array(
-					'pagination_border_style!' => 'none',
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_responsive_control(
-			'pagination_border_radius',
-			array(
-				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em', '%' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
-			array(
-				'name'     => 'pagination_box_shadow',
-				'selector' => '{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)',
-			)
-		);
-		$this->start_controls_tabs( 'pagination_colors' );
-
-		$this->start_controls_tab(
-			'pagination_color_normal',
-			array(
-				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
-			)
-		);
-
-		$this->add_control(
-			'pagination_color',
-			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)' => 'color: {{VALUE}};',
-				),
-			)
-		);
-		$this->add_control(
-			'pagination_bg_color',
-			array(
-				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)' => 'background-color: {{VALUE}};',
-				),
-			)
-		);
-		$this->add_control(
-			'pagination_border_color',
-			array(
-				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'condition' => array(
-					'pagination_border_style!' => 'none',
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(.dots)' => 'border-color: {{VALUE}};',
-				),
-			)
-		);
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'pagination_color_hover',
-			array(
-				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
-			)
-		);
-
-		$this->add_control(
-			'pagination_hover_color',
-			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination a.page-numbers:hover,
-					{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers.current' => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_control(
-			'pagination_hover_bg_color',
-			array(
-				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination a.page-numbers:hover,
-					{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers.current' => 'background-color: {{VALUE}};',
-				),
-			)
-		);
-		$this->add_control(
-			'pagination_hover_border_color',
-			array(
-				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'condition' => array(
-					'pagination_border_style!' => 'none',
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__pagination a.page-numbers:hover,
-					{{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers.current' => 'border-color: {{VALUE}};',
-				),
-			)
-		);
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$this->add_responsive_control(
-			'pagination_spacing',
-			array(
-				'label'     => esc_html__( 'Space Between', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SLIDER,
-				'separator' => 'before',
-				'default'   => array(
-					'size' => 10,
-				),
-				'range'     => array(
-					'px' => array(
-						'min' => 0,
-						'max' => 100,
-					),
-				),
-				'selectors' => array(
-					'body:not(.rtl) {{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(:first-child)' => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
-					'body:not(.rtl) {{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(:last-child)' => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
-					'body.rtl {{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(:first-child)' => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
-					'body.rtl {{WRAPPER}} .thim-ekits-archive-course__pagination .page-numbers:not(:last-child)' => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
-				),
-			)
-		);
-
-		$this->end_controls_section();
-	}
 
 	public function render() {
 		global $post;
@@ -1932,13 +1621,13 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		}
 
 		if ( ! $this->is_skeleton ) {
-			$filter->order_by = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : 'post_date';
-			$filter->order    = isset( $_GET['order'] ) ? sanitize_text_field( wp_unslash( $_GET['order'] ) ) : 'DESC';
-			$filter->page     = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
-			$filter->limit    = \LP_Settings::get_option( 'archive_course_limit', 10 );
-
-			$courses = \LP_Course::get_courses( $filter, $total_rows );
-
+			$param          = $_GET ?? [];
+			$param['paged'] = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
+			$filter         = new LP_Course_Filter();
+			if ( method_exists( 'LP_Course', 'handle_params_for_query_courses' ) ) {
+				LP_course::handle_params_for_query_courses( $filter, $param );
+			}
+			$courses = LP_Course::get_courses( $filter, $total_rows );
 		}
 		?>
 
@@ -2058,14 +1747,14 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 			)
 		);
 
-		$orderby = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : 'post_date';
+		$orderby = isset( $_GET['order_by'] ) ? sanitize_text_field( wp_unslash( $_GET['order_by'] ) ) : 'post_date';
 
 		if ( ! array_key_exists( $orderby, $catalog_orderby_options ) ) {
 			$orderby = current( array_keys( $catalog_orderby_options ) );
 		}
 		?>
-		<form class="thim-ekits-archive-course__topbar__orderby" method="get">
-			<select name="orderby" class="orderby" aria-label="<?php esc_attr_e( 'Course order', 'thim-elementor-kit' ); ?>">
+		<form class="thim-ekits-archive-course__topbar__orderby " method="get">
+			<select name="order_by" class="orderby courses-order-by" aria-label="<?php esc_attr_e( 'Course order', 'thim-elementor-kit' ); ?>">
 				<?php foreach ( $catalog_orderby_options as $id => $name ) : ?>
 					<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $orderby, $id ); ?>><?php echo esc_html( $name ); ?></option>
 				<?php endforeach; ?>
@@ -2078,7 +1767,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 	public function render_search( $settings ) {
 		?>
 		<form class="thim-ekits-archive-course__topbar__search" method="get">
-			<input type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php echo esc_attr( $settings['placeholder'] ); ?>">
+			<input type="search" name="c_search" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php echo esc_attr( $settings['placeholder'] ); ?>">
 			<button type="submit">
 				<?php Icons_Manager::render_icon( $settings['search_icon'] ); ?>
 			</button>

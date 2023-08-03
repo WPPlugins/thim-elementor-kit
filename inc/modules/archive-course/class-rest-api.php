@@ -1,6 +1,8 @@
 <?php
 namespace Thim_EL_Kit\Modules\ArchiveCourse;
 
+use LP_Course;
+use LP_Course_Filter;
 use Thim_EL_Kit\SingletonTrait;
 use Thim_EL_Kit\Utilities\Rest_Response;
 
@@ -40,17 +42,19 @@ class Rest_API {
 			}
 
 			if ( ! class_exists( '\Elementor\Thim_Ekit_Widget_Archive_Course' ) ) {
-				include THIM_EKIT_PRO_PLUGIN_PATH . 'inc/elementor/widgets/archive-course/archive-course/archive-course.php';
+				include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/archive-course/archive-course/archive-course.php';
 			}
 
-			$filter           = new \LP_Course_Filter();
-			$filter->order_by = ! empty( $request['orderby'] ) ? wp_unslash( $request['orderby'] ) : 'post_date';
-			$filter->order    = ! empty( $request['order'] ) ? wp_unslash( $request['order'] ) : 'DESC';
-			$filter->page     = ! empty( $request['page'] ) ? absint( $request['page'] ) : 1;
-			$filter->limit    = \LP_Settings::get_option( 'archive_course_limit', 10 );
+			$filter     = new LP_Course_Filter();
+			$params_url = $request['params_url'] ?? [];
+			$params_url = array_merge( $params_url, $request->get_params() );
+
+			if ( method_exists( 'LP_Course', 'handle_params_for_query_courses' ) ) {
+				LP_Course::handle_params_for_query_courses( $filter, $params_url );
+			}
 
 			$total_rows = 0;
-			$courses    = \LP_Course::get_courses( $filter, $total_rows );
+			$courses    = LP_Course::get_courses( $filter, $total_rows );
 
 			$archive = new \Elementor\Thim_Ekit_Widget_Archive_Course();
 

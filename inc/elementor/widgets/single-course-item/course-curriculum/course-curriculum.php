@@ -7,10 +7,6 @@ use Elementor\Utils;
 
 class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 
-	public function __construct( $data = array(), $args = null ) {
-		parent::__construct( $data, $args );
-	}
-
 	public function get_name() {
 		return 'thim-ekits-course-curricilum';
 	}
@@ -20,7 +16,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'thim-eicon eicon-t-letter';
+		return 'thim-eicon eicon-post-list';
 	}
 
 	public function get_categories() {
@@ -32,37 +28,204 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
-			'section_title_style',
+			'style_curriculum_content',
 			array(
-				'label' => esc_html__( 'Title', 'thim-elementor-kit' ),
+				'label' => esc_html__( 'Section', 'thim-elementor-kit' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-
-		$this->add_control(
-			'title_color',
+		$this->add_responsive_control(
+			'curriculum_max_height',
 			array(
-				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'label'      => esc_html__( 'Max Height', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%', 'em', 'vh', 'custom' ),
+				'default'    => array(
+					'unit' => 'vh',
+					'size' => 80,
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekit-single-item__curriculum #learn-press-course-curriculum' => 'max-height: {{SIZE}}{{UNIT}}',
+				),
+			)
+		);
+		$this->add_control(
+			'section_bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .section-content .section-item-link .item-name' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .course-curriculum .course-item' => 'background-color: transparent;',
+					'{{WRAPPER}} .course-curriculum .section' => 'background-color: {{VALUE}}; border-bottom: none!important',
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'section_border_radius',
+			array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .course-curriculum .section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .course-curriculum .section-header' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 0;',
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'section_spacing',
+			array(
+				'label'     => esc_html__( 'Spacing', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 120,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .course-curriculum .section:not(:last-child)' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+				),
+			)
+		);
+		$this->add_control(
+			'curriculum_heading_section',
+			array(
+				'label'     => esc_html__( 'Title Section', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'label'    => esc_html__( 'Title Typography', 'thim-elementor-kit' ),
+				'name'     => 'title_sc_typo',
+				'selector' => '{{WRAPPER}} #learn-press-course-curriculum .curriculum-sections .section-title',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'label'    => esc_html__( 'Description Typography', 'thim-elementor-kit' ),
+				'name'     => 'desc_sc_typo',
+				'selector' => '{{WRAPPER}} #learn-press-course-curriculum  .curriculum-sections .section-desc',
+			)
+		);
+		$this->add_responsive_control(
+			'sc_title_padding',
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} #learn-press-course-curriculum .curriculum-sections .section-header' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .curriculum-sections .section-header' => '--section-title-padding-top: {{TOP}}{{UNIT}};--section-title-padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_control(
+			'sc_title_bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} #learn-press-course-curriculum .section-header' => 'background-color: {{VALUE}}',
+				),
+			)
+		);
+		$this->add_control(
+			'sc_title_color',
+			array(
+				'label'     => esc_html__( 'Color Title', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .course-curriculum .section-header' => 'color: {{VALUE}}',
+				),
+			)
+		);
+		$this->add_control(
+			'sc_desc_color',
+			array(
+				'label'     => esc_html__( 'Color Description', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .course-curriculum .section-desc' => 'color: {{VALUE}}',
+				),
+			)
+		);
+		$this->add_control(
+			'curriculum_heading_lesson',
+			array(
+				'label'     => esc_html__( 'Lesson', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'label'    => esc_html__( 'Title Typography', 'thim-elementor-kit' ),
+				'name'     => 'lesson_typo',
+				'selector' => '{{WRAPPER}} .course-curriculum .course-item .item-name',
+			)
+		);
+		$this->add_responsive_control(
+			'lesson__padding',
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .course-curriculum .course-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .course-curriculum' => '--thim-ekit-padding-lesson: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
 
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
+		$this->add_control(
+			'lesson_border_color',
 			array(
-				'name'     => 'typography',
-				'selector' => '{{WRAPPER}} .section-content .section-item-link .item-name',
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .course-curriculum .course-item' => 'border-top: 1px solid {{VALUE}};margin-bottom: 0;',
+				),
+			)
+		);
+		$this->add_control(
+			'lesson_color',
+			array(
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .course-curriculum .course-item .section-item-link' => 'color: {{VALUE}}',
+				),
+			)
+		);
+		$this->add_control(
+			'completed_color',
+			array(
+				'label'     => esc_html__( 'Completed Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .course-curriculum' => '--thim-curriculum-bg-status-completed: {{VALUE}}',
+				),
+			)
+		);
+		$this->add_control(
+			'failed_color',
+			array(
+				'label'     => esc_html__( 'Failed Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .course-curriculum' => '--thim-curriculum-bg-status-failed: {{VALUE}}',
+				),
 			)
 		);
 
 		$this->end_controls_section();
 	}
-
 	public function render() {
 		do_action( 'thim-ekit/modules/single-course-item/before-preview-query' );
 
@@ -92,7 +255,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 		}
 
 		$section_id = \LP_Section_DB::getInstance()->get_section_id_by_item_id( absint( $item_id ) );
-		$sections = \LP_Section_DB::getInstance()->get_sections_by_course_id( $filters );
+		$sections   = \LP_Section_DB::getInstance()->get_sections_by_course_id( $filters );
 		?>
 
 		<div class="thim-ekit-single-item__curriculum">

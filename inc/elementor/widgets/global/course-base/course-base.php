@@ -3,6 +3,9 @@ namespace Elementor;
 
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
+use LearnPress\TemplateHooks\Course\SingleCourseTemplate;
+use LP_Course;
+
 abstract class Thim_Ekits_Course_Base extends Widget_Base {
 
 	protected function register_controls() {
@@ -1712,7 +1715,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 				foreach ( $settings['repeater'] as $item ) {
 					switch ( $item['key'] ) {
 						case 'title':
-							$this->render_title( $settings, $item );
+							$this->render_title( $course, $settings, $item );
 							break;
 						case 'price':
 							$this->render_price( $course );
@@ -1781,20 +1784,37 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		return $attributes_html;
 	}
 
-	protected function render_title( $settings, $item ) {
-		$attributes_html = $this->get_optional_link_attributes_html( $settings );
-
-		$tag = Utils::validate_html_tag( $item['title_tag'] );
+	/**
+	 * @param LP_Course $course
+	 * @param array $settings
+	 * @param array $item
+	 *
+	 * @return void
+	 */
+	protected function render_title( $course, $settings, $item ) {
+		$singleCourseTemplate = SingleCourseTemplate::instance();
+		$attributes_html      = $this->get_optional_link_attributes_html( $settings );
 		?>
 		<<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?> class="thim-ekits-course__title">
-			<a href="<?php the_permalink(); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>>
-				<?php the_title(); ?>
-			</a>
+			<?php
+			echo sprintf(
+				'<a href="%s" %s>%s</a>',
+				$course->get_permalink(),
+				$attributes_html,
+				$singleCourseTemplate->html_title( $course )
+			);
+			?>
 		</<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?>>
 		<?php
 	}
 
-	protected function render_price( $course, $tag_html = 'div' ) {
+	/**
+	 * @param LP_Course $course
+	 * @param string $tag_html
+	 *
+	 * @return void
+	 */
+	protected function render_price( LP_Course $course, string $tag_html = 'div' ) {
 		$price_html  = $course->get_course_price_html();
 		$class_price = 'inner_price';
 		if ( $course->is_free() ) {

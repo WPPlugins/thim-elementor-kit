@@ -20,6 +20,7 @@ abstract class Modules {
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'save_post', array( $this, 'save_meta_boxes' ) );
 		add_filter( 'template_include', array( $this, 'template_include' ), 12 ); // after Elementor and WooCommerce.
+		add_filter( 'body_class', [ $this, 'body_class' ], 10 );
 	}
 
 	public function add_admin_tabs( $tabs ) {
@@ -45,9 +46,21 @@ abstract class Modules {
 		return $localize;
 	}
 
-	public function elementor_template() {
+	public function elementor_template( $template, $post_id ) {
 		$elementor_modules = \Elementor\Plugin::$instance->modules_manager->get_modules( 'page-templates' );
-		$template          = $elementor_modules->get_template_path( $elementor_modules::TEMPLATE_HEADER_FOOTER );
+
+		$page_template = $elementor_modules::TEMPLATE_HEADER_FOOTER;
+
+		if ( ! empty( $post_id ) ) {
+			$document      = \Elementor\Plugin::$instance->documents->get_doc_for_frontend( $post_id );
+			$page_settings = $document->get_settings( 'template' );
+
+			if ( ! in_array( $page_settings, array( '', 'default', 'elementor_theme' ) ) ) {
+				$page_template = $page_settings;
+			}
+		}
+
+		$template = $elementor_modules->get_template_path( $page_template );
 
 		return apply_filters( 'thim_ekit/modules/elementor_template', $template, $this->tab );
 	}
@@ -61,7 +74,7 @@ abstract class Modules {
 		$type = get_post_meta( $post->ID, Custom_Post_Type::TYPE, true );
 
 		if ( $post->post_type === Custom_Post_Type::CPT && $type === $this->tab ) {
-			$template = $this->elementor_template();
+			$template = $this->elementor_template( $template, 0 );
 
 			if ( file_exists( $template ) ) {
 				return $template;
@@ -82,7 +95,7 @@ abstract class Modules {
 			if ( ! empty( $post_id ) ) {
 				$elementor_modules = \Elementor\Plugin::$instance->modules_manager->get_modules( 'page-templates' );
 
-				$template = $this->elementor_template();
+				$template = $this->elementor_template( $template, $post_id );
 
 				$elementor_modules->set_print_callback(
 					function() use ( $post_id ) {
@@ -96,6 +109,21 @@ abstract class Modules {
 		}
 
 		return $template;
+	}
+
+	/**
+	 * Added class to body
+	 *
+	 * @param $classes
+	 * @since 1.1.6
+	 * @return mixed
+	 */
+	public function body_class( $classes ) {
+		if ( ! empty( $this->template_include ) && ! empty( $this->get_layout_id( $this->tab ) ) ) {
+			$classes[] = 'thim-ekit-template';
+		}
+
+		return $classes;
 	}
 
 	public function is_modules_view() {
