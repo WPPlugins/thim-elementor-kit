@@ -20,7 +20,7 @@ abstract class Modules {
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'save_post', array( $this, 'save_meta_boxes' ) );
 		add_filter( 'template_include', array( $this, 'template_include' ), 12 ); // after Elementor and WooCommerce.
-		add_filter( 'body_class', [ $this, 'body_class' ], 10 );
+		add_filter( 'body_class', array( $this, 'body_class' ), 10 );
 	}
 
 	public function add_admin_tabs( $tabs ) {

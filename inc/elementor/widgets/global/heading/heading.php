@@ -478,7 +478,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 		$this->add_responsive_control(
 			'border_title_margin',
 			[
-				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
+				'label'      => esc_html__( 'Border Title Margin', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [

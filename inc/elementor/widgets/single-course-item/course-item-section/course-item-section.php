@@ -113,7 +113,7 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .thim-ekit-course-items-wrapper' => '--thim-width-sidebar-items: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekit-course-items' => '--thim-width-sidebar-items: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => array(
 					'popup_type' => 'sidebar',

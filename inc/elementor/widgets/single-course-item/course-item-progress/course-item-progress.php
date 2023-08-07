@@ -340,7 +340,7 @@ class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 							}
 						}
 					?>
-				
+
 					<?php endif; ?>
 				</div>
 			</div>
@@ -386,6 +386,9 @@ class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 		<?php
 	}
 	protected function render_expire_time( $expiration_time ){
+		if ( ! $expiration_time ) {
+			return;
+		}
 		?>
 		<span class="expire-time">
 			<?php echo esc_html__( 'Expire time: ', 'thim-elementor-kit' ); ?>

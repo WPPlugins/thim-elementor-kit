@@ -62,7 +62,7 @@ class Elementor {
 			'page-title'
 		),
 		'archive-post'    => array( 'archive-post' ),
-		'single-post'     => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info' ),
+		'single-post'     => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info', 'post-related' ),
 		'archive-product' => array( 'archive-product' ),
 		'single-product'  => array(
 			'product-title',
