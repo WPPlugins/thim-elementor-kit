@@ -3,6 +3,7 @@ namespace Thim_EL_Kit\Modules\SinglePost;
 
 use Thim_EL_Kit\Modules\Modules;
 use Thim_EL_Kit\SingletonTrait;
+use Thim_EL_Kit\Custom_Post_Type;
 
 class Init extends Modules {
 	use SingletonTrait;
@@ -12,9 +13,6 @@ class Init extends Modules {
 		$this->tab_name = esc_html__( 'Single Post', 'thim-elementor-kit' );
 
 		parent::__construct();
-
-		add_action( 'thim-ekit/modules/single-post/before-preview-query', array( $this, 'before_preview_query' ) );
-		add_action( 'thim-ekit/modules/single-post/after-preview-query', array( $this, 'after_preview_query' ) );
 	}
 
 	public function template_include( $template ) {
@@ -42,42 +40,31 @@ class Init extends Modules {
 	}
 
 	public function before_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
+		$preview_id = $this->get_preview_id();
 
-			$this->after_preview_query();
+		if ( $preview_id ) {
+			$query = array(
+				'p'         => absint( $preview_id ),
+				'post_type' => 'post',
+			);
+		} else {
+			$query_vars = array(
+				'post_type'      => 'post',
+				'posts_per_page' => 1,
+			);
 
-			$preview_id = $this->get_preview_id();
+			$posts = get_posts( $query_vars );
 
-			if ( $preview_id ) {
+			if ( ! empty( $posts ) ) {
 				$query = array(
-					'p'         => absint( $preview_id ),
+					'p'         => $posts[0]->ID,
 					'post_type' => 'post',
 				);
-			} else {
-				$query_vars = array(
-					'post_type'      => 'post',
-					'posts_per_page' => 1,
-				);
-
-				$posts = get_posts( $query_vars );
-
-				if ( ! empty( $posts ) ) {
-					$query = array(
-						'p'         => $posts[0]->ID,
-						'post_type' => 'post',
-					);
-				}
-			}
-
-			if ( ! empty( $query ) ) {
-				\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 			}
 		}
-	}
 
-	public function after_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
-			\Elementor\Plugin::instance()->db->restore_current_query();
+		if ( ! empty( $query ) ) {
+			\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 		}
 	}
 

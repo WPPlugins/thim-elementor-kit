@@ -14,8 +14,6 @@ class Init extends Modules {
 
 		parent::__construct();
 
-		add_action( 'thim-ekit/modules/single-course/before-preview-query', array( $this, 'before_preview_query' ) );
-		add_action( 'thim-ekit/modules/single-course/after-preview-query', array( $this, 'after_preview_query' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_learnpress_scripts' ) );
 	}
 
@@ -44,40 +42,31 @@ class Init extends Modules {
 	}
 
 	public function before_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
-			$this->after_preview_query();
-			$preview_id = $this->get_preview_id();
+		$preview_id = $this->get_preview_id();
 
-			if ( $preview_id ) {
+		if ( $preview_id ) {
+			$query = array(
+				'p'         => absint( $preview_id ),
+				'post_type' => 'lp_course',
+			);
+		} else {
+			$query_vars = array(
+				'post_type'      => 'lp_course',
+				'posts_per_page' => 1,
+			);
+
+			$posts = get_posts( $query_vars );
+
+			if ( ! empty( $posts ) ) {
 				$query = array(
-					'p'         => absint( $preview_id ),
+					'p'         => $posts[0]->ID,
 					'post_type' => 'lp_course',
 				);
-			} else {
-				$query_vars = array(
-					'post_type'      => 'lp_course',
-					'posts_per_page' => 1,
-				);
-
-				$posts = get_posts( $query_vars );
-
-				if ( ! empty( $posts ) ) {
-					$query = array(
-						'p'         => $posts[0]->ID,
-						'post_type' => 'lp_course',
-					);
-				}
-			}
-
-			if ( ! empty( $query ) ) {
-				\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 			}
 		}
-	}
 
-	public function after_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
-			\Elementor\Plugin::instance()->db->restore_current_query();
+		if ( ! empty( $query ) ) {
+			\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 		}
 	}
 

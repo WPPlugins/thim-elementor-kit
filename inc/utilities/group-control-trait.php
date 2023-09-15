@@ -31,7 +31,7 @@ trait GroupControlTrait {
 		endif;
 	}
 
-	public function _register_settings_slider( $condition = null ) {
+	public function _register_settings_slider( $condition = null, $frontend_available = true ) {
 		// setting slider section
 		$section_args = [
 			'label' => esc_html__( 'Settings Slider', 'thim-elementor-kit' )
@@ -54,7 +54,7 @@ trait GroupControlTrait {
 				'max'                => 20,
 				'step'               => 1,
 				'default'            => 3,
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 				'devices'            => array( 'widescreen', 'desktop', 'tablet', 'mobile' ),
 				'mobile_default'     => '2',
 				'selectors'          => array(
@@ -71,7 +71,7 @@ trait GroupControlTrait {
 				'max'                => 20,
 				'step'               => 1,
 				'default'            => 3,
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 				'devices'            => array( 'widescreen', 'desktop', 'tablet', 'mobile' ),
 			)
 		);
@@ -84,7 +84,7 @@ trait GroupControlTrait {
 				'max'                => 100,
 				'step'               => 1,
 				'default'            => 30,
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 				'devices'            => array( 'widescreen', 'desktop', 'tablet', 'mobile' ),
 				'mobile_default'     => '15',
 				'selectors'          => array(
@@ -101,7 +101,7 @@ trait GroupControlTrait {
 				'max'                => 10000,
 				'step'               => 1,
 				'default'            => 1000,
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 			)
 		);
 
@@ -114,7 +114,7 @@ trait GroupControlTrait {
 				'label_off'          => esc_html__( 'No', 'thim-elementor-kit' ),
 				'return_value'       => 'yes',
 				'default'            => 'yes',
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 			)
 		);
 
@@ -127,7 +127,7 @@ trait GroupControlTrait {
 				'label_off'          => esc_html__( 'No', 'thim-elementor-kit' ),
 				'return_value'       => 'yes',
 				'default'            => 'yes',
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 				'condition'          => array(
 					'slider_autoplay' => 'yes',
 				),
@@ -143,7 +143,7 @@ trait GroupControlTrait {
 				'label_on'           => esc_html__( 'Yes', 'thim-elementor-kit' ),
 				'label_off'          => esc_html__( 'No', 'thim-elementor-kit' ),
 				'return_value'       => 'yes',
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 				'condition'          => array(
 					'slider_autoplay' => 'yes',
 				),
@@ -159,7 +159,7 @@ trait GroupControlTrait {
 				'label_off'          => esc_html__( 'No', 'thim-elementor-kit' ),
 				'return_value'       => 'yes',
 				'default'            => '',
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 			)
 		);
 
@@ -177,7 +177,7 @@ trait GroupControlTrait {
 					'scrollbar'   => esc_html__( 'Scrollbar', 'thim-elementor-kit' ),
 					'fraction'    => esc_html__( 'Fraction', 'thim-elementor-kit' ),
 				),
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 			)
 		);
 
@@ -190,7 +190,7 @@ trait GroupControlTrait {
 				'label_off'          => esc_html__( 'No', 'thim-elementor-kit' ),
 				'return_value'       => 'yes',
 				'default'            => '',
-				'frontend_available' => true,
+				'frontend_available' => $frontend_available,
 			)
 		);
 
@@ -960,8 +960,9 @@ trait GroupControlTrait {
 		$this->end_controls_section();
 	}
 
+	// Register style Page Navigation
 	public function register_navigation_archive (){
-		$this->start_controls_section(	
+		$this->start_controls_section(
 			'section_pagination',
 			array(
 				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
@@ -1044,6 +1045,16 @@ trait GroupControlTrait {
 			)
 		);
 
+		$this->end_controls_section();
+	}
+	protected function register_style_pagination_archive( $class = null ) {
+		$this->start_controls_section(
+			'section_style_pagination',
+			array(
+				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
 		$this->add_control(
 			'pagination_align',
 			array(
@@ -1065,7 +1076,7 @@ trait GroupControlTrait {
 				),
 				'default'   => 'center',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-archive-post__pagination' => 'text-align: {{VALUE}};',
+					"{{WRAPPER}} $class" => 'text-align: {{VALUE}};',
 				),
 				'condition' => array(
 					'pagination_type!' => array(
@@ -1076,18 +1087,6 @@ trait GroupControlTrait {
 				),
 			)
 		);
-
-		$this->end_controls_section();
-	}
-	protected function register_style_pagination_archive( $class = null ) {
-		$this->start_controls_section(
-			'section_style_pagination',
-			array(
-				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			)
-		);
-
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
@@ -1117,8 +1116,7 @@ trait GroupControlTrait {
 				'selectors'  => array(
 					"{{WRAPPER}} $class .page-numbers:not(.dots)" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-
-			)
+ 			)
 		);
 
 		$this->add_responsive_control(

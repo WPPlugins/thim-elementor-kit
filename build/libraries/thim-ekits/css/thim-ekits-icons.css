@@ -1,9 +1,7 @@
 @font-face {
   font-family: 'thim-ekits';
-  src:
-    url('../fonts/thim-ekits.ttf?q40gn5') format('truetype'),
-    url('../fonts/thim-ekits.woff?q40gn5') format('woff'),
-    url('../fonts/thim-ekits.svg?q40gn5#thim-ekits') format('svg');
+  src:url('../fonts/thim-ekits.woff') format('woff'),
+    url('../fonts/thim-ekits.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -3602,4 +3600,10 @@
 }
 .tk-world:before {
   content: "\e920";
+}
+.tk-square-x-twitter:before {
+	content: "\ea30";
+}
+.tk-x-twitter:before {
+	content: "\ea31";
 }

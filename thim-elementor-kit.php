@@ -3,10 +3,10 @@
  * Plugin Name: Thim Elementor Kit
  * Description: It is page builder for the Elementor page builder.
  * Author: ThimPress
- * Version: 1.1.6.1
+ * Version: 1.1.7.1
  * Author URI: http://thimpress.com
  * Requires at least: 5.2
- * Tested up to: 6.2.2
+ * Tested up to: 6.3.1
  * Requires PHP: 7.0
  * Text Domain: thim-elementor-kit
  * Domain Path: /languages/
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THIM_EKIT_VERSION', '1.1.6.1' );
+define( 'THIM_EKIT_VERSION', '1.1.7' );
 define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_FILE', __FILE__ );
@@ -24,7 +24,7 @@ define( 'THIM_EKIT_DEV', false );
 /**
  * Class Thim Elementor Kits Plugin
  *
- * @author Nhamdv from Thimpress <daonham95@gmail.com>
+ * @author Nhamdv from ThimPress <daonham95@gmail.com>
  */
 if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 	final class Thim_EL_Kit {
@@ -55,7 +55,8 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 			// Group Add Control
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/group-control-trait.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/login-register-trait.php';
-			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/Ajax-Handler.php';
+			require_once THIM_EKIT_PLUGIN_PATH . 'inc/utilities/widget-loop-trait.php';
+
 			// Include
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-dashboard.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-settings.php';
@@ -64,6 +65,7 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-rest-api.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-shortcode.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-structured-data.php';
+			require_once THIM_EKIT_PLUGIN_PATH . 'inc/class-functions.php';
 
 			// Elementor
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/class-elementor.php';
@@ -167,13 +169,15 @@ register_activation_hook(
 	}
 );
 
-function thim_el_kit() {
-	return Thim_EL_Kit::instance();
-}
-
 // If Multilsite.
 if ( function_exists( 'is_multisite' ) && is_multisite() ) {
-	add_action( 'plugins_loaded', 'thim_el_kit', 90 );
+	add_action(
+		'plugins_loaded',
+		function() {
+			Thim_EL_Kit::instance();
+		},
+		90
+	);
 } else {
-	thim_el_kit();
+	Thim_EL_Kit::instance();
 }

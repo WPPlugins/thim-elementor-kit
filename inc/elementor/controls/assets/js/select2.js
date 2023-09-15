@@ -139,7 +139,7 @@ jQuery( window ).on( 'elementor:init', function() {
 		},
 	} );
 
-	elementor.addControlView( 'select2', control );
+	elementor.addControlView( 'thim-ekit-select2', control );
 
 	// Fix select2 sortable error in repeater.
 	// override ControlRepeaterItemView onSortUpdate.

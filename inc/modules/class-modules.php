@@ -21,6 +21,30 @@ abstract class Modules {
 		add_action( 'save_post', array( $this, 'save_meta_boxes' ) );
 		add_filter( 'template_include', array( $this, 'template_include' ), 12 ); // after Elementor and WooCommerce.
 		add_filter( 'body_class', array( $this, 'body_class' ), 10 );
+
+		add_action( 'elementor/dynamic_tags/before_render', array( $this, 'before_editor_preview_query' ) );
+		add_action( 'elementor/dynamic_tags/after_render', array( $this, 'after_editor_preview_query' ) );
+
+		add_action(
+			'elementor/widget/before_render_content',
+			function( $widget_base ) {
+				if ( $this->is_editor_preview() || $this->is_modules_view() ) {
+					return $this->before_editor_preview_query();
+				}
+			}
+		);
+		add_filter(
+			'elementor/widget/render_content',
+			function( $widget_content, $widget_base ) {
+				if ( $this->is_editor_preview() || $this->is_modules_view() ) {
+					$this->after_editor_preview_query();
+				}
+
+				echo $widget_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			},
+			10,
+			2
+		);
 	}
 
 	public function add_admin_tabs( $tabs ) {
@@ -41,7 +65,7 @@ abstract class Modules {
 	}
 
 	public function add_localization_admin( $localize ) {
-		$localize['list_conditions'][ $this->tab ] = $this->get_conditions();
+		$localize['list_conditions'][ $this->tab ] = apply_filters( 'thim_ekit/modules/list_conditions', $this->get_conditions(), $this->tab );
 
 		return $localize;
 	}
@@ -96,6 +120,13 @@ abstract class Modules {
 				$elementor_modules = \Elementor\Plugin::$instance->modules_manager->get_modules( 'page-templates' );
 
 				$template = $this->elementor_template( $template, $post_id );
+
+				// Add structured data for single product.
+				if ($this->tab === 'single-product' && function_exists( 'WC' ) && is_object( WC()->structured_data ) ) {
+					the_post();
+
+					WC()->structured_data->generate_product_data();
+				}
 
 				$elementor_modules->set_print_callback(
 					function() use ( $post_id ) {
@@ -153,7 +184,10 @@ abstract class Modules {
 
 			if ( ! empty( $conditions ) ) {
 				foreach ( $conditions as $condition ) {
-					if ( $this->is( $condition ) && 'publish' === $post->post_status ) {
+					$is = function () use ( $condition ) {
+						return apply_filters( 'thim_ekit/modules/is', $this->is( $condition ), $condition, $this->tab );
+					};
+					if (  $is() && 'publish' === $post->post_status ) {
 						$sorted_data[ $layout_id ][ $condition['comparison'] ][] = $this->priority( $condition['type'] );
 					}
 				}
@@ -222,4 +256,23 @@ abstract class Modules {
 	}
 
 	public function save_meta_box( $post_id ) {}
+
+	public function before_editor_preview_query() {
+		$current_post_id = get_the_ID();
+		$document        = \Elementor\Plugin::$instance->documents->get_doc_or_auto_save( $current_post_id );
+
+		if ( ! $document || ! $document instanceof \Elementor\Core\Base\Document ) {
+			return;
+		}
+
+		$type = get_post_meta( $current_post_id, Custom_Post_Type::TYPE, true );
+
+		if ( $type && $type === $this->tab && method_exists( $this, 'before_preview_query' ) ) {
+			$this->before_preview_query();
+		}
+	}
+
+	public function after_editor_preview_query() {
+		\Elementor\Plugin::instance()->db->restore_current_query();
+	}
 }

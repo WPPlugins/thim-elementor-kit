@@ -43,8 +43,8 @@ if ( isset( $settings['course_skin'] ) && $settings['course_skin'] == 'slider' )
 <div class="<?php echo esc_attr( $class ); ?>">
 	<div class="<?php echo esc_attr( $class_inner ); ?>">
 		<?php
-		require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base/course-base.php';
-		require_once THIM_EKIT_PLUGIN_PATH . '/inc/elementor/widgets/global/list-course/list-course.php';
+		require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base.php';
+		require_once THIM_EKIT_PLUGIN_PATH . '/inc/elementor/widgets/global/list-course.php';
 		$widget_course = new Elementor\Thim_Ekit_Widget_List_Course();
 		global $post;
 

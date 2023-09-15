@@ -8,7 +8,7 @@ class Autocomplete extends \Elementor\Base_Data_Control {
 	}
 
 	public function get_type() {
-		return 'autocomplete';
+		return Controls_Manager::AUTOCOMPLETE;
 	}
 
 	public function enqueue() {

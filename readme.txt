@@ -3,9 +3,9 @@ Author URI: https://thimpress.com
 Contributors: thimpress
 Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
-Tested up to: 6.2.2
+Tested up to: 6.3.1
 Requires PHP: 7.0
-Stable tag: 1.1.6.1
+Stable tag: 1.1.7.1
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,28 +13,24 @@ Thim Elementor Kit is a plugin which supports users to build theme, layout, page
 
 == Description ==
 
-If you are a fan of Elementor Page Builder and always want to have your own header and footer for free. Thim Kit is your completely perfect solution, with powerful features that will make you love this plugin immediately. What makes Thim Kit special is the flexibility in customizing the header, footer, and some other blocks on one page or all pages. Also, you can create Mega Menu, edit product layouts, edit blog layouts or course layouts when you use **<a href="https://wordpress.org/plugins/learnpress/">LMS WordPress Plugin</a>** with your Basic Elementor.
+Thim Elementor Kit is a great choice for people who want to create a beautiful and professional WordPress website with Elementor Page Builder. This plugin gives you everything you need to create your own website, even if you have no web design experience. Thim Elementor Kit is the perfect solution for you, with powerful features that will make you love this plugin instantly.
 
-What themes are best for Thim Kit?
+Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LMS WordPress Themes users, Thim Kit has **<a href="https://thimpress.com/">ThimPress</a>** Extension Widgets that allow you to edit and customize courses. Each icon, each title, and many other things will now be made following your own style. We focus on the ease-of-use, which is why Drag & Drop Builder is also compatible with Thim Kit and you can choose what you want from our already-built templates and widgets. For **<a href="https://thimpress.com/learnpress/">LearnPress</a>** - LMS WordPress Plugin users, Thim Kit fits all the purposes of creating and editing courses. Powerful as Elementor but free, Thim Kit is the best choice for your website, especially your LMS website.
+
+**What themes are best for Thim Kit?**
 > **<a href="https://eduma.thimpress.com/">Eduma</a>** - #1 Education WordPress Theme
 > **<a href="https://coaching.thimpress.com/">Coaching</a>** - Perfect solution for Coaching WordPress Theme
 > **<a href="https://coursebuilder.thimpress.com/">Course Builder</a>** - Build & Sell your online courses easily.
 > **<a href="https://edupress.thimpress.com/">EduPress</a>** - Free Education Theme using Thim Kit.
 
-Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LMS WordPress Themes users, Thim Kit has **<a href="https://thimpress.com/">ThimPress</a>** Extension Widgets that allow you to edit and customize courses. Each icon, each title, and many other things will now be made following your own style. We focus on ease-of-use, which is why Drag & Drop Builder is also compatible with Thim Kit and you can choose what you want from our already-built templates and widgets. For **<a href="https://thimpress.com/learnpress/">LearnPress</a>** - LMS WordPress Plugin users, Thim Kit fits all the purposes of creating and editing courses. Powerful as Elementor but free, Thim Kit is the best choice for your website, especially your LMS website.
-
-
 == Key Features ==
-- Header Footer Builder.
-- Widget Builder.
-- Mega Menu Builder.
-- 20+ Free Widgets.
-- Blog and Single Post Builder.
-- Shop and Single Product Builder.
-- WooCommerce Widgets.
-- Full Responsive.
-- LearnPress Builder - PRO.
-- Elementor Library - PRO.
+1. LearnPress Course Editor.
+2. Header and Footer Editor.
+3. Mega Menu Editor.
+4. Blog and Single Post Editor.
+5. Shop and Single Product Editor.
+6. 40+ Free Widgets.
+7. Good response on any device.
 
 == Installation ==
 
@@ -50,6 +46,19 @@ Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LM
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.1.7 (2023-09-12) =
+- Added the new icon of Twitter.
+- Added option select Loop Item to all widget Course, Blog, Product.
+- Tweak widget Archive blog, Archive course, Archive Product.
+- New Sticky sidebar for Single Course Item.
+- New Loop Item Module for build item loop.
+- New Dynamic tags for build item.
+- Fix Admin Bar Elementor error on Thim Elementor Kit.
+- Fix Select2 control conflict with Elementor Pro.
+- Fix Settings Page style error.
+- Fix Import Library when create new template in Single Course item.
+- Fix some error log.
 
 = 1.1.6.1 (2023-08-04) =
 - Added: Widget Related Post for Singe Post.

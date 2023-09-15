@@ -59,5 +59,5 @@ jQuery( window ).on( 'elementor:init', function() {
 		} );
 	} );
 
-	elementor.addControlView( 'autocomplete', el );
+	elementor.addControlView( 'thim-ekit-autocomplete', el );
 } );

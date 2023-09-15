@@ -111,7 +111,7 @@ class Custom_Post_Type {
 				break;
 
 			case 'thim-ekit-conditions':
-				if ( ! empty( $type ) ) {
+				if ( ! empty( $type ) && $type !== 'loop_item' ) {
 					$args = array(
 						'post_type' => self::CPT,
 						self::TYPE  => $type,

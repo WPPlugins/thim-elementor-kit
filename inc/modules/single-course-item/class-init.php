@@ -16,8 +16,6 @@ class Init extends Modules {
 
 		parent::__construct();
 
-		add_action( 'thim-ekit/modules/single-course-item/before-preview-query', array( $this, 'before_preview_query' ) );
-		add_action( 'thim-ekit/modules/single-course-item/after-preview-query', array( $this, 'after_preview_query' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 11 );
 		add_action( 'thim_ekit/rest_api/create_template/before', array( $this, 'before_create_template' ), 10 );
 		add_action( 'thim_ekit/rest_api/create_template/after', array( $this, 'create_template' ), 10, 2 );
@@ -48,61 +46,55 @@ class Init extends Modules {
 	}
 
 	public function before_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
-			$this->after_preview_query();
+		global $lp_course_item;
 
-			global $lp_course_item;
+		$course_preview_id = $this->get_preview_id();
 
-			$course_preview_id = $this->get_preview_id();
+		if ( $course_preview_id ) {
+			$query = array(
+				'p'         => absint( $course_preview_id ),
+				'post_type' => 'lp_course',
+			);
 
-			if ( $course_preview_id ) {
+			$course = learn_press_get_course( $course_preview_id );
+		} else {
+			$query_vars = array(
+				'post_type'      => 'lp_course',
+				'posts_per_page' => 1,
+			);
+
+			$posts = get_posts( $query_vars );
+
+			if ( ! empty( $posts ) ) {
 				$query = array(
-					'p'         => absint( $course_preview_id ),
+					'p'         => $posts[0]->ID,
 					'post_type' => 'lp_course',
 				);
 
-				$course = learn_press_get_course( $course_preview_id );
-			} else {
-				$query_vars = array(
-					'post_type'      => 'lp_course',
-					'posts_per_page' => 1,
-				);
-
-				$posts = get_posts( $query_vars );
-
-				if ( ! empty( $posts ) ) {
-					$query = array(
-						'p'         => $posts[0]->ID,
-						'post_type' => 'lp_course',
-					);
-
-					$course = learn_press_get_course( $posts[0]->ID );
-				}
+				$course = learn_press_get_course( $posts[0]->ID );
 			}
+		}
 
-			if ( ! empty( $course ) ) {
-				$course_items = $course->get_items();
+		if ( ! empty( $course ) ) {
+			$course_items = $course->get_items();
 
-				if ( ! empty( $course_items ) ) {
-					$lp_course_item = $course->get_item( $course_items[0] );
-				}
+			if ( ! empty( $course_items ) ) {
+				$lp_course_item = $course->get_item( $course_items[0] );
 			}
+		}
 
-			if ( ! empty( $query ) ) {
-				\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
-			}
+		if ( ! empty( $query ) ) {
+			\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 		}
 	}
 
 	public function after_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
-			global $lp_course_item;
+		parent::after_preview_query();
 
-			\Elementor\Plugin::instance()->db->restore_current_query();
+		global $lp_course_item;
 
-			if ( ! empty( $lp_course_item ) ) {
-				$lp_course_item = null;
-			}
+		if ( ! empty( $lp_course_item ) ) {
+			$lp_course_item = null;
 		}
 	}
 
@@ -204,13 +196,13 @@ class Init extends Modules {
 			$is_active = \Elementor\Plugin::instance()->experiments->is_feature_active( NestedElementsModule::EXPERIMENT_NAME );
 
 			if ( ! $is_active ) {
-				throw new \Exception( sprintf( __( 'Please enable Nested Elements in Elementor > Settings > Features: %s', 'thim-elementor-kit' ), '<a href="' . admin_url( 'admin.php?page=elementor#tab-experiments' ) . '" target="_blank" rel="noopener">' . __( 'Go to Settings', 'thim-elementor-kit' ) . '</a>' ) );
+				throw new \Exception( sprintf( __( 'Please enable <b>Nested Elements</b> in Elementor > Settings > Features: %s', 'thim-elementor-kit' ), '<a href="' . admin_url( 'admin.php?page=elementor#tab-experiments' ) . '" target="_blank" rel="noopener">' . __( 'Go to Settings', 'thim-elementor-kit' ) . '</a>' ) );
 			}
 		}
 	}
 
 	public function create_template( $post_id, $request ) {
-		if ( $request['type'] === $this->tab ) {
+		if ( $request['type'] === $this->tab && empty( $request['layout']['id'] ) ) {
 			// Add widget thim-ekits-course-item-section when create template in elementor.
 			$elementor = \Elementor\Plugin::instance();
 

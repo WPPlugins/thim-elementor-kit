@@ -483,7 +483,18 @@ class Rest_API {
 				if ( class_exists( '\Thim_Product_Registration' ) ) {
 					$site_key      = \Thim_Product_Registration::get_site_key();
 					$code          = thim_core_generate_code_by_site_key( $site_key );
-					$body['code'] = $code ? $code : '';
+
+					if ( ! empty( $site_key ) ) {
+						$body['code'] = $code ? $code : '';
+					} else {
+						$purchase_token = '';
+
+						if ( method_exists( '\Thim_Product_Registration', 'get_data_theme_register' ) ) {
+							$purchase_token = \Thim_Product_Registration::get_data_theme_register( 'purchase_token' );
+						}
+
+						$body['purchase_token'] = $purchase_token;
+					}
 				}
 
 				$fetch = wp_remote_post(
@@ -498,7 +509,21 @@ class Rest_API {
 					$api_body = json_decode( wp_remote_retrieve_body( $fetch ), true );
 
 					if ( isset( $api_body['code'] ) && $api_body['code'] === 'no_code' ) {
-						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-dashboard' ) . '" target="_blank" rel="noopener">Login with Envato</a> to continue' : 'Please register your site to use this feature.' );
+						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-dashboard' ) . '" target="_blank" rel="noopener">Active theme</a> to continue' : 'Please register your site to use this feature.' );
+					}
+
+					// go to thim license page.
+					if ( $api_body['code'] === 'no_purchase_code' ) {
+						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-license' ) . '" target="_blank" rel="noopener">add purchase code</a> to continue.' : 'Please register your site to use this feature.' );
+					}
+
+					if ( $api_body['code'] === 'invalid_purchase_code' ) {
+						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-license' ) . '" target="_blank" rel="noopener">add valid purchase code</a> to continue.' : 'Please register your site to use this feature.' );
+					}
+
+					// if is error.
+					if ( ! empty( $api_body['code'] ) ) {
+						throw new \Exception( $api_body['message'] ?? 'Something went wrong.' );
 					}
 
 					if ( ! empty( $api_body['content'] ) ) {
@@ -530,7 +555,7 @@ class Rest_API {
 	}
 
 	// Use for chooses layout for create template from Thim Elementor Kit.
-	public function get_layout_libraries( \WP_REST_Request $request  ) {
+	public function get_layout_libraries( \WP_REST_Request $request ) {
 		$theme = wp_get_theme();
 
 		if ( $theme->parent() ) {

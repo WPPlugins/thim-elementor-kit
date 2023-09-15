@@ -121,7 +121,7 @@ class Settings {
 	}
 
 	public function get_widget_settings( $request ) {
-		$widgets = Elementor::instance()->widgets();
+		$widgets = \Thim_EL_Kit\Elementor\Widgets::instance()->widgets();
 		$output  = array();
 
 		$titles = array(
@@ -136,12 +136,14 @@ class Settings {
 
 		$widget_list = array();
 
+		unset( $widgets['loop-item'] );
+
 		if ( ! empty( $widgets ) ) {
 			foreach ( $widgets as $base => $widget ) {
 				$widget_array = array();
 
 				foreach ( $widget as $widget_value ) {
-					$class = Elementor::instance()->register_widget_class( $base, $widget_value );
+					$class = \Thim_EL_Kit\Elementor\Widgets::instance()->register_widget_class( $base, $widget_value );
 
 					if ( class_exists( $class ) ) {
 						$class = new $class();

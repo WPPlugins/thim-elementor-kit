@@ -23,7 +23,6 @@ class Init {
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-post/class-init.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/slider/class-init.php';
 
-
 		if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-woocommerce.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-product/class-init.php';
@@ -36,6 +35,8 @@ class Init {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-course/class-init.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-course-item/class-init.php';
 		}
+
+		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/loop-item/class-init.php';
 	}
 }
 

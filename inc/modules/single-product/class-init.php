@@ -14,8 +14,6 @@ class Init extends Modules {
 
 		parent::__construct();
 
-		add_action( 'thim-ekit/modules/single-product/before-preview-query', array( $this, 'before_preview_query' ) );
-		add_action( 'thim-ekit/modules/single-product/after-preview-query', array( $this, 'after_preview_query' ) );
 		add_action( 'elementor/frontend/before_get_builder_content', array( $this, 'before_get_content' ) );
 		add_action( 'elementor/frontend/get_builder_content', array( $this, 'after_get_content' ) );
 	}
@@ -49,42 +47,31 @@ class Init extends Modules {
 	}
 
 	public function before_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
+		$preview_id = $this->get_preview_id();
 
-			$this->after_preview_query();
+		if ( $preview_id ) {
+			$query = array(
+				'p'         => absint( $preview_id ),
+				'post_type' => 'product',
+			);
+		} else {
+			$query_vars = array(
+				'post_type'      => 'product',
+				'posts_per_page' => 1,
+			);
 
-			$preview_id = $this->get_preview_id();
+			$posts = get_posts( $query_vars );
 
-			if ( $preview_id ) {
+			if ( ! empty( $posts ) ) {
 				$query = array(
-					'p'         => absint( $preview_id ),
+					'p'         => $posts[0]->ID,
 					'post_type' => 'product',
 				);
-			} else {
-				$query_vars = array(
-					'post_type'      => 'product',
-					'posts_per_page' => 1,
-				);
-
-				$posts = get_posts( $query_vars );
-
-				if ( ! empty( $posts ) ) {
-					$query = array(
-						'p'         => $posts[0]->ID,
-						'post_type' => 'product',
-					);
-				}
-			}
-
-			if ( ! empty( $query ) ) {
-				\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 			}
 		}
-	}
 
-	public function after_preview_query() {
-		if ( $this->is_editor_preview() || $this->is_modules_view() ) {
-			\Elementor\Plugin::instance()->db->restore_current_query();
+		if ( ! empty( $query ) ) {
+			\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 		}
 	}
 

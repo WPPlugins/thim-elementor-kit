@@ -38,11 +38,11 @@ class Rest_API {
 			}
 
 			if ( ! class_exists( '\Elementor\Thim_Ekits_Course_Base' ) ) {
-				include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base/course-base.php';
+				include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base.php';
 			}
 
 			if ( ! class_exists( '\Elementor\Thim_Ekit_Widget_Archive_Course' ) ) {
-				include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/archive-course/archive-course/archive-course.php';
+				include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/archive-course/archive-course.php';
 			}
 
 			$filter     = new LP_Course_Filter();
