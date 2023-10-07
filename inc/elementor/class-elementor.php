@@ -265,6 +265,7 @@ class Elementor {
 			'curriculum' => esc_html__( 'Curriculum', 'thim-elementor-kit' ),
 			'faqs'       => esc_html__( 'FAQs', 'thim-elementor-kit' ),
 			'instructor' => esc_html__( 'Instructor', 'thim-elementor-kit' ),
+ 			'materials'     => esc_html__( 'Materials', 'learnpress' ),
 		);
 
 		if ( class_exists( '\LP_Addon_Announcements' ) ) {
@@ -277,6 +278,10 @@ class Elementor {
 
 		if ( class_exists( '\LP_Addon_Students_List' ) ) {
 			$tab_options['students-list'] = esc_html__( 'Students List', 'thim-elementor-kit' );
+		}
+
+		if ( class_exists( '\LP_Addon_Upsell_Preload' ) ) {
+			$tab_options['package'] = esc_html__( 'Package', 'thim-elementor-kit' );
 		}
 
 		return apply_filters( 'thim_ekits_learnpress_tab_options', $tab_options );

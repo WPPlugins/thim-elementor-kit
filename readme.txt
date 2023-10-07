@@ -5,7 +5,7 @@ Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
 Tested up to: 6.3.1
 Requires PHP: 7.0
-Stable tag: 1.1.7.1
+Stable tag: 1.1.7.2
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,20 @@ Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LM
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.1.7.2 (2023-10-07) =
+- New load more and infinite scroll for widget archive course and archive blog.
+- New widget list product
+- New widget loop product button
+- New widget loop product countdown
+- New widget loop product price
+- New widget loop product  ratting
+- widget loop product stock.
+- New widget loop product price
+- New widget add loop product sale, single product
+- New widget single product notices.
+- Fix item lesson protected.
+- Fix some css, js.
 
 = 1.1.7 (2023-09-12) =
 - Added the new icon of Twitter.

@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -188,10 +189,14 @@ class Thim_Ekit_Widget_Product_Rating extends Widget_Base {
 			return;
 		}
 
-		$settings = $this->get_settings_for_display();
+		$settings     = $this->get_settings_for_display();
+		$class_editor = '';
+		if ( Plugin::$instance->editor->is_edit_mode() ) {
+			$class_editor = ' woocommerce';
+		}
 		?>
 
-		<div class="thim-ekit-single-product__rating">
+		<div class="thim-ekit-single-product__rating<?php echo $class_editor; ?>">
 			<?php wc_get_template( 'single-product/rating.php' ); ?>
 		</div>
 

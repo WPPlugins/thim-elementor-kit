@@ -29,7 +29,7 @@ class Widgets {
 			'blog-base',
 			'list-blog',
 			'list-course',
-			// 'list-product',
+			 'list-product',
 			'team',
 			'testimonial',
 			'back-to-top',
@@ -59,7 +59,7 @@ class Widgets {
 			'product-price',
 			'product-add-to-cart',
 			'product-rating',
-			'product-stock',
+ 			'product-notices',
 			'product-meta',
 			'product-short-description',
 			'product-content',
@@ -106,6 +106,12 @@ class Widgets {
 			'loop-item-featured-image',
 			'loop-item-read-more',
 			'loop-item-info',
+			'loop-product-button',
+			'loop-product-countdown',
+			'loop-product-price',
+			'loop-product-ratting',
+			'loop-product-stock',
+			'loop-product-sale',
 		),
 	);
 
@@ -153,8 +159,14 @@ class Widgets {
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			unset( $widgets['archive-product'] );
 			unset( $widgets['single-product'] );
-			unset( $widgets['global'][ array_search( 'minicart', $widgets['global'] ) ] );
-			// unset( $widgets['global'][array_search( 'list-product', $widgets['global'] )] );
+			unset( $widgets['global'][array_search( 'minicart', $widgets['global'] )] );
+			unset( $widgets['global'][array_search( 'list-product', $widgets['global'] )] );
+			unset( $widgets['loop-item'][array_search( 'loop-product-button', $widgets['loop-item'] )] );
+			unset( $widgets['loop-item'][array_search( 'loop-product-countdown', $widgets['loop-item'] )] );
+			unset( $widgets['loop-item'][array_search( 'loop-product-price', $widgets['loop-item'] )] );
+			unset( $widgets['loop-item'][array_search( 'loop-product-ratting', $widgets['loop-item'] )] );
+			unset( $widgets['loop-item'][array_search( 'loop-product-stock', $widgets['loop-item'] )] );
+			unset( $widgets['loop-item'][array_search( 'loop-product-sale', $widgets['loop-item'] )] );
 		}
 
 		if ( ! class_exists( 'LearnPress' ) ) {

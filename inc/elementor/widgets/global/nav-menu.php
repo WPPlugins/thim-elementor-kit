@@ -44,7 +44,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 
 		if ( ! empty( $menus ) ) {
 			foreach ( $menus as $menu ) {
-				$output[$menu->term_id] = $menu->name;
+				$output[$menu->slug] = $menu->name;
 			}
 		}
 
@@ -505,9 +505,8 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 
 	public function render() {
 		$settings = $this->get_settings_for_display();
-
 		if ( ! empty( $settings['menu_id'] ) && is_nav_menu( $settings['menu_id'] ) ) {
-			$args = array(
+ 			$args = array(
 				'items_wrap'      => '<ul id="%1$s" class="%2$s">%3$s</ul>',
 				'container'       => 'div',
 				'container_id'    => 'thim-ekits-menu-' . esc_attr( $settings['menu_id'] ),
@@ -519,6 +518,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 				'fallback_cb'     => 'wp_page_menu',
 				//				'walker'          => new Main_Walker(),
 			);
+
 			if ( Settings::instance()->get_enable_modules( 'megamenu' ) ) {
 				$args['walker'] = new Main_Walker();
 			}
@@ -547,6 +547,8 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 			</div>
 
 			<?php
+		}else{
+			echo '<small>' . esc_html__( 'Edit widget and choose a menu', 'thim-elementor-kit' ) . '</small>';
 		}
 	}
 }

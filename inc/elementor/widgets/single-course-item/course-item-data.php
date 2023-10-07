@@ -92,14 +92,14 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 
 		$this->add_responsive_control(
 			'title_padding',
-			[
+			array(
 				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
-				'selectors'  => [
+				'size_units' => array( 'px', '%', 'em', 'rem', 'vw', 'custom' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .course-item-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_section();
@@ -133,15 +133,15 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 
 		$this->add_responsive_control(
 			'content_padding',
-			[
+			array(
 				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
-				'selectors'  => [
-					'{{WRAPPER}} .quiz-content'             => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				'size_units' => array( 'px', '%', 'em', 'rem', 'vw', 'custom' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .quiz-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 					'{{WRAPPER}} .content-item-description' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_section();
@@ -164,14 +164,14 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 
 		$this->add_responsive_control(
 			'button_padding',
-			[
+			array(
 				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
-				'selectors'  => [
+				'size_units' => array( 'px', '%', 'em', 'rem', 'vw', 'custom' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_responsive_control(
@@ -211,90 +211,90 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 
 		$this->start_controls_tab(
 			'tab_button_normal',
-			[
+			array(
 				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
-			]
+			)
 		);
 
 		$this->add_control(
 			'button_text_color',
-			[
+			array(
 				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button' => 'color: {{VALUE}} !important',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_background_color',
-			[
+			array(
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button' => 'background-color: {{VALUE}} !important',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_border_color',
-			[
+			array(
 				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button' => 'border-color: {{VALUE}} !important',
-				],
+				),
 				'condition' => array(
 					'button_border_style!' => 'none',
 				),
-			]
+			)
 		);
 
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
 			'tab_button_hover',
-			[
+			array(
 				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
-			]
+			)
 		);
 
 		$this->add_control(
 			'button_text_color_hover',
-			[
+			array(
 				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button:hover' => 'color: {{VALUE}} !important',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_background_color_hover',
-			[
+			array(
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button:hover' => 'background-color: {{VALUE}} !important',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'button_border_color_hover',
-			[
+			array(
 				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button:hover' => 'border-color: {{VALUE}} !important',
-				],
+				),
 				'condition' => array(
 					'button_border_style!' => 'none',
 				),
-			]
+			)
 		);
 
 		$this->end_controls_tab();
@@ -304,13 +304,13 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 		$this->add_control(
 			'button_border_radius',
 			array(
-				'label'     => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', 'em', '%' ],
-				'selectors' => array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .lp-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -335,41 +335,40 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 
 		$this->add_control(
 			'quiz_bg',
-			[
+			array(
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .quiz-status>div' => 'background: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
-		
+
 		$this->add_control(
 			'quiz_color',
-			[
+			array(
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .thim-ekit-single-item__data .quiz-status .questions-index, 
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-single-item__data .quiz-status .questions-index,
 					{{WRAPPER}} .thim-ekit-single-item__data .quiz-status .questions-index span,
 					{{WRAPPER}} .thim-ekit-single-item__data .quiz-status .countdown,
 					{{WRAPPER}} .thim-ekit-single-item__data .quiz-status .countdown i' => 'color: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'quiz_status_radius',
 			array(
-				'label'     => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', 'em', '%' ],
-				'selectors' => array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .thim-ekit-single-item__data .quiz-status>div' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
-
 
 		$this->add_control(
 			'quiz_answer',
@@ -382,22 +381,22 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 
 		$this->add_control(
 			'quiz_answer_border_color',
-			[
+			array(
 				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .question .answer-option .option-title' => 'border-color: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'quiz_answer_input_radius',
 			array(
-				'label'     => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', 'em', '%' ],
-				'selectors' => array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .question .answer-option .option-title' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
@@ -417,17 +416,17 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 			array(
 				'name'     => 'pagination_typography',
 				'selector' => '{{WRAPPER}} .questions-pagination .page-numbers',
-				'exclude'  => array('font_family', 'letter_spacing', 'font_style', 'text_decoration', 'line_height', 'text_transform', 'word_spacing' ),
+				'exclude'  => array( 'font_family', 'letter_spacing', 'font_style', 'text_decoration', 'line_height', 'text_transform', 'word_spacing' ),
 			)
 		);
 
 		$this->add_control(
 			'quiz_pagination_padding',
 			array(
-				'label'     => esc_html__( 'Padding', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', 'em', '%' ],
-				'selectors' => array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
@@ -436,10 +435,10 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 		$this->add_control(
 			'quiz_pagination_radius',
 			array(
-				'label'     => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', 'em', '%' ],
-				'selectors' => array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
@@ -482,96 +481,95 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 
 		$this->start_controls_tab(
 			'tab_quiz_pagination_normal',
-			[
+			array(
 				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
-			]
+			)
 		);
 
 		$this->add_control(
 			'quiz_pagination_text_color',
-			[
+			array(
 				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers' => 'color: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'quiz_pagination_background_color',
-			[
+			array(
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers:not(.dots)' => 'background-color: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'quiz_pagination_border_color',
-			[
+			array(
 				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers:not(.dots)' => 'border-color: {{VALUE}}',
-				],
+				),
 				'condition' => array(
 					'quiz_pagination_border_style!' => 'none',
 				),
-			]
+			)
 		);
 
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
 			'tab_quiz_pagination_hover',
-			[
+			array(
 				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
-			]
+			)
 		);
 
 		$this->add_control(
 			'quiz_pagination_text_color_hover',
-			[
+			array(
 				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers:not(.dots):hover, {{WRAPPER}} .questions-pagination .page-numbers.current' => 'color: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'quiz_pagination_background_color_hover',
-			[
+			array(
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers:not(.dots):hover, {{WRAPPER}} .questions-pagination .page-numbers.current' => 'background-color: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'quiz_pagination_border_color_hover',
-			[
+			array(
 				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .questions-pagination .page-numbers:not(.dots):hover, {{WRAPPER}} .questions-pagination .page-numbers.current' => 'border-color: {{VALUE}}',
-				],
+				),
 				'condition' => array(
 					'quiz_pagination_border_style!' => 'none',
 				),
-			]
+			)
 		);
 
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
-
 
 		$this->end_controls_section();
 	}
@@ -580,18 +578,33 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 		do_action( 'thim-ekit/modules/single-course-item/before-preview-query' );
 
 		$settings = $this->get_settings_for_display();
+		$user     = learn_press_get_current_user();
+		$course   = learn_press_get_course();
 
-		$item = \LP_Global::course_item();
+		if ( ! class_exists( 'LP_Model_User_Can_View_Course_Item' ) ) {
+			require_once LP_PLUGIN_PATH . 'inc/course/class-model-user-can-view-course-item.php';
+		}
+
+		$item                    = \LP_Global::course_item();
+		$can_view_content_course = $user->can_view_content_course( $course->get_id() );
+		$can_view_content_item   = $user->can_view_item( $item->get_id(), $can_view_content_course );
 
 		if ( ! $item ) {
 			return;
 		}
 		?>
- 		<div class="thim-ekit-single-item__data">
+		 <div class="thim-ekit-single-item__data">
 			<?php
-			do_action( 'learn-press/before-content-item-summary/' . $item->get_item_type() );
-			do_action( 'learn-press/content-item-summary/' . $item->get_item_type() );
-			do_action( 'learn-press/after-content-item-summary/' . $item->get_item_type() );
+			if ( $can_view_content_item->flag ) {
+				do_action( 'learn-press/before-content-item-summary/' . $item->get_item_type() );
+				do_action( 'learn-press/content-item-summary/' . $item->get_item_type() );
+				do_action( 'learn-press/after-content-item-summary/' . $item->get_item_type() );
+			} else {
+				learn_press_get_template(
+					'single-course/content-protected.php',
+					array( 'can_view_item' => $can_view_content_item )
+				);
+			}
 			?>
 		</div>
 

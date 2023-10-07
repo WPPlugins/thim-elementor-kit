@@ -1,7 +1,11 @@
 <?php
+
 namespace Elementor;
 
+use Thim_EL_Kit\GroupControlTrait;
+
 class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
+	use GroupControlTrait;
 
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
@@ -57,8 +61,8 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 				),
 				'default'   => '',
 				'selectors' => array(
- 					'{{WRAPPER}} .thim-ekit-single-course__buttons' => 'text-align: {{VALUE}}',
-					'{{WRAPPER}} form button' => 'text-align: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekit-single-course__buttons' => 'text-align: {{VALUE}}',
+					'{{WRAPPER}}  button'                           => 'text-align: {{VALUE}}',
 				),
 			)
 		);
@@ -68,15 +72,15 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Width %', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::NUMBER,
- 				'default'   => '',
+				'default'   => '',
 				'selectors' => array(
- 					'{{WRAPPER}} form button' => 'width: {{VALUE}}%;',
-					'{{WRAPPER}} form' => 'display:block;',
+					'{{WRAPPER}}  button' => 'width: {{VALUE}}%;',
+					'{{WRAPPER}} form'    => 'display:block;',
 				),
 			)
 		);
 
-		$this->register_button_style('global','form button');
+		$this->register_button_style( 'global', 'button' );
 
 		$this->end_controls_section();
 		// Start now button
@@ -87,9 +91,9 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-
- 		$this->register_button_style('start_now','form button.button-enroll-course');
- 		$this->end_controls_section();
+		$this->register_icon_button( 'start_now' );
+		$this->register_button_style( 'start_now', 'form button.button-enroll-course' );
+		$this->end_controls_section();
 
 		// Continue button
 		$this->start_controls_section(
@@ -99,7 +103,8 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-		$this->register_button_style('continue','form[name="continue-course"] button');
+		$this->register_icon_button( 'continue' );
+		$this->register_button_style( 'continue', 'form[name="continue-course"] button' );
 		$this->end_controls_section();
 
 		// Purchase button
@@ -110,7 +115,8 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-		$this->register_button_style('purchase','form[name="purchase-course"] button');
+		$this->register_icon_button( 'purchase' );
+		$this->register_button_style( 'purchase', 'form[name="purchase-course"] button' );
 		$this->end_controls_section();
 		// Finish button
 		$this->start_controls_section(
@@ -120,7 +126,9 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-		$this->register_button_style('finish','form button.lp-btn-finish-course');
+
+		$this->register_icon_button( 'finish' );
+		$this->register_button_style( 'finish', 'form button.lp-btn-finish-course' );
 		$this->end_controls_section();
 
 		// Retake button
@@ -131,7 +139,8 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-		$this->register_button_style('retake','form button.button-retake-course');
+		$this->register_icon_button( 'retake' );
+		$this->register_button_style( 'retake', 'form button.button-retake-course' );
 		$this->end_controls_section();
 
 		// External button
@@ -142,173 +151,31 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-		$this->register_button_style('external','form[name="course-external-link"] button');
+		$this->register_icon_button( 'external' );
+		$this->register_button_style( 'external', 'form[name="course-external-link"] button' );
 		$this->end_controls_section();
 
 	}
-	protected function register_button_style(string $prefix_name, string $selector) {
-		if ( $prefix_name != 'global' ) {
-			$this->add_control(
-				$prefix_name . '_icons',
-				[
-					'label'       => esc_html__( 'Icon', 'thim-elementor-kit' ),
-					'type'        => Controls_Manager::ICONS,
-					'skin'        => 'inline',
-					'label_block' => false,
-				]
-			);
-			$this->add_control(
-				$prefix_name . '_btn_text',
-				array(
-					'label'       => esc_html__( 'Button Text', 'thim-elementor-kit' ),
-					'label_block' => true,
-					'type'        => Controls_Manager::TEXT,
-					'default'     => '',
-				)
-			);
-		}
 
- 		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			array(
-				'name'     => "{$prefix_name}_typography",
-				'selector' => "{{WRAPPER}} $selector",
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			array(
-				'name'     => "{$prefix_name}_border",
-				'selector' => "{{WRAPPER}} $selector",
-				'exclude'=>['color']
-			)
-		);
-
+	protected function register_icon_button( string $prefix_name ) {
 		$this->add_control(
-			$prefix_name.'_border_radius',
-			array(
-				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%', 'em' ),
-				'selectors'  => array(
-					"{{WRAPPER}} $selector" => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
-			array(
-				'name'     => $prefix_name.'_button_box_shadow',
-				'selector' => "{{WRAPPER}} $selector",
-			)
-		);
-
-		$this->add_responsive_control(
-			"{$prefix_name}_text_padding",
-			array(
-				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em', '%' ),
-				'selectors'  => array(
-					"{{WRAPPER}} $selector" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
-		);
-
-		$this->start_controls_tabs( "tabs_{$prefix_name}_style" );
-
-		$this->start_controls_tab(
-			"tab_{$prefix_name}_normal",
-			array(
-				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
-			)
-		);
-
-		$this->add_control(
-			"{$prefix_name}_button_text_color",
-			array(
-				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'default'   => '',
-				'selectors' => array(
-					"{{WRAPPER}} $selector" => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			array(
-				'name'     => "{$prefix_name}_background",
-				'label'    => esc_html__( 'Background', 'thim-elementor-kit' ),
-				'types'    => array( 'classic', 'gradient' ),
-				'exclude'  => array( 'image' ),
-				'selector' => "{{WRAPPER}} $selector",
-			)
+			$prefix_name . '_icons',
+			[
+				'label'       => esc_html__( 'Icon', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::ICONS,
+				'skin'        => 'inline',
+				'label_block' => false,
+			]
 		);
 		$this->add_control(
-			"{$prefix_name}_border_color",
+			$prefix_name . '_btn_text',
 			array(
-				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'condition' => array(
-					"{$prefix_name}_border_border!" => '',
-				),
-				'selectors' => array(
-					"{{WRAPPER}} $selector" => 'border-color: {{VALUE}};',
-				),
+				'label'       => esc_html__( 'Button Text', 'thim-elementor-kit' ),
+				'label_block' => true,
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '',
 			)
 		);
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			"tab_{$prefix_name}_hover",
-			array(
-				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
-			)
-		);
-
-		$this->add_control(
-			"{$prefix_name}_hover_color",
-			array(
-				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					"{{WRAPPER}} $selector:hover, {{WRAPPER}} $selector:focus" => 'color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			array(
-				'name'     => "{$prefix_name}_button_background_hover",
-				'label'    => esc_html__( 'Background', 'thim-elementor-kit' ),
-				'types'    => array( 'classic', 'gradient' ),
-				'exclude'  => array( 'image' ),
-				'selector' => "{{WRAPPER}} $selector:hover, {{WRAPPER}} $selector:focus",
-			)
-		);
-
-		$this->add_control(
-			"{$prefix_name}_button_hover_border_color",
-			array(
-				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'condition' => array(
-					"{$prefix_name}_border_border!" => '',
-				),
-				'selectors' => array(
-					"{{WRAPPER}} $selector:hover, {{WRAPPER}} $selector:focus" => 'border-color: {{VALUE}};',
-				),
-			)
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
 	}
 
 	public function render() {

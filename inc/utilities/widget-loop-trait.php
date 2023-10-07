@@ -23,10 +23,16 @@ trait Widget_Loop_Trait {
 		return false;
 	}
 
+	/**
+	 * Deprecated method. Will be removed in the future.
+	 */
 	public function before_preview_query() {
 		do_action( 'thim-ekit/modules/loop-item/before-preview-query' );
 	}
 
+	/**
+	 * Deprecated method. Will be removed in the future.
+	 */
 	public function after_preview_query() {
 		do_action( 'thim-ekit/modules/loop-item/after-preview-query' );
 	}

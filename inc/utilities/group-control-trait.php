@@ -3,12 +3,45 @@
 namespace Thim_EL_Kit;
 
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
 
 trait GroupControlTrait {
+
+	public function render_load_more_pagination( $settings, $load_more_type, $paged = 1, $page_limit = 1, $next_page = '' ) {
+		?>
+			<div class="thim-ekits-archive__loadmore-data" data-page="<?php echo absint( $paged ); ?>" data-max-page="<?php echo absint( $page_limit ); ?>" data-next-page="<?php echo esc_url( $this->get_wp_link_page( $next_page ) ); ?>" data-infinity-scroll="<?php echo absint( $settings['pagination_type'] === 'load_more_infinite_scroll' ); ?>"></div>
+			<div class="thim-ekits-archive__loadmore-button">
+				<?php if ( 'load_more_on_click' === $load_more_type ) : ?>
+					<a class="thim-ekits-archive__loadmore-btn" href="#">
+						<?php if ( ! empty( $settings['load_more_selected_icon']['value'] ) && $settings['load_more_icon_align'] === 'left' ) : ?>
+							<span class="thim-ekits-archive__loadmore-icon">
+								<?php Icons_Manager::render_icon( $settings['load_more_selected_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+							</span>
+						<?php endif; ?>
+
+						<?php echo esc_html( $settings['load_more_button_text'] ); ?>
+
+						<?php if ( ! empty( $settings['load_more_selected_icon']['value'] ) && $settings['load_more_icon_align'] === 'right' ) : ?>
+							<span class="thim-ekits-archive__loadmore-icon">
+								<?php Icons_Manager::render_icon( $settings['load_more_selected_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+							</span>
+						<?php endif; ?>
+					</a>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $settings['load_more_spinner']['value'] ) ) : ?>
+					<div class="thim-ekits-archive__loadmore-spinner">
+						<?php Icons_Manager::render_icon( $settings['load_more_spinner'], array( 'aria-hidden' => 'true' ) ); ?>
+					</div>
+				<?php endif; ?>
+			</div>
+		<?php
+	}
+
 	// Slider
 	public function render_nav_pagination_slider( $settings ) {
 		$hiden_nav_mobile = '';
@@ -980,8 +1013,8 @@ trait GroupControlTrait {
 					'numbers'                   => esc_html__( 'Numbers', 'thim-elementor-kit' ),
 					'prev_next'                 => esc_html__( 'Previous/Next', 'thim-elementor-kit' ),
 					'numbers_and_prev_next'     => esc_html__( 'Numbers', 'thim-elementor-kit' ) . ' + ' . esc_html__( 'Previous/Next', 'thim-elementor-kit' ),
-					'load_more_on_click'        => esc_html__( 'Load on Click (Comming Soon)', 'thim-elementor-kit' ),
-					'load_more_infinite_scroll' => esc_html__( 'Infinite Scroll (Comming Soon)', 'thim-elementor-kit' ),
+					'load_more_on_click'        => esc_html__( 'Load on Click', 'thim-elementor-kit' ),
+					'load_more_infinite_scroll' => esc_html__( 'Infinite Scroll', 'thim-elementor-kit' ),
 				),
 				'frontend_available' => true,
 			)
@@ -1045,14 +1078,163 @@ trait GroupControlTrait {
 			)
 		);
 
+		$this->add_control(
+			'load_more_spinner',
+			[
+				'label' => esc_html__( 'Spinner', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::ICONS,
+				'fa4compatibility' => 'icon',
+				'default' => [
+					'value' => 'fas fa-spinner',
+					'library' => 'fa-solid',
+				],
+				'exclude_inline_options' => [ 'svg' ],
+				'recommended' => [
+					'fa-solid' => [
+						'spinner',
+						'cog',
+						'sync',
+						'sync-alt',
+						'asterisk',
+						'circle-notch',
+					],
+				],
+				'skin' => 'inline',
+				'label_block' => false,
+				'condition' => [
+					'pagination_type' => [
+						'load_more_on_click',
+						'load_more_infinite_scroll',
+					],
+				],
+				'frontend_available' => true,
+			]
+		);
+
+		$this->add_control(
+			'load_more_button_heading',
+			[
+				'label' => esc_html__( 'Button', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_button_text',
+			[
+				'label' => esc_html__( 'Load More Text', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::TEXT,
+				'default' => esc_html__( 'Load More', 'thim-elementor-kit' ),
+				'ai'          => [
+					'active' => false,
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'load_more_align',
+			[
+				'label' => esc_html__( 'Alignment', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start'    => [
+						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
+						'icon' => 'eicon-text-align-center',
+					],
+					'flex-end' => [
+						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'default' => 'center',
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-button' => '--thim-ekits-archive-loadmore-button-justify: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_selected_icon',
+			[
+				'label' => esc_html__( 'Icon', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::ICONS,
+				'fa4compatibility' => 'icon',
+				'skin' => 'inline',
+				'label_block' => false,
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_icon_align',
+			[
+				'label' => esc_html__( 'Icon Position', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::SELECT,
+				'default' => 'left',
+				'options' => [
+					'left' => esc_html__( 'Before', 'thim-elementor-kit' ),
+					'right' => esc_html__( 'After', 'thim-elementor-kit' ),
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+					'load_more_selected_icon[value]!' => ''
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_icon_indent',
+			[
+				'label' => esc_html__( 'Icon Spacing', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem', 'custom' ],
+				'range' => [
+					'px' => [
+						'max' => 50,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => '--thim-ekits-archive-loadmore-gap: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+					'load_more_selected_icon[value]!' => ''
+				],
+			]
+		);
+
 		$this->end_controls_section();
 	}
+
 	protected function register_style_pagination_archive( $class = null ) {
 		$this->start_controls_section(
 			'section_style_pagination',
 			array(
 				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'pagination_type!' => [
+						'load_more_on_click',
+						'load_more_infinite_scroll',
+						'',
+					],
+				],
 			)
 		);
 		$this->add_control(
@@ -1288,5 +1470,338 @@ trait GroupControlTrait {
 		);
 
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_pagination_loadmore_style',
+			[
+				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
+				'tab' => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'pagination_type' => [
+						'load_more_on_click',
+						'load_more_infinite_scroll',
+					],
+				],
+			]
+		);
+
+		$this->add_control(
+			'heading_load_more_style_button',
+			[
+				'label' => esc_html__( 'Button Load More', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::HEADING,
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name' => 'heading_load_more_style_typography',
+				'selector' => '{{WRAPPER}} .thim-ekits-archive__loadmore-btn',
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->start_controls_tabs( 'load_more_tabs_button_style', [
+			'condition' => [
+				'pagination_type' => 'load_more_on_click',
+			]
+		] );
+
+		$this->start_controls_tab(
+			'load_more_tab_button_normal',
+			[
+				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				]
+			]
+		);
+
+		$this->add_control(
+			'load_more_button_text_color',
+			[
+				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '',
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'fill: {{VALUE}}; color: {{VALUE}};',
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				]
+			]
+		);
+
+		$this->add_control(
+			'load_more_button_bg_color',
+			[
+				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '',
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'background-color: {{VALUE}};',
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				]
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'load_more_tab_button_hover',
+			[
+				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_hover_color',
+			[
+				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn:hover, {{WRAPPER}} .thim-ekits-archive__loadmore-btn:focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn:hover svg, {{WRAPPER}} .thim-ekits-archive__loadmore-btn:focus svg' => 'fill: {{VALUE}};',
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_bg_hover_color',
+			[
+				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '',
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn:hover, {{WRAPPER}} .thim-ekits-archive__loadmore-btn:focus' => 'background-color: {{VALUE}};',
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				]
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name' => 'load_more_border',
+				'selector' => '{{WRAPPER}} .thim-ekits-archive__loadmore-btn',
+				'separator' => 'before',
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'load_more_text_padding',
+			[
+				'label' => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'separator' => 'before',
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'load_more_margin',
+			[
+				'label' => esc_html__( 'Margin', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'pagination_type' => 'load_more_on_click',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+	// style for button
+	protected function register_button_style(string $prefix_name, string $selector) {
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => "{$prefix_name}_typography",
+				'selector' => "{{WRAPPER}} $selector",
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => "{$prefix_name}_border",
+				'selector' => "{{WRAPPER}} $selector",
+				'exclude'=>['color']
+			)
+		);
+
+		$this->add_control(
+			$prefix_name.'_border_radius',
+			array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%', 'em' ),
+				'selectors'  => array(
+					"{{WRAPPER}} $selector" => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'     => $prefix_name.'_button_box_shadow',
+				'selector' => "{{WRAPPER}} $selector",
+			)
+		);
+
+		$this->add_responsive_control(
+			"{$prefix_name}_text_padding",
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					"{{WRAPPER}} $selector" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+
+		$this->start_controls_tabs( "tabs_{$prefix_name}_style" );
+
+		$this->start_controls_tab(
+			"tab_{$prefix_name}_normal",
+			array(
+				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+			)
+		);
+
+		$this->add_control(
+			"{$prefix_name}_button_text_color",
+			array(
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
+				'selectors' => array(
+					"{{WRAPPER}} $selector" => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			array(
+				'name'     => "{$prefix_name}_background",
+				'label'    => esc_html__( 'Background', 'thim-elementor-kit' ),
+				'types'    => array( 'classic', 'gradient' ),
+				'exclude'  => array( 'image' ),
+				'selector' => "{{WRAPPER}} $selector",
+			)
+		);
+		$this->add_control(
+			"{$prefix_name}_border_color",
+			array(
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => array(
+					"{$prefix_name}_border_border!" => '',
+				),
+				'selectors' => array(
+					"{{WRAPPER}} $selector" => 'border-color: {{VALUE}};',
+				),
+			)
+		);
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			"tab_{$prefix_name}_hover",
+			array(
+				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
+			)
+		);
+
+		$this->add_control(
+			"{$prefix_name}_hover_color",
+			array(
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					"{{WRAPPER}} $selector:hover, {{WRAPPER}} $selector:focus" => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			array(
+				'name'     => "{$prefix_name}_button_background_hover",
+				'label'    => esc_html__( 'Background', 'thim-elementor-kit' ),
+				'types'    => array( 'classic', 'gradient' ),
+				'exclude'  => array( 'image' ),
+				'selector' => "{{WRAPPER}} $selector:hover, {{WRAPPER}} $selector:focus",
+			)
+		);
+
+		$this->add_control(
+			"{$prefix_name}_button_hover_border_color",
+			array(
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => array(
+					"{$prefix_name}_border_border!" => '',
+				),
+				'selectors' => array(
+					"{{WRAPPER}} $selector:hover, {{WRAPPER}} $selector:focus" => 'border-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
 	}
 }

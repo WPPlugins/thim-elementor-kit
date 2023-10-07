@@ -56,9 +56,57 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+		$this->register_controls_label();
 		$this->_register_style_offer_end();
 	}
+	protected function register_controls_label() {
+		$this->start_controls_section(
+			'section_label',
+			array(
+				'label' => esc_html__( 'Label', 'thim-elementor-kit' ),
+			)
+		);
+		$this->add_control(
+			'label_days',
+			[
+				'label'       => esc_html__( 'Days', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'd :', 'thim-elementor-kit' ),
+				'placeholder' => esc_html__( 'Days', 'thim-elementor-kit' ),
+			]
+		);
 
+		$this->add_control(
+			'label_hours',
+			[
+				'label'       => esc_html__( 'Hours', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'h :', 'thim-elementor-kit' ),
+				'placeholder' => esc_html__( 'Hours', 'thim-elementor-kit' ),
+			]
+		);
+
+		$this->add_control(
+			'label_minutes',
+			[
+				'label'       => esc_html__( 'Minutes', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'm :', 'thim-elementor-kit' ),
+				'placeholder' => esc_html__( 'Minutes', 'thim-elementor-kit' ),
+			]
+		);
+
+		$this->add_control(
+			'label_seconds',
+			[
+				'label'       => esc_html__( 'Seconds', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 's', 'thim-elementor-kit' ),
+				'placeholder' => esc_html__( 'Seconds', 'thim-elementor-kit' ),
+			]
+		);
+		$this->end_controls_section();
+	}
 	protected function _register_style_offer_end() {
 		$this->start_controls_section(
 			'section_offer_date_style',
@@ -173,7 +221,14 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 		$this->end_controls_section();
 
 	}
+	private function render_countdown_item( $label ) {
+		$settings = $this->get_settings_for_display();
+		$string   = '<div class="countdown-item"><span class="countdown-digits countdown-' . $label . '">00</span>';
+		$string   .= '<span class="countdown-label">' . $settings['label_' . $label] . '</span>';
+		$string   .= '</div>';
 
+		return $string;
+	}
 	public function render() {
 		do_action( 'thim-ekit/modules/single-course/before-preview-query' );
 		$settings = $this->get_settings_for_display();
@@ -203,11 +258,19 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 					echo '<span class="text">' . esc_html( $settings['text'] ) . '</span>';
 				} ?>
 
-				<span id="date-offer" data-offerend="<?php echo $date_end; ?>"></span>
+				<div class="thim-ekits-countdown-wrapper" data-date_end="<?php echo strtotime($date_end) ; ?>">
+					<?php
+					$list_labels = [ 'days', 'hours', 'minutes', 'seconds' ];
+					foreach ( $list_labels as $label ) {
+						echo wp_kses_post( $this->render_countdown_item( $label ) );
+					}
+					?>
+				</div>
 			</div>
 		<?php endif;
 
 		do_action( 'thim-ekit/modules/single-course/after-preview-query' );
 	}
-
+	public function render_plain_content() {
+	}
 }

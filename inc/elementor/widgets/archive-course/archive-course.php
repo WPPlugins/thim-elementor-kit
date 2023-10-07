@@ -875,6 +875,14 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 			$paged = $filter->page;
 		}
 
+		$current_page = $this->get_current_page();
+		$next_page = intval( $current_page ) + 1;
+
+		if ( $ajax_pagination ) {
+			$this->render_load_more_pagination( $settings, $load_more_type, $paged, $page_limit, $next_page );
+			return;
+		}
+
 		$links = array();
 
 		if ( $has_numbers ) {
@@ -944,6 +952,14 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		}
 
 		return $return;
+	}
+
+	public function get_current_page() {
+		if ( '' === $this->get_settings_for_display( 'pagination_type' ) ) {
+			return 1;
+		}
+
+		return max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
 	}
 
 	private function get_wp_link_page( $i ) {

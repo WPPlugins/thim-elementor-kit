@@ -1,6 +1,9 @@
 <?php
+
 namespace Elementor;
+
 use LearnPress\TemplateHooks\Instructor\SingleInstructorTemplate;
+
 class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 
 	public function __construct( $data = array(), $args = null ) {
@@ -36,16 +39,28 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 			)
 		);
 		$this->add_control(
+			'tab_scroll',
+			array(
+				'label'   => esc_html__( 'Tab Scroll', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'no',
+			)
+		);
+
+		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
+				'label'     => esc_html__( 'Layout', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => [
 					'tabs' => esc_html__( 'Tab', 'thim-elementor-kit' ),
 					'acc'  => esc_html__( 'Accordion', 'thim-elementor-kit' ),
 					'list' => esc_html__( 'Open All', 'thim-elementor-kit' ),
 				],
-				'default' => 'tabs'
+				'default'   => 'tabs',
+				'condition' => [
+					'tab_scroll!' => 'yes'
+				]
 			]
 		);
 		$repeater_header = new \Elementor\Repeater();
@@ -79,7 +94,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 			)
 		);
 
-		$this->_register_custom_layout_instructor($repeater_header);
+		$this->_register_custom_layout_instructor( $repeater_header );
 
 		$this->add_control(
 			'thim_tab_repeater',
@@ -117,46 +132,50 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 
 		$this->end_controls_section();
 		$this->_register_style_course_tab();
+		$this->_register_style_content();
 		$this->_register_style_course_curriculum();
 		$this->_register_style_course_instructor();
 		$this->_register_style_course_faqs();
 	}
-	protected function _register_custom_layout_instructor($repeater_header) {
-		 if ( version_compare( LEARNPRESS_VERSION, '4.2.3', '>=' ) ) {
-			 $repeater_header->add_control(
+
+	protected function _register_custom_layout_instructor( $repeater_header ) {
+		if ( version_compare( LEARNPRESS_VERSION, '4.2.3', '>=' ) ) {
+			$repeater_header->add_control(
 				'instructor_layout',
 				[
-					'label'   => esc_html__( 'Layout', 'thim-elementor-kit' ),
-					'type'    => Controls_Manager::SELECT,
-					'options' => [
-						'' => esc_html__( 'Default', 'thim-elementor-kit' ),
-						'custom'  => esc_html__( 'Custom', 'thim-elementor-kit' ),
+					'label'     => esc_html__( 'Layout', 'thim-elementor-kit' ),
+					'type'      => Controls_Manager::SELECT,
+					'options'   => [
+						''       => esc_html__( 'Default', 'thim-elementor-kit' ),
+						'custom' => esc_html__( 'Custom', 'thim-elementor-kit' ),
 					],
-					'default' => '',
+					'default'   => '',
 					'condition' => [
-						'tab_key' => 'instructor'
+						'tab_key'     => 'instructor',
+						'tab_scroll!' => 'yes'
 					]
 				]
 			);
-			 $repeater_header->add_control(
+			$repeater_header->add_control(
 				'instructor_layout_html',
 				[
-					'label' => esc_html__( 'Layout HTML', 'thim-elementor-kit' ),
-					'type' => Controls_Manager::WYSIWYG,
+					'label'       => esc_html__( 'Layout HTML', 'thim-elementor-kit' ),
+					'type'        => Controls_Manager::WYSIWYG,
 					'label_block' => true,
-					'default'=>'<a href="{{instructor_url}}">{{instructor_display_name}}</a>
+					'default'     => '<a href="{{instructor_url}}">{{instructor_display_name}}</a>
 										<div class="d-flex align-center gap-30">{{instructor_avatar}}
 											<div class="d-flex-column">{{instructor_total_students}}{{instructor_total_courses}}</div>
 										</div>
 										{{instructor_description}}
 										<div class="d-flex align-center gap-15">Follow{{instructor_social}}</div>',
 					'description' => 'Sections: {{instructor_avatar}},{{instructor_description}}, {{instructor_url}}, {{instructor_display_name}}, {{instructor_total_courses}}, {{instructor_total_students}}, {{instructor_social}}',
- 					'condition' => [
-						'instructor_layout' =>'custom'
+					'condition'   => [
+						'instructor_layout' => 'custom',
+						'tab_scroll!'       => 'yes'
 					]
 				]
 			);
- 		 }
+		}
 	}
 
 	protected function _register_style_course_tab() {
@@ -349,11 +368,18 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 
 		$this->end_controls_section();
 
+
+	}
+
+	protected function _register_style_content() {
 		$this->start_controls_section(
 			'section_style_course_tab_content',
 			array(
-				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Content', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'tab_scroll!' => 'yes'
+				]
 			)
 		);
 
@@ -446,14 +472,18 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 
 		$this->end_controls_section();
 	}
-	protected function _register_style_course_curriculum(){
+
+	protected function _register_style_course_curriculum() {
 		$this->start_controls_section(
 			'style_curriculum_content',
-				array(
-					'label' => esc_html__( 'Curriculum', 'thim-elementor-kit' ),
-					'tab'   => Controls_Manager::TAB_STYLE,
-  				),
- 			);
+			array(
+				'label'     => esc_html__( 'Curriculum', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'tab_scroll!' => 'yes'
+				]
+			),
+		);
 
 		$this->add_control(
 			'curriculum_section_tab',
@@ -470,7 +500,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .course-curriculum .course-item' => 'background-color: transparent;',
-					'{{WRAPPER}} .course-curriculum .section' => 'background-color: {{VALUE}}; border-bottom: none!important',
+					'{{WRAPPER}} .course-curriculum .section'     => 'background-color: {{VALUE}}; border-bottom: none!important',
 				)
 			)
 		);
@@ -481,7 +511,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .course-curriculum .section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .course-curriculum .section'        => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 					'{{WRAPPER}} .course-curriculum .section-header' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 0;',
 				),
 			)
@@ -533,7 +563,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
 					'{{WRAPPER}} #learn-press-course-curriculum .curriculum-sections .section-header' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .curriculum-sections .section-header' => '--section-title-padding-top: {{TOP}}{{UNIT}};--section-title-padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .curriculum-sections .section-header'                                => '--section-title-padding-top: {{TOP}}{{UNIT}};--section-title-padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -547,7 +577,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				)
 			)
 		);
- 		$this->add_control(
+		$this->add_control(
 			'sc_title_color',
 			array(
 				'label'     => esc_html__( 'Color Title', 'thim-elementor-kit' ),
@@ -591,7 +621,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
 					'{{WRAPPER}} .course-curriculum .course-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .course-curriculum' => '--thim-ekit-padding-lesson: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .course-curriculum'              => '--thim-ekit-padding-lesson: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -620,13 +650,17 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		$this->end_controls_section();
 
 	}
-	protected function _register_style_course_faqs(){
+
+	protected function _register_style_course_faqs() {
 		$this->start_controls_section(
 			'faqs_settings',
 			[
-				'label' => esc_html__( 'FAQs', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-  			]
+				'label'     => esc_html__( 'FAQs', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'tab_scroll!' => 'yes'
+				]
+			]
 		);
 
 		$this->add_responsive_control(
@@ -655,7 +689,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .course-faqs-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;',
+					'{{WRAPPER}} .course-faqs-box'                         => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;',
 					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 0;',
 				],
 			]
@@ -703,7 +737,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title:after'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title:after' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -736,7 +770,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'name'     => 'faqs_title_border',
 				'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
 				'selector' => '{{WRAPPER}} .course-faqs-box .course-faqs-box__title',
-				'exclude'=> ['color']
+				'exclude'  => [ 'color' ]
 			]
 		);
 
@@ -773,8 +807,8 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#333',
 				'selectors' => [
-					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title:after'    => 'color: {{VALUE}};',
- 				]
+					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title:after' => 'color: {{VALUE}};',
+				]
 			]
 		);
 		$this->add_control(
@@ -801,7 +835,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'default'   => '#333',
 				'selectors' => [
 					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title:hover,{{WRAPPER}} input[name=course-faqs-box-ratio]:checked+.course-faqs-box .course-faqs-box__title' => 'background-color: {{VALUE}};',
- 				],
+				],
 			]
 		);
 
@@ -823,8 +857,8 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#fff',
 				'selectors' => [
-					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title:hover:before,{{WRAPPER}} input[name=course-faqs-box-ratio]:checked+.course-faqs-box .course-faqs-box__title:after'      => 'color: {{VALUE}};',
- 				]
+					'{{WRAPPER}} .course-faqs-box .course-faqs-box__title:hover:before,{{WRAPPER}} input[name=course-faqs-box-ratio]:checked+.course-faqs-box .course-faqs-box__title:after' => 'color: {{VALUE}};',
+				]
 			]
 		);
 		$this->add_control(
@@ -906,350 +940,406 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		);
 		$this->end_controls_section();
 	}
-	protected function _register_style_course_instructor(){
-			$this->start_controls_section(
+
+	protected function _register_style_course_instructor() {
+		$this->start_controls_section(
 			'style_instructor',
-				array(
-					'label' => esc_html__( 'Instructor', 'thim-elementor-kit' ),
-					'tab'   => Controls_Manager::TAB_STYLE,
-  				),
- 			);
-			$this->add_control(
+			array(
+				'label'     => esc_html__( 'Instructor', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'tab_scroll!' => 'yes'
+				]
+			),
+		);
+		$this->add_control(
 			'instructor_name_heading',
-				array(
-					'label'     => esc_html__( 'Instructor Name', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::HEADING,
-					'separator' => 'before',
-				)
-			);
-			$this->add_group_control(
-				Group_Control_Typography::get_type(),
-				array(
-					'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
-					'name'     => 'instructor_name_typo',
-					'selector' => '{{WRAPPER}} .lp-course-author .author-title a,{{WRAPPER}} .lp-course-author .instructor-display-name',
-				)
-			);
-			$this->add_control(
+			array(
+				'label'     => esc_html__( 'Instructor Name', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
+				'name'     => 'instructor_name_typo',
+				'selector' => '{{WRAPPER}} .lp-course-author .author-title a,{{WRAPPER}} .lp-course-author .instructor-display-name',
+			)
+		);
+		$this->add_control(
 			'instructor_name_color',
-				array(
-					'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-name-color: {{VALUE}}',
-					)
+			array(
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-name-color: {{VALUE}}',
 				)
-			);
-			$this->add_control(
+			)
+		);
+		$this->add_control(
 			'instructor_name_link_color',
-				array(
-					'label'     => esc_html__( 'Text Color Hover', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-name-link-color: {{VALUE}}',
-					)
+			array(
+				'label'     => esc_html__( 'Text Color Hover', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-name-link-color: {{VALUE}}',
 				)
-			);
-			$this->add_responsive_control(
+			)
+		);
+		$this->add_responsive_control(
 			'instructor_name_padding',
-				array(
-					'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => array( 'px', 'em' ),
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-name-padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
- 					)
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-name-padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				)
-			);
+			)
+		);
 
-			$this->add_control(
+		$this->add_control(
 			'instructor_avatar_heading',
-				array(
-					'label'     => esc_html__( 'Instructor Avatar', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::HEADING,
-					'separator' => 'before',
-				)
-			);
-			$this->add_responsive_control(
-				'instructor_avatar_width',
-				array(
-					'label'     => esc_html__( 'Width', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::SLIDER,
-					'range'     => array(
-						'px' => array(
-							'max' => 500,
-						),
-						'%' => array(
-							'max' => 100,
-						),
+			array(
+				'label'     => esc_html__( 'Instructor Avatar', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_responsive_control(
+			'instructor_avatar_width',
+			array(
+				'label'     => esc_html__( 'Width', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 500,
 					),
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-width: {{SIZE}}{{UNIT}};',
- 					),
-				)
-			);
-			$this->add_responsive_control(
+					'%'  => array(
+						'max' => 100,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-width: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_responsive_control(
 			'instructor_avatar_border_radius',
-				array(
-					'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => array( 'px', 'em','%' ),
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
- 					)
+			array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				)
-			);
-			$this->add_responsive_control(
+			)
+		);
+		$this->add_responsive_control(
 			'instructor_avatar_padding',
-				array(
-					'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => array( 'px', 'em' ),
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
- 					)
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				)
-			);
-			$this->add_responsive_control(
+			)
+		);
+		$this->add_responsive_control(
 			'instructor_avatar_margin',
-				array(
-					'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => array( 'px', 'em' ),
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
- 					)
+			array(
+				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .lp-course-author' => '--ekits-instructor-avatar-margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				)
-			);
+			)
+		);
 
 
-			$this->add_group_control(
-					 Group_Control_Border::get_type(),
-					[
-						'name' => 'instructor_avatar_border',
-						'selector' => '{{WRAPPER}} .lp-course-author .course-author__pull-left, {{WRAPPER}} .lp-course-author .instructor-avatar',
-					]
-			);
- 			$this->add_control(
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => 'instructor_avatar_border',
+				'selector' => '{{WRAPPER}} .lp-course-author .course-author__pull-left, {{WRAPPER}} .lp-course-author .instructor-avatar',
+			]
+		);
+		$this->add_control(
 			'instructor_desc_heading',
-				array(
-					'label'     => esc_html__( 'Instructor Description', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::HEADING,
-					'separator' => 'before',
+			array(
+				'label'     => esc_html__( 'Instructor Description', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
+				'name'     => 'instructor_desc_typo',
+				'selector' => '{{WRAPPER}} .lp-course-author [class*="-description"]',
+			)
+		);
+		$this->add_control(
+			'instructor_desc_color',
+			array(
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-description"]' => 'color: {{VALUE}}',
 				)
-			);
-			$this->add_group_control(
-				Group_Control_Typography::get_type(),
-				array(
-					'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
-					'name'     => 'instructor_desc_typo',
-					'selector' => '{{WRAPPER}} .lp-course-author [class*="-description"]',
-				)
-			);
-			$this->add_control(
-				'instructor_desc_color',
-				array(
-					'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-description"]' => 'color: {{VALUE}}',
-					)
-				)
-			);
-			$this->add_responsive_control(
+			)
+		);
+		$this->add_responsive_control(
 			'instructor_desc_padding',
-				array(
-					'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => array( 'px', 'em' ),
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author [class*="-description"]' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
- 					),
-				)
-			);
-			$this->add_control(
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .lp-course-author [class*="-description"]' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_control(
 			'instructor_social_heading',
-				array(
-					'label'     => esc_html__( 'Instructor Social', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::HEADING,
-					'separator' => 'before',
-				)
-			);
-			$this->add_responsive_control(
-				'icon_social_spacing',
-				array(
-					'label'     => esc_html__( 'Space', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::SLIDER,
-					'range'     => array(
-						'px' => array(
-							'max' => 120,
-						)
-					),
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a:not(:last-child)' => 'margin-right: {{SIZE}}{{UNIT}}',
-					),
-				)
-			);
+			array(
+				'label'     => esc_html__( 'Instructor Social', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_responsive_control(
+			'icon_social_spacing',
+			array(
+				'label'     => esc_html__( 'Space', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'max' => 120,
+					)
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a:not(:last-child)' => 'margin-right: {{SIZE}}{{UNIT}}',
+				),
+			)
+		);
 
-			$this->add_responsive_control(
-				'icon_social_size',
-				array(
-					'label'      => esc_html__( 'Icon Size', 'thim-elementor-kit' ),
-					'type'       => Controls_Manager::SLIDER,
-					'size_units' => array( 'px', '%' ),
-					'range'      => array(
-						'px' => array(
-							'min'  => 1,
-							'max'  => 100,
-							'step' => 5,
-						),
-						'%'  => array(
-							'min' => 1,
-							'max' => 100,
-						),
+		$this->add_responsive_control(
+			'icon_social_size',
+			array(
+				'label'      => esc_html__( 'Icon Size', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min'  => 1,
+						'max'  => 100,
+						'step' => 5,
 					),
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a i'   => 'font-size: {{SIZE}}{{UNIT}};',
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a svg' => 'max-width: {{SIZE}}{{UNIT}};',
+					'%'  => array(
+						'min' => 1,
+						'max' => 100,
 					),
-				)
-			);
-			$this->add_control(
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a svg' => 'max-width: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_control(
 			'icon_social_width_height',
-				array(
-					'label'   => esc_html__( 'Width/Height icon', 'thim-elementor-kit' ),
-					'default' => '',
-					'type'    => Controls_Manager::NUMBER,
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'width: {{VALUE}}px; height: {{VALUE}}px;line-height: {{VALUE}}px;',
-					),
-				)
-			);
+			array(
+				'label'     => esc_html__( 'Width/Height icon', 'thim-elementor-kit' ),
+				'default'   => '',
+				'type'      => Controls_Manager::NUMBER,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'width: {{VALUE}}px; height: {{VALUE}}px;line-height: {{VALUE}}px;',
+				),
+			)
+		);
 
-			$this->add_responsive_control(
+		$this->add_responsive_control(
 			'icon_social_border_radius',
-				array(
-					'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => array( 'px', 'em', '%' ),
-					'selectors'  => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
- 					),
-				)
-			);
-			$this->add_group_control(
-				Group_Control_Border::get_type(),
-				array(
-					'name'     => 'social_icon_border',
-					'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
-					'selector' => '{{WRAPPER}} .lp-course-author [class*="-social"] a',
-					'exclude'=> ['color']
-				)
-			);
+			array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'social_icon_border',
+				'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
+				'selector' => '{{WRAPPER}} .lp-course-author [class*="-social"] a',
+				'exclude'  => [ 'color' ]
+			)
+		);
 
-			$this->start_controls_tabs(
-				'social_icon_tabs'
-			);
-			$this->start_controls_tab(
-				'social_icon_normal',
-				array(
-					'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
-				)
-			);
-			$this->add_control(
+		$this->start_controls_tabs(
+			'social_icon_tabs'
+		);
+		$this->start_controls_tab(
+			'social_icon_normal',
+			array(
+				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+			)
+		);
+		$this->add_control(
 			'icon_social_color',
-				array(
-					'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'color: {{VALUE}}',
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a svg path' => 'stroke: {{VALUE}}; fill: {{VALUE}};',
-					)
+			array(
+				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a'          => 'color: {{VALUE}}',
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a svg path' => 'stroke: {{VALUE}}; fill: {{VALUE}};',
 				)
-			);
-			$this->add_control(
+			)
+		);
+		$this->add_control(
 			'icon_social_bg_color',
-				array(
-					'label'     => esc_html__( 'Background Icon Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'background-color: {{VALUE}}',
-					)
+			array(
+				'label'     => esc_html__( 'Background Icon Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'background-color: {{VALUE}}',
 				)
-			);
-			$this->add_control(
+			)
+		);
+		$this->add_control(
 			'icon_social_border_color',
-				array(
-					'label'     => esc_html__( 'Border Icon Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'border-color: {{VALUE}}',
-					),
-					'condition' => array(
-						'social_icon_border_border!' => 'none',
-					),
-				)
-			);
-			$this->end_controls_tab();
-			$this->start_controls_tab(
-				'social_icon_hover',
-				array(
-					'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
-				)
-			);
-			$this->add_control(
+			array(
+				'label'     => esc_html__( 'Border Icon Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a' => 'border-color: {{VALUE}}',
+				),
+				'condition' => array(
+					'social_icon_border_border!' => 'none',
+				),
+			)
+		);
+		$this->end_controls_tab();
+		$this->start_controls_tab(
+			'social_icon_hover',
+			array(
+				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
+			)
+		);
+		$this->add_control(
 			'icon_social_color_hover',
-				array(
-					'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover' => 'color: {{VALUE}}',
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover svg path' => 'stroke: {{VALUE}}; fill: {{VALUE}};',
-					)
+			array(
+				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover'          => 'color: {{VALUE}}',
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover svg path' => 'stroke: {{VALUE}}; fill: {{VALUE}};',
 				)
-			);
-			$this->add_control(
+			)
+		);
+		$this->add_control(
 			'icon_social_bg_color_hover',
-				array(
-					'label'     => esc_html__( 'Background Icon Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover' => 'background-color: {{VALUE}}',
-					)
+			array(
+				'label'     => esc_html__( 'Background Icon Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover' => 'background-color: {{VALUE}}',
 				)
-			);
-			$this->add_control(
+			)
+		);
+		$this->add_control(
 			'icon_social_border_color_hover',
-				array(
-					'label'     => esc_html__( 'Border Icon Color', 'thim-elementor-kit' ),
-					'type'      => Controls_Manager::COLOR,
-					'selectors' => array(
-						'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover' => 'border-color: {{VALUE}}',
-					),
-					'condition' => array(
-						'social_icon_border_border!' => 'none',
-					),
-				)
-			);
-			$this->end_controls_tab();
-			$this->end_controls_tabs();
-			$this->end_controls_section();
+			array(
+				'label'     => esc_html__( 'Border Icon Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .lp-course-author [class*="-social"] a:hover' => 'border-color: {{VALUE}}',
+				),
+				'condition' => array(
+					'social_icon_border_border!' => 'none',
+				),
+			)
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+		$this->end_controls_section();
 	}
-	public function render() {
-		do_action( 'thim-ekit/modules/single-course/before-preview-query' );
-		// remove course info in theme eduma
-		remove_action( 'thim_course_info_right', 'thim_course_info', 5 );
-		remove_action( 'thim_sidebar_menu_info_course', 'thim_course_info', 5 );
 
+	public function render() {
+		$settings = $this->get_settings_for_display();
+		do_action( 'thim-ekit/modules/single-course/before-preview-query' );
 		$course = learn_press_get_course();
 
 		if ( ! $course ) {
 			return;
 		}
 
-		$settings = $this->get_settings_for_display();
-
 		$tab_default = learn_press_get_course_tabs();
+
+		if ( $settings['tab_scroll'] == 'yes' ) {
+			$this->render_tab_scroll( $settings, $tab_default );
+		} else {
+			$this->render_content_tab( $settings, $tab_default );
+
+			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+				?>
+				<script>
+					document.body.dispatchEvent(new CustomEvent("thimEkitsEditor:init"));
+					LP.Hook.doAction('lp_course_curriculum_skeleton', <?php echo absint( $course->get_id() ); ?> );
+				</script>
+				<?php
+			}
+		}
+
+
+		do_action( 'thim-ekit/modules/single-course/after-preview-query' );
+	}
+
+	public function render_tab_scroll( $settings, $tab_default ) {
+		$tabs = array();
+
+		foreach ( $settings['thim_tab_repeater'] as $item ) {
+			if ( ! isset( $tab_default[$item['tab_key']] ) ) {
+				continue;
+			}
+
+			$tabs[$item['tab_key']] = array(
+				'title'       => ! empty( $item['text'] ) ? esc_html( $item['text'] ) : $tab_default[$item['tab_key']]['title'],
+				'icon'        => ! empty( $item['icon'] ) ? $item['icon'] : ''
+			);
+		}
+
+		if ( empty( $tabs ) ) {
+			return;
+		}
+
+		?>
+		<div class="thim-ekit-single-course__tabs thim-ekit-tablist">
+			<div class="ekits-course-tabs">
+				<?php foreach ( $tabs as $key => $tab ) : ?>
+					<a class="tab-item" href="<?php echo esc_attr( '#panel-' . $key ); ?>" aria-label="<?php echo esc_attr( $key ); ?>">
+					<span class="ekits-course-tabs__icon"><?php Icons_Manager::render_icon( $tab['icon'] ); ?></span>
+					<?php echo esc_html( $tab['title'] ); ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	public function render_content_tab( $settings, $tab_default ) {
+		// remove course info in theme eduma
+		remove_action( 'thim_course_info_right', 'thim_course_info', 5 );
+		remove_action( 'thim_sidebar_menu_info_course', 'thim_course_info', 5 );
 
 		$tabs = array();
 
@@ -1258,16 +1348,16 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				continue;
 			}
 			$custom_html = '';
- 			if($item['tab_key'] == 'instructor' && $item['instructor_layout'] == 'custom' && $item['instructor_layout_html']){
- 				$custom_html = $item['instructor_layout_html'];
- 			}
- 			$tabs[$item['tab_key']] = array(
-				'title'    => ! empty( $item['text'] ) ? esc_html( $item['text'] ) : $tab_default[$item['tab_key']]['title'],
-				'icon'     	=> ! empty( $item['icon'] ) ? $item['icon'] : '',
- 				'callback' 	=> $tab_default[$item['tab_key']]['callback'],
- 				'custom_html'=> $custom_html
+			if ( $item['tab_key'] == 'instructor' && $item['instructor_layout'] == 'custom' && $item['instructor_layout_html'] ) {
+				$custom_html = $item['instructor_layout_html'];
+			}
+			$tabs[$item['tab_key']] = array(
+				'title'       => ! empty( $item['text'] ) ? esc_html( $item['text'] ) : $tab_default[$item['tab_key']]['title'],
+				'icon'        => ! empty( $item['icon'] ) ? $item['icon'] : '',
+				'callback'    => $tab_default[$item['tab_key']]['callback'],
+				'custom_html' => $custom_html
 			);
- 		}
+		}
 
 		if ( empty( $tabs ) ) {
 			return;
@@ -1281,119 +1371,112 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		$tab_keys   = array_keys( $tabs );
 		$active_tab = ! empty( $settings['active_tab'] ) ? $settings['active_tab'] : reset( $tab_keys );
 		$role       = $hide = '';
-		$class =  $settings['layout'];
+		$class      = $settings['layout'];
 		?>
 
 		<div class="thim-ekit-single-course__tabs thim-ekit-tablist">
-			<?php if ( $settings['layout'] == 'tabs' ) { ?>
-				<div class="ekits-course-tabs" role="tablist" aria-label="<?php echo esc_attr_e( 'Course Tabs', 'thim-elementor-kit' ); ?>">
-					<?php foreach ( $tabs as $key => $tab ) : ?>
-						<div class="tab-item" role="tab"
-							 aria-selected="<?php echo esc_attr( $active_tab === $key ? 'true' : 'false' ); ?>"
-							 aria-controls="<?php echo esc_attr( 'panel-' . $key ); ?>"
-							 id="<?php echo esc_attr( 'tab-' . $key ); ?>"
-							 tabindex="<?php echo esc_attr( $active_tab === $key ? 0 : - 1 ); ?>">
+		<?php if ( $settings['layout'] == 'tabs' ) { ?>
+			<div class="ekits-course-tabs" role="tablist"
+				 aria-label="<?php echo esc_attr_e( 'Course Tabs', 'thim-elementor-kit' ); ?>">
+				<?php foreach ( $tabs as $key => $tab ) : ?>
+					<div class="tab-item" role="tab"
+						 aria-selected="<?php echo esc_attr( $active_tab === $key ? 'true' : 'false' ); ?>"
+						 aria-controls="<?php echo esc_attr( 'panel-' . $key ); ?>"
+						 id="<?php echo esc_attr( 'tab-' . $key ); ?>"
+						 tabindex="<?php echo esc_attr( $active_tab === $key ? 0 : - 1 ); ?>">
 							<span
 								class="ekits-course-tabs__icon"><?php Icons_Manager::render_icon( $tab['icon'] ); ?></span>
-							<?php echo esc_html( $tab['title'] ); ?>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			<?php } elseif ( $settings['layout'] == 'acc' ) {
-				$role = ' role="tablist"';
-				$class = $settings['layout'] .' thim-accordion-sections';
- 			} ?>
+						<?php echo esc_html( $tab['title'] ); ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		<?php } elseif ( $settings['layout'] == 'acc' ) {
+			$role  = ' role="tablist"';
+			$class = $settings['layout'] . ' thim-accordion-sections';
+		} ?>
 
-			<div class="ekits-content-course-<?php echo esc_attr( $class ); ?>"<?php echo $role; ?>>
-				<?php foreach ( $tabs as $key => $tab ) : ?>
-					<?php
-						$this->add_render_attribute( 'content_tab_'.$key, [
-								'id'         => 'panel-'.$key,
-								'class'         => 'course-tab-panel-'.$key,
-							]
-						);
-					 	if ( $settings['layout'] != 'list') {
-							$this->add_render_attribute( 'content_tab_'. $key, [
-								'aria-labelledby' =>  'tab-' . $key,
-								'role'          => 'tabpanel',
-								'tabindex'      => $active_tab === $key ? 0 : -1
-							] );
+		<div class="ekits-content-course-<?php echo esc_attr( $class ); ?>"<?php echo $role; ?>>
+			<?php foreach ( $tabs
 
-							$hide =  $active_tab !== $key ? 'hidden' : '';
+			as $key => $tab ) : ?>
+			<?php
+			$this->add_render_attribute( 'content_tab_' . $key, [
+					'id'    => 'panel-' . $key,
+					'class' => 'course-tab-panel-' . $key,
+				]
+			);
+			if ( $settings['layout'] != 'list' ) {
+				$this->add_render_attribute( 'content_tab_' . $key, [
+					'aria-labelledby' => 'tab-' . $key,
+					'role'            => 'tabpanel',
+					'tabindex'        => $active_tab === $key ? 0 : - 1
+				] );
 
-							$this->add_render_attribute( 'tab_'. $key, [
-								'aria-selected' =>   $active_tab === $key ? 'true' : 'false',
-								'role'          => 'tab',
-								'aria-controls'      => 'panel-' . $key,
-								'tabindex'      => $active_tab === $key ? 0 : -1
-							] );
-						}
+				$hide = $active_tab !== $key ? 'hidden' : '';
 
-						$this->add_render_attribute( 'tab_'.$key, [ 'class'         => 'tab-item']);
- 					?>
+				$this->add_render_attribute( 'tab_' . $key, [
+					'aria-selected' => $active_tab === $key ? 'true' : 'false',
+					'role'          => 'tab',
+					'aria-controls' => 'panel-' . $key,
+					'tabindex'      => $active_tab === $key ? 0 : - 1
+				] );
+			}
 
- 					<?php if ( $settings['layout'] != 'tabs') { ?>
+			$this->add_render_attribute( 'tab_' . $key, [ 'class' => 'tab-item' ] );
+			?>
 
- 					<?php $this->add_render_attribute( 'content_tab_'.$key, [ 'class' => 'ekits-content-course-tabs' ]);?>
+			<?php if ( $settings['layout'] != 'tabs' ) { ?>
 
-						<div class="<?php echo esc_attr($settings['layout']); ?>-section ekits-course-tabs">
-							<div <?php $this->print_render_attribute_string( 'tab_'.$key ); ?> >
+			<?php $this->add_render_attribute( 'content_tab_' . $key, [ 'class' => 'ekits-content-course-tabs' ] ); ?>
+
+			<div class="<?php echo esc_attr( $settings['layout'] ); ?>-section ekits-course-tabs">
+				<div <?php $this->print_render_attribute_string( 'tab_' . $key ); ?> >
 								<span class="ekits-course-tabs__icon">
 									<?php Icons_Manager::render_icon( $tab['icon'] ); ?>
 								</span>
-								<?php echo esc_html( $tab['title'] ); ?>
- 							</div>
-					<?php } ?>
+					<?php echo esc_html( $tab['title'] ); ?>
+				</div>
+				<?php } ?>
 
- 					<div <?php $this->print_render_attribute_string( 'content_tab_'.$key ); ?> <?php echo esc_attr( $hide ); ?>>
- 						<?php
+				<div <?php $this->print_render_attribute_string( 'content_tab_' . $key ); ?> <?php echo esc_attr( $hide ); ?>>
+					<?php
 
-						if ( is_callable( $tab['callback'] ) ) {
- 							if($key == 'instructor' &&  $tab['custom_html']){
-								$this->render_course_instructor($tab['custom_html']);
-							}else{
-								call_user_func( $tab['callback'], $key, $tab );
-							}
- 						} else {
-							do_action( 'learn-press/course-tab-content', $key, $tab );
+					if ( is_callable( $tab['callback'] ) ) {
+						if ( $key == 'instructor' && $tab['custom_html'] ) {
+							$this->render_course_instructor( $tab['custom_html'] );
+						} else {
+							call_user_func( $tab['callback'], $key, $tab );
 						}
- 						?>
-					</div>
+					} else {
+						do_action( 'learn-press/course-tab-content', $key, $tab );
+					}
+					?>
+				</div>
 
-					<?php if ( $settings['layout'] != 'tabs' ) {
-						echo '</div>';
-					}?>
+				<?php if ( $settings['layout'] != 'tabs' ) {
+					echo '</div>';
+				} ?>
 				<?php endforeach; ?>
 			</div>
 		</div>
 
 		<?php
-
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			?>
-			<script>
-				document.body.dispatchEvent(new CustomEvent("thimEkitsEditor:init"));
-				LP.Hook.doAction('lp_course_curriculum_skeleton', <?php echo absint( $course->get_id() ); ?> );
-			</script>
-			<?php
-		}
-
-		do_action( 'thim-ekit/modules/single-course/after-preview-query' );
-
 	}
-	public function render_course_instructor($layout_html){
+
+	public function render_course_instructor( $layout_html ) {
 		try {
- 			$course = learn_press_get_course();
+			$course = learn_press_get_course();
 			if ( ! $course ) {
 				return;
 			}
- 			$instructor = $course->get_instructor();
-  			// Show list instructors
+			$instructor = $course->get_instructor();
+			// Show list instructors
 			$singleInstructorTemplate = SingleInstructorTemplate::instance();
- 			echo '<div class="lp-course-author">' . $singleInstructorTemplate->render_data( $instructor, html_entity_decode($layout_html ) ) . '</div>';
-  			// End show list instructors
-		} catch ( \Throwable $e ) {
+			echo '<div class="lp-course-author">' . $singleInstructorTemplate->render_data( $instructor, html_entity_decode( $layout_html ) ) . '</div>';
+			// End show list instructors
+		}
+		catch ( \Throwable $e ) {
 			echo $e->getMessage();
 		}
- 	}
+	}
 }

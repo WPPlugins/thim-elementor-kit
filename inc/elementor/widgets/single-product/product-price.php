@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -71,7 +72,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-product__price .price' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekit-single-product__price.price' => 'color: {{VALUE}}',
 				),
 			)
 		);
@@ -80,7 +81,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-single-product__price .price',
+				'selector' => '{{WRAPPER}} .thim-ekit-single-product__price.price',
 			)
 		);
 
@@ -99,7 +100,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-product__price .price ins' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-product__price.price ins' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -108,7 +109,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'sale_price_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-single-product__price .price ins',
+				'selector' => '{{WRAPPER}} .thim-ekit-single-product__price.price ins',
 			)
 		);
 
@@ -116,22 +117,16 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 	}
 
 	public function render() {
+		global $product;
 		do_action( 'thim-ekit/modules/single-product/before-preview-query' );
-
-		$product = wc_get_product( false );
-
-		if ( ! $product ) {
-			return;
-		}
-
-		$settings = $this->get_settings_for_display();
 		?>
-
-		<div class="thim-ekit-single-product__price">
-			<?php wc_get_template( '/single-product/price.php' ); ?>
-		</div>
-
+		<p class="<?php echo esc_attr( apply_filters( 'woocommerce_product_price_class', 'thim-ekit-single-product__price price' ) ); ?>">
+			<?php echo $product->get_price_html(); ?>
+		</p>
 		<?php
 		do_action( 'thim-ekit/modules/single-product/after-preview-query' );
+	}
+
+	public function render_plain_content() {
 	}
 }

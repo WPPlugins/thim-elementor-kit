@@ -78,11 +78,11 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		$this->add_control(
 			'columns',
 			array(
-				'label'     => esc_html__( 'Columns', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Columns', 'thim-elementor-kit' ), 
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 4,
 				'selectors' => array(
-					'body {{WRAPPER}} ul.products' => 'grid-template-columns: repeat({{VALUE}}, 1fr);',
+					'{{WRAPPER}}' => '--archiver-product-grid-template-columns:{{VALUE}}',
 				),
 			)
 		);
