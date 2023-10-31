@@ -581,19 +581,24 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 		$user     = learn_press_get_current_user();
 		$course   = learn_press_get_course();
 
+		if ( ! $course ) {
+			return;
+		}
+
 		if ( ! class_exists( 'LP_Model_User_Can_View_Course_Item' ) ) {
 			require_once LP_PLUGIN_PATH . 'inc/course/class-model-user-can-view-course-item.php';
 		}
 
-		$item                    = \LP_Global::course_item();
-		$can_view_content_course = $user->can_view_content_course( $course->get_id() );
-		$can_view_content_item   = $user->can_view_item( $item->get_id(), $can_view_content_course );
+		$item = \LP_Global::course_item();
 
-		if ( ! $item ) {
+		if ( empty( $item ) ) {
 			return;
 		}
+
+		$can_view_content_course = $user->can_view_content_course( $course->get_id() );
+		$can_view_content_item   = $user->can_view_item( $item->get_id(), $can_view_content_course );
 		?>
-		 <div class="thim-ekit-single-item__data">
+		<div class="thim-ekit-single-item__data">
 			<?php
 			if ( $can_view_content_item->flag ) {
 				do_action( 'learn-press/before-content-item-summary/' . $item->get_item_type() );

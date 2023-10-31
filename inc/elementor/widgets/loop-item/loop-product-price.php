@@ -75,7 +75,7 @@ class Thim_Ekit_Widget_Loop_Product_Price extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER }} .price del' => 'margin-right: 10px;',
+					'{{WRAPPER }} .price del' => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -112,6 +112,11 @@ class Thim_Ekit_Widget_Loop_Product_Price extends Widget_Base {
 	}
 
 	protected function render() {
+		$product = wc_get_product( false );
+
+		if ( ! $product ) {
+			return;
+		}
 		woocommerce_template_loop_price();
 	}
 

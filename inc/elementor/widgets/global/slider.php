@@ -72,6 +72,7 @@ class Thim_Ekit_Widget_Slider extends Widget_Base {
 			'slidesPerGroup'         => $settings['slidesPerGroup'],
 			'spaceBetween'           => $settings['spaceBetween'],
 			'slider_speed'           => $settings['slider_speed'],
+			'autoplay_speed'         => $settings['autoplay_speed'],
 			'slider_show_pagination' => $settings['slider_show_pagination'] ?? 'no',
 			'slider_autoplay'        => $settings['slider_autoplay'] ?? 'false',
 			'slider_show_arrow'      => $settings['slider_show_arrow'] ?? 'no',

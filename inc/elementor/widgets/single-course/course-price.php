@@ -125,10 +125,6 @@ class Thim_Ekit_Widget_Course_Price extends Widget_Base {
 			return;
 		}
 
-		if ( $user && $user->has_enrolled_course( get_the_ID() ) ) {
-			return;
-		}
-
 		$price = $course->get_price_html();
 
 		if ( ! $price ) {

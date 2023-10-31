@@ -156,7 +156,11 @@ class Thim_Ekit_Widget_Loop_Product_Ratting extends Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
-		global $product;
+		$product = wc_get_product( false );
+
+ 		if ( ! $product ) {
+			return;
+		}
 
 		if ( ! wc_review_ratings_enabled() ) {
 			return;

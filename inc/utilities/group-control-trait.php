@@ -128,10 +128,10 @@ trait GroupControlTrait {
 		$this->add_control(
 			'slider_speed',
 			array(
-				'label'              => esc_html__( 'Speed', 'thim-elementor-kit' ),
+				'label'              => esc_html__( 'Animation Speed', 'thim-elementor-kit' ),
 				'type'               => Controls_Manager::NUMBER,
 				'min'                => 1,
-				'max'                => 10000,
+				'max'                => 100000,
 				'step'               => 1,
 				'default'            => 1000,
 				'frontend_available' => $frontend_available,
@@ -148,6 +148,22 @@ trait GroupControlTrait {
 				'return_value'       => 'yes',
 				'default'            => 'yes',
 				'frontend_available' => $frontend_available,
+			)
+		);
+
+		$this->add_control(
+			'autoplay_speed',
+			array(
+				'label'              => esc_html__( 'Auto Speed', 'thim-elementor-kit' ),
+				'type'               => Controls_Manager::NUMBER,
+				'min'                => 1,
+				'max'                => 10000,
+				'step'               => 1,
+				'default'            => 1000,
+				'frontend_available' => $frontend_available,
+				'condition'          => array(
+					'slider_autoplay' => 'yes',
+				),
 			)
 		);
 

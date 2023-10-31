@@ -2,10 +2,6 @@
 
 namespace Elementor;
 
-use Elementor\Plugin;
-use Elementor\Group_Control_Image_Size;
-use Elementor\Utils;
-
 class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 	protected $attributes = array();
 
@@ -66,19 +62,21 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		$this->add_control(
 			'template_id',
 			array(
-				'label'   => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SELECT2,
-				'default' => '0',
-				'options' => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'product' ),
-				'condition'   => array(
+				'label'     => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT2,
+				'default'   => '0',
+				'options'   => array(
+								   '0' => esc_html__( 'None', 'thim-elementor-kit' )
+							   ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'product' ),
+				'condition' => array(
 					'build_loop_item' => 'yes',
 				),
 			)
 		);
-		$this->add_control(
+		$this->add_responsive_control(
 			'columns',
 			array(
-				'label'     => esc_html__( 'Columns', 'thim-elementor-kit' ), 
+				'label'     => esc_html__( 'Columns', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 4,
 				'selectors' => array(
@@ -86,12 +84,11 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 				),
 			)
 		);
-
 		$this->add_control(
 			'rows',
 			array(
-				'label'   => esc_html__( 'Rows', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::NUMBER,
+				'label' => esc_html__('Rows', 'thim-elementor-kit'),
+				'type' => Controls_Manager::NUMBER,
 				'default' => '',
 			)
 		);
@@ -99,9 +96,9 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		$this->add_control(
 			'limit',
 			array(
-				'label'     => esc_html__( 'Limit', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => '-1',
+				'label' => esc_html__('Limit', 'thim-elementor-kit'),
+				'type' => Controls_Manager::NUMBER,
+				'default' => '-1',
 				'condition' => array(
 					'rows' => '',
 				),
@@ -118,11 +115,11 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		);
 
 		$this->end_controls_section();
-
 		parent::register_style_product_controls();
 
-//		parent::register_controls();
+		//        parent::register_controls();
 		//
+		$this->register_style_layout();
 		parent::register_style_image();
 		//
 		parent::register_style_sale_controls();
@@ -130,6 +127,57 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		//
 		parent::register_layout_content();
 		parent::register_style_pagination_controls();
+	}
+
+	protected function register_style_layout() {
+		$this->start_controls_section(
+			'section_design_layout',
+			array(
+				'label' => esc_html__( 'Layout', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$this->add_responsive_control(
+			'column_gap',
+			array(
+				'label'     => esc_html__( 'Columns Gap', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'%'  => array(
+						'min' => 0,
+						'max' => 100,
+					),
+					'px' => [
+						'min'  => 0,
+						'max'  => 100,
+						'step' => 5,
+					],
+				),
+				'selectors' => array(
+					'{{WRAPPER}}' => '--archiver-product-grid-column-gap: {{SIZE}}{{UNIT}}',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'row_gap',
+			array(
+				'label'     => esc_html__( 'Rows Gap', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 100,
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}}' => '--archiver-product-grid-row-gap: {{SIZE}}{{UNIT}}',
+				),
+			)
+		);
+
+		$this->end_controls_section();
 	}
 
 	protected function render() {
@@ -140,13 +188,12 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		$settings = $this->get_settings_for_display();
 
 		$shortcode = $this->get_shortcode_object( $settings );
-
 		$this->query_args = $shortcode->get_query_args();
 
 		$query = new \WP_Query( $this->query_args );
 
 		$paginated = ! $query->get( 'no_found_rows' );
-
+		
 		$results = (object) array(
 			'ids'          => wp_parse_id_list( $query->posts ),
 			'total'        => $paginated ? (int) $query->found_posts : count( $query->posts ),
@@ -220,5 +267,4 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 			'products'
 		);
 	}
-
 }

@@ -299,10 +299,12 @@ class Thim_Ekit_Widget_Loop_Product_Countdown extends Widget_Base {
 	}
 
 	protected function render() {
-		global $product;
+		$product = wc_get_product( false );
+
 		if ( ! $product ) {
 			return;
 		}
+
 		if ( $product->is_on_sale() ) {
 			$date_end = get_post_meta( get_the_ID(), '_sale_price_dates_to', true );
 			if ( $date_end ) : ?>

@@ -135,6 +135,17 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 			)
 		);
 		$this->add_control(
+			'icon_color_hover',
+			array(
+				'label'     => esc_html__( 'Icon Color Hover', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
+				'selectors' => array(
+					'{{WRAPPER}}'          => '--thim-ekit-icon-color-hover: {{VALUE}};',
+				),
+			)
+		);
+		$this->add_control(
 			'heading_tooltip_style',
 			array(
 				'label'     => esc_html__( 'ToolTip', 'thim-elementor-kit' ),
@@ -187,7 +198,12 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		global $product;
+		$product = wc_get_product( false );
+
+		if ( ! $product ) {
+			return;
+		}
+
 		$args = array();
 		if ( $product ) {
 			$defaults = array(

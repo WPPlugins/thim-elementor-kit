@@ -1,11 +1,13 @@
 <?php
+
 namespace Elementor;
 
+use Elementor\Icons_Manager;
 use Elementor\Plugin;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
-use Elementor\Icons_Manager;
-
+use Thim_EL_Kit\Elementor;
+use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Control_Manager;
 class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 
 	public function __construct( $data = array(), $args = null ) {
@@ -25,7 +27,7 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return array( \Thim_EL_Kit\Elementor::CATEGORY_SINGLE_POST );
+		return array( Elementor::CATEGORY_SINGLE_POST );
 	}
 
 	public function get_help_url() {
@@ -167,7 +169,44 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 				),
 			)
 		);
-
+		$this->add_control(
+			'show_thumbnail',
+			array(
+				'label'        => esc_html__( 'Show Thumbnail', 'thim-elementor-kit' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'thim-elementor-kit' ),
+				'label_off'    => esc_html__( 'Hide', 'thim-elementor-kit' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'prefix_class' => 'thim-ekit-single-post__navigation--show-image-',
+			)
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Image_Size::get_type(),
+			[
+				'name'    => 'thumbnail',
+				'include' => [],
+				'default' => 'large',
+				'condition'    => array(
+					'show_thumbnail' => 'yes',
+				),
+			]
+		);
+		$this->add_control(
+			'meta_data',
+			[
+				'label' => esc_html__( 'Meta Data', 'thim-elementor-kit' ),
+				'label_block' => true,
+				'type'        => Thim_Control_Manager::SELECT2,
+				'default'     => '',
+				'multiple'    => true,
+				'sortable'    => true,
+				'options' => [
+					'date'  => esc_html__( 'Date', 'thim-elementor-kit' ),
+					'comment' => esc_html__( 'Comment', 'thim-elementor-kit' ),
+				],
+			]
+		);
 		$this->add_control(
 			'show_title',
 			array(
@@ -274,7 +313,7 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} span.thim-ekit-single-post__navigation__link__content--title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} span.thim-ekit-single-post__navigation__link__content--title .title' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -294,7 +333,7 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} span.thim-ekit-single-post__navigation__link__content--title:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} span.thim-ekit-single-post__navigation__link__content--title .title:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -313,7 +352,142 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+		$this->start_controls_section(
+			'image_style',
+			array(
+				'label'     => esc_html__( 'Post Image', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => array(
+					'show_thumbnail' => 'yes',
+				),
+			)
+		);
+		
+		$this->add_responsive_control(
+			'image_max_width',
+			array(
+				'label'          => esc_html__( 'Max Width', 'thim-elementor-kit' ),
+				'type'           => Controls_Manager::SLIDER,
+				'size_units'     => array( '%', 'px', 'vw' ),
+				'range'          => array(
+					'%'  => array(
+						'min' => 1,
+						'max' => 100,
+					),
+					'px' => array(
+						'min' => 1,
+						'max' => 1000,
+					),
+					'vw' => array(
+						'min' => 1,
+						'max' => 100,
+					),
+				),
+				'selectors'      => array(
+					'body {{WRAPPER}} img' => 'max-width: {{SIZE}}{{UNIT}}!important;',
+				),
+			)
+		);
 
+		$this->add_responsive_control(
+			'image_object-fit',
+			array(
+				'label'     => esc_html__( 'Object Fit', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'condition' => array(
+					'height[size]!' => '',
+				),
+				'options'   => array(
+					''        => esc_html__( 'Default', 'thim-elementor-kit' ),
+					'fill'    => esc_html__( 'Fill', 'thim-elementor-kit' ),
+					'cover'   => esc_html__( 'Cover', 'thim-elementor-kit' ),
+					'contain' => esc_html__( 'Contain', 'thim-elementor-kit' ),
+				),
+				'default'   => '',
+				'selectors' => array(
+					'{{WRAPPER}} img' => 'object-fit: {{VALUE}};',
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'      => 'image_border',
+				'selector'  => '{{WRAPPER}}  img',
+				'separator' => 'before',
+			)
+		);
+		$this->add_responsive_control(
+			'image_border_radius',
+			array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}}  img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->end_controls_section();
+		$this->start_controls_section(
+			'meta_style',
+			array(
+				'label'     => esc_html__( 'Post Meta', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'meta_typography',
+				'selector' => '{{WRAPPER}} .thim-ekit-single-post__navigation__link__content--meta',
+//				'exclude'  => array( 'line_height' ),
+			)
+		);
+
+		$this->add_control(
+			'meta_text_color',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-single-post__navigation__link__content--meta li' => 'color: {{VALUE}};',
+				),
+			)
+		);
+		$this->add_control(
+			'meta_gap',
+			array(
+				'label'     => esc_html__( 'Between item ', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-single-post__navigation__link__content--meta li' => 'margin-right: {{SIZE}}{{UNIT}};',
+				),
+				'range'     => array(
+					'em' => array(
+						'min' => 0,
+						'max' => 5,
+					),
+				),
+			)
+		);
+		$this->add_control(
+			'meta_gap_bottom',
+			array(
+				'label'     => esc_html__( 'Gap', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-single-post__navigation__link__content--meta' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				),
+				'range'     => array(
+					'em' => array(
+						'min' => 0,
+						'max' => 5,
+					),
+				),
+			)
+		);
+		$this->end_controls_section();
 		$this->start_controls_section(
 			'arrow_style',
 			array(
@@ -460,7 +634,9 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 
 		$settings = $this->get_settings_for_display();
 
-		$prev_label = $next_label = $prev_arrow = $next_arrow = $prev_title = $next_title = '';
+		$prev_label = $next_label = $prev_arrow = $class_thumbnail =
+		$next_arrow = $prev_title = $next_title = $template_html =
+		$prev_meta = $prevthumbnail = $nextthumbnail = $next_meta = $thumbnail_size = '';
 
 		if ( 'yes' === $settings['show_label'] ) {
 			$prev_label = '<span class="thim-ekit-single-post__navigation__link__content--label">' . esc_html( $settings['prev_label'] ) . '</span>';
@@ -469,35 +645,68 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 
 		$prev_icon = $settings['arrow_left'];
 		$next_icon = $settings['arrow_right'];
-		
+
 		ob_start();
-		Icons_Manager::render_icon( $prev_icon, ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $prev_icon, [ 'aria-hidden' => 'true' ] );
 		$prev_icon_html = ob_get_contents();
 		ob_end_clean();
 		ob_start();
-		Icons_Manager::render_icon( $next_icon, ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $next_icon, [ 'aria-hidden' => 'true' ] );
 		$next_icon_html = ob_get_contents();
 		ob_end_clean();
-		
-
+		// $previous_p = get_previous_post();
 		if ( 'yes' === $settings['show_arrow'] ) {
-			$prev_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--prev">' . $prev_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Prev', 'thim-elementor-kit' ) . '</span></span>';
-			$next_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--next">' . $next_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Next', 'thim-elementor-kit' ) . '</span></span>';
+			$prev_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--prev">' . $prev_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Prev',
+			'thim-elementor-kit' ) . '</span></span>';
+			$next_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--next">' . $next_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Next',
+			'thim-elementor-kit' ) . '</span></span>';
 		}
+		$prevPost = get_previous_post();
+		$nextPost = get_next_post();
+		if ( 'yes' === $settings['show_thumbnail'] ) {
+			$class_thumbnail = 'show-thumbnail';
+			$thumbnail_size  = $settings['thumbnail_size'] != 'custom' ? $settings['thumbnail_size'] : array($settings['thumbnail_custom_dimension']['width'],$settings['thumbnail_custom_dimension']['height']);
+			$prevthumbnail   = ( empty( $prevPost->ID ) ) ? '' : get_the_post_thumbnail( $prevPost->ID, $thumbnail_size );
+			$nextthumbnail   = ( empty( $nextPost->ID ) ) ? '' : get_the_post_thumbnail( $nextPost->ID, $thumbnail_size );
+		}
+		if (is_array($settings['meta_data']) && !empty($settings['meta_data'][0])) { 
+			$prev_meta    .= '<ul class="thim-ekit-single-post__navigation__link__content--meta">'; 
+			$next_meta    .= '<ul class="thim-ekit-single-post__navigation__link__content--meta">';
+			foreach ($settings['meta_data'] as $item){
+				if($item == 'date'){
+					$prev_meta    .=  ( !empty( $prevPost->ID )  && in_array('date', $settings['meta_data'])) ? '<li>'.get_the_date( get_option( 'date_format' ), $prevPost->ID ).'</li>' : '';;
+					$next_meta    .=  ( !empty( $nextPost->ID )  && in_array('date', $settings['meta_data'])) ? '<li>'.get_the_date( get_option( 'date_format' ), $nextPost->ID ).'</li>': '';
+				}else{
+					$prev_meta    .= ( !empty( $prevPost->ID )  && in_array('comment', $settings['meta_data'])) ? '<li>'.get_comments_number( $prevPost->ID ) .esc_html('&nbsp;comments','thim-elementor-kit').'</li>' : '';
+					$next_meta    .= ( !empty( $nextPost->ID )  && in_array('comment', $settings['meta_data'])) ? '<li>'.get_comments_number( $nextPost->ID ).esc_html('&nbsp;comments','thim-elementor-kit') .'</li>': '';
+				}
 
+			}
+			$prev_meta    .= '</ul>';
+			$next_meta    .='</ul>';
+		}
 		if ( 'yes' === $settings['show_title'] ) {
-			$prev_title = '<span class="thim-ekit-single-post__navigation__link__content--title">%title</span>';
-			$next_title = '<span class="thim-ekit-single-post__navigation__link__content--title">%title</span>';
+			$prev_title = '<span class="thim-ekit-single-post__navigation__link__content--title">' . $prev_meta . '<span class="title">%title</span></span>';
+			$next_title = '<span class="thim-ekit-single-post__navigation__link__content--title">' . $next_meta . '<span class="title">%title</span></span>';
 		}
 		?>
 
 		<div class="thim-ekit-single-post__navigation">
-			<div class="thim-ekit-single-post__navigation__prev thim-ekit-single-post__navigation__link">
-				<?php previous_post_link( '%link', $prev_arrow . '<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $prev_label ) . wp_kses_post( $prev_title ) . '</span>', true, '' ); ?>
+			<div class="thim-ekit-single-post__navigation__prev thim-ekit-single-post__navigation__link <?php
+			echo $class_thumbnail; ?>">
+				<?php
+				previous_post_link( '%link',
+					$prev_arrow . '<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $prev_label ) . wp_kses_post( $prevthumbnail ) . wp_kses_post( $prev_title ) . '</span>',
+					true, '' ); ?>
+
 			</div>
 
-			<div class="thim-ekit-single-post__navigation__next thim-ekit-single-post__navigation__link">
-				<?php next_post_link( '%link', '<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $next_label ) . wp_kses_post( $next_title ) . '</span>' . $next_arrow, true, '' ); ?>
+			<div class="thim-ekit-single-post__navigation__next thim-ekit-single-post__navigation__link <?php
+			echo $class_thumbnail; ?>">
+				<?php
+				next_post_link( '%link',
+					'<span class="thim-ekit-single-post__navigation__link__content">' . wp_kses_post( $next_label ) . wp_kses_post( $next_title ) . wp_kses_post( $nextthumbnail ) . '</span>' . $next_arrow,
+					true, '' ); ?>
 			</div>
 		</div>
 

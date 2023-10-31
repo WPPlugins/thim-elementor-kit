@@ -264,7 +264,7 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 		}
 
 		$the_query   = new \WP_Query( $query_args );
-		$class       = 'thim-ekits-product';
+		$class       = 'thim-ekits-product woocommerce';
 		$class_inner = 'thim-ekits-product__inner';
 		$class_item  = 'thim-ekits-product__item';
 

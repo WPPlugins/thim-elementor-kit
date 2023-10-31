@@ -88,8 +88,13 @@ class Thim_Ekit_Widget_Loop_Product_Sale extends Widget_Base {
 	}
 
 	protected function render() {
-		global $product;
+		$product = wc_get_product( false );
+
 		$settings = $this->get_settings_for_display();
+		if ( ! $product ) {
+			return;
+		}
+
 		if ( $product->is_on_sale() ) :
 			$percentage = '';
 			if ( $product->get_type() == 'variable' && $settings['display'] == 'percentage' ) {

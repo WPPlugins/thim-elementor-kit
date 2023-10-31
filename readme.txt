@@ -3,9 +3,9 @@ Author URI: https://thimpress.com
 Contributors: thimpress
 Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
-Tested up to: 6.3.1
+Tested up to: 6.3.2
 Requires PHP: 7.0
-Stable tag: 1.1.7.2
+Stable tag: 1.1.7.3
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,11 @@ Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LM
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.1.7.3 (2023-10-31) =
+- New widget Dark Mode
+- Added Style for widget Search Form.
+- Fixed: fatal error in course-item-data.
 
 = 1.1.7.2 (2023-10-07) =
 - New load more and infinite scroll for widget archive course and archive blog.

@@ -72,7 +72,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-product__price.price' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .price .woocommerce-Price-amount' => 'color: {{VALUE}}',
 				),
 			)
 		);
@@ -81,7 +81,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-single-product__price.price',
+				'selector' => '{{WRAPPER}} .price .woocommerce-Price-amount',
 			)
 		);
 
@@ -100,7 +100,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-product__price.price ins' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .price del .woocommerce-Price-amount' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -109,7 +109,7 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'sale_price_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-single-product__price.price ins',
+				'selector' => '{{WRAPPER}} .price del .woocommerce-Price-amount',
 			)
 		);
 

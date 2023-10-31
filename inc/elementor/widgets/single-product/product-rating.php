@@ -47,7 +47,7 @@ class Thim_Ekit_Widget_Product_Rating extends Widget_Base {
 				'label'     => esc_html__( 'Star Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-product__rating .star-rating' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekit-single-product__rating .star-rating span:before' => 'color: {{VALUE}}',
 				),
 			)
 		);
@@ -191,7 +191,7 @@ class Thim_Ekit_Widget_Product_Rating extends Widget_Base {
 
 		$settings     = $this->get_settings_for_display();
 		$class_editor = '';
-		if ( Plugin::$instance->editor->is_edit_mode() ) {
+		if ( Plugin::$instance->editor->is_edit_mode() ) { 
 			$class_editor = ' woocommerce';
 		}
 		?>
