@@ -10,6 +10,8 @@ class Settings {
 
 	const MODULE_OPTIONS = 'thim_ekits_module_settings';
 
+	const ADVANCED_OPTIONS = 'thim_ekits_advanced_settings';
+
 	public function __construct() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		add_action( 'admin_menu', array( $this, 'add_admin_menu' ), 900 );
@@ -118,6 +120,54 @@ class Settings {
 				},
 			)
 		);
+
+		register_rest_route(
+			$namespace,
+			'/get-advanced-settings',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_advanced_settings' ),
+				'permission_callback' => function() {
+					return current_user_can( 'manage_options' );
+				},
+			)
+		);
+	}
+
+	public function get_advanced_settings( $request ) {
+		// Get all system colors and custom colors.
+		$colors = array();
+
+		try {
+			$kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit_for_frontend();
+
+			$system_items = $kit->get_settings_for_display( 'system_colors' );
+			$custom_items = $kit->get_settings_for_display( 'custom_colors' );
+
+			$advanced = get_option( self::ADVANCED_OPTIONS, array() );
+
+			if ( empty( $advanced['enableDarkMode'] ) ) {
+				$advanced['enableDarkMode'] = false;
+			}
+			$color_system = array(
+				'system' => $system_items,
+				'custom' => $custom_items,
+			);
+ 			return rest_ensure_response(
+				array(
+					'colors'  =>  apply_filters( 'thim_ekits_system_color_dark_mode', $color_system ),
+ 					'advanced' => $advanced,
+				)
+			);
+
+		} catch ( \Throwable $th ) {
+			return rest_ensure_response(
+				array(
+					'success' => false,
+					'message' => $th->getMessage(),
+				)
+			);
+		}
 	}
 
 	public function get_widget_settings( $request ) {
@@ -176,6 +226,7 @@ class Settings {
 	public function save_widget_settings( $request ) {
 		$widgets = $request->get_param( 'widgets' );
 		$modules = $request->get_param( 'modules' );
+		$advanced = $request->get_param( 'advanced' );
 
 		if ( $widgets !== null ) {
 			$update = update_option( self::WIDGET_OPTIONS, $widgets );
@@ -183,6 +234,10 @@ class Settings {
 
 		if ( $modules !== null ) {
 			update_option( self::MODULE_OPTIONS, $modules );
+		}
+
+		if ( $advanced !== null ) {
+			update_option( self::ADVANCED_OPTIONS, $advanced );
 		}
 
 		return rest_ensure_response(

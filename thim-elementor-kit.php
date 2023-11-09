@@ -3,18 +3,21 @@
  * Plugin Name: Thim Elementor Kit
  * Description: It is page builder for the Elementor page builder.
  * Author: ThimPress
- * Version: 1.1.7.3
+ * Version: 1.1.7.4
  * Author URI: http://thimpress.com
  * Requires at least: 5.2
- * Tested up to: 6.3.2
+ * Tested up to: 6.4
  * Requires PHP: 7.0
  * Text Domain: thim-elementor-kit
  * Domain Path: /languages/
  */
 
+use Elementor\Core\Files\Manager as Files_Manager;
+use Elementor\Plugin;
+
 defined( 'ABSPATH' ) || exit;
 
-define( 'THIM_EKIT_VERSION', '1.1.7.3' );
+define( 'THIM_EKIT_VERSION', '1.1.7.4' );
 define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'THIM_EKIT_PLUGIN_FILE', __FILE__ );
@@ -83,7 +86,9 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 
 		public function register_activation_hook() {
 			if ( $this->elementor_is_active() ) {
-				\Elementor\Plugin::$instance->files_manager->clear_cache();
+				if ( Plugin::$instance->files_manager instanceof Files_Manager ) {
+					Plugin::$instance->files_manager->clear_cache();
+				}
 			}
 		}
 

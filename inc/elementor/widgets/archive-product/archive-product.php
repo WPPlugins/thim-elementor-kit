@@ -193,7 +193,7 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		$query = new \WP_Query( $this->query_args );
 
 		$paginated = ! $query->get( 'no_found_rows' );
-		
+
 		$results = (object) array(
 			'ids'          => wp_parse_id_list( $query->posts ),
 			'total'        => $paginated ? (int) $query->found_posts : count( $query->posts ),
@@ -201,6 +201,7 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 			'per_page'     => (int) $query->get( 'posts_per_page' ),
 			'current_page' => $paginated ? (int) max( 1, $query->get( 'paged', 1 ) ) : 1,
 		);
+
 		?>
 		<div class="thim-ekit-archive-product thim-ekits-product">
 			<?php
@@ -222,8 +223,8 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 
 				do_action( 'woocommerce_before_shop_loop' );
 
-				woocommerce_product_loop_start();
-
+				//				woocommerce_product_loop_start();
+				echo '<ul class="products columns-' . esc_attr( wc_get_loop_prop( 'columns' ) ) . '">';
 				if ( wc_get_loop_prop( 'total' ) ) {
 					foreach ( $results->ids as $product_id ) {
 						$GLOBALS['post'] = get_post( $product_id );
@@ -238,7 +239,9 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 						<?php
 					}
 				}
-				woocommerce_product_loop_end();
+
+				//				woocommerce_product_loop_end();
+				echo '</ul>';
 				if ( $settings['paginate'] == 'yes' ) {
 					do_action( 'woocommerce_after_shop_loop' );
 				}
@@ -267,4 +270,5 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 			'products'
 		);
 	}
+
 }

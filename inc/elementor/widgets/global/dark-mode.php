@@ -1,6 +1,7 @@
 <?php
-
 namespace Elementor;
+
+use Thim_EL_Kit\Settings;
 
 // If this file is called directly, abort.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,7 +17,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Dark Mode', 'thim-elementor-kit' );
+		return esc_html__( 'Dark Mode Switch', 'thim-elementor-kit' );
 	}
 
 
@@ -44,112 +45,32 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'label'   => esc_html__( 'Style', 'thim-elementor-kit' ),
 				'default' => 'default',
 				'options' => [
-					'default'    => esc_html__( 'Default', 'thim-elementor-kit' ),
-					'light-bulb' => esc_html__( 'Lightbulb', 'thim-elementor-kit' ),
-					'horizon' => esc_html__( 'Horizon', 'thim-elementor-kit' ),
-					'dark-side' => esc_html__( 'Dark Side', 'thim-elementor-kit' ),
+					'default'    	=> esc_html__( 'Default', 'thim-elementor-kit' ),
+					'light-bulb' 	=> esc_html__( 'Lightbulb', 'thim-elementor-kit' ),
+					'horizon' 		=> esc_html__( 'Horizon', 'thim-elementor-kit' ),
+					'dark-side' 	=> esc_html__( 'Dark Side', 'thim-elementor-kit' ),
+					'button-switch' => esc_html__( 'Button Switch', 'thim-elementor-kit' ),
  				],
 			]
 		);
 
-		$this->end_controls_section();
-
-		/*global color start*/
-		$this->start_controls_section(
-			'content_global_color_option',
-			[
-				'label' => esc_html__( 'Global Color', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
-		$repeater = new \Elementor\Repeater();
-		$repeater->add_control(
-			'loop_label',
-			[
-				'label'   => esc_html__( 'Label', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Label', 'thim-elementor-kit' ),
-			]
-		);
-		$repeater->add_control(
-			'loop_color',
-			[
-				'label' => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'  => Controls_Manager::COLOR,
-			]
-		);
+		// Add note Please enable Dark Mode in Thim Elementor > Settings.
+		$options = get_option( Settings::ADVANCED_OPTIONS, array() );
+		if ( empty( $options['enableDarkMode'] ) ) {
+			$text_note = 'Please Enable Dark Mode in here: <a href="' . admin_url( 'admin.php?page=thim_ekit_settings' ) . '" target="__blank">Thim Elementor Settings</a>.';
+		} else {
+			$text_note = 'Please go to <a href="' . admin_url( 'admin.php?page=thim_ekit_settings' ) . '" target="__blank">Thim Elementor Settings</a> and config color for Dark.';
+		}
 		$this->add_control(
-			'loop_content',
+			'note',
 			[
-				'label'       => esc_html__( 'Global Color', 'thim-elementor-kit' ),
-				'type'        => Controls_Manager::REPEATER,
-				'default'     => [
-					[
-						'loop_label' => 'primary',
-					],
-					[
-						'loop_label' => 'secondary',
-					],
-					[
-						'loop_label' => 'text',
-					],
-					[
-						'loop_label' => 'accent',
-					],
-				],
-				'separator'   => 'before',
-				'fields'      => $repeater->get_controls(),
-				'title_field' => '{{{ loop_label }}}',
-			]
-		);
-
-	 	$this->add_control(
-			'custom_var_color',
-			array(
-				'type'        => Controls_Manager::CODE,
-				'label'       => esc_html__( 'Variables color', 'thim-elementor-kit' ),
-				'language'    => 'scss',
-				'render_type' => 'ui',
-				'show_label'  => true,
-				'separator'   => 'none',
-				'rows'=> 15,
-				'description' => esc_html__( 'Add Variables for color: ex: --thim-body-primary-color: #ff0000;', 'thim-elementor-kit' ),
-			)
-		);
-		$this->end_controls_section();
-		/*global color end*/
-
-		/*extra option start*/
-		$this->start_controls_section(
-			'content_extra_option',
-			[
-				'label' => esc_html__( 'Extra Option', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
-		$this->add_control(
-			'save_in_cookies',
-			[
-				'label'       => esc_html__( 'Save in Cookies', 'thim-elementor-kit' ),
-				'type'        => Controls_Manager::SWITCHER,
-				'default'     => 'no',
-				'description' => esc_html__( 'If enabled, It will remember choice of user and load accordingly on next website visit.', 'thim-elementor-kit' ),
-				'separator'   => 'before',
-			]
-		);
-		$this->add_control(
-			'auto_match_os_theme',
-			[
-				'label'       => esc_html__( 'Auto Match OS Theme', 'thim-elementor-kit' ),
-				'type'        => Controls_Manager::SWITCHER,
-				'default'     => 'yes',
-				'description' => esc_html__( 'If enabled, It will automatically apply based on Mode of Visitor device settings.', 'thim-elementor-kit' ),
-				'separator'   => 'before',
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => $text_note,
+				'content_classes' => 'thim-ekit-note',
 			]
 		);
 
 		$this->end_controls_section();
-		/*extra option end*/
 		/*
 		 * style icon
 		 */
@@ -168,7 +89,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 		$this->add_control(
 			'icon_size',
 			array(
-				'label'      => esc_html__( 'Icon Size', 'elementor' ),
+				'label'      => esc_html__( 'Icon Size', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'em' ),
 				'range'      => array(
@@ -178,9 +99,68 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				),
  				'selectors'  => array(
 					'{{WRAPPER}} .dark-mode-toggle > svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .dark-mode-toggle__button-switch svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};'
 				),
 			)
 		);
+		$this->add_control(
+			'width_input',
+			array(
+				'label'      => esc_html__( 'Width Button', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'max' => 100,
+					),
+				),
+ 				'selectors'  => array(
+					'{{WRAPPER}} .dark-mode-toggle__button-switch' => 'width: {{SIZE}}{{UNIT}};',
+				),
+				'condition' => [
+					'icon_style' => 'button-switch',
+				]
+			)
+		);
+		$this->add_control(
+			'height_input',
+			array(
+				'label'      => esc_html__( 'Height Button', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'max' => 50,
+					),
+				),
+ 				'selectors'  => array(
+					'{{WRAPPER}} .dark-mode-toggle__button-switch' => 'height: {{SIZE}}{{UNIT}};',
+				),
+				'condition' => [
+					'icon_style' => 'button-switch',
+				]
+			)
+		);
+		$this->add_control(
+			'w',
+			array(
+				'label'      => esc_html__( 'Text Size', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em' ),
+				'range'      => array(
+					'px' => array(
+						'max' => 100,
+					),
+				),
+ 				'selectors'  => array(
+					'{{WRAPPER}} .dark-mode-toggle__button-switch > span' => 'font-size: {{SIZE}}{{UNIT}};',
+				),
+				'condition' => [
+					'icon_style' => 'button-switch',
+				]
+			)
+		);
+
 		$this->start_controls_tabs( 'tabs_icon_style' );
 		$this->start_controls_tab(
 			'tab_icon_light',
@@ -195,7 +175,8 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#333',
 				'selectors' => array(
-					'{{WRAPPER}} .dark-mode-toggle  > svg' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle  > svg, {{WRAPPER}} .dark-mode-toggle span' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle__button-switch svg' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -206,8 +187,24 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}} .dark-mode-toggle:hover > svg' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle:hover > svg, {{WRAPPER}} .dark-mode-toggle:hover span' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle__button-switch:hover svg' => 'background-color: {{VALUE}};',
 				),
+			)
+		);
+		$this->add_control(
+			'bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#000927',
+				'selectors' => array(
+					'{{WRAPPER}} .dark-mode-toggle__button-switch ' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle__button-switch svg path' => 'stroke: {{VALUE}};',
+				),
+				'condition' => [
+					'icon_style' => 'button-switch',
+				]
 			)
 		);
 		$this->end_controls_tab();
@@ -224,7 +221,8 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ccc',
 				'selectors' => array(
-					'.darkmode--activated  {{WRAPPER}} .dark-mode-toggle > svg' => 'color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle > svg, .thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle span' => 'color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch svg' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -235,65 +233,58 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'.darkmode--activated  {{WRAPPER}} .dark-mode-toggle:hover > svg' => 'color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle:hover > svg, .thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle:hover span' => 'color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch:hover svg' => 'background-color: {{VALUE}};',
 				),
+			)
+		);
+		$this->add_control(
+			'bg_dark_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#000927',
+				'selectors' => array(
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch ' => 'background-color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch svg path' => 'stroke: {{VALUE}};',
+				),
+				'condition' => [
+					'icon_style' => 'button-switch',
+				]
 			)
 		);
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
 
+		$this->add_responsive_control(
+			'border_input_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
+					'{{WRAPPER}} .dark-mode-toggle__button-switch' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'icon_style' => 'button-switch',
+				]
+			]
+		);
 
 		$this->end_controls_section();
 
 	}
 
 	protected function render() {
-		$settings     = $this->get_settings_for_display();
-		$loop_content = $settings["loop_content"];
-		$kit          = \Elementor\Plugin::$instance->kits_manager->get_active_kit_for_frontend();
-		$kitid        = $kit->get_id();
+		$options = get_option( Settings::ADVANCED_OPTIONS, array() );
 
-		if ( ! empty( intval( $kitid ) ) ) {
-			$system_items = $kit->get_settings_for_display( 'system_colors' );
-			$custom_items = $kit->get_settings_for_display( 'custom_colors' );
-			if ( ! $system_items ) {
-				$system_items = [];
-			}
-
-			if ( ! $custom_items ) {
-				$custom_items = [];
-			}
-
-			$items     = array_merge( $system_items, $custom_items );
-			$itemsname = $itemscolor = [];
-			foreach ( $items as $item ) {
-				$itemsname[] = $item['_id'];
-			}
-
-			foreach ( $loop_content as $item_content ) {
-				if ( ! empty( $item_content['loop_color'] ) ) {
-					$itemscolor[] = $item_content['loop_color'];
-				}
-			}
-
-			$firstarray  = array_values( $itemsname );
-			$secondarray = array_values( $itemscolor );
-			if ( isset( $firstarray ) && ! empty( $firstarray ) && isset( $secondarray ) && ! empty( $secondarray ) || $settings['custom_var_color'] ) {
-				echo '<style>.elementor-kit-' . intval( $kitid ) . '.darkmode--activated{';
-				foreach ( $firstarray as $index => $item ) {
-					if ( ! empty( $item ) && isset( $secondarray[$index] ) && ! empty( $secondarray[$index] ) ) {
-						echo '--e-global-color-' . $item . ' : ' . $secondarray[$index] . ';';
-					}
-				}
-				echo $settings['custom_var_color'];
-				echo '}</style>';
-			}
+		if ( empty( $options['enableDarkMode'] ) ) {
+			return;
 		}
 
-		$save_in_cookies     = ( $settings['save_in_cookies'] ) ? 'true' : 'false';
-		$auto_match_os_theme = ( $settings['auto_match_os_theme'] ) ? 'true' : 'false';
+		$settings = $this->get_settings_for_display();
 
-		echo '<div class="thim-dark-mode-wrapper" data-save-cookies="' . esc_attr( $save_in_cookies ) . '" data-auto-match-os-theme="' . esc_attr( $auto_match_os_theme ) . '">';
+		echo '<div class="thim-dark-mode-wrapper">';
 		echo '<div class="dark-mode-toggle">' . $this->render_icon_style( $settings ) . '</div>';
 		echo '</div>';
 	}
@@ -345,6 +336,10 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 			return '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="dark-mode-toggle__dark-side"  fill="currentColor" viewBox="0 0 32 32">
     			<path d="M16 .5C7.4.5.5 7.4.5 16S7.4 31.5 16 31.5 31.5 24.6 31.5 16 24.6.5 16 .5zm0 28.1V3.4C23 3.4 28.6 9 28.6 16S23 28.6 16 28.6z" />
   			</svg>';
+		} elseif ( $settings['icon_style'] == 'button-switch' ) {
+			return '<div class="dark-mode-toggle__button-switch"><span class="dark">'. esc_html__( 'Off', 'thim-elementor-kit' ) .'</span><span class="light">'. esc_html__( 'On', 'thim-elementor-kit' ) .'</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path d="M14 8.52667C13.8951 9.66147 13.4692 10.7429 12.7722 11.6445C12.0751 12.5461 11.1357 13.2305 10.0638 13.6177C8.99194 14.0049 7.83199 14.0787 6.71966 13.8307C5.60734 13.5827 4.58866 13.023 3.78281 12.2172C2.97697 11.4113 2.41729 10.3927 2.16927 9.28033C1.92125 8.16801 1.99514 7.00806 2.3823 5.9362C2.76946 4.86434 3.45388 3.92491 4.35547 3.22784C5.25706 2.53076 6.33853 2.10487 7.47333 2C6.80894 2.89884 6.48923 4.0063 6.57235 5.12094C6.65547 6.23559 7.1359 7.28337 7.92626 8.07373C8.71662 8.86409 9.76441 9.34452 10.8791 9.42765C11.9937 9.51077 13.1012 9.19106 14 8.52667Z" stroke="#000927" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+			</svg></div>';
 		}
 	}
 

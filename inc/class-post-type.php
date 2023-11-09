@@ -51,7 +51,7 @@ class Custom_Post_Type {
 
 		add_action(
 			'in_admin_header',
-			function() {
+			function () {
 				echo '<div id="thim-elementor-header"></div>';
 			}
 		);
@@ -72,7 +72,7 @@ class Custom_Post_Type {
 		<div id="thim-elementor-tabs-wrapper" class="nav-tab-wrapper">
 			<?php
 			foreach ( $tabs as $tab_id => $tab ) {
-				$active_tab = ( ( isset( $_GET[ self::TYPE ] ) && $tab_id === sanitize_text_field( wp_unslash( $_GET[ self::TYPE ] ) ) ) || ( ! isset( $_GET[ self::TYPE ] ) && 'templates' === $tab_id ) ) ? $tab_id : '';
+				$active_tab = ( ( isset( $_GET[self::TYPE] ) && $tab_id === sanitize_text_field( wp_unslash( $_GET[self::TYPE] ) ) ) || ( ! isset( $_GET[self::TYPE] ) && 'templates' === $tab_id ) ) ? $tab_id : '';
 
 				$active = ( $active_tab === $tab_id ) ? ' nav-tab-active' : '';
 
@@ -88,7 +88,7 @@ class Custom_Post_Type {
 	}
 
 	/** Add Column header: Type to table */
-	public function admin_columns_headers( array $columns ) : array {
+	public function admin_columns_headers( array $columns ): array {
 		$date_column = $columns['date'];
 
 		unset( $columns['date'] );
@@ -107,7 +107,14 @@ class Custom_Post_Type {
 
 		switch ( $column_name ) {
 			case 'thim-ekit-type':
-				echo ! empty( $this->tabs[ $type ] ) ? sprintf( '<a href="%1s">%2s</a>', esc_url( $this->tabs[ $type ]['url'] ), esc_html( $this->tabs[ $type ]['name'] ) ) : esc_html__( 'Unsupported', 'thim-elementor-kit' );
+				$item_post_type = '';
+				if ( $type == 'loop_item' ) {
+					$post_type      = get_post_meta( $post_id, 'thim_loop_item_post_type', true );
+					$item_post_type = $post_type ? ' - ' . get_post_type_object( $post_type )->label : '';
+				}
+
+				echo ! empty( $this->tabs[$type] ) ? sprintf( '<a href="%1s">%2s</a>', esc_url( $this->tabs[$type]['url'] ), esc_html( $this->tabs[$type]['name'] . $item_post_type )  ) : esc_html__( 'Unsupported', 'thim-elementor-kit' );
+
 				break;
 
 			case 'thim-ekit-conditions':
@@ -127,7 +134,8 @@ class Custom_Post_Type {
 				$shortcode = sprintf( '[%s id="%d"]', Shortcode::SHORTCODE_NAME, $post_id );
 				?>
 				<span class="thim-ekit-shortcode-column">
-					<input type="text" onfocus="this.select();" readonly="readonly" value="<?php echo esc_attr( $shortcode ); ?>">
+					<input type="text" onfocus="this.select();" readonly="readonly"
+						   value="<?php echo esc_attr( $shortcode ); ?>">
 				</span>
 				<?php
 				break;
@@ -140,10 +148,10 @@ class Custom_Post_Type {
 			return;
 		}
 
-		$current_tab = ! empty( $_REQUEST[ self::TYPE ] ) ? sanitize_text_field( wp_unslash( $_REQUEST[ self::TYPE ] ) ) : '';
+		$current_tab = ! empty( $_REQUEST[self::TYPE] ) ? sanitize_text_field( wp_unslash( $_REQUEST[self::TYPE] ) ) : '';
 
-		if ( isset( $query->query_vars[ self::TYPE ] ) && '-1' === $query->query_vars[ self::TYPE ] ) {
-			unset( $query->query_vars[ self::TYPE ] );
+		if ( isset( $query->query_vars[self::TYPE] ) && '-1' === $query->query_vars[self::TYPE] ) {
+			unset( $query->query_vars[self::TYPE] );
 		}
 
 		if ( empty( $current_tab ) ) {
@@ -169,10 +177,10 @@ class Custom_Post_Type {
 	public function change_admin_menu() {
 		global $submenu;
 
-		if ( ! isset( $submenu[ self::ADMIN_MENU_SLUG ] ) ) {
+		if ( ! isset( $submenu[self::ADMIN_MENU_SLUG] ) ) {
 			return;
 		}
-		$template_submenu = &$submenu[ self::ADMIN_MENU_SLUG ];
+		$template_submenu = &$submenu[self::ADMIN_MENU_SLUG];
 
 		// If current use can 'Add New' - move the menu to end, and add the '#add_new' anchor.
 		if ( isset( $template_submenu[10][2] ) ) {
@@ -186,6 +194,7 @@ class Custom_Post_Type {
 	 *  Single template function which will choose our template
 	 *
 	 * @param [type] $single_template
+	 *
 	 * @return void
 	 */
 	public function load_canvas_template( $single_template ) {

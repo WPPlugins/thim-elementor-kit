@@ -3,6 +3,7 @@ namespace Thim_EL_Kit\Elementor\Library;
 
 use Elementor\TemplateLibrary\Source_Local;
 use Elementor\Plugin;
+use Elementor\Core\Files\Manager as Files_Manager;
 
 class Import extends Source_Local {
 
@@ -27,7 +28,9 @@ class Import extends Source_Local {
 			update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
 
 			// !important, Clear the cache after images import.
-			\Elementor\Plugin::$instance->files_manager->clear_cache();
+			if ( Plugin::$instance->files_manager instanceof Files_Manager ) {
+				Plugin::$instance->files_manager->clear_cache();
+			}
 
 			return $data;
 		}

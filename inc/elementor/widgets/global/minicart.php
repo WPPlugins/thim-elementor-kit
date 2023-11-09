@@ -33,18 +33,60 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
-			'section_menu_icon_content',
+			'section_menu__content',
 			array(
-				'label' => esc_html__( 'Menu Icon', 'thim-elementor-kit' ),
+				'label' => esc_html__( 'Menu', 'thim-elementor-kit' ),
+			)
+		);
+		$this->add_control(
+			'heading_title_cart',
+			array(
+				'label'     => esc_html__( 'Title', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_control( 
+			'title_cart', [
+				'label' => esc_html__( 'Title', 'thim-elementor-kit' ),
+				'type'  => Controls_Manager::TEXT,
+				'default'   => '',
+			]
+		);
+		$this->add_control(
+			'title_tag',
+			[
+				'label'   => esc_html__( 'HTML Tag', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'h1'   => 'H1',
+					'h2'   => 'H2',
+					'h3'   => 'H3',
+					'h4'   => 'H4',
+					'h5'   => 'H5',
+					'h6'   => 'H6',
+					'div'  => 'div',
+					'span' => 'span',
+					'p'    => 'p',
+				],
+				'default' => 'h3',
+			]
+		);
+		$this->add_control(
+			'sec_icon_cart',
+			array(
+				'label'     => esc_html__( 'Icon', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
 			)
 		);
 		$this->add_control(
 			'icon',
 			array(
-				'label'       => esc_html__( 'Icon', 'thim-elementor-kit' ),
+				'label'       => esc_html__( 'Choosen Icon', 'thim-elementor-kit' ),
 				'label_block' => true,
+				'skin' 		  => 'inline',
 				'type'        => Controls_Manager::ICONS,
 				'default'     => array(
 					'value'   => 'fab fa-opencart',
@@ -98,7 +140,7 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 				),
 			)
 		);
-
+		
 		$this->end_controls_section();
 
 		// register style
@@ -138,7 +180,8 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 				),
 				'size_units' => array( '%', 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .minicart-icon' => '--thim-ekits-mini-cart-font-size: {{SIZE}}{{UNIT}};'
+					'{{WRAPPER}} .thim-ekits-mini-cart .minicart-icon i' => '--thim-ekits-mini-cart-font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart .minicart-icon svg' => '--thim-ekits-mini-cart-font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -607,7 +650,6 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 				'default' => 'mini-cart',
 			)
 		);
-
 		$this->add_responsive_control(
 			'side_cart_alignment',
 			array(
@@ -649,7 +691,7 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content' => 'min-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart .thim-ekits-mini-cart__content' => '--ekits-mini-cart-width-content: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -659,69 +701,19 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content'                 => 'background-color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekits-mini-cart.mini-cart .widget_shopping_cart_content:after' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart .thim-ekits-mini-cart__content,{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content'                 => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart.mini-cart .widget_shopping_cart_content::after' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
-
-		$this->add_control(
-			'border_type',
-			array(
-				'label'     => esc_html__( 'Border Type', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SELECT,
-				'options'   => array(
-					'none'   => esc_html__( 'None', 'thim-elementor-kit' ),
-					'solid'  => esc_html__( 'Solid', 'thim-elementor-kit' ),
-					'double' => esc_html__( 'Double', 'thim-elementor-kit' ),
-					'dotted' => esc_html__( 'Dotted', 'thim-elementor-kit' ),
-					'dashed' => esc_html__( 'Dashed', 'thim-elementor-kit' ),
-					'groove' => esc_html__( 'Groove', 'thim-elementor-kit' ),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content' => 'border-style: {{VALUE}};',
-				),
-				'default'   => 'none',
-			)
-		);
-
-		$this->add_responsive_control(
-			'border_width',
-			array(
-				'label'      => esc_html__( 'Width', 'thim-elementor-kit' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', 'em', '%' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-				'condition'  => array(
-					'border_type!' => 'none',
-				),
-			)
-		);
-
-		$this->add_control(
-			'border_color',
-			array(
-				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content' => 'border-color: {{VALUE}};',
-				),
-				'condition' => array(
-					'border_type!' => 'none',
-				),
-			)
-		);
-
 		$this->add_responsive_control(
 			'border_radius',
 			array(
-				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),  
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart .thim-ekits-mini-cart__content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -731,7 +723,7 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 			array(
 				'name'     => 'cart_box_shadow',
 				'label'    => esc_html__( 'Box Shadow', 'thim-elementor-kit' ),
-				'selector' => '{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content',
+				'selector' => '{{WRAPPER}} .thim-ekits-mini-cart .thim-ekits-mini-cart__content',
 			)
 		);
 
@@ -742,13 +734,161 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content'        => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .thim-ekits-mini-cart .widget_shopping_cart_content .total' => 'margin-bottom:{{BOTTOM}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart .thim-ekits-mini-cart__content'        => '--ekits-mini-cart-content-padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart .thim-ekits-mini-cart_content .total' => 'margin-bottom:{{BOTTOM}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_control(
+			'heading_close_cart_button',
+			[
+				'label' => esc_html__( 'Close Cart', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'condition'            => array(
+					'cart_type' => 'side-cart',
+				),
+			]
+		);
+		$this->add_control(
+			'close_cart_icon',
+			[
+				'label' => esc_html__( 'choosen Icon', 'thim-elementor-kit' ),
+				'type' => Controls_Manager::ICONS,
+				'skin' => 'inline',
+				'label_block' => false,
+				'default' => [
+					'value' => 'fas fa-times',
+					'library' => 'fa-solid',
+				],
+				'condition'            => array(
+					'cart_type' => 'side-cart',
+				),
+			]
+		);
+		$this->add_responsive_control(
+			'close_text_size',
+			array(
+				'label'      => esc_html__( 'Size text', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekits-mini-cart__close' => 'font-size: {{SIZE}}{{UNIT}};',
+				),
+				'condition'            => array(
+					'cart_type' => 'side-cart',
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'close_icon_size',
+			array(
+				'label'      => esc_html__( 'Size Icon', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekits-mini-cart__close i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart__close svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
+				),
+				'condition'            => array(
+					'cart_type' => 'side-cart',
+				),
+			)
+		);
+
+		$this->start_controls_tabs(
+			'cart_close__style',
+			array(
+				'condition'            => array(
+					'cart_type' => 'side-cart',
+				),
+			)
+		);
+
+		$this->start_controls_tab(
+			'cart_close_normal',
+			array(
+				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+			)
+		);
+
+		$this->add_control(
+			'cart_close_text_color',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekits-mini-cart__close' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekits-mini-cart__close svg path' => 'stroke: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'cart_close_hover',
+			array(
+				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
+			)
+		);
+
+		$this->add_control(
+			'cart_close_text_hover_color',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekits-mini-cart__close:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-mini-cart__close:hover svg path' => 'stroke: {{VALUE}}',
+				),
+			)
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+		$this->end_controls_section();
+		$this->start_controls_section(
+			'section_cart_sidebar_style',
+			array(
+				'label' => esc_html__( 'Menu Title', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name' => 'heading_cart_sidebar_typography',
+
+				'selector' => '{{WRAPPER}} .thim-ekits-mini-cart .ekits-mini-cart-header-title',
+			)
+		);
+		$this->add_control(
+			'heading_cart_sidebar_color',
+			array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekits-mini-cart .ekits-mini-cart-header-title' => 'color: {{VALUE}};',
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'heading_cart_sidebar_padding',
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-ekits-mini-cart .thim-ekits-mini-cart__content-header'        => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+				'condition'  => array(
+					'cart_type' => 'side-cart',
 				),
 			)
 		);
 		$this->end_controls_section();
-
 	}
 
 	protected function register_style_product() {
@@ -759,7 +899,32 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
-
+		$this->add_responsive_control(
+			'product_max_height',
+			array(
+				'label'     => esc_html__( 'Max Height', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 1000,
+						'step' => 5,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 350,
+				],
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekits-mini-cart .woocommerce-mini-cart' => 'max-height: {{SIZE}}{{UNIT}}; overflow: auto;',
+				),
+			)
+		);
 		$this->add_control(
 			'heading_product_title_style',
 			array(
@@ -1562,7 +1727,7 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 	 * The `widget_shopping_cart_content`
 	 */
 	public function render_menu_cart() {
-		if ( ! function_exists( 'WC' ) || null === \WC()->cart ) {
+		if ( ! function_exists( 'WC' ) || null === \WC()->cart ) { 
 			return;
 		}
 
@@ -1573,21 +1738,40 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 			?>
 			<div class="thim-ekits-mini-cart <?php echo esc_attr( $settings['cart_type'] ); ?>">
 				<div class="minicart-icon">
-					<?php Icons_Manager::render_icon( $settings['icon'], array( 'aria-hidden' => 'true' ) ); ?>
-
-					<?php
-					if ( $settings['items_indicator'] ) {
-						\Thim_EL_Kit\Modules\WooCommerce::instance()->render_cart_subtotal();
-					}
+					<?php if($settings['title_cart'] && $settings['cart_type'] === 'mini-cart'){?> 
+						<<?php echo $settings['title_tag'];?> class="ekits-mini-cart-header-title"><?php echo $settings['title_cart'];?></<?php echo $settings['title_tag'];?>>
+					<?php		 
+						}
 					?>
+					<div class="minicart-icon-indicator">
+						<?php Icons_Manager::render_icon( $settings['icon'], array( 'aria-hidden' => 'true' ) ); ?>
+						<?php
+						if ( $settings['items_indicator'] ) {
+							\Thim_EL_Kit\Modules\WooCommerce::instance()->render_cart_subtotal();
+						}
+						?>
+					</div>
 				</div>
 
 				<div class="thim-ekits-mini-cart__inner">
 					<div class="thim-ekits-mini-cart__content">
+						<?php if($settings['title_cart'] &&  $settings['cart_type'] === 'side-cart'){?>
+							<div class="thim-ekits-mini-cart__content-header">
+							<<?php echo $settings['title_tag'];?> class="ekits-mini-cart-header-title"><?php echo $settings['title_cart'];?></<?php echo $settings['title_tag'];?>>
+						<?php		 
+							}
+						?>
 						<?php if ( $settings['cart_type'] === 'side-cart' ) : ?>
-							<span class="thim-ekits-mini-cart__close"></span>
-						<?php endif; ?>
-
+							<span class="thim-ekits-mini-cart__close">
+								<?php 
+								esc_html_e('Close','thim-elementor-kit');
+								Icons_Manager::render_icon( $settings['close_cart_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+							</span>
+						<?php 
+						endif;
+						if($settings['title_cart'] &&  $settings['cart_type'] === 'side-cart'){?>
+							</div>
+						<?php } ?>
 						<div class="widget_shopping_cart_content">
 							<?php woocommerce_mini_cart(); ?>
 						</div>

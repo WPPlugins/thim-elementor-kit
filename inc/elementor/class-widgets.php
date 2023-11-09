@@ -49,7 +49,8 @@ class Widgets {
 			'instagram',
 			'video',
 			'page-title',
-			'dark-mode'
+			'dark-mode',
+			'archive-description'
 		),
 		'archive-post'       => array( 'archive-post' ),
 		'single-post'        => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info', 'post-related' ),

@@ -3,6 +3,7 @@ namespace Thim_EL_Kit\Elementor;
 
 use Thim_EL_Kit\SingletonTrait;
 use Thim_EL_Kit\LoginRegisterTrait;
+use Thim_EL_Kit\Settings;
 
 class Hooks {
 	use SingletonTrait;
@@ -45,6 +46,126 @@ class Hooks {
 
 		/*** Override message send mail with case auto-login */
 		add_filter( 'password_change_email', array( $this, 'message_when_user_register_auto_login' ), 999999, 1 );
+
+		// Add script to head.
+		add_action( 'wp_head', array( $this, 'add_dark_mode_script' ), 1 );
+		add_action( 'wp_head', array( $this, 'add_dark_mode_styles' ), 1 );
+	}
+
+	public function add_dark_mode_styles() {
+		$options = get_option( Settings::ADVANCED_OPTIONS, array() );
+
+		if ( empty( $options['enableDarkMode'] ) ) {
+			return;
+		}
+
+		$styles = '';
+
+		if ( ! empty( $options ) ) {
+			if ( ! empty( $options['elementorSystemColors'] ) ) {
+				foreach ( $options['elementorSystemColors'] as $key => $value ) {
+					$styles .= '--e-global-color-' . $key . ': ' . $value . ';';
+				}
+			}
+			if ( ! empty( $options['elementorThemeColors'] ) ) {
+				foreach ( $options['elementorThemeColors'] as $key => $value ) {
+					$styles .=  $key . ': ' . $value . ';';
+				}
+			}
+
+			if ( ! empty( $options['customVariableColors'] ) ) {
+				foreach ( $options['customVariableColors'] as $key => $value ) {
+					if ( ! empty( $value['property'] ) ) {
+						$styles .= $value['property'] . ': ' . ( ! empty( $value['value'] ) ? $value['value'] : 'transparent' ) . ';';
+					}
+				}
+			}
+		}
+
+		if ( ! empty( $styles ) ) {
+			?>
+			<style>
+				.thim-ekit-dark-mode body {
+					<?php echo esc_html( $styles ); ?>
+				}
+			</style>
+			<?php
+		}
+	}
+
+	public function add_dark_mode_script() {
+		$options = get_option( Settings::ADVANCED_OPTIONS, array() );
+
+		if ( empty( $options['enableDarkMode'] ) ) {
+			return;
+		}
+		// Add script to head.
+		?>
+		<script>
+			(function () {
+				'use strict';
+				var storageKey = 'thimEkitDarkMode';
+				var classNameDark = 'thim-ekit-dark-mode';
+				var classNameLight = 'thim-ekit-light-mode';
+				var darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+				var darkModeOn = darkModeMediaQuery.matches;
+				var rootElement = document.documentElement;
+				var localStorageTheme = null;
+
+				try {
+					localStorageTheme = localStorage.getItem(storageKey);
+				} catch (err) {
+				}
+
+				if (localStorageTheme === 'dark') {
+					darkModeOn = true;
+				} else if (localStorageTheme === 'light') {
+					darkModeOn = false;
+				}
+
+				if (darkModeOn) {
+					rootElement.classList.add(classNameDark);
+				} else {
+					rootElement.classList.add(classNameLight);
+				}
+
+				function toggleDarkMode() {
+					if (rootElement.classList.contains(classNameDark)) {
+						rootElement.classList.remove(classNameDark);
+						rootElement.classList.add(classNameLight);
+						try {
+							localStorage.setItem(storageKey, 'light');
+						} catch (err) {
+						}
+					} else {
+						rootElement.classList.remove(classNameLight);
+						rootElement.classList.add(classNameDark);
+						try {
+							localStorage.setItem(storageKey, 'dark');
+						} catch (err) {
+						}
+					}
+				}
+
+				function handleDarkModeChange(e) {
+					if (e.matches) {
+						toggleDarkMode();
+					} else {
+						toggleDarkMode();
+					}
+				}
+
+				darkModeMediaQuery.addListener(handleDarkModeChange);
+
+				document.addEventListener('DOMContentLoaded', function () {
+					var darkModeToggle = document.querySelector('.dark-mode-toggle');
+					if (darkModeToggle) {
+						darkModeToggle.addEventListener('click', toggleDarkMode);
+					}
+				});
+			})();
+		</script>
+		<?php
 	}
 
 	public function init_ajax_hooks() {

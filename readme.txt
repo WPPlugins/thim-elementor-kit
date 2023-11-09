@@ -3,9 +3,9 @@ Author URI: https://thimpress.com
 Contributors: thimpress
 Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
-Tested up to: 6.3.2
+Tested up to: 6.4
 Requires PHP: 7.0
-Stable tag: 1.1.7.3
+Stable tag: 1.1.7.4
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LM
 == Frequently Asked Questions ==
 
 == Changelog ==
+= 1.1.7.4 (2023-11-09) =
+- Added New options for widget Single Product Image
+- Add new style for widget Dark Mode
+~ Tweak Dark Mode Switch, Add setting color for dark mode in Settings
 
 = 1.1.7.3 (2023-10-31) =
 - New widget Dark Mode

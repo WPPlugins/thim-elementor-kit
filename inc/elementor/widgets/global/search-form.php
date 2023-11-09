@@ -804,7 +804,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		if ( $settings['layout'] == 'modal' ) {
 			$class_button = $settings['skin'] == 'toggle' ? 'hoverbutton' : 'modalbutton';
 			?>
-			<a class="<?php echo $class_button;?>" href="#ekits-search-'<?php echo  $this->get_id();?>">
+			<a class="<?php echo $class_button;?>" href="#ekits-search-<?php echo  $this->get_id();?>">
 			<?php Icons_Manager::render_icon( $settings['modal_icon'], array( 'aria-hidden' => 'true' ) );?></a>
 		<?php 
 		}

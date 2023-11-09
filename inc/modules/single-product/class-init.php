@@ -13,6 +13,7 @@ class Init extends Modules {
 		$this->tab_name = esc_html__( 'Single Product', 'thim-elementor-kit' );
 
 		parent::__construct();
+//		add_theme_support( 'wc-product-gallery-slider' );
 
 		add_action( 'elementor/frontend/before_get_builder_content', array( $this, 'before_get_content' ) );
 		add_action( 'elementor/frontend/get_builder_content', array( $this, 'after_get_content' ) );
