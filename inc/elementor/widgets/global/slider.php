@@ -47,15 +47,15 @@ class Thim_Ekit_Widget_Slider extends Widget_Base {
 				'label'       => __( 'Slider', 'thim-elementor-kit' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
 				'multiple'    => false,
-				'options'     => \Thim_EL_Kit\Elementor::get_cat_taxonomy( 'thim_ekits_slider' ),
+				'options'     => \Thim_EL_Kit\Elementor::get_cat_taxonomy( 'thim_ekits_slider', false, false ),
 				'default'     => 'choose',
 				'label_block' => true,
- 			]
+			]
 		);
 
 		$this->end_controls_section();
 
-		$this->_register_settings_slider(null, false);
+		$this->_register_settings_slider( null, false );
 
 		$this->_register_setting_slider_dot_style();
 
@@ -99,26 +99,38 @@ class Thim_Ekit_Widget_Slider extends Widget_Base {
 			'orderby'             => 'menu_order',
 			'order'               => 'ASC',
 			'ignore_sticky_posts' => true,
-			'tax_query'           => array(
+		);
+
+		if ( is_numeric( $settings['slider_id'] ) ) {
+			$query_args['tax_query'] = array(
 				array(
 					'taxonomy' => 'thim_ekits_slider',
 					'field'    => 'term_id',
 					'terms'    => $settings['slider_id'],
-				),
-			)
-		);
+				)
+			);
+		} else {
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy' => 'thim_ekits_slider',
+					'field'    => 'slug',
+					'terms'    => $settings['slider_id'],
+				)
+			);
+		}
 
 		$slides = get_posts( $query_args );
+
 		if ( is_wp_error( $slides ) || empty( $slides ) ) {
 			return;
 		}
 
 		$this->render_nav_pagination_slider( $settings );
 		$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
-		$class       = 'thim-ekits-sliders ' . $swiper_class;
+		$class        = 'thim-ekits-sliders ' . $swiper_class;
 		?>
 
-		<div class="<?php echo esc_attr($class); ?>>">
+		<div class="<?php echo esc_attr( $class ); ?>">
 			<div class="swiper-wrapper">
 				<?php
 				foreach ( $slides as $slide ) :

@@ -117,8 +117,13 @@ class Thim_Ekit_Widget_Product_Price extends Widget_Base {
 	}
 
 	public function render() {
-		global $product;
 		do_action( 'thim-ekit/modules/single-product/before-preview-query' );
+		$product = wc_get_product( false );
+
+		if ( ! $product ) {
+			return;
+		}
+
 		?>
 		<p class="<?php echo esc_attr( apply_filters( 'woocommerce_product_price_class', 'thim-ekit-single-product__price price' ) ); ?>">
 			<?php echo $product->get_price_html(); ?>

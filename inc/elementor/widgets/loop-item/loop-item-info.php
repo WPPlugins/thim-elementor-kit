@@ -441,10 +441,9 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 		}
 
 		$comments_number = get_comments_number();
-
 		if ( ! $comments_number ) {
 			$count = $repeater_item['text_no_comments'];
-		} elseif ( 1 === $comments_number ) {
+		} elseif ( 1 == $comments_number ) {
 			$count = $repeater_item['text_one_comments'];
 		} else {
 			$count = strtr( $repeater_item['text_many_comments'], [

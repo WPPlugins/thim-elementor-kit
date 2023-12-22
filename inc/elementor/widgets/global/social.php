@@ -38,7 +38,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		// start content section for social media
 		$this->start_controls_section(
 			'social_icon_section_tab_content',
@@ -158,9 +157,19 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
+		$this->register_social_repeater_controls();
+
+		$this->end_controls_section();
+
+
+		$this->register_style_controls();
+	}
+
+	protected function register_social_repeater_controls() {
+
+
 		$social_repeater = new Repeater();
 
-		// set social icon
 		$social_repeater->add_control(
 			'social_icon_icons',
 			array(
@@ -178,7 +187,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 		);
 
 		$this->social_icon_link_type( $social_repeater );
-		// set social icon label
 		$social_repeater->add_control(
 			'social_icon_label',
 			array(
@@ -188,12 +196,10 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// start tab for content
 		$social_repeater->start_controls_tabs(
 			'social_icon_tabs'
 		);
 
-		// start normal tab
 		$social_repeater->start_controls_tab(
 			'social_icon_normal',
 			array(
@@ -201,7 +207,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// set social icon color
 		$social_repeater->add_responsive_control(
 			'social_icon_icon_color',
 			array(
@@ -215,7 +220,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// set social icon background color
 		$social_repeater->add_responsive_control(
 			'social_icon_icon_bg_color',
 			array(
@@ -245,9 +249,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 		);
 
 		$social_repeater->end_controls_tab();
-		// end normal tab
 
-		//start hover tab
 		$social_repeater->start_controls_tab(
 			'social_icon_hover',
 			array(
@@ -255,7 +257,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// set social icon color
 		$social_repeater->add_responsive_control(
 			'social_icon_icon_hover_color',
 			array(
@@ -269,7 +270,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// set social icon background color
 		$social_repeater->add_responsive_control(
 			'social_icon_icon_hover_bg_color',
 			array(
@@ -303,7 +303,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 
 		$social_repeater->end_controls_tabs();
 
-		// set social icon add new control
 		$this->add_control(
 			'social_icon_add_icons',
 			array(
@@ -315,11 +314,9 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		$this->end_controls_section();
-		// end content section
+	}
 
-		// start style section control
-
+	protected function register_style_controls() {
 		// start Social media tab
 		$this->start_controls_section(
 			'social_icon_section_tab_style',
@@ -329,7 +326,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// Display design
 		$this->add_control(
 			'socialicon_list_display',
 			array(
@@ -351,10 +347,12 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 					'{{WRAPPER}} .thim-social-media > li'   => 'display: {{VALUE}};',
 					'{{WRAPPER}} .thim-social-media > li a' => 'display: inline-block; text-align:center;',
 				),
+				'condition' => array(
+					'social_icon_style!' => 'toggle',
+				),
 			)
 		);
 
-		// text decoration
 		$this->add_responsive_control(
 			'socialicon_list_decoration_box',
 			array(
@@ -375,7 +373,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// border radius
 		$this->add_responsive_control(
 			'socialicon_list_border_radius',
 			array(
@@ -395,8 +392,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			)
 		);
 
-		// Padding style
-
 		$this->add_responsive_control(
 			'socialicon_list_padding',
 			array(
@@ -408,8 +403,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				),
 			)
 		);
-
-		// margin style
 
 		$this->add_responsive_control(
 			'socialicon_list_margin',
@@ -461,9 +454,20 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			array(
 				'name'      => 'socialicon_list_typography',
 				'label'     => esc_html__( 'Typography', 'thim-elementor-kit' ),
-				'selector'  => '{{WRAPPER}} .thim-social-media > li > a',
+				'selector'  => '{{WRAPPER}} .thim-social-media > li > a', 
 				'condition' => array(
-					'social_icon_style!' => 'icon',
+					'social_icon_style!' => ['icon','toggle'],
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'      => 'socialicon_toggle_list_typography_',
+				'label'     => esc_html__( 'Typography', 'thim-elementor-kit' ),
+				'selector'  => '{{WRAPPER}} .text-label', 
+				'condition' => array(
+					'social_icon_style' => 'toggle',
 				),
 			)
 		);
@@ -506,7 +510,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				),
 				'condition'  => array(
 					'socialicon_list_style_use_height_and_width' => 'yes',
-					'social_icon_style'                          => 'icon',
+					'social_icon_style'                          => ['icon','toggle'],
 				),
 			)
 		);
@@ -537,7 +541,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				),
 				'condition'  => array(
 					'socialicon_list_style_use_height_and_width' => 'yes',
-					'social_icon_style'                          => 'icon',
+					'social_icon_style'                          => ['icon','toggle'],
 				),
 			)
 		);
@@ -574,7 +578,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function social_icon_link_type( $social_repeater ) {
@@ -618,7 +621,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			),
 		);
 	}
-
 
 	protected function render() {
 		?>

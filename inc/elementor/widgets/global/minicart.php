@@ -1727,10 +1727,9 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 	 * The `widget_shopping_cart_content`
 	 */
 	public function render_menu_cart() {
-		if ( ! function_exists( 'WC' ) || null === \WC()->cart ) { 
+		if ( ! function_exists( 'WC' ) || null === \WC()->cart  || is_checkout() || is_cart()) { 
 			return;
 		}
-
 		$settings              = $this->get_settings_for_display();
 		$widget_cart_is_hidden = apply_filters( 'woocommerce_widget_cart_is_hidden', $settings['hide_empty'] );
 
@@ -1790,3 +1789,4 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 		}
 	}
 }
+ 

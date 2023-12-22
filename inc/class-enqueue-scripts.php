@@ -44,7 +44,13 @@ class Enqueue {
 		wp_enqueue_script( 'thim-ekit-widgets', THIM_EKIT_PLUGIN_URL . 'build/widgets.js', array( 'elementor-frontend', 'wp-api-fetch' ), $this->version, true );
 		wp_enqueue_style( 'thim-ekit-widgets', THIM_EKIT_PLUGIN_URL . 'build/widgets.css', array( 'elementor-frontend' ), $this->version ); // Load after elementor-frontend.css
  		wp_enqueue_style( 'font-awesome-5-all', ELEMENTOR_ASSETS_URL . 'lib/font-awesome/css/all.css', array(), $this->version );
-//		wp_enqueue_style( 'thim-ekit-font-icon', THIM_EKIT_PLUGIN_URL . 'build/libraries/thim-ekits/css/thim-ekits-icons.min.css', $this->version );
+		wp_localize_script( 'thim-ekit-widgets', 'ekits_script', 	array( 
+			'ajax_url' => admin_url( 'admin-ajax.php' ),
+			'text_minutes' => esc_html('&nbsp;minutes','thim-elementor-kit'),
+			'text_second' => esc_html('&nbsp;second','thim-elementor-kit')
+		) );
+
+		//		wp_enqueue_style( 'thim-ekit-font-icon', THIM_EKIT_PLUGIN_URL . 'build/libraries/thim-ekits/css/thim-ekits-icons.min.css', $this->version );
 
 		do_action( 'thim_ekit/frontend/enqueue' );
 	}

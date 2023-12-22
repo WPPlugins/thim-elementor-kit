@@ -8,6 +8,10 @@ use LP_Course;
 use LP_Course_Filter;
 use Thim_EL_Kit\GroupControlTrait;
 
+if ( ! class_exists( '\Elementor\Thim_Ekits_Course_Base' ) ) {
+	include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base.php';
+}
+
 class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 	use GroupControlTrait;
 	protected $current_permalink;
@@ -696,6 +700,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 					'pagination_numbers_shorten' => $settings['pagination_numbers_shorten'],
 					'pagination_prev_label'      => $settings['pagination_prev_label'],
 					'pagination_next_label'      => $settings['pagination_next_label'],
+					'build_loop_item' 		  => $settings['build_loop_item'],
+					'template_id' 			  => $settings['template_id'],
 				),
 			);
 			$data_attr         = ' data-atts="' . htmlentities( json_encode( $data_atts ) ) . '"';
@@ -875,7 +881,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 			$paged = $filter->page;
 		}
 
-		$current_page = $this->get_current_page();
+		$current_page = $this->get_current_page( $settings );
 		$next_page = intval( $current_page ) + 1;
 
 		if ( $ajax_pagination ) {
@@ -954,8 +960,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		return $return;
 	}
 
-	public function get_current_page() {
-		if ( '' === $this->get_settings_for_display( 'pagination_type' ) ) {
+	public function get_current_page( $settings ) {
+		if ( '' === $settings['pagination_type'] ) {
 			return 1;
 		}
 

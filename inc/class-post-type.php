@@ -109,8 +109,11 @@ class Custom_Post_Type {
 			case 'thim-ekit-type':
 				$item_post_type = '';
 				if ( $type == 'loop_item' ) {
-					$post_type      = get_post_meta( $post_id, 'thim_loop_item_post_type', true );
-					$item_post_type = $post_type ? ' - ' . get_post_type_object( $post_type )->label : '';
+					$post_type     = get_post_meta( $post_id, 'thim_loop_item_post_type', true );
+					$get_post_type = get_post_type_object( $post_type );
+					if ( $get_post_type ) {
+						$item_post_type = $post_type ? ' - ' . $get_post_type->label : '';
+					}
 				}
 
 				echo ! empty( $this->tabs[$type] ) ? sprintf( '<a href="%1s">%2s</a>', esc_url( $this->tabs[$type]['url'] ), esc_html( $this->tabs[$type]['name'] . $item_post_type )  ) : esc_html__( 'Unsupported', 'thim-elementor-kit' );

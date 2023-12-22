@@ -54,7 +54,6 @@ class Select2 extends \Elementor\Base_Data_Control {
 					_.each( values, function( value ) {
 						if ( options[value] ) {
 							sortedOptions[value] = options[value];
-							delete options[value];
 						}
 					} );
 					data.options = _.extend( sortedOptions, options );

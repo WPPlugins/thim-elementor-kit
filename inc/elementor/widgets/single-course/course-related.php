@@ -6,6 +6,10 @@ use Elementor\Plugin;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
 
+if ( ! class_exists( '\Elementor\Thim_Ekits_Course_Base' ) ) {
+	include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base.php';
+}
+
 class Thim_Ekit_Widget_Course_Related extends Thim_Ekits_Course_Base {
 
 	public function __construct( $data = array(), $args = null ) {

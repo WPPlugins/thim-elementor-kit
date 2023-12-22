@@ -148,7 +148,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				),
 			)
 		);
-		
+
 		$this->add_control(
 			'icon_button_search_size',
 			array(
@@ -396,7 +396,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		);
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
-		
+
 
 		$this->add_control(
 			'border_style_input_search',
@@ -798,16 +798,16 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		$class_layout =  "";
 		if($settings['layout'] == 'modal'){
 			$class_layout =  $settings['skin'] == 'popup' ? 'ekits-modal': 'skin-toggle';
+			echo '<div class="thim-ekits-search-form__'.esc_attr($settings['skin']).'">';
+ 			if ( $settings['skin'] == 'toggle' ) {
+ 				echo '<a class="search-form-hoverbutton" href="javascript:;">';
+			} else {
+				echo '<a class="modalbutton" href="#ekits-search-' . $this->get_id() . '">';
+			}
+			Icons_Manager::render_icon( $settings['modal_icon'], array( 'aria-hidden' => 'true' ) );
+			echo '</a>';
 		}
-		?>
-		<?php
-		if ( $settings['layout'] == 'modal' ) {
-			$class_button = $settings['skin'] == 'toggle' ? 'hoverbutton' : 'modalbutton';
-			?>
-			<a class="<?php echo $class_button;?>" href="#ekits-search-<?php echo  $this->get_id();?>">
-			<?php Icons_Manager::render_icon( $settings['modal_icon'], array( 'aria-hidden' => 'true' ) );?></a>
-		<?php 
-		}
+
 		?>
 		<div class="thim-ekits-search-form <?php echo $class_layout;?>"
 			 id="ekits-search-<?php echo $this->get_id(); ?>">
@@ -841,8 +841,8 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		</form>
 
 		<?php if ( $settings['layout'] == 'modal' ) {
-			echo '</div>';
-		}
+			echo '</div></div>';
+ 		}
 		?>
 		</div>
 

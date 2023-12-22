@@ -153,7 +153,31 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 				'separator' => 'before',
 			)
 		);
-
+		$this->add_control(
+			'tooltip_offset_orientation_h',
+			array(
+				'label'        => esc_html__( 'Orientation', 'thim-elementor-kit' ),
+				'type'         => Controls_Manager::CHOOSE,
+				'toggle'       => false,
+				'default'      => 'top',
+				'options'      => array(
+					'left'  => array(
+						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-h-align-left',
+					),
+                    'top'  => array(
+						'title' => esc_html__( 'Top', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-v-align-top',
+					),
+					'right' => array(
+						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
+						'icon'  => 'eicon-h-align-right',
+					),
+				),
+				'render_type'  => 'ui',
+				'prefix_class' => 'thim-ekit-tooltip-offset-',
+			)
+		);
 		$this->add_control(
 			'tooltip_color',
 			array(

@@ -4,13 +4,16 @@ namespace Thim_EL_Kit\Elementor;
 use Thim_EL_Kit\SingletonTrait;
 use Thim_EL_Kit\LoginRegisterTrait;
 use Thim_EL_Kit\Settings;
-
+use Elementor\Plugin;
 class Hooks {
 	use SingletonTrait;
 	use LoginRegisterTrait;
 
 	public function __construct() {
 		$this->hook_login_register_from();
+		// Add script to head dark mode.
+		add_action( 'wp_head', array( $this, 'add_dark_mode_script' ), 1 );
+		add_action( 'wp_head', array( $this, 'add_dark_mode_styles' ), 1 );
 		$this->init_ajax_hooks();
 	}
 
@@ -47,9 +50,6 @@ class Hooks {
 		/*** Override message send mail with case auto-login */
 		add_filter( 'password_change_email', array( $this, 'message_when_user_register_auto_login' ), 999999, 1 );
 
-		// Add script to head.
-		add_action( 'wp_head', array( $this, 'add_dark_mode_script' ), 1 );
-		add_action( 'wp_head', array( $this, 'add_dark_mode_styles' ), 1 );
 	}
 
 	public function add_dark_mode_styles() {
@@ -169,34 +169,25 @@ class Hooks {
 	}
 
 	public function init_ajax_hooks() {
-		// if ( class_exists( 'WooCommerce' ) ) {
-		add_action( 'wp_ajax_thim_load_content', array( $this, 'ajax_load_content_product' ) );
-		add_action( 'wp_ajax_nopriv_thim_load_content', array( $this, 'ajax_load_content_product' ) );
-		// }
-	}
+ 		add_action( 'wp_ajax_thim_load_content', array( $this, 'ajax_load_content_course' ) );
+		add_action( 'wp_ajax_nopriv_thim_load_content', array( $this, 'ajax_load_content_course' ) );
+ 	}
 
-	public function ajax_load_content_product() {
+	public function ajax_load_content_course() {
 		ob_start();
-		if ( ! class_exists( 'WooCommerce' ) ) {
+		if ( ! class_exists( 'LearnPress' ) ) {
 			return;
 		}
 		$params = htmlspecialchars_decode( $_POST['params'] );
 		$params = json_decode( str_replace( '\\', '', $params ), true );
 		$cat_id = $_POST['category'];
 
-		if ( ! class_exists( '\Elementor\Thim_Ekit_Products_Base' ) ) {
-			include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/product-base.php';
+		if ( ! class_exists( 'Elementor\Thim_Ekit_Widget_List_Course' ) ) {
+			include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/list-course.php';
 		}
-		if ( ! class_exists( '\Elementor\Thim_Ekit_Widget_List_Product' ) ) {
-			include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/list-product.php';
-		}
-
-		$list_product = new \Elementor\Thim_Ekit_Widget_List_Product();
-
-		$settings = $this->get_widget_settings( intval( $params['page_id'] ), sanitize_text_field( $params['widget_id'] ) );
-
-		$list_product->render_data_content_tab( $settings, $cat_id );
-
+		$list_course = new \Elementor\Thim_Ekit_Widget_List_Course();
+		$settings    = $this->get_widget_settings( intval( $params['page_id'] ), sanitize_text_field( $params['widget_id'] ) );
+		$list_course->render_data_content_tab( $settings, $cat_id );
 		$html = ob_get_contents();
 
 		ob_end_clean();
@@ -205,8 +196,7 @@ class Hooks {
 
 		wp_die();
 	}
-
-	public static function get_widget_settings( $page_id, $widget_id ) {
+ 	public static function get_widget_settings( $page_id, $widget_id ) {
 		$document = Plugin::$instance->documents->get( $page_id );
 		$settings = array();
 		if ( $document ) {

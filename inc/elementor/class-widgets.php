@@ -21,7 +21,7 @@ class Widgets {
 			'nav-menu',
 			'site-logo',
 			'product-base',
-			'course-base',
+			// 'course-base', // Delete because it error in ajax. Need include in once when use in widget - Nhamdv.
 			'header-info',
 			'social',
 			'social-share',
@@ -48,12 +48,12 @@ class Widgets {
 			'login-form',
 			'instagram',
 			'video',
-			'page-title',
+			'page-title', 
 			'dark-mode',
 			'archive-description'
 		),
 		'archive-post'       => array( 'archive-post' ),
-		'single-post'        => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info', 'post-related' ),
+		'single-post'        => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info', 'post-related' ,'reading-time-post'),
 		'archive-product'    => array( 'archive-product' ),
 		'single-product'     => array(
 			'product-title',

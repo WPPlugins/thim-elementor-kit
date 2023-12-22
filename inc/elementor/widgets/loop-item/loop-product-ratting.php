@@ -162,18 +162,21 @@ class Thim_Ekit_Widget_Loop_Product_Ratting extends Widget_Base {
 			return;
 		}
 
-		if ( ! wc_review_ratings_enabled() ) {
+		if ( ! wc_review_ratings_enabled() ) {  
 			return;
 		}
 
 		$this->set_render_attribute( '_wrapper', 'class', 'thim-ekits-loop-ratting' );
 
-		echo wc_get_rating_html( $product->get_average_rating() );
+		echo wc_get_rating_html( $product->get_average_rating() ); 
 
 		if ( $settings['show_number'] == 'yes' ) {
-			echo '<span class="number-ratting">(';
-			printf( _n( '%s review', '%s reviews', $product->get_review_count(), 'thim-elementor-kit' ), $product->get_review_count() );
-			echo ')</span>';
+			$count_review = $product->get_review_count();
+			if($count_review > 0){
+				echo '<span class="number-ratting">(';
+				printf( _n( '%s review', '%s reviews', $count_review, 'thim-elementor-kit' ), $count_review );
+				echo ')</span>';
+			}
 		}
 	}
 

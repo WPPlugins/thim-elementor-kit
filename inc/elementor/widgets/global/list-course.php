@@ -7,6 +7,10 @@ use Elementor\Group_Control_Image_Size;
 use Thim_EL_Kit\GroupControlTrait;
 use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Control_Manager;
 
+if ( ! class_exists( '\Elementor\Thim_Ekits_Course_Base' ) ) {
+	include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base.php';
+}
+
 class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 	use GroupControlTrait;
 
@@ -69,15 +73,15 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 				'separator' => 'before',
 			)
 		);
- 		$this->add_control(
+		$this->add_control(
 			'template_id',
 			array(
-				'label'   => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SELECT2,
-				'default' => '0',
-				'options' => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
-//				'frontend_available' => true,
-				'condition'   => array(
+				'label'     => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT2,
+				'default'   => '0',
+				'options'   => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
+				//				'frontend_available' => true,
+				'condition' => array(
 					'build_loop_item' => 'yes',
 				),
 			)
@@ -158,7 +162,7 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 
 		parent::register_controls();
 
-//		$this->_register_style_layout();
+		//		$this->_register_style_layout();
 
 		$this->_register_settings_slider(
 			array(
@@ -402,7 +406,7 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 			'posts_per_page'      => $settings['number_posts'],
 			'order'               => ( 'asc' == $settings['order'] ) ? 'asc' : 'desc',
 			'ignore_sticky_posts' => true,
-			'post_status'    => 'publish',
+			'post_status'         => 'publish',
 		);
 
 		switch ( $settings['orderby'] ) {
@@ -437,9 +441,9 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 			if ( $the_query->have_posts() ) {
 				if ( isset( $settings['course_skin'] ) && $settings['course_skin'] == 'slider' ) {
 					$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
-					$class       .= ' thim-ekits-sliders ' . $swiper_class;
-					$class_inner = 'swiper-wrapper';
-					$class_item  .= ' swiper-slide';
+					$class        .= ' thim-ekits-sliders ' . $swiper_class;
+					$class_inner  = 'swiper-wrapper';
+					$class_item   .= ' swiper-slide';
 
 					$this->render_nav_pagination_slider( $settings );
 				}
@@ -464,87 +468,103 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 
 	}
 
-
 	public function render_course_tab( $settings, $query_args ) {
-		$random   = $this->get_id();
-		$list_tab = $content_tab = '';
-
-		if ( $settings['cat_id'] ) {
+		$params     = array(
+			'page_id'   => get_the_id(),
+			'widget_id' => $this->get_id(),
+ 		);
+		$list_tab   =  '';
+ 		if ( $settings['cat_id'] ) {
 			$cat_ids = $settings['cat_id'];
 		} else {
-			$cat_ids        = array();
-			$all_course_cat = get_terms(
+			$cat_ids         = array();
+			$all_product_cat = get_terms(
 				'course_category',
 				array(
 					'hide_empty' => false,
 					'number'     => 4,
 				)
 			);
-			if ( ! is_wp_error( $all_course_cat ) ) {
-				foreach ( $all_course_cat as $cat_id_df ) {
+			if ( ! is_wp_error( $all_product_cat ) ) {
+				foreach ( $all_product_cat as $cat_id_df ) {
 					$cat_ids[] = esc_attr( $cat_id_df->term_id );
 				}
 			}
 		}
 
+		echo '<div class="thim-course-tabs thim-block-tabs" data-params="' . htmlentities( json_encode( $params ) ) . '">';
 		if ( $cat_ids ) {
+			$cat_default_active = $cat_ids;
 			foreach ( $cat_ids as $k => $tab ) {
 				$term = get_term_by( 'id', $tab, 'course_category' );
-
 				if ( $term ) {
-					$query_args['tax_query'] = array(
-						array(
-							'taxonomy' => 'course_category',
-							'field'    => 'term_id',
-							'terms'    => $tab,
-						),
-					);
-
-					$tab_class = $content_class = '';
-
+					$tab_class = ' class="cat-item"';
 					if ( $k == 0 ) {
-						$tab_class     = ' class="active"';
-						$content_class = ' in active';
+						$tab_class          = ' class="cat-item active"';
+						$cat_default_active = $term->term_id;
 					}
-
-					$list_tab    .= '<li' . $tab_class . '><a href="#tab-course-' . esc_attr( $random ) . '-' . esc_attr( $tab ) . '" data-toggle="tab">' . esc_html( $term->name ) . '</a></li>';
-					$content_tab .= '<div role="tabpanel" class="tab-pane fade' . esc_attr( $content_class ) . '" id="tab-course-' . esc_attr( $random ) . '-' . esc_attr( $tab ) . '">';
-
-					ob_start();
-					$this->render_course_one_cat( $settings, $query_args );
-					$content_tab .= ob_get_contents();
-					ob_end_clean();
-
-					$content_tab .= '</div>';
+					$list_tab .= '<li' . $tab_class . '><a data-cat="' . $term->term_id . '" href="#">' . esc_html( $term->name ) . '</a></li>';
 				}
 			}
+			// show html tab
+			if ( $list_tab ) {
+				echo '<ul class="nav nav-tabs">' . wp_kses_post( $list_tab ) . '</ul>';
+			}
+
+			// render content
+			echo '<div class="loop-wrapper thim-ekits-course">';
+
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy' => 'course_category',
+					'field'    => 'term_id',
+					'terms'    => $cat_default_active,
+				),
+			);
+			$this->render_data_content_tab( $settings, $cat_default_active );
+			echo '</div>';
 		}
-		?>
-		<div class="thim-course-tabs">
-			<ul class="nav nav-tabs">
-				<?php echo wp_kses_post( $list_tab ); ?>
-			</ul>
-			<div class="tab-content">
-				<?php echo $content_tab ; ?>
-			</div>
-		</div>
-		<?php
+		echo '</div>';
 	}
 
-	public function render_course_one_cat( $settings, $query_args ) {
+	public function render_data_content_tab( $settings, $cat_id ) {
+		$query_args = array(
+			'post_type'           => 'lp_course',
+			'posts_per_page'      => $settings['number_posts'],
+			'order'               => ( 'asc' == $settings['order'] ) ? 'asc' : 'desc',
+			'ignore_sticky_posts' => true,
+			'post_status'         => 'publish',
+		);
+
+		switch ( $settings['orderby'] ) {
+			case 'recent':
+				$query_args['orderby'] = 'post_date';
+				break;
+			case 'title':
+				$query_args['orderby'] = 'post_title';
+				break;
+			default: // random
+				$query_args['orderby'] = 'rand';
+		}
+		$query_args['tax_query'] = array(
+			array(
+				'taxonomy' => 'course_category',
+				'field'    => 'term_id',
+				'terms'    => $cat_id,
+			),
+		);
+
 		$the_query = new \WP_Query( $query_args );
 
 		if ( $the_query->have_posts() ) {
 			?>
-			<div class="thim-ekits-course">
-				<div class="thim-ekits-course__inner">
-					<?php
-					while ( $the_query->have_posts() ) {
-						$the_query->the_post();
-						parent::render_course( $settings, 'thim-ekits-course__item' );
-					}
-					?>
-				</div>
+			<div class="thim-ekits-course__inner">
+				<?php
+				while ( $the_query->have_posts() ) {
+					$the_query->the_post();
+					parent::render_course( $settings, 'thim-ekits-course__item' );
+				}
+				?>
 			</div>
 			<?php
 		} else {
@@ -553,4 +573,5 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 
 		wp_reset_postdata();
 	}
+
 }

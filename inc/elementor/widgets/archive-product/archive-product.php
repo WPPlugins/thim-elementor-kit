@@ -189,7 +189,13 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 
 		$shortcode = $this->get_shortcode_object( $settings );
 		$this->query_args = $shortcode->get_query_args();
-
+		
+		if(isset($_GET['post_type']) && $_GET['post_type'] == 'product'){
+			// $this->query_args['post_type'] = 'product';
+			if(!empty($_GET['s'])){
+				$this->query_args['s'] = $_GET['s'];
+			}
+		}
 		$query = new \WP_Query( $this->query_args );
 
 		$paginated = ! $query->get( 'no_found_rows' );
@@ -227,16 +233,18 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 				echo '<ul class="products columns-' . esc_attr( wc_get_loop_prop( 'columns' ) ) . '">';
 				if ( wc_get_loop_prop( 'total' ) ) {
 					foreach ( $results->ids as $product_id ) {
-						$GLOBALS['post'] = get_post( $product_id );
-						setup_postdata( $GLOBALS['post'] );
-						?>
-						<li <?php wc_product_class( '', $product_id ); ?>>
-							<?php
-							// render product
-							parent::render_item_product( $settings );
+						if ( get_post_type( $product_id ) === 'product' ) { 
+							$GLOBALS['post'] = get_post( $product_id );
+							setup_postdata( $GLOBALS['post'] );
 							?>
-						</li>
-						<?php
+							<li <?php wc_product_class( '', $product_id ); ?>>
+								<?php
+								// render product
+								parent::render_item_product( $settings );
+								?>
+							</li>
+							<?php
+						}
 					}
 				}
 

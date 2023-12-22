@@ -84,7 +84,9 @@ class Main_Walker extends \Walker_Nav_Menu {
 		$class_names .= ' nav-item';
 
 		$options           = $this->thim_get_options( $item->ID );
-		$is_mega_menu_item = $this->thim_is_mega_menu_item( absint( $args->menu ), $item->ID );
+		$menu_obj = wp_get_nav_menu_object($args->menu);
+		$menu_id  = $menu_obj ? $menu_obj->term_id : 0;
+		$is_mega_menu_item = $this->thim_is_mega_menu_item( absint( $menu_id), $item->ID );
 
 		if ( in_array( 'menu-item-has-children', $classes ) || $is_mega_menu_item ) {
 			$class_names .= ' thim-ekits-menu__has-dropdown';
@@ -226,7 +228,9 @@ class Main_Walker extends \Walker_Nav_Menu {
 		}
 
 		if ( $depth === 0 ) {
-			if ( $this->thim_is_mega_menu_item( absint( $args->menu ), $item->ID ) && class_exists( 'Elementor\Plugin' ) ) {
+			$menu_obj = wp_get_nav_menu_object($args->menu);
+			$menu_id  = $menu_obj ? $menu_obj->term_id : 0;
+			if ( $this->thim_is_mega_menu_item( absint( $menu_id), $item->ID ) && class_exists( 'Elementor\Plugin' ) ) {
 				$options      = $this->thim_get_options( $item->ID );
 				$mega_menu_id = get_post_meta( $item->ID, Rest_API::META_KEY, true );
 

@@ -344,7 +344,8 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		}
 
 		$has_numbers   = in_array( $settings['pagination_type'], array( 'numbers', 'numbers_and_prev_next' ) );
-		$has_prev_next = in_array( $settings['pagination_type'], array( 'prev_next', 'numbers_and_prev_next' ) );
+
+		$only_prev_next = in_array( $settings['pagination_type'], array( 'prev_next') );
 
 		$load_more_type = $settings['pagination_type'];
 
@@ -363,13 +364,18 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		}
 
 		$links = array();
-
+		$show_prev_next = false;
+		if($settings['pagination_type'] == 'numbers_and_prev_next'){
+			$show_prev_next = true;
+		}
 		if ( $has_numbers ) {
 			$paginate_args = array(
 				'type'               => 'array',
 				'current'            => $paged,
 				'total'              => $page_limit,
-				'prev_next'          => false,
+				'prev_next'          => $show_prev_next,
+				'prev_text'          => $settings['pagination_prev_label'],
+				'next_text'          => $settings['pagination_next_label'],
 				'show_all'           => 'yes' !== $settings['pagination_numbers_shorten'],
 				'before_page_number' => '<span class="elementor-screen-only">' . esc_html__( 'Page', 'thim-elementor-kit' ) . '</span>',
 			);
@@ -388,7 +394,7 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 			$links = paginate_links( $paginate_args );
 		}
 
-		if ( $has_prev_next ) {
+		if ( $only_prev_next ) {
 			$prev_next = $this->get_posts_nav_link( $query, $paged, $page_limit, $settings );
 			array_unshift( $links, $prev_next['prev'] );
 			$links[] = $prev_next['next'];
