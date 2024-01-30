@@ -1,22 +1,22 @@
-# Copyright (C) 2023 ThimPress
+# Copyright (C) 2024 ThimPress
 # This file is distributed under the same license as the Thim Elementor Kit plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Thim Elementor Kit 1.1.7.5\n"
+"Project-Id-Version: Thim Elementor Kit 1.1.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thim-elementor-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-12-22T13:14:03+03:00\n"
+"POT-Creation-Date: 2024-01-29T11:09:19+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: thim-elementor-kit\n"
 
 #. Plugin Name of the plugin
-#: inc/class-enqueue-scripts.php:93
-#: inc/elementor/dynamic-tags/class-init.php:42
+#: inc/class-enqueue-scripts.php:101
+#: inc/elementor/dynamic-tags/class-init.php:51
 msgid "Thim Elementor Kit"
 msgstr ""
 
@@ -39,6 +39,14 @@ msgstr ""
 msgid "Thim Elementor"
 msgstr ""
 
+#: inc/class-enqueue-scripts.php:66
+msgid "&nbsp;minutes"
+msgstr ""
+
+#: inc/class-enqueue-scripts.php:67
+msgid "&nbsp;second"
+msgstr ""
+
 #: inc/class-post-type.php:64
 #: inc/class-post-type.php:227
 #: inc/class-post-type.php:258
@@ -47,10 +55,11 @@ msgid "All Templates"
 msgstr ""
 
 #: inc/class-post-type.php:96
+#: inc/elementor/widgets/archive-course/archive-course-new.php:170
 #: inc/elementor/widgets/archive-course/archive-course.php:140
 #: inc/elementor/widgets/archive-post/archive-post.php:108
 #: inc/elementor/widgets/global/blog-base.php:148
-#: inc/elementor/widgets/global/course-base.php:24
+#: inc/elementor/widgets/global/course-base.php:27
 #: inc/elementor/widgets/global/product-base.php:31
 #: inc/elementor/widgets/global/social-share.php:839
 #: inc/elementor/widgets/loop-item/loop-item-info.php:43
@@ -117,15 +126,15 @@ msgstr ""
 msgid "No Templates found in Trash"
 msgstr ""
 
-#: inc/class-rest-api.php:412
+#: inc/class-rest-api.php:415
 msgid "Please enter template name"
 msgstr ""
 
-#: inc/class-rest-api.php:436
+#: inc/class-rest-api.php:439
 msgid "Cannot insert template"
 msgstr ""
 
-#: inc/class-rest-api.php:549
+#: inc/class-rest-api.php:557
 msgid "Create template successfully, Redirecting..."
 msgstr ""
 
@@ -149,8 +158,9 @@ msgid "Global Widgets"
 msgstr ""
 
 #: inc/class-settings.php:179
+#: inc/elementor/widgets/archive-course/archive-course-new.php:56
 #: inc/elementor/widgets/archive-course/archive-course.php:30
-#: inc/modules/archive-course/class-init.php:12
+#: inc/modules/archive-course/class-init.php:13
 msgid "Archive Course"
 msgstr ""
 
@@ -185,14 +195,15 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: inc/elementor/class-elementor.php:78
+#: inc/elementor/class-elementor.php:81
 msgid "Preview Settings"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:87
+#: inc/elementor/class-elementor.php:90
+#: inc/elementor/widgets/archive-course/archive-course-new.php:345
 #: inc/elementor/widgets/archive-course/archive-course.php:315
-#: inc/elementor/widgets/global/button.php:444
-#: inc/elementor/widgets/global/button.php:509
+#: inc/elementor/widgets/global/button.php:446
+#: inc/elementor/widgets/global/button.php:511
 #: inc/elementor/widgets/global/contact-form-7.php:123
 #: inc/elementor/widgets/global/contact-form-7.php:338
 #: inc/elementor/widgets/global/minicart.php:417
@@ -207,7 +218,7 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:625
 #: inc/elementor/widgets/global/testimonial.php:1098
 #: inc/elementor/widgets/global/testimonial.php:1461
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:92
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:93
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:487
 #: inc/elementor/widgets/single-course/course-image.php:76
 #: inc/elementor/widgets/single-course/course-tabs.php:1014
@@ -219,93 +230,93 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:106
+#: inc/elementor/class-elementor.php:109
 msgid "Search & Select"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:118
+#: inc/elementor/class-elementor.php:121
 msgid "Save & Preview"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:134
+#: inc/elementor/class-elementor.php:137
 msgid "Thim Archive Post"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:138
+#: inc/elementor/class-elementor.php:141
 msgid "Thim Single Post"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:142
+#: inc/elementor/class-elementor.php:145
 msgid "Thim Archive Product"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:146
+#: inc/elementor/class-elementor.php:149
 msgid "Thim Single Product"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:150
+#: inc/elementor/class-elementor.php:153
 msgid "Thim Archive Course"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:154
+#: inc/elementor/class-elementor.php:157
 msgid "Thim Single Course"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:158
+#: inc/elementor/class-elementor.php:161
 msgid "Thim Single Course Item"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:162
+#: inc/elementor/class-elementor.php:165
 msgid "Thim Recommended"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:166
+#: inc/elementor/class-elementor.php:169
 msgid "Thim Basic"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:230
+#: inc/elementor/class-elementor.php:233
 #: inc/elementor/widgets/single-course/course-meta.php:38
 msgid "Duration"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:231
+#: inc/elementor/class-elementor.php:234
 #: inc/elementor/widgets/single-course/course-meta.php:39
 msgid "Level"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:232
-#: inc/elementor/widgets/global/course-base.php:192
+#: inc/elementor/class-elementor.php:235
+#: inc/elementor/widgets/global/course-base.php:195
 #: inc/elementor/widgets/single-course/course-meta.php:40
 msgid "Count Lesson"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:233
-#: inc/elementor/widgets/global/course-base.php:207
+#: inc/elementor/class-elementor.php:236
+#: inc/elementor/widgets/global/course-base.php:210
 #: inc/elementor/widgets/single-course/course-meta.php:41
 msgid "Count Quiz"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:234
-#: inc/elementor/widgets/global/course-base.php:222
+#: inc/elementor/class-elementor.php:237
+#: inc/elementor/widgets/global/course-base.php:225
 msgid "Count Student"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:235
-#: inc/elementor/class-elementor.php:267
-#: inc/elementor/widgets/global/course-base.php:498
-#: inc/elementor/widgets/global/course-base.php:907
-#: inc/elementor/widgets/global/course-base.php:1375
+#: inc/elementor/class-elementor.php:238
+#: inc/elementor/class-elementor.php:270
+#: inc/elementor/widgets/global/course-base.php:502
+#: inc/elementor/widgets/global/course-base.php:913
+#: inc/elementor/widgets/global/course-base.php:1381
 #: inc/elementor/widgets/single-course/course-tabs.php:948
 msgid "Instructor"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:236
+#: inc/elementor/class-elementor.php:239
 #: inc/elementor/widgets/global/blog-base.php:94
 #: inc/elementor/widgets/global/blog-base.php:197
 #: inc/elementor/widgets/global/blog-base.php:764
-#: inc/elementor/widgets/global/course-base.php:237
-#: inc/elementor/widgets/global/course-base.php:499
-#: inc/elementor/widgets/global/course-base.php:985
+#: inc/elementor/widgets/global/course-base.php:240
+#: inc/elementor/widgets/global/course-base.php:503
+#: inc/elementor/widgets/global/course-base.php:991
 #: inc/elementor/widgets/single-course/course-category.php:88
 #: inc/elementor/widgets/single-post/post-info.php:187
 #: inc/elementor/widgets/single-post/post-related.php:98
@@ -315,8 +326,8 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:237
-#: inc/elementor/widgets/global/course-base.php:252
+#: inc/elementor/class-elementor.php:240
+#: inc/elementor/widgets/global/course-base.php:255
 #: inc/elementor/widgets/single-post/post-info.php:188
 #: inc/elementor/widgets/single-product/product-meta.php:71
 #: inc/elementor/widgets/single-product/product-meta.php:82
@@ -324,11 +335,11 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:238
-#: inc/elementor/widgets/global/course-base.php:29
-#: inc/elementor/widgets/global/course-base.php:500
-#: inc/elementor/widgets/global/course-base.php:829
-#: inc/elementor/widgets/global/course-base.php:1448
+#: inc/elementor/class-elementor.php:241
+#: inc/elementor/widgets/global/course-base.php:32
+#: inc/elementor/widgets/global/course-base.php:504
+#: inc/elementor/widgets/global/course-base.php:835
+#: inc/elementor/widgets/global/course-base.php:1454
 #: inc/elementor/widgets/global/product-base.php:38
 #: inc/elementor/widgets/global/product-base.php:101
 #: inc/elementor/widgets/global/product-base.php:462
@@ -340,19 +351,19 @@ msgstr ""
 msgid "Price"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:244
+#: inc/elementor/class-elementor.php:247
 #: inc/elementor/dynamic-tags/tags/item-custom-field.php:77
 msgid "Select..."
 msgstr ""
 
-#: inc/elementor/class-elementor.php:246
+#: inc/elementor/class-elementor.php:249
 #: inc/elementor/widgets/global/categories.php:23
 #: inc/elementor/widgets/single-product/product-meta.php:64
 #: inc/elementor/widgets/single-product/product-meta.php:214
 msgid "Categories"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:247
+#: inc/elementor/class-elementor.php:250
 #: inc/elementor/widgets/single-course/course-tags.php:79
 #: inc/elementor/widgets/single-post/post-related.php:99
 #: inc/elementor/widgets/single-product/product-meta.php:91
@@ -360,52 +371,81 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:250
+#: inc/elementor/class-elementor.php:253
 msgid "Course categories"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:251
+#: inc/elementor/class-elementor.php:254
 msgid "Course tags"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:255
+#: inc/elementor/class-elementor.php:258
 #: inc/modules/archive-product/class-init.php:87
 msgid "Product categories"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:256
+#: inc/elementor/class-elementor.php:259
 #: inc/modules/archive-product/class-init.php:92
 msgid "Product tags"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:264
+#: inc/elementor/class-elementor.php:267
 msgid "Overview"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:265
+#: inc/elementor/class-elementor.php:268
 #: inc/elementor/widgets/single-course/course-tabs.php:480
 msgid "Curriculum"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:266
+#: inc/elementor/class-elementor.php:269
 #: inc/elementor/widgets/single-course/course-tabs.php:658
 msgid "FAQs"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:272
+#: inc/elementor/class-elementor.php:275
 msgid "Announcements"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:276
+#: inc/elementor/class-elementor.php:279
 msgid "Reviews"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:280
+#: inc/elementor/class-elementor.php:283
 msgid "Students List"
 msgstr ""
 
-#: inc/elementor/class-elementor.php:284
+#: inc/elementor/class-elementor.php:287
 msgid "Package"
+msgstr ""
+
+#: inc/elementor/class-elementor.php:306
+msgid "Thim eKit Animations"
+msgstr ""
+
+#: inc/elementor/class-elementor.php:307
+#: inc/elementor/widgets/global/testimonial.php:1253
+msgid "Scale"
+msgstr ""
+
+#: inc/elementor/class-elementor.php:308
+msgid "Fancy"
+msgstr ""
+
+#: inc/elementor/class-elementor.php:309
+msgid "Slide Up"
+msgstr ""
+
+#: inc/elementor/class-elementor.php:310
+msgid "Slide Left"
+msgstr ""
+
+#: inc/elementor/class-elementor.php:311
+msgid "Slide Right"
+msgstr ""
+
+#: inc/elementor/class-elementor.php:312
+msgid "Slide Down"
 msgstr ""
 
 #: inc/elementor/custom-css/class-custom-css.php:34
@@ -430,8 +470,8 @@ msgid "Author Avatar"
 msgstr ""
 
 #: inc/elementor/dynamic-tags/tags/item-author.php:49
-#: inc/elementor/widgets/global/blog-base.php:1355
-#: inc/elementor/widgets/global/course-base.php:1361
+#: inc/elementor/widgets/global/blog-base.php:1356
+#: inc/elementor/widgets/global/course-base.php:1367
 #: inc/elementor/widgets/global/minicart.php:173
 #: inc/elementor/widgets/global/video.php:216
 #: inc/elementor/widgets/single-course-item/course-item-nav.php:396
@@ -452,14 +492,14 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:803
 #: inc/elementor/widgets/global/blog-base.php:945
 #: inc/elementor/widgets/global/blog-base.php:1307
-#: inc/elementor/widgets/global/blog-base.php:1564
+#: inc/elementor/widgets/global/blog-base.php:1567
 #: inc/elementor/widgets/global/button.php:210
 #: inc/elementor/widgets/global/contact-form-7.php:172
 #: inc/elementor/widgets/global/contact-form-7.php:414
-#: inc/elementor/widgets/global/course-base.php:739
-#: inc/elementor/widgets/global/course-base.php:784
-#: inc/elementor/widgets/global/course-base.php:1580
-#: inc/elementor/widgets/global/course-base.php:1832
+#: inc/elementor/widgets/global/course-base.php:745
+#: inc/elementor/widgets/global/course-base.php:790
+#: inc/elementor/widgets/global/course-base.php:1586
+#: inc/elementor/widgets/global/course-base.php:1838
 #: inc/elementor/widgets/global/dark-mode.php:262
 #: inc/elementor/widgets/global/icon-box.php:404
 #: inc/elementor/widgets/global/icon-box.php:464
@@ -495,7 +535,7 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:1366
 #: inc/elementor/widgets/global/video.php:187
 #: inc/elementor/widgets/loop-item/loop-item-info.php:124
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:212
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:347
 #: inc/elementor/widgets/loop-item/loop-product-stock.php:164
 #: inc/elementor/widgets/single-course-item/back-to-course.php:308
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:230
@@ -525,7 +565,7 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:536
 #: inc/elementor/widgets/single-product/product-image.php:178
 #: inc/elementor/widgets/single-product/product-image.php:249
-#: inc/elementor/widgets/single-product/product-image.php:303
+#: inc/elementor/widgets/single-product/product-image.php:308
 #: inc/elementor/widgets/single-product/product-tabs.php:188
 #: inc/elementor/widgets/single-product/product-tabs.php:398
 #: inc/utilities/group-control-trait.php:850
@@ -598,7 +638,7 @@ msgstr ""
 
 #: inc/elementor/dynamic-tags/tags/item-excerpt.php:42
 #: inc/elementor/widgets/global/blog-base.php:361
-#: inc/elementor/widgets/global/course-base.php:422
+#: inc/elementor/widgets/global/course-base.php:425
 #: inc/elementor/widgets/global/product-base.php:81
 msgid "Excerpt More"
 msgstr ""
@@ -636,6 +676,7 @@ msgstr ""
 msgid "Item URL"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:89
 #: inc/elementor/widgets/archive-course/archive-course.php:63
 #: inc/elementor/widgets/archive-post/archive-post.php:53
 #: inc/elementor/widgets/global/instagram.php:154
@@ -646,10 +687,12 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:96
 #: inc/elementor/widgets/archive-course/archive-course.php:70
 msgid "Enable full Ajax"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:106
 #: inc/elementor/widgets/archive-course/archive-course.php:80
 #: inc/elementor/widgets/archive-post/archive-post.php:60
 #: inc/elementor/widgets/archive-product/archive-product.php:55
@@ -661,27 +704,16 @@ msgstr ""
 msgid "Build Loop Item"
 msgstr ""
 
-#: inc/elementor/widgets/archive-course/archive-course.php:90
-#: inc/elementor/widgets/archive-post/archive-post.php:70
-#: inc/elementor/widgets/archive-product/archive-product.php:65
-#: inc/elementor/widgets/global/list-blog.php:78
-#: inc/elementor/widgets/global/list-course.php:79
-#: inc/elementor/widgets/global/list-product.php:102
-#: inc/elementor/widgets/single-course/course-related.php:59
-#: inc/elementor/widgets/single-post/post-related.php:82
-#: inc/elementor/widgets/single-product/product-related.php:75
-msgid "Choose a template"
-msgstr ""
-
+#: inc/elementor/widgets/archive-course/archive-course-new.php:115
 #: inc/elementor/widgets/archive-course/archive-course.php:93
 #: inc/elementor/widgets/archive-post/archive-post.php:73
 #: inc/elementor/widgets/archive-product/archive-product.php:69
 #: inc/elementor/widgets/global/blog-base.php:419
-#: inc/elementor/widgets/global/blog-base.php:1422
+#: inc/elementor/widgets/global/blog-base.php:1423
 #: inc/elementor/widgets/global/contact-form-7.php:142
 #: inc/elementor/widgets/global/contact-form-7.php:384
-#: inc/elementor/widgets/global/course-base.php:324
-#: inc/elementor/widgets/global/course-base.php:1709
+#: inc/elementor/widgets/global/course-base.php:327
+#: inc/elementor/widgets/global/course-base.php:1715
 #: inc/elementor/widgets/global/icon-box.php:158
 #: inc/elementor/widgets/global/icon-box.php:330
 #: inc/elementor/widgets/global/image-accordion.php:189
@@ -709,7 +741,7 @@ msgstr ""
 #: inc/elementor/widgets/single-post/author-box.php:92
 #: inc/elementor/widgets/single-post/post-info.php:282
 #: inc/elementor/widgets/single-post/post-related.php:85
-#: inc/elementor/widgets/single-product/product-image.php:348
+#: inc/elementor/widgets/single-product/product-image.php:353
 #: inc/elementor/widgets/single-product/product-related.php:78
 #: inc/utilities/group-control-trait.php:377
 #: inc/utilities/group-control-trait.php:1028
@@ -717,6 +749,20 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:120
+#: inc/elementor/widgets/archive-course/archive-course.php:90
+#: inc/elementor/widgets/archive-post/archive-post.php:70
+#: inc/elementor/widgets/archive-product/archive-product.php:65
+#: inc/elementor/widgets/global/list-blog.php:78
+#: inc/elementor/widgets/global/list-course.php:79
+#: inc/elementor/widgets/global/list-product.php:102
+#: inc/elementor/widgets/single-course/course-related.php:59
+#: inc/elementor/widgets/single-post/post-related.php:82
+#: inc/elementor/widgets/single-product/product-related.php:75
+msgid "Choose a template"
+msgstr ""
+
+#: inc/elementor/widgets/archive-course/archive-course-new.php:135
 #: inc/elementor/widgets/archive-course/archive-course.php:105
 #: inc/elementor/widgets/archive-post/archive-post.php:83
 #: inc/elementor/widgets/archive-product/archive-product.php:79
@@ -733,6 +779,9 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:162
+#: inc/elementor/widgets/archive-course/archive-course-new.php:213
+#: inc/elementor/widgets/archive-course/archive-course-new.php:235
 #: inc/elementor/widgets/archive-course/archive-course.php:132
 #: inc/elementor/widgets/archive-course/archive-course.php:183
 #: inc/elementor/widgets/archive-course/archive-course.php:205
@@ -741,34 +790,38 @@ msgstr ""
 msgid "Top Bar"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:184
 #: inc/elementor/widgets/archive-course/archive-course.php:154
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:47
 msgid "Placeholder"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:186
 #: inc/elementor/widgets/archive-course/archive-course.php:156
 msgid "Search..."
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:196
 #: inc/elementor/widgets/archive-course/archive-course.php:166
 msgid "Search Icon"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:243
 #: inc/elementor/widgets/archive-course/archive-course.php:213
 #: inc/elementor/widgets/archive-post/archive-post.php:144
 #: inc/elementor/widgets/global/blog-base.php:1141
 #: inc/elementor/widgets/global/blog-base.php:1197
 #: inc/elementor/widgets/global/blog-base.php:1262
-#: inc/elementor/widgets/global/blog-base.php:1341
-#: inc/elementor/widgets/global/blog-base.php:1390
-#: inc/elementor/widgets/global/course-base.php:765
-#: inc/elementor/widgets/global/course-base.php:1166
-#: inc/elementor/widgets/global/course-base.php:1252
-#: inc/elementor/widgets/global/course-base.php:1313
-#: inc/elementor/widgets/global/course-base.php:1347
-#: inc/elementor/widgets/global/course-base.php:1550
-#: inc/elementor/widgets/global/course-base.php:1591
-#: inc/elementor/widgets/global/course-base.php:1676
+#: inc/elementor/widgets/global/blog-base.php:1342
+#: inc/elementor/widgets/global/blog-base.php:1391
+#: inc/elementor/widgets/global/course-base.php:771
+#: inc/elementor/widgets/global/course-base.php:1172
+#: inc/elementor/widgets/global/course-base.php:1258
+#: inc/elementor/widgets/global/course-base.php:1319
+#: inc/elementor/widgets/global/course-base.php:1353
+#: inc/elementor/widgets/global/course-base.php:1556
+#: inc/elementor/widgets/global/course-base.php:1597
+#: inc/elementor/widgets/global/course-base.php:1682
 #: inc/elementor/widgets/global/list-course.php:233
 #: inc/elementor/widgets/global/minicart.php:192
 #: inc/elementor/widgets/global/minicart.php:1168
@@ -783,7 +836,7 @@ msgstr ""
 #: inc/elementor/widgets/global/product-base.php:1011
 #: inc/elementor/widgets/global/social-share.php:594
 #: inc/elementor/widgets/global/team.php:613
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:175
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:310
 #: inc/elementor/widgets/loop-item/loop-product-price.php:70
 #: inc/elementor/widgets/loop-item/loop-product-stock.php:153
 #: inc/elementor/widgets/single-course-item/course-curriculum.php:79
@@ -806,6 +859,7 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:254
 #: inc/elementor/widgets/archive-course/archive-course.php:224
 #: inc/elementor/widgets/archive-post/archive-post.php:155
 #: inc/elementor/widgets/single-course-item/course-item-nav.php:413
@@ -818,10 +872,13 @@ msgstr ""
 msgid "Gap"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:270
 #: inc/elementor/widgets/archive-course/archive-course.php:240
 msgid "Result Count"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:279
+#: inc/elementor/widgets/archive-course/archive-course-new.php:326
 #: inc/elementor/widgets/archive-course/archive-course.php:249
 #: inc/elementor/widgets/archive-course/archive-course.php:296
 #: inc/elementor/widgets/global/archive-description.php:48
@@ -829,7 +886,7 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:1053
 #: inc/elementor/widgets/global/breadcrumb.php:141
 #: inc/elementor/widgets/global/button.php:66
-#: inc/elementor/widgets/global/course-base.php:1078
+#: inc/elementor/widgets/global/course-base.php:1084
 #: inc/elementor/widgets/global/header-info.php:144
 #: inc/elementor/widgets/global/heading.php:365
 #: inc/elementor/widgets/global/icon-box.php:114
@@ -851,7 +908,8 @@ msgstr ""
 #: inc/elementor/widgets/global/team.php:1082
 #: inc/elementor/widgets/global/testimonial.php:502
 #: inc/elementor/widgets/loop-item/loop-item-excerpt.php:65
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:119
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:171
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:254
 #: inc/elementor/widgets/single-course-item/course-item-data.php:47
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:145
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:339
@@ -884,6 +942,8 @@ msgstr ""
 msgid "Alignment"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:283
+#: inc/elementor/widgets/archive-course/archive-course-new.php:330
 #: inc/elementor/widgets/archive-course/archive-course.php:253
 #: inc/elementor/widgets/archive-course/archive-course.php:300
 #: inc/elementor/widgets/global/archive-description.php:52
@@ -894,13 +954,13 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:1057
 #: inc/elementor/widgets/global/breadcrumb.php:145
 #: inc/elementor/widgets/global/button.php:70
-#: inc/elementor/widgets/global/button.php:370
+#: inc/elementor/widgets/global/button.php:372
 #: inc/elementor/widgets/global/contact-form-7.php:358
-#: inc/elementor/widgets/global/course-base.php:841
-#: inc/elementor/widgets/global/course-base.php:920
-#: inc/elementor/widgets/global/course-base.php:997
-#: inc/elementor/widgets/global/course-base.php:1082
-#: inc/elementor/widgets/global/course-base.php:1403
+#: inc/elementor/widgets/global/course-base.php:847
+#: inc/elementor/widgets/global/course-base.php:926
+#: inc/elementor/widgets/global/course-base.php:1003
+#: inc/elementor/widgets/global/course-base.php:1088
+#: inc/elementor/widgets/global/course-base.php:1409
 #: inc/elementor/widgets/global/header-info.php:148
 #: inc/elementor/widgets/global/heading.php:369
 #: inc/elementor/widgets/global/icon-box.php:118
@@ -932,7 +992,8 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:594
 #: inc/elementor/widgets/loop-item/loop-item-excerpt.php:69
 #: inc/elementor/widgets/loop-item/loop-product-button.php:165
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:123
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:175
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:258
 #: inc/elementor/widgets/single-course-item/course-item-data.php:51
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:150
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:344
@@ -969,6 +1030,8 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:287
+#: inc/elementor/widgets/archive-course/archive-course-new.php:334
 #: inc/elementor/widgets/archive-course/archive-course.php:257
 #: inc/elementor/widgets/archive-course/archive-course.php:304
 #: inc/elementor/widgets/global/archive-description.php:60
@@ -980,14 +1043,14 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:1065
 #: inc/elementor/widgets/global/breadcrumb.php:153
 #: inc/elementor/widgets/global/button.php:78
-#: inc/elementor/widgets/global/button.php:374
+#: inc/elementor/widgets/global/button.php:376
 #: inc/elementor/widgets/global/contact-form-7.php:366
-#: inc/elementor/widgets/global/course-base.php:96
-#: inc/elementor/widgets/global/course-base.php:845
-#: inc/elementor/widgets/global/course-base.php:924
-#: inc/elementor/widgets/global/course-base.php:1001
-#: inc/elementor/widgets/global/course-base.php:1090
-#: inc/elementor/widgets/global/course-base.php:1407
+#: inc/elementor/widgets/global/course-base.php:99
+#: inc/elementor/widgets/global/course-base.php:851
+#: inc/elementor/widgets/global/course-base.php:930
+#: inc/elementor/widgets/global/course-base.php:1007
+#: inc/elementor/widgets/global/course-base.php:1096
+#: inc/elementor/widgets/global/course-base.php:1413
 #: inc/elementor/widgets/global/header-info.php:156
 #: inc/elementor/widgets/global/heading.php:377
 #: inc/elementor/widgets/global/icon-box.php:126
@@ -1017,7 +1080,8 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:514
 #: inc/elementor/widgets/loop-item/loop-item-excerpt.php:77
 #: inc/elementor/widgets/loop-item/loop-product-button.php:173
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:131
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:183
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:266
 #: inc/elementor/widgets/single-course-item/course-item-data.php:59
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:158
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:348
@@ -1054,6 +1118,8 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:298
+#: inc/elementor/widgets/archive-course/archive-course-new.php:668
 #: inc/elementor/widgets/archive-course/archive-course.php:268
 #: inc/elementor/widgets/archive-course/archive-course.php:638
 #: inc/elementor/widgets/global/back-to-top.php:215
@@ -1061,18 +1127,18 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:1112
 #: inc/elementor/widgets/global/blog-base.php:1166
 #: inc/elementor/widgets/global/blog-base.php:1331
-#: inc/elementor/widgets/global/blog-base.php:1463
+#: inc/elementor/widgets/global/blog-base.php:1464
 #: inc/elementor/widgets/global/button.php:232
-#: inc/elementor/widgets/global/button.php:290
-#: inc/elementor/widgets/global/button.php:488
-#: inc/elementor/widgets/global/button.php:553
-#: inc/elementor/widgets/global/course-base.php:1136
-#: inc/elementor/widgets/global/course-base.php:1221
-#: inc/elementor/widgets/global/course-base.php:1337
-#: inc/elementor/widgets/global/course-base.php:1475
-#: inc/elementor/widgets/global/course-base.php:1502
-#: inc/elementor/widgets/global/course-base.php:1529
-#: inc/elementor/widgets/global/course-base.php:1750
+#: inc/elementor/widgets/global/button.php:291
+#: inc/elementor/widgets/global/button.php:490
+#: inc/elementor/widgets/global/button.php:555
+#: inc/elementor/widgets/global/course-base.php:1142
+#: inc/elementor/widgets/global/course-base.php:1227
+#: inc/elementor/widgets/global/course-base.php:1343
+#: inc/elementor/widgets/global/course-base.php:1481
+#: inc/elementor/widgets/global/course-base.php:1508
+#: inc/elementor/widgets/global/course-base.php:1535
+#: inc/elementor/widgets/global/course-base.php:1756
 #: inc/elementor/widgets/global/dark-mode.php:174
 #: inc/elementor/widgets/global/dark-mode.php:220
 #: inc/elementor/widgets/global/heading.php:467
@@ -1139,8 +1205,8 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:1445
 #: inc/elementor/widgets/global/video.php:205
 #: inc/elementor/widgets/global/video.php:269
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:233
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:261
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:368
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:396
 #: inc/elementor/widgets/loop-item/loop-product-price.php:51
 #: inc/elementor/widgets/loop-item/loop-product-price.php:95
 #: inc/elementor/widgets/loop-item/loop-product-sale.php:72
@@ -1198,8 +1264,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-additional-information.php:95
 #: inc/elementor/widgets/single-product/product-additional-information.php:143
 #: inc/elementor/widgets/single-product/product-content.php:75
-#: inc/elementor/widgets/single-product/product-image.php:419
-#: inc/elementor/widgets/single-product/product-image.php:462
+#: inc/elementor/widgets/single-product/product-image.php:424
+#: inc/elementor/widgets/single-product/product-image.php:467
 #: inc/elementor/widgets/single-product/product-meta.php:148
 #: inc/elementor/widgets/single-product/product-meta.php:176
 #: inc/elementor/widgets/single-product/product-notices.php:76
@@ -1218,6 +1284,7 @@ msgstr ""
 msgid "Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:317
 #: inc/elementor/widgets/archive-course/archive-course.php:287
 #: inc/elementor/widgets/global/search-form.php:135
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:84
@@ -1226,9 +1293,10 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:362
 #: inc/elementor/widgets/archive-course/archive-course.php:332
-#: inc/elementor/widgets/global/button.php:466
-#: inc/elementor/widgets/global/button.php:531
+#: inc/elementor/widgets/global/button.php:468
+#: inc/elementor/widgets/global/button.php:533
 #: inc/elementor/widgets/global/minicart.php:437
 #: inc/elementor/widgets/global/minicart.php:1148
 #: inc/elementor/widgets/global/minicart.php:1263
@@ -1239,7 +1307,7 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:653
 #: inc/elementor/widgets/global/testimonial.php:1483
 #: inc/elementor/widgets/loop-item/loop-product-stock.php:142
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:114
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:115
 #: inc/elementor/widgets/single-course/course-image.php:147
 #: inc/elementor/widgets/single-post/post-image.php:159
 #: inc/elementor/widgets/single-post/reading-time-post.php:150
@@ -1249,22 +1317,25 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:373
 #: inc/elementor/widgets/archive-course/archive-course.php:343
 msgid "Input Typography"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:384
+#: inc/elementor/widgets/archive-course/archive-course-new.php:526
 #: inc/elementor/widgets/archive-course/archive-course.php:354
 #: inc/elementor/widgets/archive-course/archive-course.php:496
 #: inc/elementor/widgets/global/accordion.php:297
 #: inc/elementor/widgets/global/back-to-top.php:208
 #: inc/elementor/widgets/global/blog-base.php:576
-#: inc/elementor/widgets/global/blog-base.php:1456
+#: inc/elementor/widgets/global/blog-base.php:1457
 #: inc/elementor/widgets/global/button.php:225
-#: inc/elementor/widgets/global/button.php:438
+#: inc/elementor/widgets/global/button.php:440
 #: inc/elementor/widgets/global/contact-form-7.php:194
 #: inc/elementor/widgets/global/contact-form-7.php:436
-#: inc/elementor/widgets/global/course-base.php:660
-#: inc/elementor/widgets/global/course-base.php:1743
+#: inc/elementor/widgets/global/course-base.php:666
+#: inc/elementor/widgets/global/course-base.php:1749
 #: inc/elementor/widgets/global/header-info.php:200
 #: inc/elementor/widgets/global/header-info.php:300
 #: inc/elementor/widgets/global/icon-box.php:362
@@ -1323,7 +1394,7 @@ msgstr ""
 #: inc/elementor/widgets/single-post/post-title.php:135
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:115
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:308
-#: inc/elementor/widgets/single-product/product-image.php:412
+#: inc/elementor/widgets/single-product/product-image.php:417
 #: inc/elementor/widgets/single-product/product-tabs.php:261
 #: inc/elementor/widgets/single-product/product-title.php:135
 #: inc/utilities/group-control-trait.php:912
@@ -1333,21 +1404,28 @@ msgstr ""
 msgid "Normal"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:391
+#: inc/elementor/widgets/archive-course/archive-course-new.php:436
 #: inc/elementor/widgets/archive-course/archive-course.php:361
 #: inc/elementor/widgets/archive-course/archive-course.php:406
 msgid "Input Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:403
+#: inc/elementor/widgets/archive-course/archive-course-new.php:448
 #: inc/elementor/widgets/archive-course/archive-course.php:373
 #: inc/elementor/widgets/archive-course/archive-course.php:418
 msgid "Input Background Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:415
+#: inc/elementor/widgets/archive-course/archive-course-new.php:459
 #: inc/elementor/widgets/archive-course/archive-course.php:385
 #: inc/elementor/widgets/archive-course/archive-course.php:429
 msgid "Input Border Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:429
 #: inc/elementor/widgets/archive-course/archive-course.php:399
 #: inc/elementor/widgets/global/contact-form-7.php:259
 #: inc/elementor/widgets/global/login-form.php:599
@@ -1357,32 +1435,42 @@ msgstr ""
 msgid "Focus"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:475
 #: inc/elementor/widgets/archive-course/archive-course.php:445
 msgid "Input Border Size"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:487
 #: inc/elementor/widgets/archive-course/archive-course.php:457
 msgid "Input Border Radius"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:498
 #: inc/elementor/widgets/archive-course/archive-course.php:468
 msgid "Button Spacing"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:509
 #: inc/elementor/widgets/archive-course/archive-course.php:479
 msgid "Button Size"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:533
+#: inc/elementor/widgets/archive-course/archive-course-new.php:577
 #: inc/elementor/widgets/archive-course/archive-course.php:503
 #: inc/elementor/widgets/archive-course/archive-course.php:547
 msgid "Button Background Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:545
+#: inc/elementor/widgets/archive-course/archive-course-new.php:589
 #: inc/elementor/widgets/archive-course/archive-course.php:515
 #: inc/elementor/widgets/archive-course/archive-course.php:559
 msgid "Button Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:557
+#: inc/elementor/widgets/archive-course/archive-course-new.php:600
 #: inc/elementor/widgets/archive-course/archive-course.php:527
 #: inc/elementor/widgets/archive-course/archive-course.php:570
 #: inc/elementor/widgets/global/accordion.php:339
@@ -1390,18 +1478,18 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:457
 #: inc/elementor/widgets/global/blog-base.php:602
 #: inc/elementor/widgets/global/blog-base.php:641
-#: inc/elementor/widgets/global/blog-base.php:1494
-#: inc/elementor/widgets/global/blog-base.php:1547
+#: inc/elementor/widgets/global/blog-base.php:1496
+#: inc/elementor/widgets/global/blog-base.php:1550
 #: inc/elementor/widgets/global/button.php:256
-#: inc/elementor/widgets/global/button.php:317
+#: inc/elementor/widgets/global/button.php:318
 #: inc/elementor/widgets/global/contact-form-7.php:266
 #: inc/elementor/widgets/global/contact-form-7.php:465
 #: inc/elementor/widgets/global/contact-form-7.php:515
-#: inc/elementor/widgets/global/course-base.php:363
-#: inc/elementor/widgets/global/course-base.php:686
-#: inc/elementor/widgets/global/course-base.php:725
-#: inc/elementor/widgets/global/course-base.php:1771
-#: inc/elementor/widgets/global/course-base.php:1815
+#: inc/elementor/widgets/global/course-base.php:366
+#: inc/elementor/widgets/global/course-base.php:692
+#: inc/elementor/widgets/global/course-base.php:731
+#: inc/elementor/widgets/global/course-base.php:1777
+#: inc/elementor/widgets/global/course-base.php:1821
 #: inc/elementor/widgets/global/icon-box.php:613
 #: inc/elementor/widgets/global/icon-box.php:644
 #: inc/elementor/widgets/global/login-form.php:585
@@ -1443,8 +1531,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:186
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:337
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:379
-#: inc/elementor/widgets/single-product/product-image.php:439
-#: inc/elementor/widgets/single-product/product-image.php:484
+#: inc/elementor/widgets/single-product/product-image.php:444
+#: inc/elementor/widgets/single-product/product-image.php:489
 #: inc/elementor/widgets/single-product/product-tabs.php:291
 #: inc/elementor/widgets/single-product/product-tabs.php:336
 #: inc/utilities/group-control-trait.php:506
@@ -1456,15 +1544,16 @@ msgstr ""
 msgid "Border Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:570
 #: inc/elementor/widgets/archive-course/archive-course.php:540
 #: inc/elementor/widgets/global/back-to-top.php:249
 #: inc/elementor/widgets/global/blog-base.php:615
-#: inc/elementor/widgets/global/blog-base.php:1509
-#: inc/elementor/widgets/global/button.php:283
-#: inc/elementor/widgets/global/button.php:502
+#: inc/elementor/widgets/global/blog-base.php:1511
+#: inc/elementor/widgets/global/button.php:284
+#: inc/elementor/widgets/global/button.php:504
 #: inc/elementor/widgets/global/contact-form-7.php:489
-#: inc/elementor/widgets/global/course-base.php:699
-#: inc/elementor/widgets/global/course-base.php:1786
+#: inc/elementor/widgets/global/course-base.php:705
+#: inc/elementor/widgets/global/course-base.php:1792
 #: inc/elementor/widgets/global/header-info.php:242
 #: inc/elementor/widgets/global/header-info.php:324
 #: inc/elementor/widgets/global/icon-box.php:423
@@ -1512,7 +1601,7 @@ msgstr ""
 #: inc/elementor/widgets/single-post/post-navigation.php:326
 #: inc/elementor/widgets/single-post/post-navigation.php:527
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:157
-#: inc/elementor/widgets/single-product/product-image.php:455
+#: inc/elementor/widgets/single-product/product-image.php:460
 #: inc/utilities/group-control-trait.php:962
 #: inc/utilities/group-control-trait.php:1419
 #: inc/utilities/group-control-trait.php:1577
@@ -1520,18 +1609,22 @@ msgstr ""
 msgid "Hover"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:615
 #: inc/elementor/widgets/archive-course/archive-course.php:585
 msgid "Button Border Size"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:627
 #: inc/elementor/widgets/archive-course/archive-course.php:597
 msgid "Button Border Radius"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:638
 #: inc/elementor/widgets/archive-course/archive-course.php:608
 msgid "Orderby"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:647
 #: inc/elementor/widgets/archive-course/archive-course.php:617
 #: inc/elementor/widgets/global/archive-description.php:88
 #: inc/elementor/widgets/global/back-to-top.php:104
@@ -1572,6 +1665,7 @@ msgstr ""
 msgid "Typography"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:656
 #: inc/elementor/widgets/archive-course/archive-course.php:626
 #: inc/elementor/widgets/global/accordion.php:301
 #: inc/elementor/widgets/global/accordion.php:355
@@ -1582,19 +1676,19 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:770
 #: inc/elementor/widgets/global/blog-base.php:911
 #: inc/elementor/widgets/global/blog-base.php:1284
-#: inc/elementor/widgets/global/blog-base.php:1484
-#: inc/elementor/widgets/global/blog-base.php:1536
+#: inc/elementor/widgets/global/blog-base.php:1486
+#: inc/elementor/widgets/global/blog-base.php:1539
 #: inc/elementor/widgets/global/button.php:244
-#: inc/elementor/widgets/global/button.php:302
+#: inc/elementor/widgets/global/button.php:303
 #: inc/elementor/widgets/global/contact-form-7.php:505
-#: inc/elementor/widgets/global/course-base.php:675
-#: inc/elementor/widgets/global/course-base.php:714
-#: inc/elementor/widgets/global/course-base.php:804
-#: inc/elementor/widgets/global/course-base.php:1485
-#: inc/elementor/widgets/global/course-base.php:1512
-#: inc/elementor/widgets/global/course-base.php:1540
-#: inc/elementor/widgets/global/course-base.php:1761
-#: inc/elementor/widgets/global/course-base.php:1804
+#: inc/elementor/widgets/global/course-base.php:681
+#: inc/elementor/widgets/global/course-base.php:720
+#: inc/elementor/widgets/global/course-base.php:810
+#: inc/elementor/widgets/global/course-base.php:1491
+#: inc/elementor/widgets/global/course-base.php:1518
+#: inc/elementor/widgets/global/course-base.php:1546
+#: inc/elementor/widgets/global/course-base.php:1767
+#: inc/elementor/widgets/global/course-base.php:1810
 #: inc/elementor/widgets/global/dark-mode.php:198
 #: inc/elementor/widgets/global/dark-mode.php:244
 #: inc/elementor/widgets/global/header-info.php:218
@@ -1645,7 +1739,8 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:1330
 #: inc/elementor/widgets/global/video.php:170
 #: inc/elementor/widgets/global/video.php:318
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:145
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:120
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:280
 #: inc/elementor/widgets/loop-item/loop-product-stock.php:132
 #: inc/elementor/widgets/single-course-item/back-to-course.php:222
 #: inc/elementor/widgets/single-course-item/back-to-course.php:294
@@ -1658,7 +1753,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-data.php:339
 #: inc/elementor/widgets/single-course-item/course-item-data.php:503
 #: inc/elementor/widgets/single-course-item/course-item-data.php:548
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:149
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:150
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:215
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:257
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:415
@@ -1679,8 +1774,8 @@ msgstr ""
 #: inc/elementor/widgets/single-product/product-add-to-cart.php:509
 #: inc/elementor/widgets/single-product/product-additional-information.php:106
 #: inc/elementor/widgets/single-product/product-additional-information.php:154
-#: inc/elementor/widgets/single-product/product-image.php:429
-#: inc/elementor/widgets/single-product/product-image.php:473
+#: inc/elementor/widgets/single-product/product-image.php:434
+#: inc/elementor/widgets/single-product/product-image.php:478
 #: inc/elementor/widgets/single-product/product-tabs.php:279
 #: inc/elementor/widgets/single-product/product-tabs.php:323
 #: inc/elementor/widgets/single-product/product-tabs.php:363
@@ -1695,10 +1790,12 @@ msgstr ""
 msgid "Background Color"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:687
 #: inc/elementor/widgets/archive-course/archive-course.php:657
 msgid "Orderby Radius"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:698
 #: inc/elementor/widgets/archive-course/archive-course.php:668
 #: inc/elementor/widgets/global/accordion.php:254
 #: inc/elementor/widgets/global/accordion.php:456
@@ -1707,14 +1804,14 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:933
 #: inc/elementor/widgets/global/blog-base.php:1080
 #: inc/elementor/widgets/global/blog-base.php:1295
-#: inc/elementor/widgets/global/blog-base.php:1407
+#: inc/elementor/widgets/global/blog-base.php:1408
 #: inc/elementor/widgets/global/button.php:191
 #: inc/elementor/widgets/global/categories.php:136
 #: inc/elementor/widgets/global/contact-form-7.php:89
 #: inc/elementor/widgets/global/contact-form-7.php:302
-#: inc/elementor/widgets/global/course-base.php:1104
-#: inc/elementor/widgets/global/course-base.php:1568
-#: inc/elementor/widgets/global/course-base.php:1692
+#: inc/elementor/widgets/global/course-base.php:1110
+#: inc/elementor/widgets/global/course-base.php:1574
+#: inc/elementor/widgets/global/course-base.php:1698
 #: inc/elementor/widgets/global/header-info.php:183
 #: inc/elementor/widgets/global/icon-box.php:562
 #: inc/elementor/widgets/global/image-accordion.php:369
@@ -1756,7 +1853,8 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:1138
 #: inc/elementor/widgets/global/testimonial.php:1354
 #: inc/elementor/widgets/global/video.php:159
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:191
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:130
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:326
 #: inc/elementor/widgets/single-course-item/back-to-course.php:141
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:74
 #: inc/elementor/widgets/single-course-item/course-curriculum.php:118
@@ -1765,9 +1863,9 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-data.php:137
 #: inc/elementor/widgets/single-course-item/course-item-data.php:168
 #: inc/elementor/widgets/single-course-item/course-item-data.php:426
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:201
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:242
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:283
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:202
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:243
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:284
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:296
 #: inc/elementor/widgets/single-course/course-extra.php:259
 #: inc/elementor/widgets/single-course/course-extra.php:394
@@ -1791,8 +1889,21 @@ msgstr ""
 msgid "Padding"
 msgstr ""
 
+#: inc/elementor/widgets/archive-course/archive-course-new.php:804
 #: inc/elementor/widgets/archive-course/archive-course.php:753
 msgid "No courses found"
+msgstr ""
+
+#: inc/elementor/widgets/archive-course/archive-course-new.php:1047
+#: inc/elementor/widgets/archive-course/archive-course.php:924
+#: inc/elementor/widgets/archive-post/archive-post.php:403
+#: inc/elementor/widgets/global/product-base.php:941
+#: inc/utilities/group-control-trait.php:252
+#: inc/utilities/group-control-trait.php:1017
+#: inc/utilities/group-control-trait.php:1024
+#: inc/utilities/group-control-trait.php:1245
+#: inc/utilities/group-control-trait.php:1493
+msgid "Pagination"
 msgstr ""
 
 #: inc/elementor/widgets/archive-course/archive-course.php:807
@@ -1829,20 +1940,9 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: inc/elementor/widgets/archive-course/archive-course.php:924
-#: inc/elementor/widgets/archive-post/archive-post.php:403
-#: inc/elementor/widgets/global/product-base.php:941
-#: inc/utilities/group-control-trait.php:252
-#: inc/utilities/group-control-trait.php:1017
-#: inc/utilities/group-control-trait.php:1024
-#: inc/utilities/group-control-trait.php:1245
-#: inc/utilities/group-control-trait.php:1493
-msgid "Pagination"
-msgstr ""
-
 #: inc/elementor/widgets/archive-post/archive-post.php:175
 #: inc/elementor/widgets/archive-product/archive-product.php:136
-#: inc/elementor/widgets/global/course-base.php:583
+#: inc/elementor/widgets/global/course-base.php:588
 #: inc/elementor/widgets/global/list-blog.php:188
 #: inc/elementor/widgets/global/list-product.php:164
 #: inc/elementor/widgets/global/login-form.php:304
@@ -1862,7 +1962,7 @@ msgstr ""
 
 #: inc/elementor/widgets/archive-post/archive-post.php:183
 #: inc/elementor/widgets/archive-product/archive-product.php:144
-#: inc/elementor/widgets/global/course-base.php:594
+#: inc/elementor/widgets/global/course-base.php:599
 #: inc/elementor/widgets/global/instagram.php:180
 #: inc/elementor/widgets/global/list-blog.php:199
 #: inc/elementor/widgets/global/list-product.php:196
@@ -1875,7 +1975,7 @@ msgstr ""
 
 #: inc/elementor/widgets/archive-post/archive-post.php:203
 #: inc/elementor/widgets/archive-product/archive-product.php:166
-#: inc/elementor/widgets/global/course-base.php:615
+#: inc/elementor/widgets/global/course-base.php:620
 #: inc/elementor/widgets/global/list-blog.php:219
 #: inc/elementor/widgets/global/list-product.php:218
 #: inc/elementor/widgets/global/team.php:364
@@ -1933,9 +2033,9 @@ msgstr ""
 #: inc/elementor/widgets/global/breadcrumb.php:44
 #: inc/elementor/widgets/global/button.php:36
 #: inc/elementor/widgets/global/contact-form-7.php:61
-#: inc/elementor/widgets/global/course-base.php:31
-#: inc/elementor/widgets/global/course-base.php:461
-#: inc/elementor/widgets/global/course-base.php:1068
+#: inc/elementor/widgets/global/course-base.php:34
+#: inc/elementor/widgets/global/course-base.php:465
+#: inc/elementor/widgets/global/course-base.php:1074
 #: inc/elementor/widgets/global/image-accordion.php:175
 #: inc/elementor/widgets/global/image-accordion.php:190
 #: inc/elementor/widgets/global/image-accordion.php:362
@@ -1988,8 +2088,8 @@ msgstr ""
 #: inc/elementor/widgets/global/accordion.php:50
 #: inc/elementor/widgets/global/accordion.php:213
 #: inc/elementor/widgets/global/blog-base.php:1103
-#: inc/elementor/widgets/global/course-base.php:28
-#: inc/elementor/widgets/global/course-base.php:1127
+#: inc/elementor/widgets/global/course-base.php:31
+#: inc/elementor/widgets/global/course-base.php:1133
 #: inc/elementor/widgets/global/heading.php:36
 #: inc/elementor/widgets/global/heading.php:42
 #: inc/elementor/widgets/global/heading.php:396
@@ -2083,8 +2183,8 @@ msgid "Active Icon"
 msgstr ""
 
 #: inc/elementor/widgets/global/accordion.php:159
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:97
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:48
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:232
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:49
 #: inc/elementor/widgets/single-course/course-extra.php:160
 msgid "Item"
 msgstr ""
@@ -2121,7 +2221,7 @@ msgstr ""
 #: inc/elementor/widgets/global/team.php:494
 #: inc/elementor/widgets/global/testimonial.php:1180
 #: inc/elementor/widgets/global/testimonial.php:1218
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:204
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:339
 #: inc/elementor/widgets/single-course/course-tabs.php:296
 #: inc/elementor/widgets/single-course/course-tabs.php:338
 #: inc/elementor/widgets/single-course/course-tabs.php:390
@@ -2163,7 +2263,7 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:1091
 #: inc/elementor/widgets/global/categories.php:148
 #: inc/elementor/widgets/global/contact-form-7.php:101
-#: inc/elementor/widgets/global/course-base.php:1115
+#: inc/elementor/widgets/global/course-base.php:1121
 #: inc/elementor/widgets/global/header-info.php:171
 #: inc/elementor/widgets/global/heading.php:403
 #: inc/elementor/widgets/global/heading.php:553
@@ -2189,7 +2289,7 @@ msgstr ""
 #: inc/elementor/widgets/global/testimonial.php:982
 #: inc/elementor/widgets/global/testimonial.php:1071
 #: inc/elementor/widgets/global/testimonial.php:1506
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:280
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:415
 #: inc/elementor/widgets/single-course-item/back-to-course.php:152
 #: inc/elementor/widgets/single-course/course-category.php:124
 #: inc/elementor/widgets/single-course/course-instructor.php:293
@@ -2209,13 +2309,13 @@ msgstr ""
 #: inc/elementor/widgets/global/archive-description.php:76
 #: inc/elementor/widgets/global/blog-base.php:781
 #: inc/elementor/widgets/global/blog-base.php:1242
-#: inc/elementor/widgets/global/blog-base.php:1516
+#: inc/elementor/widgets/global/blog-base.php:1518
 #: inc/elementor/widgets/global/breadcrumb.php:66
 #: inc/elementor/widgets/global/contact-form-7.php:214
 #: inc/elementor/widgets/global/contact-form-7.php:443
 #: inc/elementor/widgets/global/contact-form-7.php:495
-#: inc/elementor/widgets/global/course-base.php:1286
-#: inc/elementor/widgets/global/course-base.php:1793
+#: inc/elementor/widgets/global/course-base.php:1292
+#: inc/elementor/widgets/global/course-base.php:1799
 #: inc/elementor/widgets/global/header-info.php:206
 #: inc/elementor/widgets/global/header-info.php:248
 #: inc/elementor/widgets/global/heading.php:423
@@ -2240,6 +2340,7 @@ msgstr ""
 #: inc/elementor/widgets/global/tab.php:465
 #: inc/elementor/widgets/global/tab.php:536
 #: inc/elementor/widgets/loop-item/loop-item-excerpt.php:94
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:196
 #: inc/elementor/widgets/single-course-item/back-to-course.php:102
 #: inc/elementor/widgets/single-course-item/course-curriculum.php:199
 #: inc/elementor/widgets/single-course-item/course-item-data.php:77
@@ -2247,9 +2348,9 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-item-data.php:267
 #: inc/elementor/widgets/single-course-item/course-item-data.php:492
 #: inc/elementor/widgets/single-course-item/course-item-data.php:537
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:171
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:223
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:264
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:172
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:224
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:265
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:201
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:246
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:404
@@ -2289,11 +2390,11 @@ msgstr ""
 #: inc/elementor/widgets/global/accordion.php:378
 #: inc/elementor/widgets/global/blog-base.php:734
 #: inc/elementor/widgets/global/blog-base.php:922
-#: inc/elementor/widgets/global/blog-base.php:1473
-#: inc/elementor/widgets/global/blog-base.php:1526
+#: inc/elementor/widgets/global/blog-base.php:1474
+#: inc/elementor/widgets/global/blog-base.php:1528
 #: inc/elementor/widgets/global/button.php:269
-#: inc/elementor/widgets/global/button.php:332
-#: inc/elementor/widgets/global/course-base.php:814
+#: inc/elementor/widgets/global/button.php:333
+#: inc/elementor/widgets/global/course-base.php:820
 #: inc/elementor/widgets/global/header-info.php:307
 #: inc/elementor/widgets/global/header-info.php:331
 #: inc/elementor/widgets/global/icon-box.php:368
@@ -2344,8 +2445,8 @@ msgstr ""
 #: inc/elementor/widgets/global/breadcrumb.php:149
 #: inc/elementor/widgets/global/button.php:74
 #: inc/elementor/widgets/global/contact-form-7.php:362
-#: inc/elementor/widgets/global/course-base.php:88
-#: inc/elementor/widgets/global/course-base.php:1086
+#: inc/elementor/widgets/global/course-base.php:91
+#: inc/elementor/widgets/global/course-base.php:1092
 #: inc/elementor/widgets/global/header-info.php:152
 #: inc/elementor/widgets/global/heading.php:347
 #: inc/elementor/widgets/global/heading.php:373
@@ -2372,7 +2473,8 @@ msgstr ""
 #: inc/elementor/widgets/global/team.php:1090
 #: inc/elementor/widgets/global/testimonial.php:510
 #: inc/elementor/widgets/loop-item/loop-item-excerpt.php:73
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:127
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:179
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:262
 #: inc/elementor/widgets/single-course-item/course-item-data.php:55
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:154
 #: inc/elementor/widgets/single-course/course-buttons.php:54
@@ -2440,13 +2542,13 @@ msgstr ""
 
 #: inc/elementor/widgets/global/back-to-top.php:131
 #: inc/elementor/widgets/global/heading.php:508
-#: inc/elementor/widgets/single-product/product-image.php:315
+#: inc/elementor/widgets/single-product/product-image.php:320
 msgid "Width (px)"
 msgstr ""
 
 #: inc/elementor/widgets/global/back-to-top.php:154
 #: inc/elementor/widgets/global/heading.php:525
-#: inc/elementor/widgets/single-product/product-image.php:330
+#: inc/elementor/widgets/single-product/product-image.php:335
 msgid "Height (px)"
 msgstr ""
 
@@ -2493,7 +2595,7 @@ msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:47
 #: inc/elementor/widgets/global/blog-base.php:670
-#: inc/elementor/widgets/global/course-base.php:754
+#: inc/elementor/widgets/global/course-base.php:760
 #: inc/elementor/widgets/global/icon-box.php:170
 #: inc/elementor/widgets/global/icon-box.php:180
 #: inc/elementor/widgets/global/product-base.php:171
@@ -2510,18 +2612,18 @@ msgid "Image"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:52
-#: inc/elementor/widgets/global/course-base.php:1395
+#: inc/elementor/widgets/global/course-base.php:1401
 msgid "none"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:56
 #: inc/elementor/widgets/global/blog-base.php:872
 #: inc/elementor/widgets/global/blog-base.php:1014
-#: inc/elementor/widgets/global/button.php:405
-#: inc/elementor/widgets/global/course-base.php:876
-#: inc/elementor/widgets/global/course-base.php:955
-#: inc/elementor/widgets/global/course-base.php:1032
-#: inc/elementor/widgets/global/course-base.php:1399
+#: inc/elementor/widgets/global/button.php:407
+#: inc/elementor/widgets/global/course-base.php:882
+#: inc/elementor/widgets/global/course-base.php:961
+#: inc/elementor/widgets/global/course-base.php:1038
+#: inc/elementor/widgets/global/course-base.php:1405
 #: inc/elementor/widgets/global/heading.php:265
 #: inc/elementor/widgets/global/icon-box.php:62
 #: inc/elementor/widgets/global/icon-box.php:240
@@ -2543,7 +2645,7 @@ msgid "Top"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:86
-#: inc/elementor/widgets/global/course-base.php:492
+#: inc/elementor/widgets/global/course-base.php:496
 msgid "Meta Overlay"
 msgstr ""
 
@@ -2563,8 +2665,8 @@ msgid "Date"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:95
-#: inc/elementor/widgets/global/course-base.php:32
-#: inc/elementor/widgets/global/course-base.php:501
+#: inc/elementor/widgets/global/course-base.php:35
+#: inc/elementor/widgets/global/course-base.php:505
 #: inc/elementor/widgets/loop-item/loop-item-read-more.php:38
 #: inc/elementor/widgets/loop-item/loop-item-read-more.php:39
 msgid "Read more"
@@ -2572,18 +2674,18 @@ msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:106
 #: inc/elementor/widgets/global/blog-base.php:373
-#: inc/elementor/widgets/global/course-base.php:434
-#: inc/elementor/widgets/global/course-base.php:512
+#: inc/elementor/widgets/global/course-base.php:437
+#: inc/elementor/widgets/global/course-base.php:516
 #: inc/elementor/widgets/global/icon-box.php:527
 msgid "Read More Text"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:108
 #: inc/elementor/widgets/global/blog-base.php:196
-#: inc/elementor/widgets/global/blog-base.php:1373
-#: inc/elementor/widgets/global/course-base.php:436
-#: inc/elementor/widgets/global/course-base.php:514
-#: inc/elementor/widgets/global/course-base.php:1610
+#: inc/elementor/widgets/global/blog-base.php:1374
+#: inc/elementor/widgets/global/course-base.php:439
+#: inc/elementor/widgets/global/course-base.php:518
+#: inc/elementor/widgets/global/course-base.php:1616
 #: inc/elementor/widgets/global/icon-box.php:530
 #: inc/elementor/widgets/global/icon-box.php:544
 msgid "Read More"
@@ -2591,8 +2693,8 @@ msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:119
 #: inc/elementor/widgets/global/blog-base.php:335
-#: inc/elementor/widgets/global/course-base.php:446
-#: inc/elementor/widgets/global/course-base.php:525
+#: inc/elementor/widgets/global/course-base.php:449
+#: inc/elementor/widgets/global/course-base.php:529
 msgid "Read More Icon"
 msgstr ""
 
@@ -2601,16 +2703,16 @@ msgid "Icon Hover"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:163
-#: inc/elementor/widgets/global/course-base.php:40
+#: inc/elementor/widgets/global/course-base.php:43
 #: inc/elementor/widgets/global/product-base.php:46
 msgid "Title HTML Tag"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:186
 #: inc/elementor/widgets/global/blog-base.php:1216
-#: inc/elementor/widgets/global/course-base.php:30
-#: inc/elementor/widgets/global/course-base.php:63
-#: inc/elementor/widgets/global/course-base.php:1275
+#: inc/elementor/widgets/global/course-base.php:33
+#: inc/elementor/widgets/global/course-base.php:66
+#: inc/elementor/widgets/global/course-base.php:1281
 #: inc/elementor/widgets/global/product-base.php:36
 #: inc/elementor/widgets/global/product-base.php:92
 #: inc/elementor/widgets/single-post/post-navigation.php:198
@@ -2630,12 +2732,12 @@ msgid "Comments"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:208
-#: inc/elementor/widgets/global/course-base.php:79
+#: inc/elementor/widgets/global/course-base.php:82
 msgid "Display Item"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:214
-#: inc/elementor/widgets/global/course-base.php:84
+#: inc/elementor/widgets/global/course-base.php:87
 #: inc/elementor/widgets/global/heading.php:87
 #: inc/elementor/widgets/global/heading.php:343
 #: inc/elementor/widgets/global/icon-box.php:91
@@ -2649,12 +2751,12 @@ msgid "Start"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:222
-#: inc/elementor/widgets/global/course-base.php:92
+#: inc/elementor/widgets/global/course-base.php:95
 msgid "Spaced between items"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:230
-#: inc/elementor/widgets/global/course-base.php:100
+#: inc/elementor/widgets/global/course-base.php:103
 msgid "Left, 1 Item Right"
 msgstr ""
 
@@ -2663,16 +2765,16 @@ msgid "Inline Block"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:251
-#: inc/elementor/widgets/global/course-base.php:117
+#: inc/elementor/widgets/global/course-base.php:120
 msgid "Icon Meta Data"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:253
 #: inc/elementor/widgets/global/blog-base.php:530
 #: inc/elementor/widgets/global/categories.php:80
-#: inc/elementor/widgets/global/course-base.php:119
-#: inc/elementor/widgets/global/course-base.php:149
-#: inc/elementor/widgets/global/course-base.php:571
+#: inc/elementor/widgets/global/course-base.php:122
+#: inc/elementor/widgets/global/course-base.php:152
+#: inc/elementor/widgets/global/course-base.php:575
 #: inc/elementor/widgets/global/heading.php:235
 #: inc/elementor/widgets/global/image-accordion.php:142
 #: inc/elementor/widgets/global/minicart.php:104
@@ -2700,9 +2802,9 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:254
 #: inc/elementor/widgets/global/blog-base.php:531
 #: inc/elementor/widgets/global/categories.php:81
-#: inc/elementor/widgets/global/course-base.php:120
-#: inc/elementor/widgets/global/course-base.php:150
-#: inc/elementor/widgets/global/course-base.php:572
+#: inc/elementor/widgets/global/course-base.php:123
+#: inc/elementor/widgets/global/course-base.php:153
+#: inc/elementor/widgets/global/course-base.php:576
 #: inc/elementor/widgets/global/heading.php:236
 #: inc/elementor/widgets/global/image-accordion.php:143
 #: inc/elementor/widgets/global/minicart.php:105
@@ -2727,7 +2829,7 @@ msgid "No"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:265
-#: inc/elementor/widgets/global/course-base.php:131
+#: inc/elementor/widgets/global/course-base.php:134
 msgid "Separator Between"
 msgstr ""
 
@@ -2748,7 +2850,7 @@ msgid "Category Icon"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:349
-#: inc/elementor/widgets/global/course-base.php:410
+#: inc/elementor/widgets/global/course-base.php:413
 #: inc/elementor/widgets/global/product-base.php:69
 msgid "Excerpt Lenght"
 msgstr ""
@@ -2758,13 +2860,13 @@ msgid "Read More »"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:386
-#: inc/elementor/widgets/global/course-base.php:269
+#: inc/elementor/widgets/global/course-base.php:272
 msgid "Options Meta data"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:387
 #: inc/elementor/widgets/global/categories.php:198
-#: inc/elementor/widgets/global/course-base.php:270
+#: inc/elementor/widgets/global/course-base.php:273
 #: inc/elementor/widgets/global/dark-mode.php:48
 #: inc/elementor/widgets/global/header-info.php:124
 #: inc/elementor/widgets/global/list-blog.php:60
@@ -2794,7 +2896,7 @@ msgid "Default"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:388
-#: inc/elementor/widgets/global/course-base.php:271
+#: inc/elementor/widgets/global/course-base.php:274
 #: inc/elementor/widgets/global/heading.php:250
 #: inc/elementor/widgets/loop-item/loop-item-info.php:51
 #: inc/elementor/widgets/single-course/course-extra.php:54
@@ -2811,22 +2913,22 @@ msgid "Custom"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:398
-#: inc/elementor/widgets/global/course-base.php:284
+#: inc/elementor/widgets/global/course-base.php:287
 msgid "Item Spacing"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:416
-#: inc/elementor/widgets/global/course-base.php:321
+#: inc/elementor/widgets/global/course-base.php:324
 #: inc/elementor/widgets/global/team.php:808
 msgid "Border Top Type"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:420
-#: inc/elementor/widgets/global/blog-base.php:1423
+#: inc/elementor/widgets/global/blog-base.php:1424
 #: inc/elementor/widgets/global/contact-form-7.php:143
 #: inc/elementor/widgets/global/contact-form-7.php:385
-#: inc/elementor/widgets/global/course-base.php:325
-#: inc/elementor/widgets/global/course-base.php:1710
+#: inc/elementor/widgets/global/course-base.php:328
+#: inc/elementor/widgets/global/course-base.php:1716
 #: inc/elementor/widgets/global/icon-box.php:331
 #: inc/elementor/widgets/global/login-popup.php:301
 #: inc/elementor/widgets/global/minicart.php:226
@@ -2837,7 +2939,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:105
 #: inc/elementor/widgets/single-course-item/course-item-data.php:184
 #: inc/elementor/widgets/single-course-item/course-item-data.php:454
-#: inc/elementor/widgets/single-product/product-image.php:349
+#: inc/elementor/widgets/single-product/product-image.php:354
 #: inc/utilities/group-control-trait.php:378
 #: inc/utilities/group-control-trait.php:1327
 msgctxt "Border Control"
@@ -2845,11 +2947,11 @@ msgid "Solid"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:421
-#: inc/elementor/widgets/global/blog-base.php:1424
+#: inc/elementor/widgets/global/blog-base.php:1425
 #: inc/elementor/widgets/global/contact-form-7.php:144
 #: inc/elementor/widgets/global/contact-form-7.php:386
-#: inc/elementor/widgets/global/course-base.php:326
-#: inc/elementor/widgets/global/course-base.php:1711
+#: inc/elementor/widgets/global/course-base.php:329
+#: inc/elementor/widgets/global/course-base.php:1717
 #: inc/elementor/widgets/global/icon-box.php:332
 #: inc/elementor/widgets/global/login-popup.php:302
 #: inc/elementor/widgets/global/minicart.php:227
@@ -2860,7 +2962,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:106
 #: inc/elementor/widgets/single-course-item/course-item-data.php:185
 #: inc/elementor/widgets/single-course-item/course-item-data.php:455
-#: inc/elementor/widgets/single-product/product-image.php:350
+#: inc/elementor/widgets/single-product/product-image.php:355
 #: inc/utilities/group-control-trait.php:379
 #: inc/utilities/group-control-trait.php:1328
 msgctxt "Border Control"
@@ -2868,11 +2970,11 @@ msgid "Double"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:422
-#: inc/elementor/widgets/global/blog-base.php:1425
+#: inc/elementor/widgets/global/blog-base.php:1426
 #: inc/elementor/widgets/global/contact-form-7.php:145
 #: inc/elementor/widgets/global/contact-form-7.php:387
-#: inc/elementor/widgets/global/course-base.php:327
-#: inc/elementor/widgets/global/course-base.php:1712
+#: inc/elementor/widgets/global/course-base.php:330
+#: inc/elementor/widgets/global/course-base.php:1718
 #: inc/elementor/widgets/global/icon-box.php:333
 #: inc/elementor/widgets/global/login-popup.php:303
 #: inc/elementor/widgets/global/minicart.php:228
@@ -2883,7 +2985,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:107
 #: inc/elementor/widgets/single-course-item/course-item-data.php:186
 #: inc/elementor/widgets/single-course-item/course-item-data.php:456
-#: inc/elementor/widgets/single-product/product-image.php:351
+#: inc/elementor/widgets/single-product/product-image.php:356
 #: inc/utilities/group-control-trait.php:380
 #: inc/utilities/group-control-trait.php:1329
 msgctxt "Border Control"
@@ -2891,11 +2993,11 @@ msgid "Dotted"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:423
-#: inc/elementor/widgets/global/blog-base.php:1426
+#: inc/elementor/widgets/global/blog-base.php:1427
 #: inc/elementor/widgets/global/contact-form-7.php:146
 #: inc/elementor/widgets/global/contact-form-7.php:388
-#: inc/elementor/widgets/global/course-base.php:328
-#: inc/elementor/widgets/global/course-base.php:1713
+#: inc/elementor/widgets/global/course-base.php:331
+#: inc/elementor/widgets/global/course-base.php:1719
 #: inc/elementor/widgets/global/icon-box.php:334
 #: inc/elementor/widgets/global/login-popup.php:304
 #: inc/elementor/widgets/global/minicart.php:229
@@ -2906,7 +3008,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:108
 #: inc/elementor/widgets/single-course-item/course-item-data.php:187
 #: inc/elementor/widgets/single-course-item/course-item-data.php:457
-#: inc/elementor/widgets/single-product/product-image.php:352
+#: inc/elementor/widgets/single-product/product-image.php:357
 #: inc/utilities/group-control-trait.php:381
 #: inc/utilities/group-control-trait.php:1330
 msgctxt "Border Control"
@@ -2914,11 +3016,11 @@ msgid "Dashed"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:424
-#: inc/elementor/widgets/global/blog-base.php:1427
+#: inc/elementor/widgets/global/blog-base.php:1428
 #: inc/elementor/widgets/global/contact-form-7.php:147
 #: inc/elementor/widgets/global/contact-form-7.php:389
-#: inc/elementor/widgets/global/course-base.php:329
-#: inc/elementor/widgets/global/course-base.php:1714
+#: inc/elementor/widgets/global/course-base.php:332
+#: inc/elementor/widgets/global/course-base.php:1720
 #: inc/elementor/widgets/global/icon-box.php:335
 #: inc/elementor/widgets/global/login-popup.php:305
 #: inc/elementor/widgets/global/minicart.php:230
@@ -2929,7 +3031,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:109
 #: inc/elementor/widgets/single-course-item/course-item-data.php:188
 #: inc/elementor/widgets/single-course-item/course-item-data.php:458
-#: inc/elementor/widgets/single-product/product-image.php:353
+#: inc/elementor/widgets/single-product/product-image.php:358
 #: inc/utilities/group-control-trait.php:382
 #: inc/utilities/group-control-trait.php:1331
 msgctxt "Border Control"
@@ -2937,11 +3039,11 @@ msgid "Groove"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:440
-#: inc/elementor/widgets/global/blog-base.php:1438
+#: inc/elementor/widgets/global/blog-base.php:1439
 #: inc/elementor/widgets/global/contact-form-7.php:158
 #: inc/elementor/widgets/global/contact-form-7.php:400
-#: inc/elementor/widgets/global/course-base.php:346
-#: inc/elementor/widgets/global/course-base.php:1725
+#: inc/elementor/widgets/global/course-base.php:349
+#: inc/elementor/widgets/global/course-base.php:1731
 #: inc/elementor/widgets/global/icon-box.php:347
 #: inc/elementor/widgets/global/login-popup.php:317
 #: inc/elementor/widgets/global/minicart.php:242
@@ -2952,7 +3054,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:121
 #: inc/elementor/widgets/single-course-item/course-item-data.php:199
 #: inc/elementor/widgets/single-course-item/course-item-data.php:469
-#: inc/elementor/widgets/single-product/product-image.php:365
+#: inc/elementor/widgets/single-product/product-image.php:370
 #: inc/utilities/group-control-trait.php:397
 #: inc/utilities/group-control-trait.php:1343
 msgctxt "Border Control"
@@ -2960,25 +3062,25 @@ msgid "Width"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:471
-#: inc/elementor/widgets/global/course-base.php:377
+#: inc/elementor/widgets/global/course-base.php:380
 #: inc/elementor/widgets/global/team.php:859
 msgid "Border Color Hover"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:485
-#: inc/elementor/widgets/global/course-base.php:391
+#: inc/elementor/widgets/global/course-base.php:394
 #: inc/elementor/widgets/global/team.php:873
 msgid "Padding Top"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:504
-#: inc/elementor/widgets/global/course-base.php:541
+#: inc/elementor/widgets/global/course-base.php:545
 #: inc/elementor/widgets/global/product-base.php:113
 msgid "Post Data"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:528
-#: inc/elementor/widgets/global/course-base.php:569
+#: inc/elementor/widgets/global/course-base.php:573
 #: inc/elementor/widgets/global/product-base.php:133
 msgid "Open in new window"
 msgstr ""
@@ -2992,13 +3094,13 @@ msgid "Content Spacing"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:714
-#: inc/elementor/widgets/global/course-base.php:796
+#: inc/elementor/widgets/global/course-base.php:802
 msgid "OverLay"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:815
 #: inc/elementor/widgets/global/blog-base.php:957
-#: inc/elementor/widgets/global/course-base.php:303
+#: inc/elementor/widgets/global/course-base.php:306
 #: inc/elementor/widgets/global/minicart.php:397
 #: inc/elementor/widgets/global/minicart.php:1198
 #: inc/elementor/widgets/loop-item/loop-product-button.php:204
@@ -3008,10 +3110,10 @@ msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:830
 #: inc/elementor/widgets/global/blog-base.php:972
-#: inc/elementor/widgets/global/button.php:364
-#: inc/elementor/widgets/global/course-base.php:835
-#: inc/elementor/widgets/global/course-base.php:914
-#: inc/elementor/widgets/global/course-base.php:991
+#: inc/elementor/widgets/global/button.php:366
+#: inc/elementor/widgets/global/course-base.php:841
+#: inc/elementor/widgets/global/course-base.php:920
+#: inc/elementor/widgets/global/course-base.php:997
 #: inc/elementor/widgets/global/minicart.php:479
 #: inc/elementor/widgets/global/search-form.php:198
 #: inc/utilities/group-control-trait.php:690
@@ -3023,14 +3125,14 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:887
 #: inc/elementor/widgets/global/blog-base.php:993
 #: inc/elementor/widgets/global/blog-base.php:1029
-#: inc/elementor/widgets/global/button.php:384
-#: inc/elementor/widgets/global/button.php:419
-#: inc/elementor/widgets/global/course-base.php:855
-#: inc/elementor/widgets/global/course-base.php:890
-#: inc/elementor/widgets/global/course-base.php:934
-#: inc/elementor/widgets/global/course-base.php:969
-#: inc/elementor/widgets/global/course-base.php:1011
-#: inc/elementor/widgets/global/course-base.php:1046
+#: inc/elementor/widgets/global/button.php:386
+#: inc/elementor/widgets/global/button.php:421
+#: inc/elementor/widgets/global/course-base.php:861
+#: inc/elementor/widgets/global/course-base.php:896
+#: inc/elementor/widgets/global/course-base.php:940
+#: inc/elementor/widgets/global/course-base.php:975
+#: inc/elementor/widgets/global/course-base.php:1017
+#: inc/elementor/widgets/global/course-base.php:1052
 #: inc/elementor/widgets/global/minicart.php:503
 #: inc/elementor/widgets/global/minicart.php:530
 #: inc/elementor/widgets/global/minicart.php:581
@@ -3044,20 +3146,20 @@ msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:866
 #: inc/elementor/widgets/global/blog-base.php:1008
-#: inc/elementor/widgets/global/button.php:399
-#: inc/elementor/widgets/global/course-base.php:870
-#: inc/elementor/widgets/global/course-base.php:949
-#: inc/elementor/widgets/global/course-base.php:1026
+#: inc/elementor/widgets/global/button.php:401
+#: inc/elementor/widgets/global/course-base.php:876
+#: inc/elementor/widgets/global/course-base.php:955
+#: inc/elementor/widgets/global/course-base.php:1032
 #: inc/elementor/widgets/global/minicart.php:557
 msgid "Vertical Orientation"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:876
 #: inc/elementor/widgets/global/blog-base.php:1018
-#: inc/elementor/widgets/global/button.php:409
-#: inc/elementor/widgets/global/course-base.php:880
-#: inc/elementor/widgets/global/course-base.php:959
-#: inc/elementor/widgets/global/course-base.php:1036
+#: inc/elementor/widgets/global/button.php:411
+#: inc/elementor/widgets/global/course-base.php:886
+#: inc/elementor/widgets/global/course-base.php:965
+#: inc/elementor/widgets/global/course-base.php:1042
 #: inc/elementor/widgets/global/heading.php:268
 #: inc/elementor/widgets/global/icon-box.php:70
 #: inc/elementor/widgets/global/image-accordion.php:102
@@ -3073,7 +3175,7 @@ msgid "Bottom"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:1122
-#: inc/elementor/widgets/global/course-base.php:1147
+#: inc/elementor/widgets/global/course-base.php:1153
 #: inc/elementor/widgets/global/dark-mode.php:186
 #: inc/elementor/widgets/global/dark-mode.php:232
 #: inc/elementor/widgets/single-course/course-category.php:156
@@ -3082,14 +3184,14 @@ msgid "Color Hover"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:1157
-#: inc/elementor/widgets/global/course-base.php:1212
+#: inc/elementor/widgets/global/course-base.php:1218
 #: inc/elementor/widgets/global/product-base.php:418
 msgid "Excerpt"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:1184
-#: inc/elementor/widgets/global/course-base.php:1182
-#: inc/elementor/widgets/global/course-base.php:1239
+#: inc/elementor/widgets/global/course-base.php:1188
+#: inc/elementor/widgets/global/course-base.php:1245
 #: inc/elementor/widgets/loop-item/loop-item-excerpt.php:119
 #: inc/elementor/widgets/loop-item/loop-item-title.php:62
 msgid "Max Line"
@@ -3102,7 +3204,7 @@ msgstr ""
 #: inc/elementor/widgets/global/blog-base.php:1252
 #: inc/elementor/widgets/global/breadcrumb.php:77
 #: inc/elementor/widgets/global/categories.php:114
-#: inc/elementor/widgets/global/course-base.php:1296
+#: inc/elementor/widgets/global/course-base.php:1302
 #: inc/elementor/widgets/single-post/post-info.php:530
 #: inc/elementor/widgets/single-post/post-info.php:572
 #: inc/elementor/widgets/single-product/product-rating.php:102
@@ -3114,14 +3216,14 @@ msgid "Extra"
 msgstr ""
 
 #: inc/elementor/widgets/global/blog-base.php:1322
-#: inc/elementor/widgets/global/course-base.php:1329
+#: inc/elementor/widgets/global/course-base.php:1335
 msgid "Separator, Icon"
 msgstr ""
 
-#: inc/elementor/widgets/global/blog-base.php:1419
+#: inc/elementor/widgets/global/blog-base.php:1420
 #: inc/elementor/widgets/global/contact-form-7.php:139
 #: inc/elementor/widgets/global/contact-form-7.php:381
-#: inc/elementor/widgets/global/course-base.php:1706
+#: inc/elementor/widgets/global/course-base.php:1712
 #: inc/elementor/widgets/global/icon-box.php:327
 #: inc/elementor/widgets/global/login-popup.php:297
 #: inc/elementor/widgets/global/minicart.php:222
@@ -3131,7 +3233,7 @@ msgstr ""
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:101
 #: inc/elementor/widgets/single-course-item/course-item-data.php:180
 #: inc/elementor/widgets/single-course-item/course-item-data.php:450
-#: inc/elementor/widgets/single-product/product-image.php:345
+#: inc/elementor/widgets/single-product/product-image.php:350
 #: inc/utilities/group-control-trait.php:374
 #: inc/utilities/group-control-trait.php:1323
 msgctxt "Border Control"
@@ -3221,6 +3323,7 @@ msgstr ""
 #: inc/elementor/widgets/global/social.php:57
 #: inc/elementor/widgets/loop-item/loop-item-info.php:237
 #: inc/elementor/widgets/loop-item/loop-product-button.php:61
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:56
 #: inc/elementor/widgets/loop-item/loop-product-sale.php:53
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:74
 #: inc/elementor/widgets/single-course-item/course-item-search-form.php:82
@@ -3277,7 +3380,7 @@ msgstr ""
 msgid "Hover Effect"
 msgstr ""
 
-#: inc/elementor/widgets/global/button.php:353
+#: inc/elementor/widgets/global/button.php:355
 msgid "Dot Hover Effect"
 msgstr ""
 
@@ -3417,72 +3520,66 @@ msgstr ""
 msgid "Button Alignment"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:147
+#: inc/elementor/widgets/global/course-base.php:150
 msgid "Hide Label"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:162
+#: inc/elementor/widgets/global/course-base.php:165
 msgid "Duration Icon"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:177
+#: inc/elementor/widgets/global/course-base.php:180
 msgid "Level Icon"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:471
+#: inc/elementor/widgets/global/course-base.php:475
 #: inc/elementor/widgets/global/product-base.php:148
 msgid "Show Image"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:638
+#: inc/elementor/widgets/global/course-base.php:644
 msgid "Course"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:1196
+#: inc/elementor/widgets/global/course-base.php:1202
 msgid "Min Height (px)"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:1390
+#: inc/elementor/widgets/global/course-base.php:1396
 msgid "Avatar Instructor"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:1418
+#: inc/elementor/widgets/global/course-base.php:1424
 #: inc/elementor/widgets/loop-item/loop-item-info.php:100
 #: inc/elementor/widgets/single-post/post-info.php:112
 msgid "Avatar Size"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:1468
+#: inc/elementor/widgets/global/course-base.php:1474
 msgid "Regular"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:1496
+#: inc/elementor/widgets/global/course-base.php:1502
 msgid "Free"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:1523
+#: inc/elementor/widgets/global/course-base.php:1529
 msgid "Sale"
 msgstr ""
 
-#: inc/elementor/widgets/global/course-base.php:2054
-#: inc/elementor/widgets/single-course/course-meta.php:92
-#: inc/elementor/widgets/single-course/course-meta.php:485
-msgid "Lifetime access"
-msgstr ""
-
-#: inc/elementor/widgets/global/course-base.php:2107
+#: inc/elementor/widgets/global/course-base.php:2135
 msgid "%d lesson"
 msgid_plural "%d lessons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/elementor/widgets/global/course-base.php:2132
+#: inc/elementor/widgets/global/course-base.php:2160
 msgid "%d quiz"
 msgid_plural "%d quizzes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/elementor/widgets/global/course-base.php:2157
+#: inc/elementor/widgets/global/course-base.php:2185
 msgid "%d student"
 msgid_plural "%d students"
 msgstr[0] ""
@@ -3614,6 +3711,8 @@ msgid "Icon Spacing"
 msgstr ""
 
 #: inc/elementor/widgets/global/heading.php:17
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:50
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:164
 #: inc/elementor/widgets/single-product/product-additional-information.php:46
 #: inc/elementor/widgets/single-product/product-related.php:224
 #: inc/elementor/widgets/single-product/product-related.php:232
@@ -3800,8 +3899,8 @@ msgstr ""
 #: inc/elementor/widgets/global/icon-box.php:162
 #: inc/elementor/widgets/global/icon-box.php:205
 #: inc/elementor/widgets/global/testimonial.php:402
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:53
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:163
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:54
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:164
 #: inc/utilities/group-control-trait.php:224
 msgid "Number"
 msgstr ""
@@ -3813,7 +3912,7 @@ msgstr ""
 #: inc/elementor/widgets/global/icon-box.php:215
 #: inc/elementor/widgets/single-course-item/back-to-course.php:164
 #: inc/elementor/widgets/single-course-item/course-close-sidebar.php:86
-#: inc/elementor/widgets/single-product/product-image.php:288
+#: inc/elementor/widgets/single-product/product-image.php:293
 msgid "Icon Size (px)"
 msgstr ""
 
@@ -5018,8 +5117,8 @@ msgstr ""
 #: inc/elementor/widgets/global/social-share.php:163
 #: inc/elementor/widgets/global/social.php:193
 #: inc/elementor/widgets/global/video.php:262
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:48
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:252
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:65
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:387
 #: inc/elementor/widgets/loop-item/loop-product-sale.php:61
 #: inc/elementor/widgets/single-course-item/course-item-nav.php:190
 #: inc/elementor/widgets/single-course/course-category.php:96
@@ -5058,6 +5157,7 @@ msgstr ""
 #: inc/elementor/widgets/global/social-share.php:297
 #: inc/elementor/widgets/global/social-share.php:465
 #: inc/elementor/widgets/global/social.php:379
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:149
 #: inc/utilities/group-control-trait.php:359
 msgid "Border radius"
 msgstr ""
@@ -5546,10 +5646,6 @@ msgstr ""
 msgid "Gallery Position"
 msgstr ""
 
-#: inc/elementor/widgets/global/testimonial.php:1253
-msgid "Scale"
-msgstr ""
-
 #: inc/elementor/widgets/global/testimonial.php:1401
 msgid "Separetor"
 msgstr ""
@@ -5678,60 +5774,68 @@ msgstr ""
 msgid "Product Count Down"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:54
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:57
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:71
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:74
 #: inc/elementor/widgets/single-course/course-offer-end.php:72
 #: inc/elementor/widgets/single-course/course-offer-end.php:75
 msgid "Days"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:56
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:73
 msgid "d"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:64
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:67
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:81
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:84
 #: inc/elementor/widgets/single-course/course-offer-end.php:82
 #: inc/elementor/widgets/single-course/course-offer-end.php:85
 msgid "Hours"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:66
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:83
 msgid "h"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:74
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:77
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:91
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:94
 #: inc/elementor/widgets/single-course/course-offer-end.php:92
 #: inc/elementor/widgets/single-course/course-offer-end.php:95
 msgid "Minutes"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:76
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:93
 msgid "m"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:84
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:87
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:101
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:104
 #: inc/elementor/widgets/single-course/course-offer-end.php:102
 #: inc/elementor/widgets/single-course/course-offer-end.php:105
 msgid "Seconds"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:86
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:103
 #: inc/elementor/widgets/single-course/course-offer-end.php:104
 msgid "s"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:104
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:113
+msgid "Style Count Down"
+msgstr ""
+
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:214
+msgid "Spacing(px)"
+msgstr ""
+
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:239
 msgid "Label View"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:156
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:291
 msgid "Min Width"
 msgstr ""
 
-#: inc/elementor/widgets/loop-item/loop-product-countdown.php:224
+#: inc/elementor/widgets/loop-item/loop-product-countdown.php:359
 msgid "Digits"
 msgstr ""
 
@@ -5785,7 +5889,7 @@ msgid "Out of stock Color"
 msgstr ""
 
 #: inc/elementor/widgets/loop-item/loop-product-stock.php:112
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:63
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:64
 #: inc/elementor/widgets/single-post/reading-time-post.php:140
 #: inc/utilities/group-control-trait.php:225
 msgid "Progress"
@@ -5999,36 +6103,36 @@ msgstr ""
 msgid "Prev"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:19
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:20
 msgid "Course items progress"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:52
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:53
 msgid "% Completed"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:54
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:256
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:55
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:257
 msgid "Expire Time"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:55
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:56
 msgid "Progress Bar"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:138
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:139
 msgid "Progress Bar Color"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:215
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:216
 msgid "Results"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:357
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:361
 msgid "% Complete"
 msgstr ""
 
-#: inc/elementor/widgets/single-course-item/course-item-progress.php:394
+#: inc/elementor/widgets/single-course-item/course-item-progress.php:396
 msgid "Expire time: "
 msgstr ""
 
@@ -6277,6 +6381,11 @@ msgstr ""
 #: inc/elementor/widgets/single-course/course-user-time.php:83
 #: inc/elementor/widgets/single-course/course-user-time.php:227
 msgid "Lifetime"
+msgstr ""
+
+#: inc/elementor/widgets/single-course/course-meta.php:92
+#: inc/elementor/widgets/single-course/course-meta.php:485
+msgid "Lifetime access"
 msgstr ""
 
 #: inc/elementor/widgets/single-course/course-meta.php:93
@@ -6750,11 +6859,11 @@ msgstr ""
 msgid "Border Color Active"
 msgstr ""
 
-#: inc/elementor/widgets/single-product/product-image.php:379
+#: inc/elementor/widgets/single-product/product-image.php:384
 msgid "Horizontal Orientation (px)"
 msgstr ""
 
-#: inc/elementor/widgets/single-product/product-image.php:393
+#: inc/elementor/widgets/single-product/product-image.php:398
 msgid "Vertical Position (px)"
 msgstr ""
 
@@ -6872,29 +6981,29 @@ msgstr ""
 msgid "Enter 0 for view all product."
 msgstr ""
 
-#: inc/modules/archive-course/class-init.php:98
+#: inc/modules/archive-course/class-init.php:121
 msgid "All course archives"
 msgstr ""
 
-#: inc/modules/archive-course/class-init.php:103
+#: inc/modules/archive-course/class-init.php:126
 msgid "Course page"
 msgstr ""
 
-#: inc/modules/archive-course/class-init.php:108
+#: inc/modules/archive-course/class-init.php:131
 #: inc/modules/archive-post/class-init.php:107
 msgid "All categories"
 msgstr ""
 
-#: inc/modules/archive-course/class-init.php:113
+#: inc/modules/archive-course/class-init.php:136
 #: inc/modules/archive-post/class-init.php:112
 msgid "All tags"
 msgstr ""
 
-#: inc/modules/archive-course/class-init.php:118
+#: inc/modules/archive-course/class-init.php:141
 msgid "Course search page"
 msgstr ""
 
-#: inc/modules/archive-course/class-init.php:123
+#: inc/modules/archive-course/class-init.php:146
 msgid "Select course term (category, tag)"
 msgstr ""
 
@@ -6967,11 +7076,11 @@ msgstr ""
 msgid "Loop Item"
 msgstr ""
 
-#: inc/modules/loop-item/class-init.php:277
+#: inc/modules/loop-item/class-init.php:280
 msgid "Please enable <b>Flexbox Container</b> in Elementor > Settings > Features: %s"
 msgstr ""
 
-#: inc/modules/loop-item/class-init.php:277
+#: inc/modules/loop-item/class-init.php:280
 #: inc/modules/single-course-item/class-init.php:199
 msgid "Go to Settings"
 msgstr ""
@@ -7240,10 +7349,6 @@ msgstr ""
 
 #: inc/utilities/group-control-trait.php:1033
 msgid "Infinite Scroll"
-msgstr ""
-
-#: inc/utilities/group-control-trait.php:1042
-msgid "Page Limit"
 msgstr ""
 
 #: inc/utilities/group-control-trait.php:1057

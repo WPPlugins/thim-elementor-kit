@@ -74,7 +74,7 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 				'condition'   => array(
 					'display' => 'icon_tooltip',
 				),
-				'exclude_inline_options' =>['svg']
+				// 'exclude_inline_options' =>['svg']
 			)
 		);
 		$this->end_controls_section();
@@ -119,7 +119,7 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER }}.thim-ekit-btn-icon_tooltip'          => '--thim-ekit-icon-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER }}.thim-ekit-btn-icon_tooltip'          => '--thim-ekit-icon-size: {{SIZE}}{{UNIT}};', 
  				),
 			)
 		);
@@ -130,7 +130,7 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-btn-icon_tooltip'          => '--thim-ekit-icon-color: {{VALUE}};',
+					'{{WRAPPER}}.thim-ekit-btn-icon_tooltip'          => '--thim-ekit-icon-color: {{VALUE}};',
 				),
 			)
 		);

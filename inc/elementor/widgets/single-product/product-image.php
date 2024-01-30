@@ -135,11 +135,11 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 		);
 		$this->end_controls_section();
 
-		$this->_register_setting_slider_nav_style(
+		$this->_register_setting_thumb_slider_nav_style(
 			esc_html__( 'Nav Feature', 'thim-elementor-kit' ), 'feature', '.ekits-product-slides__wrapper'
 		);
 
-		$this->_register_setting_slider_nav_style(
+		$this->_register_setting_thumb_slider_nav_style(
 			esc_html__( 'Nav Thumbnail', 'thim-elementor-kit' ), 'thumbnail', '.ekits-product-thumbnails__wrapper'
 		);
 
@@ -270,16 +270,21 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-	protected function _register_setting_slider_nav_style( $label, $key, $class_name ) {
+	protected function _register_setting_thumb_slider_nav_style( $label, $key, $class_name, $condition = null ) {
+		$section_args = [
+			'label'     => $label,
+			'tab'       => Controls_Manager::TAB_STYLE,
+			'condition' => array(
+				'thumb_style' => 'slides'
+			),
+		];
+
+		if ( is_array( $condition ) ) {
+			$section_args['condition'] = $condition;
+		}
+
 		$this->start_controls_section(
-			$key . '_nav_style_tab',
-			[
-				'label'     => $label,
-				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => array(
-					'thumb_style' => 'slides'
-				),
-			]
+			$key . '_nav_style_tab', $section_args
 		);
 
 		$this->add_responsive_control(

@@ -1332,6 +1332,7 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__meta span:before, {{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__meta i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__meta svg path' => 'fill: {{VALUE}};',
 				),
 			)
 		);
@@ -1396,7 +1397,7 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				),
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more i' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more i,{WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more svg' => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -1474,6 +1475,7 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more svg path' => 'fill: {{VALUE}};',
 				),
 			)
 		);
@@ -1527,6 +1529,7 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more:hover i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more:hover svg path' => 'fill: {{VALUE}};',
 				),
 			)
 		);

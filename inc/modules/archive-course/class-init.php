@@ -1,6 +1,7 @@
 <?php
 namespace Thim_EL_Kit\Modules\ArchiveCourse;
 
+use LearnPress;
 use Thim_EL_Kit\Modules\Modules;
 use Thim_EL_Kit\SingletonTrait;
 
@@ -27,7 +28,11 @@ class Init extends Modules {
 	 *
 	 * @param $query \WP_Query
 	 */
-	public function pre_get_posts( \WP_Query $q ) : \WP_Query {
+	public function pre_get_posts( \WP_Query $q ): \WP_Query {
+		if ( ! $q->is_main_query() ) {
+			return $q;
+		}
+
 		$is_archive_course = learn_press_is_courses() || learn_press_is_course_tag() || learn_press_is_course_category() || learn_press_is_search() || learn_press_is_course_tax();
 
 		if ( $is_archive_course && ! $this->is_editor_preview() && ! is_admin() && method_exists( $this, 'get_layout_id' ) ) {
@@ -36,10 +41,28 @@ class Init extends Modules {
 			if ( ! empty( $post_id ) ) {
 				$limit = \LP_Settings::get_option( 'archive_course_limit', 6 );
 				$q->set( 'posts_per_page', $limit );
+
+				// Deregister LearnPress scripts/styles on archive course page, category, tag course page.
+				if ( version_compare( LearnPress::instance()->version, '4.2.6-beta-0', '>=' ) ) {
+					add_action( 'wp_enqueue_scripts', [ $this, 'deregister_lp_scripts' ], 1000 );
+				}
 			}
 		}
 
 		return $q;
+	}
+
+	/**
+	 * Deregister LearnPress scripts/styles on archive course page, category, tag course page.
+	 * Remove styles, js courses.
+	 *
+	 * @return void
+	 */
+	public function deregister_lp_scripts() {
+		wp_dequeue_script( 'lp-courses' );
+		wp_deregister_script( 'lp-courses' );
+		wp_dequeue_style( 'learnpress' );
+		wp_deregister_style( 'learnpress' );
 	}
 
 	public function is( $condition ) {

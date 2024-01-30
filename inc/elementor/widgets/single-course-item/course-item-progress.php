@@ -4,6 +4,7 @@ namespace Elementor;
 use Elementor\Plugin;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
+use LearnPress\TemplateHooks\UserItem\UserCourseTemplate;
 
 class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 
@@ -332,7 +333,10 @@ class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 									$this->render_number( $completed_items, $course );
 									break;
 								case 'expire_time':
-									$this->render_expire_time( $expiration_time );
+									if ( ! empty( $expiration_time ) ) {
+										$this->render_expire_time( $course_data );
+									}
+
 									break;
 								case 'progress_bar':
 									$this->render_progress_bar( $percentage );
@@ -385,14 +389,12 @@ class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 		</div>
 		<?php
 	}
-	protected function render_expire_time( $expiration_time ){
-		if ( ! $expiration_time ) {
-			return;
-		}
+	protected function render_expire_time( $user_course ){
+		$userCourseTemplate = UserCourseTemplate::instance();
 		?>
 		<span class="expire-time">
 			<?php echo esc_html__( 'Expire time: ', 'thim-elementor-kit' ); ?>
-			<span class="time"><?php echo wp_kses_post( $expiration_time->format( get_option( 'date_format' ) ) ); ?></span>
+			<span class="time"><?php echo wp_kses_post( $userCourseTemplate->html_expire_date_time( $user_course, false ) ); ?></span>
 		</span>
 		<?php
 	}

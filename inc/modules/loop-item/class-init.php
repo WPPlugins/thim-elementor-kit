@@ -230,28 +230,31 @@ class Init extends Modules {
 		if ( $type === 'loop_item' ) {
 			$preview_id = $this->get_preview_id();
 			$post_type  = get_post_meta( get_the_ID(), 'thim_loop_item_post_type', true );
-
-			if ( $preview_id ) {
-				$query = array(
-					'p'         => absint( $preview_id ),
-					'post_type' => $post_type,
-				);
-			} else {
-				$query_vars = array(
-					'post_type'      => $post_type,
-					'posts_per_page' => 1,
-				);
-
-				$posts = get_posts( $query_vars );
-
-				if ( ! empty( $posts ) ) {
-					$query = array(
-						'p'         => $posts[0]->ID,
-						'post_type' => $post_type,
+			$args = array(
+				'p'         => absint( $preview_id ),
+				'post_type' => $post_type,
+			);	
+			if(post_type_exists($post_type)){
+				if ( $preview_id ) {
+					$query = $args;
+				} else {
+					$query_vars = array(
+						'post_type'      => $post_type,
+						'posts_per_page' => 1,
 					);
-				}
-			}
 
+					$posts = get_posts( $query_vars );
+
+					if ( ! empty( $posts ) ) {
+						$query = array(
+							'p'         => $posts[0]->ID,
+							'post_type' => $post_type,
+						);
+					}
+				}
+			}else{
+				$query = apply_filters('thim-kits/data-loop-item/custom-query',$args);
+			}	
 			if ( ! empty( $query ) ) {
 				\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 			}

@@ -34,7 +34,7 @@ trait GroupControlTrait {
 				<?php endif; ?>
 
 				<?php if ( ! empty( $settings['load_more_spinner']['value'] ) ) : ?>
-					<div class="thim-ekits-archive__loadmore-spinner">
+					<div class="thim-ekits-archive__loadmore-spinner hide">
 						<?php Icons_Manager::render_icon( $settings['load_more_spinner'], array( 'aria-hidden' => 'true' ) ); ?>
 					</div>
 				<?php endif; ?>
@@ -920,7 +920,7 @@ trait GroupControlTrait {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#fff',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-slider-nav' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-slider-nav' => 'color: {{VALUE}};fill: {{VALUE}}',
 				),
 			)
 		);
@@ -969,7 +969,7 @@ trait GroupControlTrait {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-slider-nav:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-slider-nav:hover' => 'color: {{VALUE}};fill: {{VALUE}}',
 				),
 			)
 		);
@@ -1036,7 +1036,7 @@ trait GroupControlTrait {
 			)
 		);
 
-		$this->add_control(
+		/*$this->add_control(
 			'pagination_page_limit',
 			array(
 				'label'     => esc_html__( 'Page Limit', 'thim-elementor-kit' ),
@@ -1049,7 +1049,7 @@ trait GroupControlTrait {
 					),
 				),
 			)
-		);
+		);*/
 
 		$this->add_control(
 			'pagination_numbers_shorten',
@@ -1665,7 +1665,7 @@ trait GroupControlTrait {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',

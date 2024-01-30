@@ -1308,15 +1308,26 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 	protected function render_thumbnail( $settings, $item, $key ) {
 		$settings['thumbnail_id'] = $item['member_image'];
 		$thumbnail_html           = Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail_size', 'thumbnail_id' );
+		$op_tag = $cl_tag = '';
+		if ( $settings['enable_link_member'] == 'yes' ) {
+			$member_link     = $settings['link_member']['url'] ? $settings['link_member']['url'] : '#';
+			$attributes_html = 'on' === $settings['link_member']['is_external'] ? 'target="_blank" rel="noopener noreferrer"' : '';
+			$op_tag          = '<a class="thim-ekit-team__link" href="' . esc_url( $member_link ) . '" ' . $attributes_html . '>';
+			$cl_tag          = '</a>';
+		}
 
 		if ( empty( $thumbnail_html ) ) {
 			return;
 		}
 		?>
 		<div class="thim-ekit-team__thumbnail">
+			<?php echo wp_kses_post( $op_tag ); ?>
 			<div class="thim-ekit-team__image">
-				<?php echo wp_kses_post( $thumbnail_html ); ?>
+				<?php
+ 				echo wp_kses_post( $thumbnail_html );
+ 				?>
 			</div>
+			<?php echo wp_kses_post( $cl_tag ); ?>
 			<?php
 			if ( apply_filters( 'thim-kits-team/thumbnail-social', true ) ) {
 				echo $this->render_member_social( $item, $key );

@@ -1,8 +1,10 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
+use LearnPress;
 use LearnPress\TemplateHooks\Course\SingleCourseTemplate;
 use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Control_Manager;
 use LP_Course;
@@ -17,7 +19,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$this->_register_style_content();
 		$this->_register_style_meta_data();
 	}
-	protected function _register_control_repeater($repeater){
+
+	protected function _register_control_repeater( $repeater ) {
 		$repeater->add_control(
 			'key',
 			array(
@@ -454,6 +457,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		);
 
 	}
+
 	protected function _register_content() {
 		$this->start_controls_section(
 			'section_content',
@@ -534,7 +538,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		);
 		$repeater = new \Elementor\Repeater();
 
-		$this->_register_control_repeater($repeater);
+		$this->_register_control_repeater( $repeater );
 		$this->add_control(
 			'repeater',
 			array(
@@ -576,6 +580,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 
 		$this->end_controls_section();
 	}
+
 	protected function _register_style_layout() {
 		$this->start_controls_section(
 			'section_design_layout',
@@ -631,12 +636,13 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 
 		$this->end_controls_section();
 	}
+
 	protected function _register_style_course() {
 		$this->start_controls_section(
 			'section_style_course',
 			array(
-				'label' => esc_html__( 'Course', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Course', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -751,8 +757,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_image_style',
 			array(
-				'label' => esc_html__( 'Image', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Image', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -1065,8 +1071,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_content',
 			array(
-				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Content', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -1272,8 +1278,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_meta_data_style_content',
 			array(
-				'label' => esc_html__( 'Meta Data', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Meta Data', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -1862,13 +1868,13 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 								$this->render_price( $course );
 								break;
 							case 'content':
-								$this->render_excerpt( $settings, $item );
+								$this->render_excerpt( $settings, $item, $course );
 								break;
 							case 'meta_data':
 								$this->render_meta_data( $settings, $item, $course );
 								break;
 							case 'read_more':
-								$this->render_read_more( $settings, $item['read_more_text'], $item['read_more_icon'] );
+								$this->render_read_more( $settings, $item['read_more_text'], $item['read_more_icon'], $course );
 								break;
 						}
 					}
@@ -1896,26 +1902,32 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		<?php
 	}
 
+	/**
+	 * @param array $settings
+	 * @param LP_Course $course
+	 *
+	 * @return void
+	 */
 	protected function render_thumbnail( $settings, $course ) {
 		if ( ! $settings['show_image'] ) {
 			return;
 		}
 
 		$settings['image_size'] = array(
-			'id' => get_post_thumbnail_id(),
+			'id' => get_post_thumbnail_id( $course->get_id() ),
 		);
 
 		$thumbnail_html = Group_Control_Image_Size::get_attachment_image_html( $settings, 'image_size' );
 
 		if ( empty( $thumbnail_html ) ) {
-			$thumbnail_html = LP()->image( 'no-image.png' );
+			$thumbnail_html = LearnPress::instance()->image( 'no-image.png' );
 			$thumbnail_html = sprintf( '<img src="%s" alt="%s">', esc_url( $thumbnail_html ), 'course thumbnail' );
 		}
 
 		$attributes_html = $this->get_optional_link_attributes_html( $settings );
 		?>
 		<div class="thim-ekits-course__thumbnail">
-			<a href="<?php echo esc_url( get_the_permalink( get_the_ID() ) ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>
+			<a href="<?php echo esc_url( $course->get_permalink() ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>
 			   class="course-thumbnail">
 				<?php echo wp_kses_post( $thumbnail_html ); ?>
 			</a>
@@ -1932,8 +1944,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 
 	/**
 	 * @param LP_Course $course
-	 * @param array     $settings
-	 * @param array     $item
+	 * @param array $settings
+	 * @param array $item
 	 *
 	 * @return void
 	 */
@@ -1956,7 +1968,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 
 	/**
 	 * @param LP_Course $course
-	 * @param string    $tag_html
+	 * @param string $tag_html
 	 *
 	 * @return void
 	 */
@@ -1977,10 +1989,17 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		<?php
 	}
 
-	protected function render_excerpt( $settings, $item ) {
+	/**
+	 * @param $settings
+	 * @param $item
+	 * @param LP_Course $course
+	 *
+	 * @return void
+	 */
+	protected function render_excerpt( $settings, $item, $course ) {
 		?>
 		<div class="thim-ekits-course__excerpt">
-			<?php echo wp_kses_post( wp_trim_words( get_the_excerpt( get_the_ID() ), absint( $item['excerpt_lenght'] ), esc_html( $item['excerpt_more'] ) ) ); ?>
+			<?php echo wp_kses_post( wp_trim_words( get_the_excerpt( $course->get_id() ), absint( $item['excerpt_lenght'] ), esc_html( $item['excerpt_more'] ) ) ); ?>
 		</div>
 		<?php
 	}
@@ -1994,10 +2013,10 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			foreach ( $meta_data as $key => $data ) {
 				switch ( $data ) {
 					case 'duration':
-						$this->render_duration( $item );
+						$this->render_duration( $item, $course );
 						break;
 					case 'level':
-						$this->render_level( $item );
+						$this->render_level( $item, $course );
 						break;
 					case 'instructor':
 						$this->render_instructor( $settings, $course );
@@ -2015,10 +2034,10 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 						$this->render_price( $course, 'span' );
 						break;
 					case 'category':
-						$this->render_categories( $item );
+						$this->render_categories( $item, $course );
 						break;
 					case 'tag':
-						$this->render_tags( $item );
+						$this->render_tags( $item, $course );
 						break;
 				}
 			}
@@ -2035,39 +2054,48 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			$this->render_instructor( $settings, $course );
 		}
 		if ( in_array( 'category', $meta_data_inner_image ) ) {
-			$this->render_categories();
+			$this->render_categories( $settings, $course );
 		}
 
 		if ( in_array( 'price', $meta_data_inner_image ) ) {
 			$this->render_price( $course );
 		}
 		if ( in_array( 'read_more', $meta_data_inner_image ) ) {
-			$this->render_read_more( $settings, $settings['read_more_text_inner_image'], $settings['read_more_icon_inner_image'] );
+			$this->render_read_more( $settings, $settings['read_more_text_inner_image'], $settings['read_more_icon_inner_image'], $course );
 		}
 	}
 
-	protected function render_duration( $settings ) {
+	/**
+	 * @param $settings
+	 * @param LP_Course $course
+	 *
+	 * @return void
+	 */
+	protected function render_duration( $settings, $course ) {
+		$singleCourseTemplate = SingleCourseTemplate::instance();
 		?>
 		<span class="thim-ekits-course__duration">
 			<?php
 			Icons_Manager::render_icon( $settings['duration_icon_meta_data'], array( 'aria-hidden' => 'true' ) );
-			echo wp_kses_post( learn_press_get_post_translated_duration( get_the_ID(), esc_html__( 'Lifetime access', 'thim-elementor-kit' ) ) );
+			echo wp_kses_post( $singleCourseTemplate->html_duration( $course ) );
 			?>
 		</span>
 		<?php
 	}
 
-	protected function render_level( $settings ) {
-		$level = learn_press_get_post_level( get_the_ID() );
-
-		if ( ! $level ) {
-			return;
-		}
+	/**
+	 * @param $settings
+	 * @param LP_Course $course
+	 *
+	 * @return void
+	 */
+	protected function render_level( $settings, $course ) {
+		$singleCourseTemplate = SingleCourseTemplate::instance();
 		?>
 		<span class="thim-ekits-course__level">
 			<?php
 			Icons_Manager::render_icon( $settings['level_icon_meta_data'], array( 'aria-hidden' => 'true' ) );
-			echo esc_html( $level );
+			echo $singleCourseTemplate->html_level( $course );
 			?>
 		</span>
 		<?php
@@ -2161,49 +2189,76 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		<?php
 	}
 
-	protected function render_categories( $settings = '' ) {
-		$categories = get_the_term_list( '', 'course_category' );
+	/**
+	 * @param $settings
+	 * @param LP_Course $course
+	 *
+	 * @return void
+	 */
+	protected function render_categories( $settings, $course ) {
+		$singleCourseTemplate = SingleCourseTemplate::instance();
+		$html_categories      = $singleCourseTemplate->html_categories( $course );
 
-		if ( empty( $categories ) ) {
+		if ( empty( $html_categories ) ) {
 			return;
 		}
+
 		?>
 		<span class="thim-ekits-course__categories">
 			<?php
 			if ( $settings ) {
 				Icons_Manager::render_icon( $settings['category_icon_meta_data'], array( 'aria-hidden' => 'true' ) );
 			}
-			echo wp_kses_post( $categories );
+			echo $html_categories;
 			?>
 		</span>
 		<?php
 	}
 
-	protected function render_tags( $settings ) {
-		$tags = get_the_tag_list( '', 'course_tag' );
+	/**
+	 * @param $settings
+	 * @param LP_Course $course
+	 *
+	 * @return void
+	 */
+	protected function render_tags( $settings, $course ) {
+		$singleCourseTemplate = SingleCourseTemplate::instance();
+		if ( ! is_callable( array( $singleCourseTemplate, 'html_tags' ) ) ) {
+			return;
+		}
 
-		if ( empty( $tags ) ) {
+		$html_tags            = $singleCourseTemplate->html_tags( $course );
+
+		if ( empty( $html_tags ) ) {
 			return;
 		}
 		?>
 		<span class="thim-ekits-course__tags">
 			<?php
 			Icons_Manager::render_icon( $settings['tag_icon_meta_data'], array( 'aria-hidden' => 'true' ) );
-			echo wp_kses_post( $tags );
+			echo $html_tags;
 			?>
 		</span>
 		<?php
 	}
 
-	protected function render_read_more( $settings, $text_read_more, $icon = '' ) {
+	/**
+	 * @param $settings
+	 * @param $text_read_more
+	 * @param $icon
+	 * @param LP_Course $course
+	 *
+	 * @return void
+	 */
+	protected function render_read_more( $settings, $text_read_more, $icon, $course ) {
 		$attributes_html = $this->get_optional_link_attributes_html( $settings );
 		?>
 		<a class="thim-ekits-course__read-more"
-		   href="<?php echo esc_url( get_the_permalink( get_the_ID() ) ); ?>" <?php echo wp_kses_post( $attributes_html ); ?>>
+		   href="<?php echo esc_url( $course->get_permalink() ); ?>" <?php echo wp_kses_post( $attributes_html ); ?>>
 			<?php
 			echo esc_html( $text_read_more );
 
-			if ( $icon ) {
+			if ( ! empty( $icon ) ) {
 				Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) );
 			}
 			?>

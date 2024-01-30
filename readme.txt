@@ -5,7 +5,7 @@ Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
 Tested up to: 6.4.2
 Requires PHP: 7.4
-Stable tag: 1.1.7.5
+Stable tag: 1.1.8
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,16 @@ Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LM
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.1.8 (2024-01-29) =
+- Added: options choose icon svg for widget add to cart.
+- Added: Options select animation for widget.
+- Tweaked: archive list courses.
+- Compatible with Course Filter of LP v4.2.6 make faster, UX better.
+- Remove option "Page Limit" of widget Archive List Courses.
+- Fixed: js elementorFrontendConfig not defined.
+- Fixed: style of icon svg when choose Inline Font Icons.
+
 = 1.1.7.5 (2023-12-22) =
 - Added New widget Reading Time Post for Template Single Blog
 - Fixed some icon Search Form when click

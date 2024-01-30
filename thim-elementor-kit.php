@@ -3,13 +3,14 @@
  * Plugin Name: Thim Elementor Kit
  * Description: It is page builder for the Elementor page builder.
  * Author: ThimPress
- * Version: 1.1.7.5
+ * Version: 1.1.8
  * Author URI: http://thimpress.com
- * Requires at least: 5.2
- * Tested up to: 6.4
+ * Requires at least: 6.3
+ * Tested up to: 6.4.2
  * Requires PHP: 7.0
  * Text Domain: thim-elementor-kit
  * Domain Path: /languages/
+ * Elementor tested up to: 3.19.0
  */
 
 use Elementor\Core\Files\Manager as Files_Manager;
@@ -17,11 +18,11 @@ use Elementor\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THIM_EKIT_VERSION', '1.1.7.5' );
-define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
-define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'THIM_EKIT_PLUGIN_FILE', __FILE__ );
-define( 'THIM_EKIT_PLUGIN_BASE', plugin_basename( __FILE__ ) );
+define( 'THIM_EKIT_VERSION', '1.1.8' );
+const THIM_EKIT_PLUGIN_FILE = __FILE__;
+define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( THIM_EKIT_PLUGIN_FILE ) );
+define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( THIM_EKIT_PLUGIN_FILE ) );
+define( 'THIM_EKIT_PLUGIN_BASE', plugin_basename( THIM_EKIT_PLUGIN_FILE ) );
 define( 'THIM_EKIT_DEV', false );
 
 /**

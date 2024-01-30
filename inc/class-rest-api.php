@@ -364,12 +364,15 @@ class Rest_API {
 
 	// Use in Select Post Preview in Elementor.
 	public function get_posts( \WP_REST_Request $request ) {
-		$query_args = array(
-			'post_type'      => $request['post_type'] ?? 'post',
-			'post_status'    => 'publish',
-			'posts_per_page' => 15,
-		);
-
+		if ( post_type_exists( $request['post_type'] ) ) {
+			$query_args = array(
+				'post_type'      => $request['post_type'] ?? 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => 15,
+			);
+		} else {
+			$query_args = apply_filters( 'thim_ekit/rest_api/get_custom_post', array() );
+		}
 		if ( isset( $request['ids'] ) ) {
 			$ids                    = explode( ',', $request['ids'] );
 			$query_args['post__in'] = $ids;
@@ -448,19 +451,24 @@ class Rest_API {
 				$type = get_post_type( $id );
 
 				// Get the translation id (trid)
-				$trid = wpml_get_content_trid( 'post_' . $type, $id );
+				$get_language_args           = array(
+					'element_id'   => $id,
+					'element_type' => 'post_' . $type,
+				);
+				$original_post_language_info = apply_filters( 'wpml_element_language_details', null, $get_language_args );
+				$trid                        = $original_post_language_info->trid;
 
 				// Set the desired language
 				$language_code = $sitepress->get_default_language();
 
 				// Update the post language info
-				$language_args = [
-					'element_id' => $id,
-					'element_type' => 'post_' . $type,
-					'trid' => $trid,
-					'language_code' => $language_code,
+				$language_args = array(
+					'element_id'           => $id,
+					'element_type'         => 'post_' . $type,
+					'trid'                 => $trid,
+					'language_code'        => $language_code,
 					'source_language_code' => null,
-				];
+				);
 
 				do_action( 'wpml_set_element_language_details', $language_args );
 			}
@@ -481,8 +489,8 @@ class Rest_API {
 				);
 
 				if ( class_exists( '\Thim_Product_Registration' ) ) {
-					$site_key      = \Thim_Product_Registration::get_site_key();
-					$code          = thim_core_generate_code_by_site_key( $site_key );
+					$site_key = \Thim_Product_Registration::get_site_key();
+					$code     = thim_core_generate_code_by_site_key( $site_key );
 
 					if ( ! empty( $site_key ) ) {
 						$body['code'] = $code ? $code : '';
@@ -501,7 +509,7 @@ class Rest_API {
 					'https://updates.thimpress.com/wp-json/thim_em/v1/thim-kit/import-library',
 					array(
 						'timeout' => 60,
-						'body' => $body,
+						'body'    => $body,
 					)
 				);
 

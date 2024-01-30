@@ -1,6 +1,7 @@
 <?php
 namespace Thim_EL_Kit\Elementor\DynamicTags;
 
+use LearnPress;
 use Thim_EL_Kit\SingletonTrait;
 
 class Init {
@@ -21,6 +22,14 @@ class Init {
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/dynamic-tags/tags/item-date.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/dynamic-tags/tags/item-terms.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/dynamic-tags/tags/item-custom-field.php';
+
+		// Include widgets on here to run static method LoadAjax of LP.
+		if ( class_exists( 'LearnPress' ) ) {
+			$lp_version = LearnPress::instance()->version;
+			if ( version_compare( $lp_version, '4.2.6-beta-0', '>=' ) ) {
+				require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/archive-course/archive-course-new.php';
+			}
+		}
 	}
 
 	public function get_tag_classes_names() {

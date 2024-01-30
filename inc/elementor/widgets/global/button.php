@@ -271,6 +271,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'default'   => '',
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button a i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-button a svg path' => 'fill: {{VALUE}};',
 				),
 				'condition' => array( 'icon[value]!' => '' ),
 			)
@@ -333,6 +334,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-button a:hover i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-button a:hover svg path' => 'fill: {{VALUE}};',
 				),
 				'condition' => array( 'icon[value]!' => '' ),
 			)

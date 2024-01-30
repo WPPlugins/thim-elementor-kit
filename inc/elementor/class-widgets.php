@@ -1,6 +1,7 @@
 <?php
 namespace Thim_EL_Kit\Elementor;
 
+use LearnPress;
 use Thim_EL_Kit\SingletonTrait;
 use Thim_EL_Kit\Custom_Post_Type;
 use Thim_EL_Kit\Settings;
@@ -48,7 +49,7 @@ class Widgets {
 			'login-form',
 			'instagram',
 			'video',
-			'page-title', 
+			'page-title',
 			'dark-mode',
 			'archive-description'
 		),
@@ -215,6 +216,15 @@ class Widgets {
 		$class = sprintf( '\Elementor\Thim_Ekit_Widget_%s', $class );
 
 		if ( ! class_exists( $class ) ) {
+			if ( class_exists( 'LearnPress' ) ) {
+				$lp_version  = LearnPress::instance()->version;
+				$widgets_new = [
+					'archive-course'
+				];
+				if ( version_compare( $lp_version, '4.2.6-beta-0', '>=' ) && in_array( $widget, $widgets_new ) ) {
+					$widget .= '-new';
+				}
+			}
 			$widget_file_url = $widget . '.php';
 
 			$file_function = function( $file_url ) use ( $base, $widget ) {
@@ -235,7 +245,7 @@ class Widgets {
 			}
 
 			if ( file_exists( $file ) ) {
-				include $file;
+				include_once $file;
 			}
 		}
 

@@ -26,7 +26,10 @@ class Elementor {
 		add_action( 'elementor/documents/register_controls', array( $this, 'register_documents' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_category' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ), 10, 1 );
-	}
+		add_filter( 'lp/rest/ajax/allow_callback', [ $this, 'register_callback_ajax' ] );
+		// Additional Animations
+		add_filter( 'elementor/controls/animations/additional_animations', [ $this, 'extra_animations' ], 10 );
+ 	}
 
 	public function includes() {
 		// Widgets
@@ -285,6 +288,32 @@ class Elementor {
 		}
 
 		return apply_filters( 'thim_ekits_learnpress_tab_options', $tab_options );
+	}
+
+	public function register_callback_ajax( $callbacks ) {
+		$callbacks[] = 'Elementor\Thim_Ekit_Widget_Archive_Course:render_courses';
+		return $callbacks;
+	}
+
+	/**
+	 *
+	 * extra animation
+	 * @since  1.0.0
+	 * @access public
+	 */
+	public function extra_animations( $animations = array() ) {
+		$extra_animations = array(
+			__( 'Thim eKit Animations', 'thim-elementor-kit' ) => [
+				'ekit--scale'       => __( 'Scale', 'thim-elementor-kit' ),
+				'ekit--fancy'       => __( 'Fancy', 'thim-elementor-kit' ),
+				'ekit--slide-up'    => __( 'Slide Up', 'thim-elementor-kit' ),
+				'ekit--slide-left'  => __( 'Slide Left', 'thim-elementor-kit' ),
+				'ekit--slide-right' => __( 'Slide Right', 'thim-elementor-kit' ),
+				'ekit--slide-down'  => __( 'Slide Down', 'thim-elementor-kit' )
+			]
+		);
+
+		return array_merge( $animations, $extra_animations );
 	}
 }
 
