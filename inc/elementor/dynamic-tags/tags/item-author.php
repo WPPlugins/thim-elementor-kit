@@ -85,13 +85,15 @@ class Item_Author extends Tag_Base {
 			$author_avatar_style  = ! empty( $settings['avatar_size']['size'] ) ? 'width: ' . $settings['avatar_size']['size'] . $settings['avatar_size']['unit'] . ';' : '';
 			$avatar_border_radius = ! empty( $settings['avatar_border_radius']['size'] ) ? 'border-radius: ' . $settings['avatar_border_radius']['size'] . $settings['avatar_border_radius']['unit'] . ';' : '';
 
-			$author_name .= '<span class="elementor-icon-list-icon author-avatar" style="' . $author_avatar_style . '"><img style="' . $avatar_border_radius . '" src="' . get_avatar_url( get_the_author_meta( 'ID' ), 96 ) . '"></span>';
+			$author_name .= '<span class="elementor-icon-list-icon author-avatar" style="' . $author_avatar_style . '"><img style="' . $avatar_border_radius . '" src="' . get_avatar_url( get_the_author_meta( 'ID' ),
+					96 ) . '"></span>';
 		}
 
 		$author_name .= get_the_author_meta( 'display_name' );
 
 		if ( 'yes' === $settings['show_link'] ) {
-			$author_name = sprintf( '<a href="%s">%s</a>', esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ), $author_name );
+			$author_name = sprintf( '<a href="%s">%s</a>',
+				esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ), $author_name );
 		}
 
 		echo wp_kses_post( $author_name );

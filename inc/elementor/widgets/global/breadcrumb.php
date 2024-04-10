@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -166,7 +167,8 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 	public function render() {
 		$settings = $this->get_settings_for_display();
 
-		$this->add_crumb( _x( 'Home', 'breadcrumb', 'thim-elementor-kit' ), apply_filters( 'thim_ekit_breadcrumb_home_url', home_url() ) );
+		$this->add_crumb( _x( 'Home', 'breadcrumb', 'thim-elementor-kit' ),
+			apply_filters( 'thim_ekit_breadcrumb_home_url', home_url() ) );
 
 		$breadcrumb = $this->generate();
 
@@ -181,7 +183,6 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 
 				<?php
 				foreach ( $breadcrumb as $key => $crumb ) {
-
 					if ( ! empty( $crumb[1] ) && sizeof( $breadcrumb ) !== $key + 1 ) {
 						echo '<a href="' . esc_url( $crumb[1] ) . '">' . esc_html( $crumb[0] ) . '</a>';
 					} else {
@@ -284,7 +285,8 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 		$shop_page    = get_post( $shop_page_id );
 
 		// If permalinks contain the shop page in the URI prepend the breadcrumb with shop.
-		if ( $shop_page_id && $shop_page && isset( $permalinks['product_base'] ) && strstr( $permalinks['product_base'], '/' . $shop_page->post_name ) && intval( get_option( 'page_on_front' ) ) !== $shop_page_id ) {
+		if ( $shop_page_id && $shop_page && isset( $permalinks['product_base'] ) && strstr( $permalinks['product_base'],
+				'/' . $shop_page->post_name ) && intval( get_option( 'page_on_front' ) ) !== $shop_page_id ) {
 			$this->add_crumb( get_the_title( $shop_page ), get_permalink( $shop_page ) );
 		}
 	}
@@ -316,7 +318,7 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 	/**
 	 * Single post trail.
 	 *
-	 * @param int    $post_id   Post ID.
+	 * @param int $post_id Post ID.
 	 * @param string $permalink Post permalink.
 	 */
 	protected function add_crumbs_single( $post_id = 0, $permalink = '' ) {
@@ -369,7 +371,8 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 			$post_type = get_post_type_object( get_post_type( $post ) );
 
 			if ( ! empty( $post_type->has_archive ) ) {
-				$this->add_crumb( $post_type->labels->singular_name, get_post_type_archive_link( get_post_type( $post ) ) );
+				$this->add_crumb( $post_type->labels->singular_name,
+					get_post_type_archive_link( get_post_type( $post ) ) );
 			}
 		} else {
 			$cat = current( get_the_category( $post ) );
@@ -430,7 +433,8 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 
 		$this->prepend_course_page();
 
-		$this->add_crumb( sprintf( esc_html__( 'Course tagged &ldquo;%s&rdquo;', 'thim-elementor-kit' ), $current_term->name ), get_term_link( $current_term, 'course_tag' ) );
+		$this->add_crumb( sprintf( esc_html__( 'Course tagged &ldquo;%s&rdquo;', 'thim-elementor-kit' ),
+			$current_term->name ), get_term_link( $current_term, 'course_tag' ) );
 	}
 
 	protected function add_crumbs_courses() {
@@ -468,7 +472,8 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 		$this->prepend_shop_page();
 
 		/* translators: %s: product tag */
-		$this->add_crumb( sprintf( esc_html__( 'Products tagged &ldquo;%s&rdquo;', 'thim-elementor-kit' ), $current_term->name ), get_term_link( $current_term, 'product_tag' ) );
+		$this->add_crumb( sprintf( esc_html__( 'Products tagged &ldquo;%s&rdquo;', 'thim-elementor-kit' ),
+			$current_term->name ), get_term_link( $current_term, 'product_tag' ) );
 	}
 
 	/**
@@ -510,7 +515,8 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 	protected function add_crumbs_tag() {
 		$queried_object = $GLOBALS['wp_query']->get_queried_object();
 
-		$this->add_crumb( sprintf( esc_html__( 'Posts tagged &ldquo;%s&rdquo;', 'thim-elementor-kit' ), single_tag_title( '', false ) ), get_tag_link( $queried_object->term_id ) );
+		$this->add_crumb( sprintf( esc_html__( 'Posts tagged &ldquo;%s&rdquo;', 'thim-elementor-kit' ),
+			single_tag_title( '', false ) ), get_tag_link( $queried_object->term_id ) );
 	}
 
 	protected function add_crumbs_date() {
@@ -561,7 +567,8 @@ class Thim_Ekit_Widget_Breadcrumb extends Widget_Base {
 
 	protected function search_trail() {
 		if ( is_search() ) {
-			$this->add_crumb( sprintf( esc_html__( 'Search results for &ldquo;%s&rdquo;', 'thim-elementor-kit' ), get_search_query() ), remove_query_arg( 'paged' ) );
+			$this->add_crumb( sprintf( esc_html__( 'Search results for &ldquo;%s&rdquo;', 'thim-elementor-kit' ),
+				get_search_query() ), remove_query_arg( 'paged' ) );
 		}
 	}
 

@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -59,7 +60,8 @@ class Custom_CSS {
 			$element->add_control(
 				'custom_css_description',
 				array(
-					'raw'             => __( 'Use "selector" to target wrapper element. Examples:<br>selector {color: red;} // For main element<br>selector .child-element {margin: 10px;} // For child element<br>.my-class {text-align: center;} // Or use any custom selector', 'thim-elementor-kit' ),
+					'raw'             => __( 'Use "selector" to target wrapper element. Examples:<br>selector {color: red;} // For main element<br>selector .child-element {margin: 10px;} // For child element<br>.my-class {text-align: center;} // Or use any custom selector',
+						'thim-elementor-kit' ),
 					'type'            => Controls_Manager::RAW_HTML,
 					'content_classes' => 'elementor-descriptor',
 				)
@@ -88,7 +90,8 @@ class Custom_CSS {
 		$css = str_replace( 'selector', $post_css->get_element_unique_selector( $element ), $css );
 
 		// Add a css comment
-		$css = sprintf( '/* Start custom CSS for %s, class: %s */', $element->get_name(), $element->get_unique_selector() ) . $css . '/* End custom CSS */';
+		$css = sprintf( '/* Start custom CSS for %s, class: %s */', $element->get_name(),
+				$element->get_unique_selector() ) . $css . '/* End custom CSS */';
 
 		$post_css->get_stylesheet()->add_raw_css( $css );
 	}
@@ -111,7 +114,8 @@ class Custom_CSS {
 	}
 
 	public function enqueue_editor_scripts() {
-		wp_enqueue_script( 'thim-ekit-editor-custom-css-js', THIM_EKIT_PLUGIN_URL . 'inc/elementor/custom-css/assets/editor.js', array( 'jquery' ), '', true );
+		wp_enqueue_script( 'thim-ekit-editor-custom-css-js',
+			THIM_EKIT_PLUGIN_URL . 'inc/elementor/custom-css/assets/editor.js', array( 'jquery' ), '', true );
 	}
 }
 

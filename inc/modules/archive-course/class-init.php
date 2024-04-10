@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\ArchiveCourse;
 
 use LearnPress;
@@ -35,7 +36,8 @@ class Init extends Modules {
 
 		$is_archive_course = learn_press_is_courses() || learn_press_is_course_tag() || learn_press_is_course_category() || learn_press_is_search() || learn_press_is_course_tax();
 
-		if ( $is_archive_course && ! $this->is_editor_preview() && ! is_admin() && method_exists( $this, 'get_layout_id' ) ) {
+		if ( $is_archive_course && ! $this->is_editor_preview() && ! is_admin() && method_exists( $this,
+				'get_layout_id' ) ) {
 			$post_id = $this->get_layout_id( $this->tab );
 
 			if ( ! empty( $post_id ) ) {
@@ -80,6 +82,7 @@ class Init extends Modules {
 			case 'course_term':
 				$object      = get_queried_object();
 				$taxonomy_id = is_object( $object ) && property_exists( $object, 'term_id' ) ? $object->term_id : false;
+
 				return (int) $taxonomy_id === (int) $condition['query'] && ! is_search();
 			case 'course_search':
 				return is_search() && 'lp_course' === get_query_var( 'post_type' );

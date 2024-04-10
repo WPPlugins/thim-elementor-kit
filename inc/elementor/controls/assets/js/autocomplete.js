@@ -32,20 +32,20 @@ jQuery( window ).on( 'elementor:init', function() {
 					data: { ids: String( r ) },
 				} )
 				.then( function( res ) {
-					if ( null !== res && res.results.length > 0 ) {
+					if (null !== res && res.results.length > 0) {
 						jQuery.each( res.results, function( e, a ) {
 							const n = new Option( a.text, a.id, ! 0, ! 0 );
 							t.append( n ).trigger( 'change' );
 						} ),
 
-						t.trigger( { type: 'select2:select', params: { data: res } } );
+							t.trigger( { type: 'select2:select', params: { data: res } } );
 					}
 				} );
 		},
 
 		onBeforeDestroy() {
 			this.ui.select.data( 'select2' ) && this.ui.select.select2( 'destroy' ),
-			this.el.remove();
+				this.el.remove();
 		},
 	} );
 

@@ -8,6 +8,7 @@ use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
 use Thim_EL_Kit\Elementor;
 use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Control_Manager;
+
 class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 
 	public function __construct( $data = array(), $args = null ) {
@@ -184,10 +185,10 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 		$this->add_group_control(
 			\Elementor\Group_Control_Image_Size::get_type(),
 			[
-				'name'    => 'thumbnail',
-				'include' => [],
-				'default' => 'large',
-				'condition'    => array(
+				'name'      => 'thumbnail',
+				'include'   => [],
+				'default'   => 'large',
+				'condition' => array(
 					'show_thumbnail' => 'yes',
 				),
 			]
@@ -195,14 +196,14 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 		$this->add_control(
 			'meta_data',
 			[
-				'label' => esc_html__( 'Meta Data', 'thim-elementor-kit' ),
+				'label'       => esc_html__( 'Meta Data', 'thim-elementor-kit' ),
 				'label_block' => true,
 				'type'        => Thim_Control_Manager::SELECT2,
 				'default'     => '',
 				'multiple'    => true,
 				'sortable'    => true,
-				'options' => [
-					'date'  => esc_html__( 'Date', 'thim-elementor-kit' ),
+				'options'     => [
+					'date'    => esc_html__( 'Date', 'thim-elementor-kit' ),
 					'comment' => esc_html__( 'Comment', 'thim-elementor-kit' ),
 				],
 			]
@@ -362,14 +363,14 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 				),
 			)
 		);
-		
+
 		$this->add_responsive_control(
 			'image_max_width',
 			array(
-				'label'          => esc_html__( 'Max Width', 'thim-elementor-kit' ),
-				'type'           => Controls_Manager::SLIDER,
-				'size_units'     => array( '%', 'px', 'vw' ),
-				'range'          => array(
+				'label'      => esc_html__( 'Max Width', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( '%', 'px', 'vw' ),
+				'range'      => array(
 					'%'  => array(
 						'min' => 1,
 						'max' => 100,
@@ -383,7 +384,7 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 						'max' => 100,
 					),
 				),
-				'selectors'      => array(
+				'selectors'  => array(
 					'body {{WRAPPER}} img' => 'max-width: {{SIZE}}{{UNIT}}!important;',
 				),
 			)
@@ -432,8 +433,8 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 		$this->start_controls_section(
 			'meta_style',
 			array(
-				'label'     => esc_html__( 'Post Meta', 'thim-elementor-kit' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
+				'label' => esc_html__( 'Post Meta', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
 		$this->add_group_control(
@@ -461,7 +462,8 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 				'label'     => esc_html__( 'Between item ', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-post__navigation__link__content--meta li' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-post__navigation__link__content--meta li' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-ekit-single-post__navigation__link__content--meta li'       => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 				'range'     => array(
 					'em' => array(
@@ -657,33 +659,45 @@ class Thim_Ekit_Widget_Post_Navigation extends Widget_Base {
 		// $previous_p = get_previous_post();
 		if ( 'yes' === $settings['show_arrow'] ) {
 			$prev_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--prev">' . $prev_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Prev',
-			'thim-elementor-kit' ) . '</span></span>';
+					'thim-elementor-kit' ) . '</span></span>';
 			$next_arrow = '<span class="thim-ekit-single-post__navigation__arrow thim-ekit-single-post__navigation__arrow--next">' . $next_icon_html . '<span class="elementor-screen-only">' . esc_html__( 'Next',
-			'thim-elementor-kit' ) . '</span></span>';
+					'thim-elementor-kit' ) . '</span></span>';
 		}
 		$prevPost = get_previous_post();
 		$nextPost = get_next_post();
 		if ( 'yes' === $settings['show_thumbnail'] ) {
 			$class_thumbnail = 'show-thumbnail';
-			$thumbnail_size  = $settings['thumbnail_size'] != 'custom' ? $settings['thumbnail_size'] : array($settings['thumbnail_custom_dimension']['width'],$settings['thumbnail_custom_dimension']['height']);
-			$prevthumbnail   = ( empty( $prevPost->ID ) ) ? '' : get_the_post_thumbnail( $prevPost->ID, $thumbnail_size );
-			$nextthumbnail   = ( empty( $nextPost->ID ) ) ? '' : get_the_post_thumbnail( $nextPost->ID, $thumbnail_size );
+			$thumbnail_size  = $settings['thumbnail_size'] != 'custom' ? $settings['thumbnail_size'] : array(
+				$settings['thumbnail_custom_dimension']['width'],
+				$settings['thumbnail_custom_dimension']['height']
+			);
+			$prevthumbnail   = ( empty( $prevPost->ID ) ) ? '' : get_the_post_thumbnail( $prevPost->ID,
+				$thumbnail_size );
+			$nextthumbnail   = ( empty( $nextPost->ID ) ) ? '' : get_the_post_thumbnail( $nextPost->ID,
+				$thumbnail_size );
 		}
-		if (is_array($settings['meta_data']) && !empty($settings['meta_data'][0])) { 
-			$prev_meta    .= '<ul class="thim-ekit-single-post__navigation__link__content--meta">'; 
-			$next_meta    .= '<ul class="thim-ekit-single-post__navigation__link__content--meta">';
-			foreach ($settings['meta_data'] as $item){
-				if($item == 'date'){
-					$prev_meta    .=  ( !empty( $prevPost->ID )  && in_array('date', $settings['meta_data'])) ? '<li>'.get_the_date( get_option( 'date_format' ), $prevPost->ID ).'</li>' : '';;
-					$next_meta    .=  ( !empty( $nextPost->ID )  && in_array('date', $settings['meta_data'])) ? '<li>'.get_the_date( get_option( 'date_format' ), $nextPost->ID ).'</li>': '';
-				}else{
-					$prev_meta    .= ( !empty( $prevPost->ID )  && in_array('comment', $settings['meta_data'])) ? '<li>'.get_comments_number( $prevPost->ID ) .esc_html('&nbsp;comments','thim-elementor-kit').'</li>' : '';
-					$next_meta    .= ( !empty( $nextPost->ID )  && in_array('comment', $settings['meta_data'])) ? '<li>'.get_comments_number( $nextPost->ID ).esc_html('&nbsp;comments','thim-elementor-kit') .'</li>': '';
+		if ( is_array( $settings['meta_data'] ) && ! empty( $settings['meta_data'][0] ) ) {
+			$prev_meta .= '<ul class="thim-ekit-single-post__navigation__link__content--meta">';
+			$next_meta .= '<ul class="thim-ekit-single-post__navigation__link__content--meta">';
+			foreach ( $settings['meta_data'] as $item ) {
+				if ( $item == 'date' ) {
+					$prev_meta .= ( ! empty( $prevPost->ID ) && in_array( 'date',
+							$settings['meta_data'] ) ) ? '<li>' . get_the_date( get_option( 'date_format' ),
+							$prevPost->ID ) . '</li>' : '';;
+					$next_meta .= ( ! empty( $nextPost->ID ) && in_array( 'date',
+							$settings['meta_data'] ) ) ? '<li>' . get_the_date( get_option( 'date_format' ),
+							$nextPost->ID ) . '</li>' : '';
+				} else {
+					$prev_meta .= ( ! empty( $prevPost->ID ) && in_array( 'comment',
+							$settings['meta_data'] ) ) ? '<li>' . get_comments_number( $prevPost->ID ) . esc_html( '&nbsp;comments',
+							'thim-elementor-kit' ) . '</li>' : '';
+					$next_meta .= ( ! empty( $nextPost->ID ) && in_array( 'comment',
+							$settings['meta_data'] ) ) ? '<li>' . get_comments_number( $nextPost->ID ) . esc_html( '&nbsp;comments',
+							'thim-elementor-kit' ) . '</li>' : '';
 				}
-
 			}
-			$prev_meta    .= '</ul>';
-			$next_meta    .='</ul>';
+			$prev_meta .= '</ul>';
+			$next_meta .= '</ul>';
 		}
 		if ( 'yes' === $settings['show_title'] ) {
 			$prev_title = '<span class="thim-ekit-single-post__navigation__link__content--title">' . $prev_meta . '<span class="title">%title</span></span>';

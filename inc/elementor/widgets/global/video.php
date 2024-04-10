@@ -71,7 +71,8 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 			'video_width',
 			[
 				'label'       => esc_html__( 'Video Width', 'thim-elementor-kit' ),
-				'description' => esc_html__( 'Enter the width of a video. For example, 100% or 60px.', 'thim-elementor-kit' ),
+				'description' => esc_html__( 'Enter the width of a video. For example, 100% or 60px.',
+					'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 			]
 		);
@@ -80,7 +81,8 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 			'video_height',
 			[
 				'label'       => esc_html__( 'Video Height', 'thim-elementor-kit' ),
-				'description' => esc_html__( 'Enter the height of a video. For example, 100% or 60px.', 'thim-elementor-kit' ),
+				'description' => esc_html__( 'Enter the height of a video. For example, 100% or 60px.',
+					'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 			]
 		);
@@ -103,7 +105,8 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 			'external_video',
 			[
 				'label'       => esc_html__( 'Vimeo Video ID', 'thim-elementor-kit' ),
-				'description' => esc_html__( 'Enter the Vimeo video ID. For example, if the link video is https://player.vimeo.com/video/61389324 then the video ID is 61389324', 'thim-elementor-kit' ),
+				'description' => esc_html__( 'Enter the Vimeo video ID. For example, if the link video is https://player.vimeo.com/video/61389324 then the video ID is 61389324',
+					'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'condition'   => [
@@ -117,7 +120,8 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 			'youtube_id',
 			[
 				'label'       => esc_html__( 'Youtube Video ID', 'thim-elementor-kit' ),
-				'description' => esc_html__( 'Enter Youtube video ID . Example if link video https://www.youtube.com/watch?v=orl1nVy4I6s then video ID is orl1nVy4I6s ', 'thim-elementor-kit' ),
+				'description' => esc_html__( 'Enter Youtube video ID . Example if link video https://www.youtube.com/watch?v=orl1nVy4I6s then video ID is orl1nVy4I6s ',
+					'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'condition'   => [
@@ -177,8 +181,8 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'      => 'video_popup_border',
-				'selector'  => '{{WRAPPER}} .thim-video-popup .modalbutton',
+				'name'     => 'video_popup_border',
+				'selector' => '{{WRAPPER}} .thim-video-popup .modalbutton',
 			)
 		);
 		$this->add_control(
@@ -205,7 +209,7 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-video-popup .modalbutton i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-video-popup .modalbutton i'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-video-popup .modalbutton svg path' => 'fill: {{VALUE}};',
 				),
 			)
@@ -228,7 +232,7 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 					'size' => 40,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-video-popup .modalbutton i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-video-popup .modalbutton i'   => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .thim-video-popup .modalbutton svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}}',
 				),
 			)
@@ -252,7 +256,8 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 					'size' => 40,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-video-popup .modalbutton i, {{WRAPPER}} .thim-video-popup .modalbutton svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-video-popup .modalbutton i, body:not(.rtl) {{WRAPPER}} .thim-video-popup .modalbutton svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-video-popup .modalbutton i,body.rtl {{WRAPPER}} .thim-video-popup .modalbutton svg'              => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -296,7 +301,7 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-video-popup .modalbutton i:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-video-popup .modalbutton i:hover'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-video-popup .modalbutton svg path:hover' => 'fill: {{VALUE}};',
 				),
 			)
@@ -338,7 +343,7 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 	}
 
 	protected function render() {
-		$settings           = $this->get_settings_for_display();
+		$settings = $this->get_settings_for_display();
 
 		$width = $height = '100%';
 		if ( isset( $settings['video_width'] ) && '' != $settings['video_width'] ) {
@@ -350,30 +355,31 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 
 		$popup_id = 'popup-id-' . $this->get_id();
 		?>
- 		<div class="thim-video-popup">
- 			<div class="video-info">
+		<div class="thim-video-popup">
+			<div class="video-info">
 				<?php
-					if ( ( isset( $settings['text_video'] ) && $settings['text_video'] ) || ( ! empty( $settings['video_icons']['library'] ) ) ) {
-						echo '<a class="modalbutton" href="#' . esc_attr( $popup_id ) . '">';
-						echo esc_html( $settings['text_video'] );
-						Icons_Manager::render_icon( $settings['video_icons'], [ 'aria-hidden' => 'true' ] );
-						echo '</a>';
-					}
+				if ( ( isset( $settings['text_video'] ) && $settings['text_video'] ) || ( ! empty( $settings['video_icons']['library'] ) ) ) {
+					echo '<a class="modalbutton" href="#' . esc_attr( $popup_id ) . '">';
+					echo esc_html( $settings['text_video'] );
+					Icons_Manager::render_icon( $settings['video_icons'], [ 'aria-hidden' => 'true' ] );
+					echo '</a>';
+				}
 				?>
- 			</div>
-			<div class="ekits-modal" id="<?php echo esc_attr( $popup_id ); ?>">
-			 <div class="ekits-modal__overlay ModalOverlay"></div>
-			  <div class="ekits-modal__container">
-			   	<button class="ekits-modal__close ModalClose">&#10005;</button>
-				<?php
+			</div>
+			<div class="ekits-modal" id="<?php
+			echo esc_attr( $popup_id ); ?>">
+				<div class="ekits-modal__overlay ModalOverlay"></div>
+				<div class="ekits-modal__container">
+					<button class="ekits-modal__close ModalClose">&#10005;</button>
+					<?php
 					if ( isset( $settings['video_type'] ) && $settings['video_type'] == 'youtube' ) {
 						echo '<div class="video"><iframe id="thim-video" width="' . $width . '" height="' . $height . '" src="https://www.youtube.com/embed/' . esc_attr( $settings['youtube_id'] ) . '" allowfullscreen style="border: 0;"></iframe></div>';
 					} else {
 						echo '<div class="video"><iframe id="thim-video" width="' . $width . '" height="' . $height . '" src="https://player.vimeo.com/video/' . esc_attr( $settings['external_video'] ) . '?portrait=0&title=0&byline=0&badge=0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="border: 0px;"></iframe></div>';
 					}
-				?>
- 			  </div>
- 			</div>
+					?>
+				</div>
+			</div>
 		</div>
 		<?php
 	}

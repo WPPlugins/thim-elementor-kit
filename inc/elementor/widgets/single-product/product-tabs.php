@@ -90,7 +90,6 @@ class Thim_Ekit_Widget_Product_Tabs extends Widget_Base {
 		$this->_register_style_tabs_controls();
 		$this->_register_style_title_controls();
 		$this->_register_style_content_controls();
-
 	}
 
 	protected function _register_style_tabs_controls() {
@@ -228,7 +227,8 @@ class Thim_Ekit_Widget_Product_Tabs extends Widget_Base {
 					],
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .woocommerce-tabs ul.wc-tabs li' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .woocommerce-tabs ul.wc-tabs li' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .woocommerce-tabs ul.wc-tabs li'       => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -519,15 +519,17 @@ class Thim_Ekit_Widget_Product_Tabs extends Widget_Base {
 		}
 		$class_layout_tabs = 'product-tabs-' . $settings['layout'];
 		?>
-		<div class="thim-ekit-single-product__tabs <?php echo $class_layout_tabs; ?>">
-			<?php wc_get_template( 'single-product/tabs/tabs.php' ); ?>
+		<div class="thim-ekit-single-product__tabs <?php
+		echo $class_layout_tabs; ?>">
+			<?php
+			wc_get_template( 'single-product/tabs/tabs.php' ); ?>
 		</div>
 
 		<?php
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			?>
 			<script>
-				jQuery('.wc-tabs-wrapper, .woocommerce-tabs, #rating').trigger('init');
+				jQuery( '.wc-tabs-wrapper, .woocommerce-tabs, #rating' ).trigger( 'init' );
 			</script>
 			<?php
 		}

@@ -59,6 +59,7 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 		$this->register_controls_label();
 		$this->_register_style_offer_end();
 	}
+
 	protected function register_controls_label() {
 		$this->start_controls_section(
 			'section_label',
@@ -107,6 +108,7 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 		);
 		$this->end_controls_section();
 	}
+
 	protected function _register_style_offer_end() {
 		$this->start_controls_section(
 			'section_offer_date_style',
@@ -163,7 +165,8 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-course__offer-end i, {{WRAPPER}} .thim-ekit-single-course__offer-end svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-course__offer-end i, body:not(.rtl) {{WRAPPER}} .thim-ekit-single-course__offer-end svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-ekit-single-course__offer-end i,body.rtl {{WRAPPER}} .thim-ekit-single-course__offer-end svg'              => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -213,22 +216,24 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-course__offer-end .text' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-course__offer-end .text' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-ekit-single-course__offer-end .text'       => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
 
 		$this->end_controls_section();
-
 	}
+
 	private function render_countdown_item( $label ) {
 		$settings = $this->get_settings_for_display();
 		$string   = '<div class="countdown-item"><span class="countdown-digits countdown-' . $label . '">00</span>';
-		$string   .= '<span class="countdown-label">' . $settings['label_' . $label] . '</span>';
+		$string   .= '<span class="countdown-label">' . $settings[ 'label_' . $label ] . '</span>';
 		$string   .= '</div>';
 
 		return $string;
 	}
+
 	public function render() {
 		do_action( 'thim-ekit/modules/single-course/before-preview-query' );
 		$settings = $this->get_settings_for_display();
@@ -252,13 +257,16 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 		if ( $date_end ) : ?>
 			<div class="thim-ekit-single-course__offer-end">
 
-				<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
+				<?php
+				Icons_Manager::render_icon( $settings['icon'] ); ?>
 
-				<?php if ( $settings['text'] ) {
+				<?php
+				if ( $settings['text'] ) {
 					echo '<span class="text">' . esc_html( $settings['text'] ) . '</span>';
 				} ?>
 
-				<div class="thim-ekits-countdown-wrapper" data-date_end="<?php echo strtotime($date_end) ; ?>">
+				<div class="thim-ekits-countdown-wrapper" data-date_end="<?php
+				echo strtotime( $date_end ); ?>">
 					<?php
 					$list_labels = [ 'days', 'hours', 'minutes', 'seconds' ];
 					foreach ( $list_labels as $label ) {
@@ -267,10 +275,12 @@ class Thim_Ekit_Widget_Course_Offer_End extends Widget_Base {
 					?>
 				</div>
 			</div>
-		<?php endif;
+		<?php
+		endif;
 
 		do_action( 'thim-ekit/modules/single-course/after-preview-query' );
 	}
+
 	public function render_plain_content() {
 	}
 }

@@ -34,7 +34,7 @@ trait LoginRegisterTrait {
 	 * Check login has errors
 	 *
 	 * @param null|WP_User|WP_Error $user
-	 * @param string                $username
+	 * @param string $username
 	 *
 	 * @return mixed
 	 */
@@ -76,8 +76,8 @@ trait LoginRegisterTrait {
 	 * 3. Redirect to $_REQUEST['redirect_to']
 	 * 4. Redirect to current url
 	 *
-	 * @param string           $redirect_to
-	 * @param string           $requested_redirect_to
+	 * @param string $redirect_to
+	 * @param string $requested_redirect_to
 	 * @param WP_User|WP_Error $user
 	 *
 	 * @return mixed|string|void
@@ -96,8 +96,8 @@ trait LoginRegisterTrait {
 	}
 
 	/**
-	 * @param string   $user_login
-	 * @param string   $email
+	 * @param string $user_login
+	 * @param string $email
 	 * @param WP_Error $errors
 	 */
 	public function check_extra_register_fields( $user_login, $email, $errors ) {
@@ -157,7 +157,6 @@ trait LoginRegisterTrait {
 
 			wp_safe_redirect( $redirect_to );
 			die;
-
 		}
 	}
 
@@ -218,7 +217,7 @@ trait LoginRegisterTrait {
 	}
 
 	/**
-	 * @param array   $objectEmail
+	 * @param array $objectEmail
 	 * @param WP_User $user
 	 *
 	 * @return array
@@ -231,7 +230,7 @@ trait LoginRegisterTrait {
 
 		$set_password_link = $this->thim_get_login_page_url() . "?action=rp&key=$key&login=" . rawurlencode( $user->user_login );
 
-		$message  = sprintf( __( 'Username: ', 'thim-elementor-kit' ) . '%s', $user->user_login ) . "\r\n\r\n";
+		$message = sprintf( __( 'Username: ', 'thim-elementor-kit' ) . '%s', $user->user_login ) . "\r\n\r\n";
 		$message .= __( 'To set your password, visit the following address:', 'thim-elementor-kit' ) . "\r\n\r\n";
 		$message .= $set_password_link . "\r\n\r\n";
 
@@ -269,7 +268,8 @@ trait LoginRegisterTrait {
 			}
 
 			if ( ! $user_data ) {
-				$error_msg = __( 'Error: There is no account with that username or email address.', 'thim-elementor-kit' );
+				$error_msg = __( 'Error: There is no account with that username or email address.',
+					'thim-elementor-kit' );
 			}
 		}
 
@@ -297,7 +297,6 @@ trait LoginRegisterTrait {
 
 		$login_page = $this->thim_get_login_page_url();
 		if ( 'POST' == filter_input( INPUT_SERVER, 'REQUEST_METHOD', FILTER_SANITIZE_STRING ) ) {
-
 			if ( ! isset( $_REQUEST['key'] ) || ! isset( $_REQUEST['login'] ) ) {
 				return;
 			}
@@ -329,7 +328,6 @@ trait LoginRegisterTrait {
 			}
 
 			if ( isset( $_POST['password'] ) ) {
-
 				if ( empty( $_POST['password'] ) ) {
 					// Password is empty
 					wp_redirect(
@@ -391,6 +389,5 @@ trait LoginRegisterTrait {
 		);
 
 		return $objectEmail;
-
 	}
 }

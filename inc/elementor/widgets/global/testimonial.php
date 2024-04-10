@@ -42,7 +42,6 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'section',
 			array(
@@ -1540,10 +1539,13 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		$class_wrapper .= ( $settings['avatar_layout'] == 'avatar_left_content' ) ? ' thim-ekits-testimonial__avatar-left-content' : '';
 		?>
 		<div
-			class="thim-ekits-testimonial__inner<?php echo esc_attr( $class_wrapper ); ?>">
+			class="thim-ekits-testimonial__inner<?php
+			echo esc_attr( $class_wrapper ); ?>">
 			<div class="thim-ekits-testimonial__content swiper-wrapper">
-				<?php foreach ( $testimonials as $key => $testimonial ) : ?>
-					<div class="thim-ekits-testimonial__article<?php echo esc_attr( $class_article ); ?> swiper-slide">
+				<?php
+				foreach ( $testimonials as $key => $testimonial ) : ?>
+					<div class="thim-ekits-testimonial__article<?php
+					echo esc_attr( $class_article ); ?> swiper-slide">
 						<?php
 						$show_avatar = true;
 						if ( $settings['avatar_layout'] == 'avatar_left_content' ) {
@@ -1558,17 +1560,24 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 							}
 							?>
 
-							<?php if ( $show_avatar ) : ?>
+							<?php
+							if ( $show_avatar ) : ?>
 							<div class="wrapper-client-info">
-								<?php $this->render_client_avatar( $settings, $testimonial ); ?>
-								<?php endif; ?>
+								<?php
+								$this->render_client_avatar( $settings, $testimonial ); ?>
+								<?php
+								endif; ?>
 								<div class="thim-ekits-testimonial__client-info">
-									<?php $this->render_client_name( $key, $testimonial ); ?>
-									<?php $this->render_client_position( $testimonial ); ?>
+									<?php
+									$this->render_client_name( $key, $testimonial ); ?>
+									<?php
+									$this->render_client_position( $testimonial ); ?>
 								</div>
-								<?php if ( $show_avatar ) : ?>
+								<?php
+								if ( $show_avatar ) : ?>
 							</div>
-						<?php endif; ?>
+						<?php
+						endif; ?>
 
 							<?php
 							if ( $settings['client_content_position'] == 'bottom' || $settings['client_content_position'] == '' ) {
@@ -1576,9 +1585,11 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 							}
 							?>
 						</div>
-						<?php $this->render_client_quote_icon( $settings ); ?>
+						<?php
+						$this->render_client_quote_icon( $settings ); ?>
 					</div>
-				<?php endforeach; ?>
+				<?php
+				endforeach; ?>
 			</div>
 		</div>
 
@@ -1591,10 +1602,11 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 			return;
 		}
 		$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
-		$slider_class       = ' thim-ekits-sliders ' . $swiper_class;
+		$slider_class = ' thim-ekits-sliders ' . $swiper_class;
 		?>
 		<div class="thim-ekits-testimonial__inner thim-ekits-thumb-gallery">
-			<div class="thim-ekits-testimonial__avatars<?php echo esc_attr($slider_class); ?>">
+			<div class="thim-ekits-testimonial__avatars<?php
+			echo esc_attr( $slider_class ); ?>">
 				<div class="thim-ekits-testimonial__avatars-swapper swiper-wrapper">
 					<?php
 					foreach ( $testimonials as $testimonial ) {
@@ -1604,13 +1616,16 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 				</div>
 			</div>
 
-			<?php if ( $settings['separetor'] == 'yes' ) : ?>
+			<?php
+			if ( $settings['separetor'] == 'yes' ) : ?>
 				<div class="thim-ekits-testimonial__separetor"></div>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 
 			<div class="thim-ekits-testimonial__content thim-ekits-gallery-thumbs swiper swiper-container">
 				<div class="thim-ekits-testimonial__content-swapper swiper-wrapper">
-					<?php foreach ( $testimonials as $key => $testimonial ) { ?>
+					<?php
+					foreach ( $testimonials as $key => $testimonial ) { ?>
 						<div class="thim-ekits-testimonial__article swiper-slide">
 							<?php
 							if ( $settings['client_content_position'] == 'top' ) {
@@ -1633,11 +1648,13 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 							?>
 
 						</div>
-					<?php } ?>
+					<?php
+					} ?>
 				</div>
 			</div>
 
-			<?php $this->render_client_quote_icon( $settings ); ?>
+			<?php
+			$this->render_client_quote_icon( $settings ); ?>
 		</div>
 
 		<?php
@@ -1647,9 +1664,12 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		if ( ! empty( $item['client_avatar'] ) ) {
 			$settings['client_avatar'] = $item['client_avatar'];
 			?>
-			<div class="thim-ekits-testimonial__avatar <?php echo esc_attr( $class ); ?>">
+			<div class="thim-ekits-testimonial__avatar <?php
+			echo esc_attr( $class ); ?>">
 				<div class="thim-ekits-testimonial__image">
-					<?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings, 'client_avatar_size', 'client_avatar' ) ); ?>
+					<?php
+					echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings,
+						'client_avatar_size', 'client_avatar' ) ); ?>
 				</div>
 			</div>
 			<?php
@@ -1660,9 +1680,11 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		if ( ! empty( $settings['client_content'] ) ) :
 			?>
 			<div class="thim-ekits-testimonial__client-content">
-				<?php echo wp_kses_post( $settings['client_content'] ); ?>
+				<?php
+				echo wp_kses_post( $settings['client_content'] ); ?>
 			</div>
-		<?php endif; ?>
+		<?php
+		endif; ?>
 		<?php
 	}
 
@@ -1692,7 +1714,8 @@ class Thim_Ekit_Widget_Testimonial extends Widget_Base {
 		}
 		?>
 		<div class="thim-ekits-testimonial__quote-icon">
-			<?php \Elementor\Icons_Manager::render_icon( $settings['quote_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+			<?php
+			\Elementor\Icons_Manager::render_icon( $settings['quote_icon'], array( 'aria-hidden' => 'true' ) ); ?>
 		</div>
 		<?php
 	}

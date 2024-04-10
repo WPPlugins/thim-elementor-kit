@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -6,8 +7,10 @@ use Elementor\Group_Control_Image_Size;
 use Elementor\Core\Kits\Controls\Repeater as Global_Style_Repeater;
 use Elementor\Utils;
 use Thim_EL_Kit\GroupControlTrait;
+
 class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 	use GroupControlTrait;
+
 	protected $current_permalink;
 
 	public function __construct( $data = array(), $args = null ) {
@@ -43,7 +46,7 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		parent::register_controls();
 
 		$this->register_navigation_archive();
-		$this->register_style_pagination_archive('.thim-ekit-archive-post__pagination');
+		$this->register_style_pagination_archive( '.thim-ekit-archive-post__pagination' );
 	}
 
 	protected function register_options() {
@@ -67,11 +70,13 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		$this->add_control(
 			'template_id',
 			array(
-				'label'   => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SELECT2,
-				'default' => '0',
-				'options' => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'post' ),
-				'condition'   => array(
+				'label'     => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT2,
+				'default'   => '0',
+				'options'   => array(
+								   '0' => esc_html__( 'None', 'thim-elementor-kit' )
+							   ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'post' ),
+				'condition' => array(
 					'build_loop_item' => 'yes',
 				),
 			)
@@ -109,7 +114,7 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'result',
 				'options' => array(
-					'result'    => 'Result Count',
+					'result' => 'Result Count',
 					//					'page_title' => 'Page Title',
 				),
 			)
@@ -118,11 +123,11 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		$this->add_control(
 			'thim_header_repeater',
 			array(
-				'label'       => esc_html__( 'Top Bar', 'thim-elementor-kit' ),
-				'type'        => Controls_Manager::REPEATER,
-				'fields'      => $repeater_header->get_controls(),
-				'prevent_empty'=>false,
-				'title_field' => '<span style="text-transform: capitalize;">{{{ header_key.replace("_", " ") }}}</span>',
+				'label'         => esc_html__( 'Top Bar', 'thim-elementor-kit' ),
+				'type'          => Controls_Manager::REPEATER,
+				'fields'        => $repeater_header->get_controls(),
+				'prevent_empty' => false,
+				'title_field'   => '<span style="text-transform: capitalize;">{{{ header_key.replace("_", " ") }}}</span>',
 			)
 		);
 
@@ -238,13 +243,14 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 			return;
 		}
 
-		$settings = $this->get_settings_for_display();
-		$class_item  = 'thim-ekits-post__article';
+		$settings   = $this->get_settings_for_display();
+		$class_item = 'thim-ekits-post__article';
 		?>
 
 		<div class="thim-ekit-archive-post">
 
-			<?php $this->render_topbar( $query, $settings ); ?>
+			<?php
+			$this->render_topbar( $query, $settings ); ?>
 
 			<div class="thim-ekit-archive-post__inner">
 				<?php
@@ -264,7 +270,8 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 				?>
 			</div>
 
-			<?php $this->render_loop_footer( $query, $settings ); ?>
+			<?php
+			$this->render_loop_footer( $query, $settings ); ?>
 		</div>
 
 		<?php
@@ -277,7 +284,7 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 				<?php
 				foreach ( $settings['thim_header_repeater'] as $item ) {
 					switch ( $item['header_key'] ) {
- 						case 'result':
+						case 'result':
 							$this->render_result_count( $query, $item );
 							break;
 					}
@@ -292,7 +299,8 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		$total = $query->found_posts;
 
 		if ( $total == 0 ) {
-			$message = '<p class="message message-error">' . esc_html__( 'No post found!', 'thim-elementor-kit' ) . '</p>';
+			$message = '<p class="message message-error">' . esc_html__( 'No post found!',
+					'thim-elementor-kit' ) . '</p>';
 			$index   = esc_html__( 'There are no available post!', 'thim-elementor-kit' );
 		} elseif ( $total == 1 ) {
 			$index = esc_html__( 'Showing only one result', 'thim-elementor-kit' );
@@ -321,13 +329,15 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		?>
 
 		<span class="thim-ekits-archive-post__topbar__result">
-			<?php echo( $index ); ?>
+			<?php
+			echo( $index ); ?>
 		</span>
 		<?php
 	}
 
 	protected function render_loop_footer( $query, $settings ) {
-		$ajax_pagination = in_array( $settings['pagination_type'], array( 'load_more_on_click', 'load_more_infinite_scroll' ), true );
+		$ajax_pagination = in_array( $settings['pagination_type'],
+			array( 'load_more_on_click', 'load_more_infinite_scroll' ), true );
 
 		if ( '' === $settings['pagination_type'] ) {
 			return;
@@ -335,17 +345,17 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 
 		$page_limit = $query->max_num_pages;
 
-		if ( '' !== $settings['pagination_page_limit'] && ! $ajax_pagination ) {
-			$page_limit = min( $settings['pagination_page_limit'], $page_limit );
-		}
+//		if ( '' !== $settings['pagination_page_limit'] && ! $ajax_pagination ) {
+//			$page_limit = min( $settings['pagination_page_limit'], $page_limit );
+//		}
 
 		if ( 2 > $page_limit ) {
 			return;
 		}
 
-		$has_numbers   = in_array( $settings['pagination_type'], array( 'numbers', 'numbers_and_prev_next' ) );
+		$has_numbers = in_array( $settings['pagination_type'], array( 'numbers', 'numbers_and_prev_next' ) );
 
-		$only_prev_next = in_array( $settings['pagination_type'], array( 'prev_next') );
+		$only_prev_next = in_array( $settings['pagination_type'], array( 'prev_next' ) );
 
 		$load_more_type = $settings['pagination_type'];
 
@@ -356,16 +366,17 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		}
 
 		$current_page = $this->get_current_page();
-		$next_page = intval( $current_page ) + 1;
+		$next_page    = intval( $current_page ) + 1;
 
 		if ( $ajax_pagination ) {
 			$this->render_load_more_pagination( $settings, $load_more_type, $paged, $page_limit, $next_page );
+
 			return;
 		}
 
-		$links = array();
+		$links          = array();
 		$show_prev_next = false;
-		if($settings['pagination_type'] == 'numbers_and_prev_next'){
+		if ( $settings['pagination_type'] == 'numbers_and_prev_next' ) {
 			$show_prev_next = true;
 		}
 		if ( $has_numbers ) {
@@ -377,7 +388,8 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 				'prev_text'          => $settings['pagination_prev_label'],
 				'next_text'          => $settings['pagination_next_label'],
 				'show_all'           => 'yes' !== $settings['pagination_numbers_shorten'],
-				'before_page_number' => '<span class="elementor-screen-only">' . esc_html__( 'Page', 'thim-elementor-kit' ) . '</span>',
+				'before_page_number' => '<span class="elementor-screen-only">' . esc_html__( 'Page',
+						'thim-elementor-kit' ) . '</span>',
 			);
 
 			if ( is_singular() && ! is_front_page() ) {
@@ -400,8 +412,10 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 			$links[] = $prev_next['next'];
 		}
 		?>
-		<nav class="thim-ekit-archive-post__pagination" aria-label="<?php esc_attr_e( 'Pagination', 'thim-elementor-kit' ); ?>">
-			<?php echo wp_kses_post( implode( PHP_EOL, $links ) ); ?>
+		<nav class="thim-ekit-archive-post__pagination" aria-label="<?php
+		esc_attr_e( 'Pagination', 'thim-elementor-kit' ); ?>">
+			<?php
+			echo wp_kses_post( implode( PHP_EOL, $links ) ); ?>
 		</nav>
 		<?php
 	}
@@ -423,7 +437,8 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 				$next_page = 1;
 			}
 
-			$return['prev'] = sprintf( $link_template, 'prev', $this->get_wp_link_page( $next_page ), $settings['pagination_prev_label'] );
+			$return['prev'] = sprintf( $link_template, 'prev', $this->get_wp_link_page( $next_page ),
+				$settings['pagination_prev_label'] );
 		} else {
 			$return['prev'] = sprintf( $disabled_template, 'prev', $settings['pagination_prev_label'] );
 		}
@@ -431,7 +446,8 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		$next_page = intval( $paged ) + 1;
 
 		if ( $next_page <= $page_limit ) {
-			$return['next'] = sprintf( $link_template, 'next', $this->get_wp_link_page( $next_page ), $settings['pagination_next_label'] );
+			$return['next'] = sprintf( $link_template, 'next', $this->get_wp_link_page( $next_page ),
+				$settings['pagination_next_label'] );
 		} else {
 			$return['next'] = sprintf( $disabled_template, 'next', $settings['pagination_next_label'] );
 		}
@@ -459,10 +475,12 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		$url        = get_permalink();
 
 		if ( $i > 1 ) {
-			if ( '' === get_option( 'permalink_structure' ) || in_array( $post->post_status, array( 'draft', 'pending' ) ) ) {
+			if ( '' === get_option( 'permalink_structure' ) || in_array( $post->post_status,
+					array( 'draft', 'pending' ) ) ) {
 				$url = add_query_arg( 'page', $i, $url );
 			} elseif ( get_option( 'show_on_front' ) === 'page' && (int) get_option( 'page_on_front' ) === $post->ID ) {
-				$url = trailingslashit( $url ) . user_trailingslashit( "$wp_rewrite->pagination_base/" . $i, 'single_paged' );
+				$url = trailingslashit( $url ) . user_trailingslashit( "$wp_rewrite->pagination_base/" . $i,
+						'single_paged' );
 			} else {
 				$url = trailingslashit( $url ) . user_trailingslashit( $i, 'single_paged' );
 			}
@@ -478,6 +496,5 @@ class Thim_Ekit_Widget_Archive_Post extends Thim_Ekit_Widget_List_Base {
 		}
 
 		return $url;
-
 	}
 }

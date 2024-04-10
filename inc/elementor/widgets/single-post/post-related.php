@@ -79,11 +79,13 @@ class Thim_Ekit_Widget_Post_Related extends Thim_Ekit_Widget_List_Base {
 		$this->add_control(
 			'template_id',
 			array(
-				'label'   => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SELECT2,
-				'default' => '0',
-				'options' => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'post' ),
-				'condition'   => array(
+				'label'     => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT2,
+				'default'   => '0',
+				'options'   => array(
+								   '0' => esc_html__( 'None', 'thim-elementor-kit' )
+							   ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'post' ),
+				'condition' => array(
 					'build_loop_item' => 'yes',
 				),
 			)
@@ -293,8 +295,10 @@ class Thim_Ekit_Widget_Post_Related extends Thim_Ekit_Widget_List_Base {
 				$this->render_nav_pagination_slider( $settings );
 			}
 			?>
-			<div class="<?php echo esc_attr( $class ); ?>">
-				<div class="<?php echo esc_attr( $class_inner ); ?>">
+			<div class="<?php
+			echo esc_attr( $class ); ?>">
+				<div class="<?php
+				echo esc_attr( $class_inner ); ?>">
 					<?php
 					while ( $query_vars->have_posts() ) {
 						$query_vars->the_post();

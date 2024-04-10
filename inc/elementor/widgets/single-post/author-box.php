@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -400,28 +401,44 @@ class Thim_Ekit_Widget_Author_Box extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-post__author-box">
-			<?php if ( $show_avatar ) : ?>
+			<?php
+			if ( $show_avatar ) : ?>
 				<div class="thim-ekit-single-post__author-box__avatar">
-					<?php echo '<' . esc_html( $link_tag ) . wp_kses_post( $link_attr ) . '>'; ?>
-						<img src="<?php echo esc_url( $author['avatar'] ); ?>" alt="<?php echo esc_attr( $author['display_name'] ); ?>">
-					<?php echo '</' . esc_html( $link_tag ) . '>'; ?>
+					<?php
+					echo '<' . esc_html( $link_tag ) . wp_kses_post( $link_attr ) . '>'; ?>
+					<img src="<?php
+					echo esc_url( $author['avatar'] ); ?>" alt="<?php
+					echo esc_attr( $author['display_name'] ); ?>">
+					<?php
+					echo '</' . esc_html( $link_tag ) . '>'; ?>
 				</div>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 
 			<div class="thim-ekit-single-post__author-box__content">
-				<?php if ( $show_name ) : ?>
-					<?php echo '<' . Utils::validate_html_tag( $settings['author_name_tag'] ) . ' class="thim-ekit-single-post__author-box__content__title">'; ?>
-						<?php echo '<' . esc_html( $link_tag ) . wp_kses_post( $link_attr ) . ' class="thim-ekit-single-post__author-box__content__title_inner">'; ?>
-							<?php echo esc_html( $author['display_name'] ); ?>
-						<?php echo '</' . esc_html( $link_tag ) . '>'; ?>
-					<?php echo '</' . Utils::validate_html_tag( $settings['author_name_tag'] ) . '>'; ?>
-				<?php endif; ?>
+				<?php
+				if ( $show_name ) : ?>
+					<?php
+					echo '<' . Utils::validate_html_tag( $settings['author_name_tag'] ) . ' class="thim-ekit-single-post__author-box__content__title">'; ?>
+					<?php
+					echo '<' . esc_html( $link_tag ) . wp_kses_post( $link_attr ) . ' class="thim-ekit-single-post__author-box__content__title_inner">'; ?>
+					<?php
+					echo esc_html( $author['display_name'] ); ?>
+					<?php
+					echo '</' . esc_html( $link_tag ) . '>'; ?>
+					<?php
+					echo '</' . Utils::validate_html_tag( $settings['author_name_tag'] ) . '>'; ?>
+				<?php
+				endif; ?>
 
-				<?php if ( $show_biography ) : ?>
+				<?php
+				if ( $show_biography ) : ?>
 					<div class="thim-ekit-single-post__author-box__content__bio">
-						<?php echo esc_html( $author['bio'] ); ?>
+						<?php
+						echo esc_html( $author['bio'] ); ?>
 					</div>
-				<?php endif; ?>
+				<?php
+				endif; ?>
 			</div>
 		</div>
 

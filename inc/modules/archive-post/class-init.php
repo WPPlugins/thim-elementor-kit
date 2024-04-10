@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\ArchivePost;
 
 use Thim_EL_Kit\Modules\Modules;
@@ -47,6 +48,7 @@ class Init extends Modules {
 			case 'post_term':
 				$object      = get_queried_object();
 				$taxonomy_id = is_object( $object ) && property_exists( $object, 'term_id' ) ? $object->term_id : false;
+
 				return (int) $taxonomy_id === (int) $condition['query'] && ! is_search();
 			case 'post_search':
 				return is_search() && 'post' === get_query_var( 'post_type' );

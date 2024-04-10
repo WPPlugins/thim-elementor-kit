@@ -175,7 +175,7 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 				'label'       => esc_html__( 'Label', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
-				'dynamic'   => [
+				'dynamic'     => [
 					'active' => true,
 				],
 				'condition'   => array(
@@ -217,7 +217,7 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 					'active' => true,
 				],
 				'condition' => array(
-					'type'        => 'custom',
+					'type' => 'custom',
 //					'custom_link' => 'yes',
 				),
 			)
@@ -415,7 +415,8 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-course__meta span i, {{WRAPPER}} .thim-ekit-single-course__meta span svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-course__meta span i,body:not(.rtl) {{WRAPPER}} .thim-ekit-single-course__meta span svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-ekit-single-course__meta span i,body.rtl {{WRAPPER}} .thim-ekit-single-course__meta span svg'             => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -482,13 +483,18 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 	}
 
 	protected function render_duration( $settings ) {
-		$label = ! empty( $settings['lifetime'] ) ? $settings['lifetime'] : esc_html__( 'Lifetime access', 'thim-elementor-kit' );
+		$label = ! empty( $settings['lifetime'] ) ? $settings['lifetime'] : esc_html__( 'Lifetime access',
+			'thim-elementor-kit' );
 		$text  = $settings['custom_text'];
 		?>
 		<span class="thim-ekit-single-course__meta__duration">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php echo wp_kses_post( $text ); ?>
-			<?php echo '<span class="value">' . esc_html( learn_press_get_post_translated_duration( get_the_ID(), $label ) ) . '</span>'; ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			echo wp_kses_post( $text ); ?>
+			<?php
+			echo '<span class="value">' . esc_html( learn_press_get_post_translated_duration( get_the_ID(),
+					$label ) ) . '</span>'; ?>
 		</span>
 		<?php
 	}
@@ -501,9 +507,12 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 		}
 		?>
 		<span class="thim-ekit-single-course__meta__level">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php echo wp_kses_post( $text ); ?>
-			<?php echo '<span class="value">' . esc_html( $level ) . '</span>'; ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			echo wp_kses_post( $text ); ?>
+			<?php
+			echo '<span class="value">' . esc_html( $level ) . '</span>'; ?>
 		</span>
 		<?php
 	}
@@ -512,15 +521,19 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 		$lessons = $course->get_items( LP_LESSON_CPT );
 		$lessons = count( $lessons );
 
-		$suffix = ! empty( $settings['singular_lesson'] ) ? $settings['singular_lesson'] : esc_html__( 'lesson', 'thim-elementor-kit' );
+		$suffix = ! empty( $settings['singular_lesson'] ) ? $settings['singular_lesson'] : esc_html__( 'lesson',
+			'thim-elementor-kit' );
 
 		if ( $lessons > 1 ) {
-			$suffix = ! empty( $settings['plural_lesson'] ) ? $settings['plural_lesson'] : esc_html__( 'lessons', 'thim-elementor-kit' );
+			$suffix = ! empty( $settings['plural_lesson'] ) ? $settings['plural_lesson'] : esc_html__( 'lessons',
+				'thim-elementor-kit' );
 		}
 		?>
 		<span class="thim-ekit-single-course__meta__count-lesson">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php printf( '<span class="value">%1$d</span> %2$s',  absint( $lessons ) , esc_html( $suffix ) ); ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			printf( '<span class="value">%1$d</span> %2$s', absint( $lessons ), esc_html( $suffix ) ); ?>
 		</span>
 		<?php
 	}
@@ -529,15 +542,19 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 		$quizzes = $course->get_items( LP_QUIZ_CPT );
 		$quizzes = count( $quizzes );
 
-		$suffix = ! empty( $settings['singular_quiz'] ) ? $settings['singular_quiz'] : esc_html__( 'quiz', 'thim-elementor-kit' );
+		$suffix = ! empty( $settings['singular_quiz'] ) ? $settings['singular_quiz'] : esc_html__( 'quiz',
+			'thim-elementor-kit' );
 
 		if ( $quizzes > 1 ) {
-			$suffix = ! empty( $settings['plural_quiz'] ) ? $settings['plural_quiz'] : esc_html__( 'quizzes', 'thim-elementor-kit' );
+			$suffix = ! empty( $settings['plural_quiz'] ) ? $settings['plural_quiz'] : esc_html__( 'quizzes',
+				'thim-elementor-kit' );
 		}
 		?>
 		<span class="thim-ekit-single-course__meta__count-quiz">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php printf( '<span class="value">%1$d</span> %2$s', absint( $quizzes ), esc_html( $suffix ) ); ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			printf( '<span class="value">%1$d</span> %2$s', absint( $quizzes ), esc_html( $suffix ) ); ?>
 		</span>
 		<?php
 	}
@@ -545,15 +562,19 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 	protected function render_student( $settings, $course ) {
 		$students = $course->count_students();
 
-		$suffix = ! empty( $settings['singular_student'] ) ? $settings['singular_student'] : esc_html__( 'student', 'thim-elementor-kit' );
+		$suffix = ! empty( $settings['singular_student'] ) ? $settings['singular_student'] : esc_html__( 'student',
+			'thim-elementor-kit' );
 
 		if ( absint( $students ) > 1 ) {
-			$suffix = ! empty( $settings['plural_student'] ) ? $settings['plural_student'] : esc_html__( 'students', 'thim-elementor-kit' );
+			$suffix = ! empty( $settings['plural_student'] ) ? $settings['plural_student'] : esc_html__( 'students',
+				'thim-elementor-kit' );
 		}
 		?>
 		<span class="thim-ekit-single-course__meta__count-student">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php printf( '<span class="value">%1$d</span> %2$s', absint( $students ), esc_html( $suffix ) ); ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			printf( '<span class="value">%1$d</span> %2$s', absint( $students ), esc_html( $suffix ) ); ?>
 		</span>
 		<?php
 	}
@@ -563,10 +584,15 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 		$text      = $settings['custom_text'];
 		?>
 		<span class="thim-ekit-single-course__meta__assessments">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php echo wp_kses_post( $text ); ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			echo wp_kses_post( $text ); ?>
 			<span
-				class="value"><?php echo ( get_post_meta( $course_id, '_lp_course_result', true ) == 'evaluate_lesson' ) ? esc_html__( 'Yes', 'thim-elementor-kit' ) : esc_html__( 'Self', 'thim-elementor-kit' ); ?></span>
+				class="value"><?php
+				echo ( get_post_meta( $course_id, '_lp_course_result',
+						true ) == 'evaluate_lesson' ) ? esc_html__( 'Yes', 'thim-elementor-kit' ) : esc_html__( 'Self',
+					'thim-elementor-kit' ); ?></span>
 		</span>
 		<?php
 	}
@@ -576,10 +602,14 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 		$text      = $settings['custom_text'];
 		?>
 		<span class="thim-ekit-single-course__meta__certificates">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php echo wp_kses_post( $text ); ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			echo wp_kses_post( $text ); ?>
 			<span
-				class="value"><?php echo ( get_post_meta( $course_id, '_lp_cert', true ) ) ? esc_html__( 'Yes', 'thim-elementor-kit' ) : esc_html__( 'No', 'thim-elementor-kit' ); ?></span>
+				class="value"><?php
+				echo ( get_post_meta( $course_id, '_lp_cert', true ) ) ? esc_html__( 'Yes',
+					'thim-elementor-kit' ) : esc_html__( 'No', 'thim-elementor-kit' ); ?></span>
 		</span>
 		<?php
 	}
@@ -587,33 +617,45 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 	protected function render_language( $settings, $course ) {
 		$course_id = $course->get_id();
 		$text      = $settings['custom_text'];
-		$language  = get_post_meta( $course_id, apply_filters( 'thim-ekit-course-key-language', '_lp_language' ), true );
+		$language  = get_post_meta( $course_id, apply_filters( 'thim-ekit-course-key-language', '_lp_language' ),
+			true );
 		if ( $language ) { ?>
 			<span class="thim-ekit-single-course__meta__language">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-				<?php echo wp_kses_post( $text ); ?>
-			<span class="value"><?php echo wp_kses_post( $language ); ?></span>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+				<?php
+				echo wp_kses_post( $text ); ?>
+			<span class="value"><?php
+				echo wp_kses_post( $language ); ?></span>
 		</span>
-		<?php }
+		<?php
+		}
 	}
 
 	protected function render_custom( $settings ) {
-		$text        = $settings['custom_text'];
- 		if ( ! empty( $settings['custom_url']['url'] ) ) {
+		$text = $settings['custom_text'];
+		if ( ! empty( $settings['custom_url']['url'] ) ) {
 			$this->add_link_attributes( 'link-' . sanitize_title( $settings['custom_text'] ), $settings['custom_url'] );
 		}
 		?>
 		<span class="thim-ekit-single-course__meta__custom">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php if ( ! empty( $settings['custom_url']['url'] ) ) : ?>
-				<a <?php echo $this->get_render_attribute_string( 'link-' . sanitize_title( $settings['custom_text'] ) ); ?>>
-			<?php endif; ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			if ( ! empty( $settings['custom_url']['url'] ) ) : ?>
+				<a <?php
+				echo $this->get_render_attribute_string( 'link-' . sanitize_title( $settings['custom_text'] ) ); ?>>
+			<?php
+			endif; ?>
 
-			<?php echo wp_kses_post( $text ); ?>
+			<?php
+			echo wp_kses_post( $text ); ?>
 
-			<?php if ( ! empty( $settings['custom_url']['url'] ) ) : ?>
+			<?php
+			if ( ! empty( $settings['custom_url']['url'] ) ) : ?>
 				</a>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 		</span>
 		<?php
 	}
@@ -622,9 +664,13 @@ class Thim_Ekit_Widget_Course_Meta extends Widget_Base {
 		$text = $settings['custom_text'];
 		?>
 		<span class="thim-ekit-single-course__meta__last_update">
-			<?php Icons_Manager::render_icon( $settings['icon'] ); ?>
-			<?php echo wp_kses_post( $text ); ?>
-			<?php echo '<span class="value">' . esc_attr( get_post_modified_time( $settings['date_format'], true ) ) . '</span>'; ?>
+			<?php
+			Icons_Manager::render_icon( $settings['icon'] ); ?>
+			<?php
+			echo wp_kses_post( $text ); ?>
+			<?php
+			echo '<span class="value">' . esc_attr( get_post_modified_time( $settings['date_format'],
+					true ) ) . '</span>'; ?>
 		</span>
 		<?php
 	}

@@ -44,9 +44,10 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 
 		if ( ! empty( $menus ) ) {
 			foreach ( $menus as $menu ) {
-				$output[$menu->slug] = $menu->name;
+				$output[ $menu->slug ] = $menu->name;
 			}
 		}
+		$output['custom_html'] = esc_html__( 'Custom HTML', 'thim-elementor-kit' );
 
 		return $output;
 	}
@@ -66,6 +67,49 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => '0',
 				'options' => $this->get_list_menus(),
+			)
+		);
+		$custom_html = new Repeater();
+		$custom_html->add_control(
+			'item_text',
+			array(
+				'label'       => esc_html__( 'Text', 'thim-elementor-kit' ),
+				'label_block' => true,
+				'type'        => Controls_Manager::TEXT,
+				'default'     => 'Item menu',
+				'dynamic'     => array(
+					'active' => true,
+				),
+			)
+		);
+		$custom_html->add_control(
+			'item_link',
+			array(
+				'label'         => esc_html__( 'Link', 'thim-elementor-kit' ),
+				'type'          => Controls_Manager::URL,
+				'placeholder'   => esc_html__( 'https://example.com', 'thim-elementor-kit' ),
+				'show_external' => true,
+				'default'       => array(
+					'url' => '',
+				),
+				'dynamic'       => array(
+					'active' => true,
+				),
+			)
+		);
+
+		$this->add_control(
+			'custom_menu_html',
+			array(
+				'label'         => esc_html__( 'Item Menu HTML', 'thim-elementor-kit' ),
+				'type'          => Controls_Manager::REPEATER,
+				'fields'        => $custom_html->get_controls(),
+				'title_field'   => '{{{ item_text }}}',
+				'prevent_empty' => false,
+				'description'   => esc_html__( 'Custom Menu only has level 1', 'thim-elementor-kit' ),
+				'condition'     => [
+					'menu_id' => 'custom_html',
+				],
 			)
 		);
 		$this->add_responsive_control(
@@ -119,7 +163,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 			array(
 				'name'     => 'menuitem_content_typography',
 				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
-				'selector' => '{{WRAPPER}} .thim-ekits-menu__container .thim-ekits-menu__nav > li > a',
+				'selector' => '{{WRAPPER}} .thim-ekits-menu__container .thim-ekits-menu__nav > li > a, {{WRAPPER}} .thim-ekits-menu__container .thim-ekits-menu__nav > li > .thim-ekits-menu__nav-text',
 			)
 		);
 
@@ -235,7 +279,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 				),
 				'size_units'      => array( 'px' ),
 				'selectors'       => array(
-					'{{WRAPPER}} .thim-ekits-menu__nav > li > a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-menu__nav > li > a, {{WRAPPER}} .thim-ekits-menu__nav > li > .thim-ekits-menu__nav-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -248,8 +292,11 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 		$this->start_controls_section(
 			'thim_kits_style_tab_submenu_item',
 			array(
-				'label' => esc_html__( 'Submenu item', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Submenu item', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'menu_id!' => 'custom_html',
+				],
 			)
 		);
 
@@ -410,8 +457,11 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 		$this->start_controls_section(
 			'thim_kits_style_tab_submenu_panel',
 			array(
-				'label' => esc_html__( 'Submenu panel', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Submenu panel', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'menu_id!' => 'custom_html',
+				],
 			)
 		);
 		$this->add_responsive_control(
@@ -514,6 +564,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 
 		$this->end_controls_section();
 	}
+
 	protected function _register_style_style_mobile() {
 		$this->start_controls_section(
 			'thim_kits_menu_mobile',
@@ -525,9 +576,9 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 		$this->add_control(
 			'menu_mobile_bg_color',
 			array(
-				'label'           => esc_html__( 'Background color', 'thim-elementor-kit' ),
-				'type'            => Controls_Manager::COLOR,
-				'selectors'       => array(
+				'label'     => esc_html__( 'Background color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}}' => '--thim-ekits-menu-mobile-container-bgcolor: {{VALUE}}',
 				),
 			)
@@ -544,10 +595,10 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 		$this->add_control(
 			'icon_hamburger_margin',
 			array(
-				'label'           => esc_html__( 'Margin', 'thim-elementor-kit' ),
-				'type'            => Controls_Manager::DIMENSIONS,
- 				'size_units'      => array( 'px' ),
-				'selectors'       => array(
+				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .thim-ekits-menu__mobile .thim-ekits-menu__mobile__icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
@@ -563,10 +614,10 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 		$this->add_control(
 			'icon_hamburger_border_radius',
 			array(
-				'label'           => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type'            => Controls_Manager::DIMENSIONS,
- 				'size_units'      => array( 'px','%' ),
-				'selectors'       => array(
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .thim-ekits-menu__mobile' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
@@ -574,9 +625,9 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 		$this->add_control(
 			'bg_icon_hamburger',
 			array(
-				'label'           => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type'            => Controls_Manager::COLOR,
-				'selectors'       => array(
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}}' => '--thim-ekits-menu-mobile-bg-button-color: {{VALUE}}',
 				),
 			)
@@ -584,9 +635,9 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 		$this->add_control(
 			'icon_hamburger',
 			array(
-				'label'           => esc_html__( 'Color', 'thim-elementor-kit' ),
-				'type'            => Controls_Manager::COLOR,
-				'selectors'       => array(
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}}' => '--thim-ekits-menu-mobile-button-color: {{VALUE}}',
 				),
 			)
@@ -595,16 +646,38 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 
 		$this->end_controls_section();
 	}
+
 	public function render() {
-		$settings = $this->get_settings_for_display();
-		if ( ! empty( $settings['menu_id'] ) && is_nav_menu( $settings['menu_id'] ) ) {
-			$btn_mobile_close = '<button class="thim-ekits-menu__mobile__close">
+		$settings         = $this->get_settings_for_display();
+		$btn_mobile_close = '<button class="thim-ekits-menu__mobile__close">
 									<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 									</svg>
 								</button>';
-			$args             = array(
-				'items_wrap'      => apply_filters( 'thim_ekit/nav-menu/before/items_wrap', $btn_mobile_close ) . '<ul id="%1$s" class="%2$s">%3$s</ul>',
+		$html_hamburger   = '<button class="thim-ekits-menu__mobile">
+								<span class="thim-ekits-menu__mobile__icon thim-ekits-menu__mobile__icon--open">
+									<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+										 stroke="currentColor">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+											  d="M4 6h16M4 12h16M4 18h16"/>
+									</svg>
+								</span>
+							</button>';
+		echo '<div class="thim-ekits-menu">';
+
+		if ( ! empty( $settings['menu_id'] ) && $settings['menu_id'] == 'custom_html' ) {
+			if ( $settings['custom_menu_html'] ) {
+				echo $html_hamburger;
+				echo '<div class="thim-ekits-menu__container">' . $btn_mobile_close . '<ul class="thim-ekits-menu__nav navbar-main-menu">';
+				$this->render_custom_html_menu( $settings );
+				echo '</ul></div>';
+			} else {
+				echo '<small>' . esc_html__( 'You need create item for menu', 'thim-elementor-kit' ) . '</small>';
+			}
+		} elseif ( ! empty( $settings['menu_id'] ) && is_nav_menu( $settings['menu_id'] ) ) {
+			$args = array(
+				'items_wrap'      => apply_filters( 'thim_ekit/nav-menu/before/items_wrap',
+						$btn_mobile_close ) . '<ul id="%1$s" class="%2$s">%3$s</ul>',
 				'container'       => 'div',
 				'container_id'    => 'thim-ekits-menu-' . esc_attr( $settings['menu_id'] ),
 				'container_class' => 'thim-ekits-menu__container',
@@ -619,24 +692,37 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 				$args['walker'] = new Main_Walker();
 			}
 
-			?>
-
-			<div class="thim-ekits-menu">
-				<button class="thim-ekits-menu__mobile">
-					<span class="thim-ekits-menu__mobile__icon thim-ekits-menu__mobile__icon--open">
-						<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-							 stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-								  d="M4 6h16M4 12h16M4 18h16"/>
-						</svg>
-					</span>
-				</button>
-				<?php wp_nav_menu( $args ); ?>
-			</div>
-
-			<?php
+			echo $html_hamburger;
+			wp_nav_menu( $args );
 		} else {
 			echo '<small>' . esc_html__( 'Edit widget and choose a menu', 'thim-elementor-kit' ) . '</small>';
+		}
+		echo '</div>';
+	}
+
+	public function render_custom_html_menu( $settings ) {
+		if ( $settings['custom_menu_html'] ) {
+			foreach ( $settings['custom_menu_html'] as $key => $item ) {
+				echo '<li class="menu-item nav-item">';
+
+				if ( ! empty( $item['item_link']['url'] ) ) {
+					$this->add_link_attributes( 'item_link-' . esc_attr( $key ), $item['item_link'] ); ?>
+
+					<a <?php
+					$this->print_render_attribute_string( 'item_link-' . esc_attr( $key ) ); ?>
+						class="thim-ekits-menu__nav-link">
+
+						<?php
+						echo esc_html( $item['item_text'] ); ?>
+
+					</a>
+					<?php
+				} else {
+					echo '<span class="thim-ekits-menu__nav-text">' . esc_html( $item['item_text'] ) . '</span>';
+				}
+
+				echo '</li>';
+			}
 		}
 	}
 }

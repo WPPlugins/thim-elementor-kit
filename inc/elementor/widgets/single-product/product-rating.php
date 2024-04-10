@@ -181,23 +181,27 @@ class Thim_Ekit_Widget_Product_Rating extends Widget_Base {
 
 	public function render() {
 		do_action( 'thim-ekit/modules/single-product/before-preview-query' );
-
 		global $product;
 		$product = wc_get_product();
 
 		if ( ! $product ) {
 			return;
 		}
-
 		$settings     = $this->get_settings_for_display();
 		$class_editor = '';
-		if ( Plugin::$instance->editor->is_edit_mode() ) { 
+		if ( Plugin::$instance->editor->is_edit_mode() ) {
 			$class_editor = ' woocommerce';
+		}
+		$rating_count = $product->get_rating_count();
+		if ( ! wc_review_ratings_enabled() || $rating_count <= 0 ) {
+			return;
 		}
 		?>
 
-		<div class="thim-ekit-single-product__rating<?php echo $class_editor; ?>">
-			<?php wc_get_template( 'single-product/rating.php' ); ?>
+		<div class="thim-ekit-single-product__rating<?php
+		echo $class_editor; ?>">
+			<?php
+			wc_get_template( 'single-product/rating.php' ); ?>
 		</div>
 
 		<?php

@@ -8,7 +8,6 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
-
 	}
 
 	public function get_name() {
@@ -225,7 +224,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .ekits-course-tabs .tab-item' => 'margin: 0 0 {{SIZE}}{{UNIT}} 0',
+					'{{WRAPPER}} .ekits-course-tabs' => 'column-gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -367,8 +366,6 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		);
 
 		$this->end_controls_section();
-
-
 	}
 
 	protected function _register_style_content() {
@@ -648,7 +645,6 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 			)
 		);
 		$this->end_controls_section();
-
 	}
 
 	protected function _register_style_course_faqs() {
@@ -776,7 +772,8 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 
 		$this->start_controls_tabs( 'faqs_title_tabs' );
 		// Normal State Tab
-		$this->start_controls_tab( 'faqs_title_tab_normal', [ 'label' => esc_html__( 'Normal', 'thim-elementor-kit' ) ] );
+		$this->start_controls_tab( 'faqs_title_tab_normal',
+			[ 'label' => esc_html__( 'Normal', 'thim-elementor-kit' ) ] );
 		$this->add_control(
 			'faqs_title_bg_color',
 			[
@@ -826,7 +823,8 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 
 		$this->end_controls_tab();
 		// Hover State Tab
-		$this->start_controls_tab( 'faqs_title_tab_hover', [ 'label' => esc_html__( 'Active', 'thim-elementor-kit' ) ] );
+		$this->start_controls_tab( 'faqs_title_tab_hover',
+			[ 'label' => esc_html__( 'Active', 'thim-elementor-kit' ) ] );
 		$this->add_control(
 			'faqs_title_bg_color_hover',
 			[
@@ -1124,7 +1122,8 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 					)
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .lp-course-author [class*="-social"] a:not(:last-child)' => 'margin-right: {{SIZE}}{{UNIT}}',
+					'body:not(.rtl) {{WRAPPER}} .lp-course-author [class*="-social"] a:not(:last-child)' => 'margin-right: {{SIZE}}{{UNIT}}',
+					'body.rtl {{WRAPPER}} .lp-course-author [class*="-social"] a:not(:last-child)'       => 'margin-left: {{SIZE}}{{UNIT}}',
 				),
 			)
 		);
@@ -1293,8 +1292,8 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 				?>
 				<script>
-					document.body.dispatchEvent(new CustomEvent("thimEkitsEditor:init"));
-					LP.Hook.doAction('lp_course_curriculum_skeleton', <?php echo absint( $course->get_id() ); ?> );
+					document.body.dispatchEvent( new CustomEvent( 'thimEkitsEditor:init' ) );
+					LP.Hook.doAction( 'lp_course_curriculum_skeleton', <?php echo absint( $course->get_id() ); ?> );
 				</script>
 				<?php
 			}
@@ -1308,13 +1307,13 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		$tabs = array();
 
 		foreach ( $settings['thim_tab_repeater'] as $item ) {
-			if ( ! isset( $tab_default[$item['tab_key']] ) ) {
+			if ( ! isset( $tab_default[ $item['tab_key'] ] ) ) {
 				continue;
 			}
 
-			$tabs[$item['tab_key']] = array(
-				'title'       => ! empty( $item['text'] ) ? esc_html( $item['text'] ) : $tab_default[$item['tab_key']]['title'],
-				'icon'        => ! empty( $item['icon'] ) ? $item['icon'] : ''
+			$tabs[ $item['tab_key'] ] = array(
+				'title' => ! empty( $item['text'] ) ? esc_html( $item['text'] ) : $tab_default[ $item['tab_key'] ]['title'],
+				'icon'  => ! empty( $item['icon'] ) ? $item['icon'] : ''
 			);
 		}
 
@@ -1325,12 +1324,18 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		?>
 		<div class="thim-ekit-single-course__tabs thim-ekit-tablist">
 			<div class="ekits-course-tabs">
-				<?php foreach ( $tabs as $key => $tab ) : ?>
-					<a class="tab-item" href="<?php echo esc_attr( '#panel-' . $key ); ?>" aria-label="<?php echo esc_attr( $key ); ?>">
-					<span class="ekits-course-tabs__icon"><?php Icons_Manager::render_icon( $tab['icon'] ); ?></span>
-					<?php echo esc_html( $tab['title'] ); ?>
+				<?php
+				foreach ( $tabs as $key => $tab ) : ?>
+					<a class="tab-item" href="<?php
+					echo esc_attr( '#panel-' . $key ); ?>" aria-label="<?php
+					echo esc_attr( $key ); ?>">
+						<span class="ekits-course-tabs__icon"><?php
+							Icons_Manager::render_icon( $tab['icon'] ); ?></span>
+						<?php
+						echo esc_html( $tab['title'] ); ?>
 					</a>
-				<?php endforeach; ?>
+				<?php
+				endforeach; ?>
 			</div>
 		</div>
 		<?php
@@ -1344,17 +1349,17 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		$tabs = array();
 
 		foreach ( $settings['thim_tab_repeater'] as $item ) {
-			if ( ! isset( $tab_default[$item['tab_key']] ) ) {
+			if ( ! isset( $tab_default[ $item['tab_key'] ] ) ) {
 				continue;
 			}
 			$custom_html = '';
 			if ( $item['tab_key'] == 'instructor' && $item['instructor_layout'] == 'custom' && $item['instructor_layout_html'] ) {
 				$custom_html = $item['instructor_layout_html'];
 			}
-			$tabs[$item['tab_key']] = array(
-				'title'       => ! empty( $item['text'] ) ? esc_html( $item['text'] ) : $tab_default[$item['tab_key']]['title'],
+			$tabs[ $item['tab_key'] ] = array(
+				'title'       => ! empty( $item['text'] ) ? esc_html( $item['text'] ) : $tab_default[ $item['tab_key'] ]['title'],
 				'icon'        => ! empty( $item['icon'] ) ? $item['icon'] : '',
-				'callback'    => $tab_default[$item['tab_key']]['callback'],
+				'callback'    => $tab_default[ $item['tab_key'] ]['callback'],
 				'custom_html' => $custom_html
 			);
 		}
@@ -1375,28 +1380,42 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-course__tabs thim-ekit-tablist">
-		<?php if ( $settings['layout'] == 'tabs' ) { ?>
+		<?php
+		if ( $settings['layout'] == 'tabs' ) { ?>
 			<div class="ekits-course-tabs" role="tablist"
-				 aria-label="<?php echo esc_attr_e( 'Course Tabs', 'thim-elementor-kit' ); ?>">
-				<?php foreach ( $tabs as $key => $tab ) : ?>
+				 aria-label="<?php
+				 echo esc_attr_e( 'Course Tabs', 'thim-elementor-kit' ); ?>">
+				<?php
+				foreach ( $tabs as $key => $tab ) : ?>
 					<div class="tab-item" role="tab"
-						 aria-selected="<?php echo esc_attr( $active_tab === $key ? 'true' : 'false' ); ?>"
-						 aria-controls="<?php echo esc_attr( 'panel-' . $key ); ?>"
-						 id="<?php echo esc_attr( 'tab-' . $key ); ?>"
-						 tabindex="<?php echo esc_attr( $active_tab === $key ? 0 : - 1 ); ?>">
+						 aria-selected="<?php
+						 echo esc_attr( $active_tab === $key ? 'true' : 'false' ); ?>"
+						 aria-controls="<?php
+						 echo esc_attr( 'panel-' . $key ); ?>"
+						 id="<?php
+						 echo esc_attr( 'tab-' . $key ); ?>"
+						 tabindex="<?php
+						 echo esc_attr( $active_tab === $key ? 0 : - 1 ); ?>">
 							<span
-								class="ekits-course-tabs__icon"><?php Icons_Manager::render_icon( $tab['icon'] ); ?></span>
-						<?php echo esc_html( $tab['title'] ); ?>
+								class="ekits-course-tabs__icon"><?php
+								Icons_Manager::render_icon( $tab['icon'] ); ?></span>
+						<?php
+						echo esc_html( $tab['title'] ); ?>
 					</div>
-				<?php endforeach; ?>
+				<?php
+				endforeach; ?>
 			</div>
-		<?php } elseif ( $settings['layout'] == 'acc' ) {
+		<?php
+		} elseif ( $settings['layout'] == 'acc' ) {
 			$role  = ' role="tablist"';
 			$class = $settings['layout'] . ' thim-accordion-sections';
 		} ?>
 
-		<div class="ekits-content-course-<?php echo esc_attr( $class ); ?>"<?php echo $role; ?>>
-			<?php foreach ( $tabs
+		<div class="ekits-content-course-<?php
+		echo esc_attr( $class ); ?>"<?php
+		echo $role; ?>>
+			<?php
+			foreach ( $tabs
 
 			as $key => $tab ) : ?>
 			<?php
@@ -1425,20 +1444,29 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 			$this->add_render_attribute( 'tab_' . $key, [ 'class' => 'tab-item' ] );
 			?>
 
-			<?php if ( $settings['layout'] != 'tabs' ) { ?>
+			<?php
+			if ( $settings['layout'] != 'tabs' ) { ?>
 
-			<?php $this->add_render_attribute( 'content_tab_' . $key, [ 'class' => 'ekits-content-course-tabs' ] ); ?>
+			<?php
+			$this->add_render_attribute( 'content_tab_' . $key, [ 'class' => 'ekits-content-course-tabs' ] ); ?>
 
-			<div class="<?php echo esc_attr( $settings['layout'] ); ?>-section ekits-course-tabs">
-				<div <?php $this->print_render_attribute_string( 'tab_' . $key ); ?> >
+			<div class="<?php
+			echo esc_attr( $settings['layout'] ); ?>-section ekits-course-tabs">
+				<div <?php
+				$this->print_render_attribute_string( 'tab_' . $key ); ?> >
 								<span class="ekits-course-tabs__icon">
-									<?php Icons_Manager::render_icon( $tab['icon'] ); ?>
+									<?php
+									Icons_Manager::render_icon( $tab['icon'] ); ?>
 								</span>
-					<?php echo esc_html( $tab['title'] ); ?>
+					<?php
+					echo esc_html( $tab['title'] ); ?>
 				</div>
-				<?php } ?>
+				<?php
+				} ?>
 
-				<div <?php $this->print_render_attribute_string( 'content_tab_' . $key ); ?> <?php echo esc_attr( $hide ); ?>>
+				<div <?php
+				$this->print_render_attribute_string( 'content_tab_' . $key ); ?> <?php
+				echo esc_attr( $hide ); ?>>
 					<?php
 
 					if ( is_callable( $tab['callback'] ) ) {
@@ -1453,10 +1481,12 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 					?>
 				</div>
 
-				<?php if ( $settings['layout'] != 'tabs' ) {
+				<?php
+				if ( $settings['layout'] != 'tabs' ) {
 					echo '</div>';
 				} ?>
-				<?php endforeach; ?>
+				<?php
+				endforeach; ?>
 			</div>
 		</div>
 
@@ -1472,10 +1502,10 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 			$instructor = $course->get_instructor();
 			// Show list instructors
 			$singleInstructorTemplate = SingleInstructorTemplate::instance();
-			echo '<div class="lp-course-author">' . $singleInstructorTemplate->render_data( $instructor, html_entity_decode( $layout_html ) ) . '</div>';
+			echo '<div class="lp-course-author">' . $singleInstructorTemplate->render_data( $instructor,
+					html_entity_decode( $layout_html ) ) . '</div>';
 			// End show list instructors
-		}
-		catch ( \Throwable $e ) {
+		} catch ( \Throwable $e ) {
 			echo $e->getMessage();
 		}
 	}

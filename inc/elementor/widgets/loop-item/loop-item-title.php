@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Widget_Heading;
@@ -33,7 +34,8 @@ class Thim_Ekit_Widget_Loop_Item_Title extends Widget_Heading {
 			'title',
 			array(
 				'dynamic' => array(
-					'default' => \Elementor\Plugin::$instance->dynamic_tags->tag_data_to_tag_text( null, 'thim-item-title' ),
+					'default' => \Elementor\Plugin::$instance->dynamic_tags->tag_data_to_tag_text( null,
+						'thim-item-title' ),
 				),
 			),
 			array(

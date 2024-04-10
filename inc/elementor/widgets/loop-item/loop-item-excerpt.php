@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Thim_EL_Kit\Utilities\Widget_Loop_Trait;
@@ -44,7 +45,8 @@ class Thim_Ekit_Widget_Loop_Item_Excerpt extends Widget_Base {
 				'label_block' => true,
 				'dynamic'     => array(
 					'active'  => true,
-					'default' => \Elementor\Plugin::$instance->dynamic_tags->tag_data_to_tag_text( null, 'thim-item-excerpt' ),
+					'default' => \Elementor\Plugin::$instance->dynamic_tags->tag_data_to_tag_text( null,
+						'thim-item-excerpt' ),
 				),
 			)
 		);

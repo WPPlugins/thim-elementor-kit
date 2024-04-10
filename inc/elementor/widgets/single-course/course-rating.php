@@ -181,7 +181,15 @@ class Thim_Ekit_Widget_Course_Rating extends Widget_Base {
 			array(
 				'name'     => 'total_size',
 				'selector' => '{{WRAPPER}} .course-rate__summary-value',
-				'exclude'  => [ 'font_family', 'text_transform', 'font_style', 'text_decoration', 'letter_spacing', 'word_spacing', 'line_height' ]
+				'exclude'  => [
+					'font_family',
+					'text_transform',
+					'font_style',
+					'text_decoration',
+					'letter_spacing',
+					'word_spacing',
+					'line_height'
+				]
 			)
 		);
 
@@ -262,25 +270,36 @@ class Thim_Ekit_Widget_Course_Rating extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-course__rating">
-			<?php if ( $settings['title'] ) { ?>
+			<?php
+			if ( $settings['title'] ) { ?>
 				<div class="thim-ekit-single-course__rating__title">
-					<?php echo esc_html( $settings['title'] ); ?>
+					<?php
+					echo esc_html( $settings['title'] ); ?>
 				</div>
-			<?php } ?>
+			<?php
+			} ?>
 
 			<div class="course-rate__summary">
 
-				<?php if ( $settings['show_total'] == 'yes' ) { ?>
-					<div class="course-rate__summary-value"><?php echo esc_html( $rated ); ?></div>
-				<?php } ?>
+				<?php
+				if ( $settings['show_total'] == 'yes' ) { ?>
+					<div class="course-rate__summary-value"><?php
+						echo esc_html( $rated ); ?></div>
+				<?php
+				} ?>
 
-				<?php learn_press_course_meta_primary_review(); ?>
+				<?php
+				learn_press_course_meta_primary_review(); ?>
 
-				<?php if ( $settings['show_number'] == 'yes' ) { ?>
+				<?php
+				if ( $settings['show_number'] == 'yes' ) { ?>
 					<div class="course-rate__summary-text">
-						<?php printf( _n( '(<span>%d</span> rating)', '(<span>%d</span> ratings)', $total, 'learnpress-course-rating' ), $total ); ?>
+						<?php
+						printf( _n( '(<span>%d</span> rating)', '(<span>%d</span> ratings)', $total,
+							'learnpress-course-rating' ), $total ); ?>
 					</div>
-				<?php } ?>
+				<?php
+				} ?>
 
 			</div>
 		</div>

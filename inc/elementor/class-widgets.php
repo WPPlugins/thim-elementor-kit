@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor;
 
 use LearnPress;
@@ -30,7 +31,7 @@ class Widgets {
 			'blog-base',
 			'list-blog',
 			'list-course',
-			 'list-product',
+			'list-product',
 			'team',
 			'testimonial',
 			'back-to-top',
@@ -51,10 +52,22 @@ class Widgets {
 			'video',
 			'page-title',
 			'dark-mode',
-			'archive-description'
+			'archive-description',
+			'countdown',
+			'svg-draw',
 		),
 		'archive-post'       => array( 'archive-post' ),
-		'single-post'        => array( 'post-title', 'post-content', 'post-image', 'author-box', 'post-comment', 'post-navigation', 'post-info', 'post-related' ,'reading-time-post'),
+		'single-post'        => array(
+			'post-title',
+			'post-content',
+			'post-image',
+			'author-box',
+			'post-comment',
+			'post-navigation',
+			'post-info',
+			'post-related',
+			'reading-time-post'
+		),
 		'archive-product'    => array( 'archive-product' ),
 		'single-product'     => array(
 			'product-title',
@@ -62,7 +75,7 @@ class Widgets {
 			'product-price',
 			'product-add-to-cart',
 			'product-rating',
- 			'product-notices',
+			'product-notices',
 			'product-meta',
 			'product-short-description',
 			'product-content',
@@ -95,6 +108,7 @@ class Widgets {
 		'single-course-item' => array(
 			'course-item-section',
 			// 'course-title',
+			'course-item-comments',
 			'course-item-progress',
 			'course-item-search-form',
 			'course-item-data',
@@ -162,14 +176,14 @@ class Widgets {
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			unset( $widgets['archive-product'] );
 			unset( $widgets['single-product'] );
-			unset( $widgets['global'][array_search( 'minicart', $widgets['global'] )] );
-			unset( $widgets['global'][array_search( 'list-product', $widgets['global'] )] );
-			unset( $widgets['loop-item'][array_search( 'loop-product-button', $widgets['loop-item'] )] );
-			unset( $widgets['loop-item'][array_search( 'loop-product-countdown', $widgets['loop-item'] )] );
-			unset( $widgets['loop-item'][array_search( 'loop-product-price', $widgets['loop-item'] )] );
-			unset( $widgets['loop-item'][array_search( 'loop-product-ratting', $widgets['loop-item'] )] );
-			unset( $widgets['loop-item'][array_search( 'loop-product-stock', $widgets['loop-item'] )] );
-			unset( $widgets['loop-item'][array_search( 'loop-product-sale', $widgets['loop-item'] )] );
+			unset( $widgets['global'][ array_search( 'minicart', $widgets['global'] ) ] );
+			unset( $widgets['global'][ array_search( 'list-product', $widgets['global'] ) ] );
+			unset( $widgets['loop-item'][ array_search( 'loop-product-button', $widgets['loop-item'] ) ] );
+			unset( $widgets['loop-item'][ array_search( 'loop-product-countdown', $widgets['loop-item'] ) ] );
+			unset( $widgets['loop-item'][ array_search( 'loop-product-price', $widgets['loop-item'] ) ] );
+			unset( $widgets['loop-item'][ array_search( 'loop-product-ratting', $widgets['loop-item'] ) ] );
+			unset( $widgets['loop-item'][ array_search( 'loop-product-stock', $widgets['loop-item'] ) ] );
+			unset( $widgets['loop-item'][ array_search( 'loop-product-sale', $widgets['loop-item'] ) ] );
 		}
 
 		if ( ! class_exists( 'LearnPress' ) ) {
@@ -227,8 +241,9 @@ class Widgets {
 			}
 			$widget_file_url = $widget . '.php';
 
-			$file_function = function( $file_url ) use ( $base, $widget ) {
-				$file       = apply_filters( 'thim_ekit/elementor/widget/file_path', THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/' . $base . '/' . $file_url, $widget );
+			$file_function = function ( $file_url ) use ( $base, $widget ) {
+				$file       = apply_filters( 'thim_ekit/elementor/widget/file_path',
+					THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/' . $base . '/' . $file_url, $widget );
 				$file_theme = locate_template( 'thim-elementor-kit/' . $file_url );
 
 				if ( file_exists( $file_theme ) ) {

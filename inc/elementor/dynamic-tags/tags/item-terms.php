@@ -62,9 +62,9 @@ class Item_Terms extends Tag_Base {
 		$this->add_control(
 			'separator',
 			[
-				'label'   => esc_html__( 'Separator', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => ', ',
+				'label'     => esc_html__( 'Separator', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => ', ',
 				'condition' => array(
 					'show_one!' => 'yes',
 				),
@@ -73,7 +73,6 @@ class Item_Terms extends Tag_Base {
 	}
 
 	public function render() {
-
 		$settings = $this->get_settings();
 
 		$taxonomy = $settings ['taxonomy'];

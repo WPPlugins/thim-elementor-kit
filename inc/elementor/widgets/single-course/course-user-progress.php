@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -161,35 +162,52 @@ class Thim_Ekit_Widget_Course_User_Progress extends Widget_Base {
 
 		$settings = $this->get_settings_for_display();
 
-		$lesson_label     = ! empty( $settings['lesson_label'] ) ? $settings['lesson_label'] : esc_html__( 'Lessons completed:', 'thim-elementor-kit' );
-		$quiz_label       = ! empty( $settings['quiz_label'] ) ? $settings['quiz_label'] : esc_html__( 'Quizzes completed:', 'thim-elementor-kit' );
-		$assignment_label = ! empty( $settings['assignment_label'] ) ? $settings['assignment_label'] : esc_html__( 'Assignments evaluated:', 'thim-elementor-kit' );
+		$lesson_label     = ! empty( $settings['lesson_label'] ) ? $settings['lesson_label'] : esc_html__( 'Lessons completed:',
+			'thim-elementor-kit' );
+		$quiz_label       = ! empty( $settings['quiz_label'] ) ? $settings['quiz_label'] : esc_html__( 'Quizzes completed:',
+			'thim-elementor-kit' );
+		$assignment_label = ! empty( $settings['assignment_label'] ) ? $settings['assignment_label'] : esc_html__( 'Assignments evaluated:',
+			'thim-elementor-kit' );
 		?>
 
 		<div class="thim-ekit-single-course__user-progress">
 			<div class="thim-ekit-single-course__user-progress__item">
 				<strong class="thim-ekit-single-course__user-progress__heading">
-					<?php echo esc_html( $lesson_label ); ?>
+					<?php
+					echo esc_html( $lesson_label ); ?>
 				</strong>
-				<span class="thim-ekit-single-course__user-progress__number"><?php printf( '%1$d/%2$d', absint( $course_results['items']['lesson']['completed'] ), absint( $course_results['items']['lesson']['total'] ) ); ?></span>
+				<span class="thim-ekit-single-course__user-progress__number"><?php
+					printf( '%1$d/%2$d', absint( $course_results['items']['lesson']['completed'] ),
+						absint( $course_results['items']['lesson']['total'] ) ); ?></span>
 			</div>
 
 			<div class="thim-ekit-single-course__user-progress__item">
 				<strong class="thim-ekit-single-course__user-progress__heading">
-					<?php echo esc_html( $quiz_label ); ?>
+					<?php
+					echo esc_html( $quiz_label ); ?>
 				</strong>
-				<span class="thim-ekit-single-course__user-progress__number" title="<?php esc_attr( sprintf( __( 'Failed %1$d, Passed %2$d', 'thim-elementor-kit' ), absint( $quiz_false ), absint( $course_results['items']['quiz']['passed'] ) ) ); ?>"><?php printf( '%1$d/%2$d', absint( $course_results['items']['quiz']['completed'] ), absint( $course_results['items']['quiz']['total'] ) ); ?></span>
+				<span class="thim-ekit-single-course__user-progress__number" title="<?php
+				esc_attr( sprintf( __( 'Failed %1$d, Passed %2$d', 'thim-elementor-kit' ), absint( $quiz_false ),
+					absint( $course_results['items']['quiz']['passed'] ) ) ); ?>"><?php
+					printf( '%1$d/%2$d', absint( $course_results['items']['quiz']['completed'] ),
+						absint( $course_results['items']['quiz']['total'] ) ); ?></span>
 			</div>
 
-			<?php if ( ! empty( $course_results['items']['assignment'] ) ) : ?>
-				<?php $assignment_complete = $course_results['pass'] == 1 ? $course_results['items']['assignment']['passed'] : $course_results['items']['assignment']['completed']; ?>
+			<?php
+			if ( ! empty( $course_results['items']['assignment'] ) ) : ?>
+				<?php
+				$assignment_complete = $course_results['pass'] == 1 ? $course_results['items']['assignment']['passed'] : $course_results['items']['assignment']['completed']; ?>
 				<div class="thim-ekit-single-course__user-progress__item">
 					<strong class="thim-ekit-single-course__user-progress__heading">
-						<?php echo esc_html( $assignment_label ); ?>
+						<?php
+						echo esc_html( $assignment_label ); ?>
 					</strong>
-					<span class="thim-ekit-single-course__user-progress__number"><?php printf( '%1$d/%2$d', absint( $assignment_complete ), absint( $course_results['items']['assignment']['total'] ) ); ?></span>
+					<span class="thim-ekit-single-course__user-progress__number"><?php
+						printf( '%1$d/%2$d', absint( $assignment_complete ),
+							absint( $course_results['items']['assignment']['total'] ) ); ?></span>
 				</div>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 		</div>
 
 		<?php

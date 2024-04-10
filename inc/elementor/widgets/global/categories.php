@@ -54,7 +54,7 @@ class Thim_Ekit_Widget_Categories extends Widget_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'post_cate',
 				'options' => array(
-					'post_cate'    => esc_html__( 'Blog Categories', 'thim-elementor-kit' ),
+					'post_cate'   => esc_html__( 'Blog Categories', 'thim-elementor-kit' ),
 					'product_cat' => esc_html__( 'Product Categories', 'thim-elementor-kit' ),
 				),
 			)
@@ -225,7 +225,6 @@ class Thim_Ekit_Widget_Categories extends Widget_Base {
 			);
 
 			$categories = get_categories( $args );
-
 		} elseif ( $settings['layout'] == 'product_cat' ) {
 			$orderby  = 'name';
 			$order    = 'asc';
@@ -242,22 +241,33 @@ class Thim_Ekit_Widget_Categories extends Widget_Base {
 
 		<div class="thim-categories-wrapper">
 			<ul class="thim-categories-nav">
-				<?php foreach ( $categories as $category ) { ?>
+				<?php
+				foreach ( $categories as $category ) { ?>
 					<li class="thim-categories-items">
-						<?php if ( $settings['layout'] == 'post_cate' ) { ?>
-							<a href="<?php echo esc_url( get_term_link( $category->slug, 'category' ) ); ?>"> <?php echo esc_attr( $category->name ); ?> </a>
+						<?php
+						if ( $settings['layout'] == 'post_cate' ) { ?>
+							<a href="<?php
+							echo esc_url( get_term_link( $category->slug, 'category' ) ); ?>"> <?php
+								echo esc_attr( $category->name ); ?> </a>
 							<?php
 						} elseif ( $settings['layout'] == 'product_cat' ) {
 							?>
-							<a href="<?php echo esc_url( get_term_link( $category ) ); ?>"> <?php echo esc_attr( $category->name ); ?> </a>
-						<?php } ?>
+							<a href="<?php
+							echo esc_url( get_term_link( $category ) ); ?>"> <?php
+								echo esc_attr( $category->name ); ?> </a>
+						<?php
+						} ?>
 
-						<?php if ( $settings['show_counts'] == 'yes' ) { ?>
-							<span class="count"><?php echo esc_attr( $category->count ); ?></span>
-						<?php } ?>
+						<?php
+						if ( $settings['show_counts'] == 'yes' ) { ?>
+							<span class="count"><?php
+								echo esc_attr( $category->count ); ?></span>
+						<?php
+						} ?>
 
 					</li>
-				<?php } ?>
+				<?php
+				} ?>
 			</ul>
 		</div>
 

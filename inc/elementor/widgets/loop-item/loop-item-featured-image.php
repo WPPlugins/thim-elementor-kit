@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Thim_EL_Kit\Utilities\Widget_Loop_Trait;
@@ -42,7 +43,8 @@ class Thim_Ekit_Widget_Loop_Item_Featured_Image extends Widget_Image {
 			'image',
 			array(
 				'dynamic' => array(
-					'default' => \Elementor\Plugin::$instance->dynamic_tags->tag_data_to_tag_text( null, 'thim-item-featured-image' ),
+					'default' => \Elementor\Plugin::$instance->dynamic_tags->tag_data_to_tag_text( null,
+						'thim-item-featured-image' ),
 				),
 			),
 			array(

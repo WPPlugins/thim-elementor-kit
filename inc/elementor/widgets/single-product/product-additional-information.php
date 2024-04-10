@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -192,7 +193,8 @@ class Thim_Ekit_Widget_Product_Additional_Information extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-product__additional-information">
-			<?php wc_get_template( 'single-product/tabs/additional-information.php' ); ?>
+			<?php
+			wc_get_template( 'single-product/tabs/additional-information.php' ); ?>
 		</div>
 
 		<?php

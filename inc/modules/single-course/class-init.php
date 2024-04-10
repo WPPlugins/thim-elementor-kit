@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\SingleCourse;
 
 use Thim_EL_Kit\Modules\Modules;
@@ -153,7 +154,8 @@ class Init extends Modules {
 			}
 
 			if ( ! wp_script_is( 'lp-global' ) ) {
-				wp_enqueue_script( 'lp-global', LP_PLUGIN_URL . 'assets/src/js/global.js', array( 'jquery', 'underscore', 'utils' ) );
+				wp_enqueue_script( 'lp-global', LP_PLUGIN_URL . 'assets/src/js/global.js',
+					array( 'jquery', 'underscore', 'utils' ) );
 			}
 			if ( ! wp_script_is( 'lp-utils' ) ) {
 				wp_enqueue_script( 'lp-utils', LP_PLUGIN_URL . 'assets/js/dist/utils.js', array( 'jquery' ) );

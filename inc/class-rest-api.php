@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 use Thim_EL_Kit\Utilities\Rest_Response;
@@ -341,7 +342,6 @@ class Rest_API {
 			$this->update_conditions( $post_id, $conditions );
 
 			return rest_ensure_response( array( 'success' => true ) );
-
 		} catch ( \Throwable $th ) {
 			return rest_ensure_response(
 				array(
@@ -455,7 +455,8 @@ class Rest_API {
 					'element_id'   => $id,
 					'element_type' => 'post_' . $type,
 				);
-				$original_post_language_info = apply_filters( 'wpml_element_language_details', null, $get_language_args );
+				$original_post_language_info = apply_filters( 'wpml_element_language_details', null,
+					$get_language_args );
 				$trid                        = $original_post_language_info->trid;
 
 				// Set the desired language
@@ -554,7 +555,8 @@ class Rest_API {
 			$response->status         = 'success';
 			$response->data->id       = $id;
 			$response->data->redirect = $url;
-			$response->message        = esc_html__( 'Create template successfully, Redirecting...', 'thim-elementor-kit' );
+			$response->message        = esc_html__( 'Create template successfully, Redirecting...',
+				'thim-elementor-kit' );
 		} catch ( \Throwable $th ) {
 			$response->message = $th->getMessage();
 		}

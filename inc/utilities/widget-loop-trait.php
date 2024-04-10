@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Utilities;
 
 use Thim_EL_Kit\Custom_Post_Type;
@@ -37,5 +38,6 @@ trait Widget_Loop_Trait {
 		do_action( 'thim-ekit/modules/loop-item/after-preview-query' );
 	}
 
-	protected function content_template() {}
+	protected function content_template() {
+	}
 }

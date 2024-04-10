@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -169,9 +170,12 @@ class Thim_Ekit_Widget_Product_Title extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-product__title">
-			<<?php Utils::print_validated_html_tag( $settings['tag_name'] ); ?> class="thim-ekit-single-product__title__content">
-				<?php echo esc_html( $product->get_title() ); ?>
-			</<?php Utils::print_validated_html_tag( $settings['tag_name'] ); ?>>
+		<<?php
+		Utils::print_validated_html_tag( $settings['tag_name'] ); ?> class="thim-ekit-single-product__title__content">
+		<?php
+		echo esc_html( $product->get_title() ); ?>
+		</<?php
+		Utils::print_validated_html_tag( $settings['tag_name'] ); ?>>
 		</div>
 
 		<?php

@@ -54,7 +54,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'label'       => __( 'Link', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::URL,
 				'default'     => array(
-					'url'         => '#',
+					'url' => '#',
 				),
 				'placeholder' => __( 'https://your-link.com', 'thim-elementor-kit' ),
 			)
@@ -130,7 +130,6 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 
 		$this->register_style_button();
 		$this->register_style_button_hover();
-
 	}
 
 	protected function register_style_button() {
@@ -149,6 +148,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'default' => 'no',
 			)
 		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
@@ -160,7 +160,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		$this->add_control(
 			'icon_size',
 			array(
-				'label'      => esc_html__( 'Icon Size', 'elementor' ),
+				'label'      => esc_html__( 'Icon Size', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'em' ),
 				'range'      => array(
@@ -211,7 +211,8 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-ekits-button a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-button a'          => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .custom-button-hover a:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -270,7 +271,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-button a i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-button a i'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekits-button a svg path' => 'fill: {{VALUE}};',
 				),
 				'condition' => array( 'icon[value]!' => '' ),
@@ -333,7 +334,7 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-button a:hover i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-button a:hover i'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekits-button a:hover svg path' => 'fill: {{VALUE}};',
 				),
 				'condition' => array( 'icon[value]!' => '' ),
@@ -345,7 +346,6 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
-
 	}
 
 	protected function register_style_button_hover() {
@@ -580,8 +580,10 @@ class Thim_Ekit_Widget_Button extends Widget_Base {
 		}
 		?>
 
-		<div <?php $this->print_render_attribute_string( 'button' ); ?>>
-			<a <?php $this->print_render_attribute_string( 'button-link' ); ?> role="button">
+		<div <?php
+		$this->print_render_attribute_string( 'button' ); ?>>
+			<a <?php
+			$this->print_render_attribute_string( 'button-link' ); ?> role="button">
 				<span class="button-content-wrapper">
 					<?php
 					if ( ! empty( $settings['icon'] ) ) {

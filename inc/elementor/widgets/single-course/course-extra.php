@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -174,7 +175,7 @@ class Thim_Ekit_Widget_Course_Extra extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-course__extra__item' => 'border-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekit-single-course__extra__item'    => 'border-width: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .thim-ekit-single-course__extra__content' => 'border-width: {{SIZE}}{{UNIT}};',
 				),
 			)
@@ -186,7 +187,7 @@ class Thim_Ekit_Widget_Course_Extra extends Widget_Base {
 				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-course__extra__item' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-course__extra__item'    => 'border-color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekit-single-course__extra__content' => 'border-top-color: {{VALUE}};',
 				),
 			)
@@ -220,7 +221,7 @@ class Thim_Ekit_Widget_Course_Extra extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-course__extra__icon, {{WRAPPER}} summary' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekit-single-course__extra__icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-course__extra__icon svg'                  => 'fill: {{VALUE}};',
 				),
 			)
 		);
@@ -232,7 +233,7 @@ class Thim_Ekit_Widget_Course_Extra extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-course__extra__item[open] .thim-ekit-single-course__extra__icon, {{WRAPPER}} .thim-ekit-single-course__extra__item[open] summary' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekit-single-course__extra__item[open] .thim-ekit-single-course__extra__icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-course__extra__item[open] .thim-ekit-single-course__extra__icon svg'                                                              => 'fill: {{VALUE}};',
 				),
 			)
 		);
@@ -306,7 +307,7 @@ class Thim_Ekit_Widget_Course_Extra extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-course__extra__icon i:before' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekit-single-course__extra__icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-course__extra__icon svg'      => 'fill: {{VALUE}};',
 				),
 			)
 		);
@@ -318,7 +319,7 @@ class Thim_Ekit_Widget_Course_Extra extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-single-course__extra__item[open] .thim-ekit-single-course__extra__icon i:before' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekit-single-course__extra__item[open] .thim-ekit-single-course__extra__icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-course__extra__item[open] .thim-ekit-single-course__extra__icon svg'      => 'fill: {{VALUE}};',
 				),
 			)
 		);
@@ -444,27 +445,41 @@ class Thim_Ekit_Widget_Course_Extra extends Widget_Base {
 		<div class="thim-ekit-single-course__extra__items">
 			<details class="thim-ekit-single-course__extra__item">
 				<summary>
-					<?php if ( ! empty( $settings['selected_icon']['value'] ) ) : ?>
-						<span class="thim-ekit-single-course__extra__icon thim-ekit-single-course__extra__icon-closed"><?php Icons_Manager::render_icon( $settings['selected_icon'] ); ?></span>
-					<?php endif; ?>
+					<?php
+					if ( ! empty( $settings['selected_icon']['value'] ) ) : ?>
+						<span class="thim-ekit-single-course__extra__icon thim-ekit-single-course__extra__icon-closed"><?php
+							Icons_Manager::render_icon( $settings['selected_icon'] ); ?></span>
+					<?php
+					endif; ?>
 
-					<?php if ( ! empty( $settings['selected_active_icon']['value'] ) ) : ?>
-						<span class="thim-ekit-single-course__extra__icon thim-ekit-single-course__extra__icon-opened"><?php Icons_Manager::render_icon( $settings['selected_active_icon'] ); ?></span>
-					<?php endif; ?>
+					<?php
+					if ( ! empty( $settings['selected_active_icon']['value'] ) ) : ?>
+						<span class="thim-ekit-single-course__extra__icon thim-ekit-single-course__extra__icon-opened"><?php
+							Icons_Manager::render_icon( $settings['selected_active_icon'] ); ?></span>
+					<?php
+					endif; ?>
 
-					<span class="thim-ekit-single-course__extra__title"><?php echo esc_html( $title ); ?></span>
+					<span class="thim-ekit-single-course__extra__title"><?php
+						echo esc_html( $title ); ?></span>
 				</summary>
 
 				<div class="thim-ekit-single-course__extra__content">
-					<?php if ( $tab['type'] !== 'custom' ) : ?>
+					<?php
+					if ( $tab['type'] !== 'custom' ) : ?>
 						<ul>
-							<?php foreach ( $items as $item ) : ?>
-								<li><?php echo esc_html( $item ); ?></li>
-							<?php endforeach; ?>
+							<?php
+							foreach ( $items as $item ) : ?>
+								<li><?php
+									echo esc_html( $item ); ?></li>
+							<?php
+							endforeach; ?>
 						</ul>
-					<?php else : ?>
-						<?php $this->print_text_editor( $tab['tab_content'] ); ?>
-					<?php endif; ?>
+					<?php
+					else : ?>
+						<?php
+						$this->print_text_editor( $tab['tab_content'] ); ?>
+					<?php
+					endif; ?>
 				</div>
 			</details>
 		</div>

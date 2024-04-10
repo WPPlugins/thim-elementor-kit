@@ -154,7 +154,6 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 		$this->register_icon_button( 'external' );
 		$this->register_button_style( 'external', 'form[name="course-external-link"] button' );
 		$this->end_controls_section();
-
 	}
 
 	protected function register_icon_button( string $prefix_name ) {
@@ -195,11 +194,12 @@ class Thim_Ekit_Widget_Course_Buttons extends Widget_Base {
 						$list_button = 'start_now';
 					}
 					$settings = $this->get_settings_for_display();
-					if ( ! empty( $settings[$list_button . '_icons']['value'] ) ) {
-						Icons_Manager::render_icon( $settings[$list_button . '_icons'], array( 'aria-hidden' => 'true' ) );
+					if ( ! empty( $settings[ $list_button . '_icons' ]['value'] ) ) {
+						Icons_Manager::render_icon( $settings[ $list_button . '_icons' ],
+							array( 'aria-hidden' => 'true' ) );
 					}
-					if ( $settings[$list_button . '_btn_text'] ) {
-						$text = $settings[$list_button . '_btn_text'];
+					if ( $settings[ $list_button . '_btn_text' ] ) {
+						$text = $settings[ $list_button . '_btn_text' ];
 					}
 					echo $text;
 				}

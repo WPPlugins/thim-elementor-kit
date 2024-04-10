@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor\Controls;
 
 class Image_Select extends \Elementor\Base_Data_Control {
@@ -8,7 +9,8 @@ class Image_Select extends \Elementor\Base_Data_Control {
 	}
 
 	public function enqueue() {
-		wp_enqueue_style( 'thim-ekit-image-select-control', THIM_EKIT_PLUGIN_URL . 'inc/elementor/controls/assets/css/image-select.css', array(), '' );
+		wp_enqueue_style( 'thim-ekit-image-select-control',
+			THIM_EKIT_PLUGIN_URL . 'inc/elementor/controls/assets/css/image-select.css', array(), '' );
 	}
 
 	protected function get_default_settings() {
@@ -27,8 +29,13 @@ class Image_Select extends \Elementor\Base_Data_Control {
 			<label class="elementor-control-title">{{{ data.label }}}</label>
 			<div class="elementor-control-image-selector-wrapper">
 				<# _.each( data.options, function( options, value ) { #>
-				<input id="<?php $this->print_control_uid( '{{ value }}' ); ?>" type="radio" name="elementor-image-selector-{{ data.name }}-{{ data._cid }}" value="{{ value }}" data-setting="{{ data.name }}">
-				<label class="elementor-image-selector-label tooltip-target" for="<?php $this->print_control_uid( '{{ value }}' ); ?>" data-tooltip="{{ options.title }}" title="{{ options.title }}" style="{{ styles }}">
+				<input id="<?php
+				$this->print_control_uid( '{{ value }}' ); ?>" type="radio"
+					   name="elementor-image-selector-{{ data.name }}-{{ data._cid }}" value="{{ value }}"
+					   data-setting="{{ data.name }}">
+				<label class="elementor-image-selector-label tooltip-target" for="<?php
+				$this->print_control_uid( '{{ value }}' ); ?>" data-tooltip="{{ options.title }}"
+					   title="{{ options.title }}" style="{{ styles }}">
 					<img src="{{ options.url }}" alt="{{ options.title }}">
 					<span class="elementor-screen-only">{{{ options.title }}}</span>
 				</label>

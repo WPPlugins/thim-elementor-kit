@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 class Dashboard {
@@ -21,8 +22,10 @@ class Dashboard {
 
 		$file_info = include THIM_EKIT_PLUGIN_PATH . 'build/dashboard.asset.php';
 
-		wp_enqueue_script( 'thim-ekit-dashboard', THIM_EKIT_PLUGIN_URL . 'build/dashboard.js', $file_info['dependencies'], $file_info['version'], true );
-		wp_enqueue_style( 'thim-ekit-dashboard', THIM_EKIT_PLUGIN_URL . 'build/dashboard.css', array( 'wp-components' ), $file_info['version'] );
+		wp_enqueue_script( 'thim-ekit-dashboard', THIM_EKIT_PLUGIN_URL . 'build/dashboard.js',
+			$file_info['dependencies'], $file_info['version'], true );
+		wp_enqueue_style( 'thim-ekit-dashboard', THIM_EKIT_PLUGIN_URL . 'build/dashboard.css', array( 'wp-components' ),
+			$file_info['version'] );
 
 		wp_localize_script(
 			'thim-ekit-dashboard',
@@ -39,7 +42,7 @@ class Dashboard {
 			esc_html__( 'Thim Elementor', 'thim-elementor-kit' ),
 			'manage_options',
 			self::MENU_SLUG,
-			function() {
+			function () {
 				echo '<div id="thim-ekit-dashboard-app"></div>';
 			},
 			'dashicons-art',
@@ -54,7 +57,7 @@ class Dashboard {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'changelog' ),
-				'permission_callback' => function() {
+				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
 				},
 			)

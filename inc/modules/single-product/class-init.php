@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\SingleProduct;
 
 use Thim_EL_Kit\Custom_Post_Type;

@@ -138,7 +138,7 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em', 'rem', 'vw', 'custom' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .quiz-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .quiz-content'             => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 					'{{WRAPPER}} .content-item-description' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
@@ -416,7 +416,15 @@ class Thim_Ekit_Widget_Course_Item_Data extends Widget_Base {
 			array(
 				'name'     => 'pagination_typography',
 				'selector' => '{{WRAPPER}} .questions-pagination .page-numbers',
-				'exclude'  => array( 'font_family', 'letter_spacing', 'font_style', 'text_decoration', 'line_height', 'text_transform', 'word_spacing' ),
+				'exclude'  => array(
+					'font_family',
+					'letter_spacing',
+					'font_style',
+					'text_decoration',
+					'line_height',
+					'text_transform',
+					'word_spacing'
+				),
 			)
 		);
 

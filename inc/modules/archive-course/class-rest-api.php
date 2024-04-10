@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\ArchiveCourse;
 
 use LP_Course;
@@ -94,7 +95,6 @@ class Rest_API {
 
 			wp_reset_postdata();
 			$response->data->courses = ob_get_clean();
-
 		} catch ( \Throwable $th ) {
 			$response->status  = 'error';
 			$response->message = $th->getMessage();

@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -57,7 +58,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .course-curriculum .course-item' => 'background-color: transparent;',
-					'{{WRAPPER}} .course-curriculum .section' => 'background-color: {{VALUE}}; border-bottom: none!important',
+					'{{WRAPPER}} .course-curriculum .section'     => 'background-color: {{VALUE}}; border-bottom: none!important',
 				),
 			)
 		);
@@ -68,7 +69,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .course-curriculum .section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .course-curriculum .section'        => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 					'{{WRAPPER}} .course-curriculum .section-header' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 0;',
 				),
 			)
@@ -120,7 +121,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
 					'{{WRAPPER}} #learn-press-course-curriculum .curriculum-sections .section-header' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .curriculum-sections .section-header' => '--section-title-padding-top: {{TOP}}{{UNIT}};--section-title-padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .curriculum-sections .section-header'                                => '--section-title-padding-top: {{TOP}}{{UNIT}};--section-title-padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -178,7 +179,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
 					'{{WRAPPER}} .course-curriculum .course-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .course-curriculum' => '--thim-ekit-padding-lesson: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .course-curriculum'              => '--thim-ekit-padding-lesson: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -226,6 +227,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 
 		$this->end_controls_section();
 	}
+
 	public function render() {
 		do_action( 'thim-ekit/modules/single-course-item/before-preview-query' );
 
@@ -242,7 +244,7 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 
 		$filters                    = new \LP_Section_Filter();
 		$filters->section_course_id = $course_id;
-		$filters->limit             = -1;
+		$filters->limit             = - 1;
 		$filters->page              = 1;
 		$filters->order             = 'ASC';
 
@@ -259,10 +261,16 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-item__curriculum">
-			<?php if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) : ?>
-				<?php learn_press_get_template( 'single-course/tabs/curriculum-v2', compact( 'sections', 'course_id', 'filters' ) ); ?>
-			<?php else : ?>
-				<div class="learnpress-course-curriculum" data-section="<?php echo esc_attr( $section_id ?? '' ); ?>" data-id="<?php echo esc_attr( $item_id ?? '' ); ?>">
+			<?php
+			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) : ?>
+				<?php
+				learn_press_get_template( 'single-course/tabs/curriculum-v2',
+					compact( 'sections', 'course_id', 'filters' ) ); ?>
+			<?php
+			else : ?>
+				<div class="learnpress-course-curriculum" data-section="<?php
+				echo esc_attr( $section_id ?? '' ); ?>" data-id="<?php
+				echo esc_attr( $item_id ?? '' ); ?>">
 					<ul class="lp-skeleton-animation">
 						<li style="width: 100%; height: 50px"></li>
 						<li style="width: 100%; height: 20px"></li>
@@ -275,7 +283,8 @@ class Thim_Ekit_Widget_Course_Curriculum extends Widget_Base {
 						<li style="width: 100%; height: 20px"></li>
 					</ul>
 				</div>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 		</div>
 
 		<?php

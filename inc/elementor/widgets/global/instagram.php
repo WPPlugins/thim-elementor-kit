@@ -30,9 +30,9 @@ class Thim_Ekit_Widget_Instagram extends Widget_Base {
 			'instagram feed',
 			'social media',
 			'social feed',
- 			'instagram embed',
+			'instagram embed',
 			'thim',
- 		];
+		];
 	}
 
 	public function get_help_url() {
@@ -52,7 +52,8 @@ class Thim_Ekit_Widget_Instagram extends Widget_Base {
 				'label'       => esc_html__( 'Access Token', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
-				'description' => '<a href="https://developers.facebook.com/docs/instagram-basic-display-api/getting-started" target="_blank">' . __( 'Get Access Token', 'thim-elementor-kit' ) . '</a>',
+				'description' => '<a href="https://developers.facebook.com/docs/instagram-basic-display-api/getting-started" target="_blank">' . __( 'Get Access Token',
+						'thim-elementor-kit' ) . '</a>',
 			]
 		);
 		$this->add_control(
@@ -199,14 +200,15 @@ class Thim_Ekit_Widget_Instagram extends Widget_Base {
 
 	public function render() {
 		$settings = $this->get_settings_for_display();
- 		if ( empty( $settings['accesstoken'] ) ) {
+		if ( empty( $settings['accesstoken'] ) ) {
 			return;
 		}
 		echo '<div class="tp-instagram__list">' . $this->_render_items( $settings ) . '</div>';
 	}
 
 	public function _render_items( $settings ) {
-		$key  = 'thim_ekits_instagram_' . md5( str_replace( '.', '_', $settings['accesstoken'] ) . $settings['data_cache_limit'] );
+		$key  = 'thim_ekits_instagram_' . md5( str_replace( '.', '_',
+					$settings['accesstoken'] ) . $settings['data_cache_limit'] );
 		$html = '';
 		if ( get_transient( $key ) === false ) {
 			$request_args   = array(
@@ -214,7 +216,7 @@ class Thim_Ekit_Widget_Instagram extends Widget_Base {
 			);
 			$instagram_data = wp_remote_retrieve_body(
 				wp_remote_get(
-					'https://graph.instagram.com/me/media/?fields=username,id,caption,media_type,media_url,permalink,thumbnail_url,timestamp&limit=500&access_token=' . $settings['accesstoken'],
+					'https://graph.instagram.com/me/media/?fields=username,id,caption,media_type,media_url,permalink,thumbnail_url,timestamp&limit=' . $settings['show_number_item'] . '&access_token=' . $settings['accesstoken'],
 					$request_args
 				)
 			);
@@ -247,7 +249,6 @@ class Thim_Ekit_Widget_Instagram extends Widget_Base {
 		}
 
 		if ( $items = $instagram_data['data'] ) {
-			$items = array_splice( $items, $settings['show_number_item'], $settings['show_number_item'] );
 			foreach ( $items as $item ) {
 				$img_alt_posted_by = ! empty( $item['username'] ) ? $item['username'] : '-';
 				$img_alt_content   = __( 'Photo by ', 'thim-elementor-kit' ) . $img_alt_posted_by;
@@ -278,7 +279,6 @@ class Thim_Ekit_Widget_Instagram extends Widget_Base {
 					$html .= '</div></div>';
 				}
 				$html .= '</a></div>';
-
 			}
 		}
 

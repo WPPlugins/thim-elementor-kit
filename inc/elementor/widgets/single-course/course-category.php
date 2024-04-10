@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -121,9 +122,9 @@ class Thim_Ekit_Widget_Course_Category extends Widget_Base {
 		$this->add_responsive_control(
 			'label_margin',
 			array(
-				'label'      => esc_html__('Margin', 'thim-elementor-kit'),
+				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array('px', 'em'),
+				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
 					'{{WRAPPER}} .thim-ekit-single-course__category__label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
@@ -187,10 +188,12 @@ class Thim_Ekit_Widget_Course_Category extends Widget_Base {
 			return;
 		}
 
-		$label = ! empty( $settings['category_singular'] ) ? $settings['category_singular'] : esc_html__( 'Category:', 'thim-elementor-kit' );
+		$label = ! empty( $settings['category_singular'] ) ? $settings['category_singular'] : esc_html__( 'Category:',
+			'thim-elementor-kit' );
 
 		if ( count( $terms ) > 1 ) {
-			$label = ! empty( $settings['category_plural'] ) ? $settings['category_plural'] : esc_html__( 'Categories:', 'thim-elementor-kit' );
+			$label = ! empty( $settings['category_plural'] ) ? $settings['category_plural'] : esc_html__( 'Categories:',
+				'thim-elementor-kit' );
 		}
 
 		$categories = get_the_term_list( '', 'course_category', '', $settings['separator'] );
@@ -201,9 +204,11 @@ class Thim_Ekit_Widget_Course_Category extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-course__category">
-			<span class="thim-ekit-single-course__category__label"><?php echo esc_html( $label ); ?></span>
+			<span class="thim-ekit-single-course__category__label"><?php
+				echo esc_html( $label ); ?></span>
 			<span class="thim-ekit-single-course__category__content">
-				<?php echo wp_kses_post( $categories ); ?>
+				<?php
+				echo wp_kses_post( $categories ); ?>
 			</span>
 		</div>
 

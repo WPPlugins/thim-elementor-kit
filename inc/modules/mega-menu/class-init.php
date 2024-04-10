@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\MegaMenu;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -31,13 +32,14 @@ class Init {
 	/**
 	 * Fires just before the move buttons of a nav menu item in the menu editor.
 	 *
+	 * @param int $item_id Menu item ID.
+	 * @param WP_Post $item Menu item data object.
+	 * @param int $depth Depth of menu item. Used for padding.
+	 * @param stdClass $args An object of menu item arguments.
+	 * @param int $id Nav menu ID.
+	 *
 	 * @since WP 5.4.0
 	 *
-	 * @param int      $item_id Menu item ID.
-	 * @param WP_Post  $item    Menu item data object.
-	 * @param int      $depth   Depth of menu item. Used for padding.
-	 * @param stdClass $args    An object of menu item arguments.
-	 * @param int      $id      Nav menu ID.
 	 */
 	public function add_button_mega_menu( $item_id, $item, $depth, $args, $id ) {
 		if ( $depth == 0 ) {
@@ -78,6 +80,7 @@ class Init {
 
 		return $args;
 	}
+
 	/**
 	 * Add Script Mega Menu to Menu Screen.
 	 *
@@ -94,9 +97,22 @@ class Init {
 
 		if ( 'nav-menus' === $screen->base ) {
 			wp_enqueue_media();
-			wp_enqueue_script( 'thim-ekit-megamenu', THIM_EKIT_PLUGIN_URL . 'build/menu.js', array( 'lodash', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-media-utils', 'wp-polyfill', 'wp-primitives', 'wp-url' ), $version, true );
-			wp_enqueue_style( 'thim-ekit-megamenu', THIM_EKIT_PLUGIN_URL . 'build/menu.css', array( 'wp-components' ), $version );
-			wp_enqueue_style( 'thim-ekit-admin-font-awesome', ELEMENTOR_ASSETS_URL . 'lib/font-awesome/css/all.css', array(), $version );
+			wp_enqueue_script( 'thim-ekit-megamenu', THIM_EKIT_PLUGIN_URL . 'build/menu.js', array(
+				'lodash',
+				'wp-block-editor',
+				'wp-components',
+				'wp-element',
+				'wp-hooks',
+				'wp-i18n',
+				'wp-media-utils',
+				'wp-polyfill',
+				'wp-primitives',
+				'wp-url'
+			), $version, true );
+			wp_enqueue_style( 'thim-ekit-megamenu', THIM_EKIT_PLUGIN_URL . 'build/menu.css', array( 'wp-components' ),
+				$version );
+			wp_enqueue_style( 'thim-ekit-admin-font-awesome', ELEMENTOR_ASSETS_URL . 'lib/font-awesome/css/all.css',
+				array(), $version );
 
 			$this->localize();
 		}
@@ -144,8 +160,9 @@ class Init {
 	/**
 	 * Delete Mega Menu before menu is deleted.
 	 *
-	 * @param integer  $post_id
+	 * @param integer $post_id
 	 * @param \WP_Post $post
+	 *
 	 * @return void
 	 */
 	public function before_delete_post( int $post_id, \WP_Post $post ) {
@@ -162,6 +179,7 @@ class Init {
 	 *  Single template function which will choose our template
 	 *
 	 * @param [type] $single_template
+	 *
 	 * @return void
 	 */
 	public function load_canvas_template( $single_template ) {

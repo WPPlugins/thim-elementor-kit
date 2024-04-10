@@ -142,7 +142,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'type'        => Controls_Manager::ICONS,
 				'skin'        => 'inline',
 				'label_block' => false,
-				'default' => array(
+				'default'     => array(
 					'library' => 'tk',
 					'value'   => 'tk tk-search',
 				),
@@ -161,7 +161,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .button-search i' => 'font-size: {{SIZE}}{{UNIT}} !important;',
+					'{{WRAPPER}} .button-search i'   => 'font-size: {{SIZE}}{{UNIT}} !important;',
 					'{{WRAPPER}} .button-search svg' => 'width: {{SIZE}}{{UNIT}} !important;height: {{SIZE}}{{UNIT}} !important;',
 				),
 			)
@@ -178,7 +178,8 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .button-search i + span,{{WRAPPER}} .button-search svg + span' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .button-search i + span,body:not(.rtl) {{WRAPPER}} .button-search svg + span' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .button-search i + span,body.rtl {{WRAPPER}} .button-search svg + span'             => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -195,11 +196,11 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		$this->add_control(
 			'toggle_offset_orientation_h',
 			array(
-				'label'       => esc_html__( 'Horizontal Orientation', 'thim-elementor-kit' ),
-				'type'        => Controls_Manager::CHOOSE,
-				'toggle'      => false,
-				'default'     => 'right',
-				'options'     => array(
+				'label'        => esc_html__( 'Horizontal Orientation', 'thim-elementor-kit' ),
+				'type'         => Controls_Manager::CHOOSE,
+				'toggle'       => false,
+				'default'      => 'right',
+				'options'      => array(
 					'left'  => array(
 						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-h-align-left',
@@ -209,9 +210,9 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 						'icon'  => 'eicon-h-align-right',
 					),
 				),
-				'render_type' => 'ui',
-				'prefix_class'       => 'ekit-toggle-offset-',
-				'condition'   => [
+				'render_type'  => 'ui',
+				'prefix_class' => 'ekit-toggle-offset-',
+				'condition'    => [
 					'layout' => 'modal',
 					'skin'   => 'toggle',
 				],
@@ -307,7 +308,8 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		);
 		$this->end_controls_section();
 	}
-	protected function _register_section_style_input_form(){
+
+	protected function _register_section_style_input_form() {
 		$this->start_controls_section(
 			'section_style_input',
 			array(
@@ -464,7 +466,8 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		);
 		$this->end_controls_section();
 	}
-	protected function _register_section_style_button_form(){
+
+	protected function _register_section_style_button_form() {
 		$this->start_controls_section(
 			'section_style_button',
 			array(
@@ -593,7 +596,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-search-form .button-search i,
-                    {{WRAPPER}} .thim-ekits-search-form .button-search .text' => 'color: {{VALUE}}',
+                    {{WRAPPER}} .thim-ekits-search-form .button-search .text'     => 'color: {{VALUE}}',
 					'{{WRAPPER}} .thim-ekits-search-form .button-search svg path' => 'stroke: {{VALUE}}',
 				),
 			)
@@ -624,7 +627,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-search-form .button-search:hover i,
-                    {{WRAPPER}} .thim-ekits-search-form .button-search:hover .text' => 'color: {{VALUE}}',
+                    {{WRAPPER}} .thim-ekits-search-form .button-search:hover .text'     => 'color: {{VALUE}}',
 					'{{WRAPPER}} .thim-ekits-search-form .button-search:hover svg path' => 'stroke: {{VALUE}}',
 				),
 			)
@@ -643,6 +646,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		$this->end_controls_tabs();
 		$this->end_controls_section();
 	}
+
 	protected function _register_section_style_form_modal() {
 		$this->start_controls_section(
 			'section_modal_style',
@@ -661,7 +665,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'type'        => Controls_Manager::ICONS,
 				'skin'        => 'inline',
 				'label_block' => false,
-				'default' => array(
+				'default'     => array(
 					'library' => 'tk',
 					'value'   => 'tk tk-search',
 				),
@@ -676,7 +680,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 					'size' => 33,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .modalbutton i,{{WRAPPER}} .hoverbutton i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .modalbutton i,{{WRAPPER}} .hoverbutton i'     => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .modalbutton svg,{{WRAPPER}} .hoverbutton svg' => 'height: {{SIZE}}{{UNIT}};width:{{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
@@ -699,7 +703,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .modalbutton i,{{WRAPPER}} .hoverbutton i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .modalbutton i,{{WRAPPER}} .hoverbutton i'          => 'color: {{VALUE}};',
 					'{{WRAPPER}} .modalbutton svg,{{WRAPPER}} .hoverbutton svg path' => 'stroke: {{VALUE}};',
 
 				],
@@ -732,7 +736,7 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .modalbutton i:hover,{{WRAPPER}} .hoverbutton i:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .modalbutton i:hover,{{WRAPPER}} .hoverbutton i:hover'               => 'color: {{VALUE}};',
 					'{{WRAPPER}} .modalbutton:hover svg path,{{WRAPPER}} .hoverbutton:hover svg path' => 'stroke: {{VALUE}};',
 				],
 			]
@@ -795,12 +799,12 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 				'data-post-type' => esc_attr( $settings['search_type'] ),
 			)
 		);
-		$class_layout =  "";
-		if($settings['layout'] == 'modal'){
-			$class_layout =  $settings['skin'] == 'popup' ? 'ekits-modal': 'skin-toggle';
-			echo '<div class="thim-ekits-search-form__'.esc_attr($settings['skin']).'">';
- 			if ( $settings['skin'] == 'toggle' ) {
- 				echo '<a class="search-form-hoverbutton" href="javascript:;">';
+		$class_layout = "";
+		if ( $settings['layout'] == 'modal' ) {
+			$class_layout = $settings['skin'] == 'popup' ? 'ekits-modal' : 'skin-toggle';
+			echo '<div class="thim-ekits-search-form__' . esc_attr( $settings['skin'] ) . '">';
+			if ( $settings['skin'] == 'toggle' ) {
+				echo '<a class="search-form-hoverbutton" href="javascript:;">';
 			} else {
 				echo '<a class="modalbutton" href="#ekits-search-' . $this->get_id() . '">';
 			}
@@ -809,40 +813,54 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 		}
 
 		?>
-		<div class="thim-ekits-search-form <?php echo $class_layout;?>"
-			 id="ekits-search-<?php echo $this->get_id(); ?>">
-			<?php
-		if ( $settings['layout'] == 'modal' ){ ?>
-			<div class="ekits-modal__overlay ModalOverlay"></div>
-			<div class="ekits-modal__container">
-			<button class="ekits-modal__close ModalClose">&#10005;</button>
-		<?php } ?>
+	<div class="thim-ekits-search-form <?php
+	echo $class_layout; ?>"
+		 id="ekits-search-<?php
+		 echo $this->get_id(); ?>">
+		<?php
+	if ( $settings['layout'] == 'modal' ){ ?>
+		<div class="ekits-modal__overlay ModalOverlay"></div>
+		<div class="ekits-modal__container">
+		<button class="ekits-modal__close ModalClose">&#10005;</button>
+	<?php
+	} ?>
 
-		<form action="<?php echo esc_url( home_url( '/' ) ); ?>"
-			  method="get" <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'search_form' ) ); ?>>
+		<form action="<?php
+		echo esc_url( home_url( '/' ) ); ?>"
+			  method="get" <?php
+		Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'search_form' ) ); ?>>
 			<div class="input-group">
-				<input type="text" placeholder="<?php echo esc_attr( $settings['placeholder_text'] ); ?>"
+				<input type="text" placeholder="<?php
+				echo esc_attr( $settings['placeholder_text'] ); ?>"
 					   name="s"
 					   class="thim-ekits-search"/>
 
-				<?php if ( $settings['search_type'] != 'all' ) : ?>
+				<?php
+				if ( $settings['search_type'] != 'all' ) : ?>
 					<input type="hidden" name="post_type"
-						   value="<?php echo esc_attr( $settings['search_type'] ); ?>"/>
-				<?php endif; ?>
+						   value="<?php
+						   echo esc_attr( $settings['search_type'] ); ?>"/>
+				<?php
+				endif; ?>
 
 				<button type="submit" class="button-search">
-					<?php Icons_Manager::render_icon( $settings['icon_button_search'], array( 'aria-hidden' => 'true' ) ); ?>
+					<?php
+					Icons_Manager::render_icon( $settings['icon_button_search'], array( 'aria-hidden' => 'true' ) ); ?>
 
-					<?php if ( ! empty( $settings['text_button_search'] ) && isset( $settings['text_button_search'] ) ) : ?>
-						<span class="text"><?php echo esc_html( $settings['text_button_search'] ); ?></span>
-					<?php endif; ?>
+					<?php
+					if ( ! empty( $settings['text_button_search'] ) && isset( $settings['text_button_search'] ) ) : ?>
+						<span class="text"><?php
+							echo esc_html( $settings['text_button_search'] ); ?></span>
+					<?php
+					endif; ?>
 				</button>
 			</div>
 		</form>
 
-		<?php if ( $settings['layout'] == 'modal' ) {
+		<?php
+		if ( $settings['layout'] == 'modal' ) {
 			echo '</div></div>';
- 		}
+		}
 		?>
 		</div>
 

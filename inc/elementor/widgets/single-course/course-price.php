@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -135,11 +136,15 @@ class Thim_Ekit_Widget_Course_Price extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-course__price">
-			<?php if ( $course->has_sale_price() ) : ?>
-				<span class="thim-ekit-single-course__price__origin"> <?php echo wp_kses_post( $course->get_origin_price_html() ); ?></span>
-			<?php endif; ?>
+			<?php
+			if ( $course->has_sale_price() ) : ?>
+				<span class="thim-ekit-single-course__price__origin"> <?php
+					echo wp_kses_post( $course->get_origin_price_html() ); ?></span>
+			<?php
+			endif; ?>
 
-			<span class="thim-ekit-single-course__price__price"><?php echo wp_kses_post( $price ); ?></span>
+			<span class="thim-ekit-single-course__price__price"><?php
+				echo wp_kses_post( $price ); ?></span>
 		</div>
 
 		<?php

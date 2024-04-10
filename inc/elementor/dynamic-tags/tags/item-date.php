@@ -34,11 +34,12 @@ class Item_date extends Tag_Base {
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => 'F j, Y',
 				'description' => sprintf(
-					__( '<a href="%s">Documentation on date and time formatting.</a>', 'thim-elementor-kit' ), 'https://wordpress.org/documentation/article/customize-date-and-time-format/'
+					__( '<a href="%s">Documentation on date and time formatting.</a>', 'thim-elementor-kit' ),
+					'https://wordpress.org/documentation/article/customize-date-and-time-format/'
 				),
 			]
 		);
- 	}
+	}
 
 	public function render() {
 		$format_date = get_option( 'date_format' );

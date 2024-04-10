@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\HeaderFooter;
 
 use Thim_EL_Kit\Modules\Modules;
@@ -186,12 +187,15 @@ class Init extends Modules {
 		<div class="thim-ekit-meta-boxes">
 			<div class="thim-ekit-meta-box">
 				<div class="thim-ekit-meta-box__title">
-					<?php esc_html_e( 'Sticky Header', 'thim-elementor-kit' ); ?>
+					<?php
+					esc_html_e( 'Sticky Header', 'thim-elementor-kit' ); ?>
 				</div>
 				<div class="thim-ekit-meta-box__content">
 					<label>
-						<input type="checkbox" name="thim_elementor_sticky" value="1" <?php checked( $enable_sticky, '1' ); ?>>
-						<?php esc_html_e( 'Enable sticky', 'thim-elementor-kit' ); ?>
+						<input type="checkbox" name="thim_elementor_sticky" value="1" <?php
+						checked( $enable_sticky, '1' ); ?>>
+						<?php
+						esc_html_e( 'Enable sticky', 'thim-elementor-kit' ); ?>
 					</label>
 				</div>
 			</div>

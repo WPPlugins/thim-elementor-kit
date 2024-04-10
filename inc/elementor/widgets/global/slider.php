@@ -33,7 +33,6 @@ class Thim_Ekit_Widget_Slider extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'setting',
 			[
@@ -55,39 +54,15 @@ class Thim_Ekit_Widget_Slider extends Widget_Base {
 
 		$this->end_controls_section();
 
-		$this->_register_settings_slider( null, false );
+		$this->_register_settings_slider( null, true );
 
 		$this->_register_setting_slider_dot_style();
 
 		$this->_register_setting_slider_nav_style();
-
 	}
 
 	protected function render() {
-
 		$settings = $this->get_settings_for_display();
-
-		$slider_settings = [
-			'slidesPerView'          => $settings['slidesPerView'],
-			'slidesPerGroup'         => $settings['slidesPerGroup'],
-			'spaceBetween'           => $settings['spaceBetween'],
-			'slider_speed'           => $settings['slider_speed'],
-			'autoplay_speed'         => $settings['autoplay_speed'],
-			'slider_show_pagination' => $settings['slider_show_pagination'] ?? 'no',
-			'slider_autoplay'        => $settings['slider_autoplay'] ?? 'false',
-			'slider_show_arrow'      => $settings['slider_show_arrow'] ?? 'no',
-			'slider_loop'            => $settings['slider_loop'] ?? 'false',
-		];
-
-		if ( isset( $settings['pause_on_interaction'] ) && $settings['pause_on_interaction'] ) {
-			$slider_settings ['pause_on_interaction'] = $settings['pause_on_interaction'];
-		}
-
-		if ( isset( $settings['pause_on_hover'] ) && $settings['pause_on_hover'] ) {
-			$slider_settings ['pause_on_hover'] = $settings['pause_on_hover'];
-		}
-		$this->add_render_attribute( '_wrapper', 'data-settings', wp_json_encode( $slider_settings ) );
-
 
 		if ( empty( $settings['slider_id'] ) ) {
 			return;
@@ -130,7 +105,8 @@ class Thim_Ekit_Widget_Slider extends Widget_Base {
 		$class        = 'thim-ekits-sliders ' . $swiper_class;
 		?>
 
-		<div class="<?php echo esc_attr( $class ); ?>">
+		<div class="<?php
+		echo esc_attr( $class ); ?>">
 			<div class="swiper-wrapper">
 				<?php
 				foreach ( $slides as $slide ) :

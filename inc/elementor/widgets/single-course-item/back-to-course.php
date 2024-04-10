@@ -88,12 +88,12 @@ class Thim_Ekit_Widget_Back_To_Course extends Widget_Base {
 		$this->start_controls_section(
 			'section_title_style',
 			array(
-				'label' => esc_html__( 'Title', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Title', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'hide_title!' => 'yes'
 				],
- 			)
+			)
 		);
 
 		$this->add_control(
@@ -129,8 +129,8 @@ class Thim_Ekit_Widget_Back_To_Course extends Widget_Base {
 		$this->start_controls_section(
 			'section_icon_style',
 			array(
-				'label' => esc_html__( 'Icon', 'thim-elementor-kit' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Icon', 'thim-elementor-kit' ),
+				'tab'       => \Elementor\Controls_Manager::TAB_STYLE,
 				'condition' => array( 'icon[value]!' => '' ),
 			)
 		);
@@ -336,8 +336,11 @@ class Thim_Ekit_Widget_Back_To_Course extends Widget_Base {
 
 		$settings = $this->get_settings_for_display();
 		?>
-		<<?php Utils::print_validated_html_tag( $settings['tag_name'] ); ?> class="thim-ekit__back-single-course">
-		<a href="<?php the_permalink(); ?>" title="<?php the_title(); ?>">
+		<<?php
+		Utils::print_validated_html_tag( $settings['tag_name'] ); ?> class="thim-ekit__back-single-course">
+		<a href="<?php
+		the_permalink(); ?>" title="<?php
+		the_title(); ?>">
 			<?php
 			if ( $settings['icon']['value'] ) {
 				echo '<span class="wrapper-icon">';
@@ -351,8 +354,9 @@ class Thim_Ekit_Widget_Back_To_Course extends Widget_Base {
 				the_title();
 			}
 			?>
- 		</a>
-		</<?php Utils::print_validated_html_tag( $settings['tag_name'] ); ?>>
+		</a>
+		</<?php
+		Utils::print_validated_html_tag( $settings['tag_name'] ); ?>>
 
 		<?php
 		do_action( 'thim-ekit/modules/single-course-item/after-preview-query' );

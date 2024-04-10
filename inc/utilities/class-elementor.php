@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Utilities;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -17,7 +18,9 @@ class Elementor {
 			if ( $meta['status'] === $css_file::CSS_STATUS_FILE ) {
 				ob_start();
 				?>
-				<link rel="stylesheet" id="elementor-post-<?php echo esc_attr( $id ); ?>-css" href="<?php echo esc_url( $css_file->get_url() ); ?>" type="text/css" media="all">
+				<link rel="stylesheet" id="elementor-post-<?php
+				echo esc_attr( $id ); ?>-css" href="<?php
+				echo esc_url( $css_file->get_url() ); ?>" type="text/css" media="all">
 				<?php
 				return ob_get_clean();
 			}
@@ -33,6 +36,7 @@ class Elementor {
 	 *
 	 * @param [type] $post_id post id
 	 * @param [type] $template_id loop item template id
+	 *
 	 * @return void
 	 */
 	public function render_loop_item_content( $template_id ) {
@@ -53,13 +57,16 @@ class Elementor {
 		} else {
 			$edit_mode = \Elementor\Plugin::$instance->editor->is_edit_mode();
 
-			add_filter( 'elementor/frontend/builder_content/before_print_css', array( $this, 'prevent_inline_css_printing' ) );
+			add_filter( 'elementor/frontend/builder_content/before_print_css',
+				array( $this, 'prevent_inline_css_printing' ) );
 
 			\Elementor\Plugin::$instance->editor->set_edit_mode( false );
 
-			$content = do_shortcode( \Elementor\Plugin::$instance->frontend->get_builder_content( $template_id, false ) );
+			$content = do_shortcode( \Elementor\Plugin::$instance->frontend->get_builder_content( $template_id,
+				false ) );
 
-			remove_filter( 'elementor/frontend/builder_content/before_print_css', array( $this, 'prevent_inline_css_printing' ) );
+			remove_filter( 'elementor/frontend/builder_content/before_print_css',
+				array( $this, 'prevent_inline_css_printing' ) );
 
 			\Elementor\Plugin::$instance->editor->set_edit_mode( $edit_mode );
 

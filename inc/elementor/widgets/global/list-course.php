@@ -79,7 +79,9 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 				'label'     => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SELECT2,
 				'default'   => '0',
-				'options'   => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
+				'options'   => array(
+								   '0' => esc_html__( 'None', 'thim-elementor-kit' )
+							   ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
 				//				'frontend_available' => true,
 				'condition' => array(
 					'build_loop_item' => 'yes',
@@ -185,7 +187,6 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 				'slider_show_arrow' => 'yes',
 			)
 		);
-
 	}
 
 	protected function _register_style_course_tab() {
@@ -448,8 +449,10 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 					$this->render_nav_pagination_slider( $settings );
 				}
 				?>
-				<div class="<?php echo esc_attr( $class ); ?>">
-					<div class="<?php echo esc_attr( $class_inner ); ?>">
+				<div class="<?php
+				echo esc_attr( $class ); ?>">
+					<div class="<?php
+					echo esc_attr( $class_inner ); ?>">
 						<?php
 						while ( $the_query->have_posts() ) {
 							$the_query->the_post();
@@ -460,21 +463,21 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 				</div>
 				<?php
 			} else {
-				echo '<div class="message-info">' . __( 'No data were found matching your selection, you need to create Post or select Category of Widget.', 'thim-elementor-kit' ) . '</div>';
+				echo '<div class="message-info">' . __( 'No data were found matching your selection, you need to create Post or select Category of Widget.',
+						'thim-elementor-kit' ) . '</div>';
 			}
 
 			wp_reset_postdata();
 		}
-
 	}
 
 	public function render_course_tab( $settings, $query_args ) {
-		$params     = array(
+		$params   = array(
 			'page_id'   => get_the_id(),
 			'widget_id' => $this->get_id(),
- 		);
-		$list_tab   =  '';
- 		if ( $settings['cat_id'] ) {
+		);
+		$list_tab = '';
+		if ( $settings['cat_id'] ) {
 			$cat_ids = $settings['cat_id'];
 		} else {
 			$cat_ids         = array();
@@ -568,7 +571,8 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 			</div>
 			<?php
 		} else {
-			echo '<div class="message-info">' . esc_html__( 'No data were found matching your selection, you need to create Post or select Category of Widget.', 'thim-elementor-kit' ) . '</div>';
+			echo '<div class="message-info">' . esc_html__( 'No data were found matching your selection, you need to create Post or select Category of Widget.',
+					'thim-elementor-kit' ) . '</div>';
 		}
 
 		wp_reset_postdata();

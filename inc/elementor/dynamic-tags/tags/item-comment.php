@@ -55,7 +55,7 @@ class Item_Comment extends Tag_Base {
 			'show_link',
 			[
 				'label'   => esc_html__( 'Comment Link', 'thim-elementor-kit' ),
- 				'type' => Controls_Manager::SWITCHER,
+				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'no',
 			]
 		);

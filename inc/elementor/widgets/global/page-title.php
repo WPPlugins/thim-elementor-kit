@@ -11,8 +11,7 @@ class Thim_Ekit_Widget_Page_Title extends Widget_Base {
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
 
-		add_filter( 'get_the_archive_title_prefix', '__return_false' );
-
+		add_filter( 'get_the_archive_title_prefix', '__return_false' ); 
 	}
 
 	public function get_name() {
@@ -154,9 +153,10 @@ class Thim_Ekit_Widget_Page_Title extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		?>
 		<div class="thim-ekit-page-title">
-			<?php
-			echo '<' . $settings['tag'] . ' class="page-title">' . $this->render_page_title() . '</' . $settings['tag'] . '>';
-			?>
+		<?php
+		$page_title_tag = Utils::validate_html_tag($settings['tag']);
+			echo sprintf('<%s class="page-title">%s</%s>', $page_title_tag, $this->render_page_title(), $page_title_tag);	
+		?>
 		</div>
 		<?php
 	}
@@ -166,13 +166,15 @@ class Thim_Ekit_Widget_Page_Title extends Widget_Base {
 		if ( is_404() ) {
 			$heading_title = esc_html__( '404 Page', 'thim-elementor-kit' );
 		} elseif ( is_search() ) {
-			$heading_title = sprintf( esc_html__( 'Search Results for: %s', 'thim-elementor-kit' ), get_search_query() );
+			$heading_title = sprintf( esc_html__( 'Search Results for: %s', 'thim-elementor-kit' ),
+				get_search_query() );
 		} elseif ( is_page() || is_single() ) {
 			$heading_title = get_the_title();
 		} elseif ( ! is_front_page() && is_home() ) {
 			$heading_title = esc_html__( 'Blog', 'thim-elementor-kit' );;
 		} elseif ( isset( $_GET['c_search'] ) ) {
-			$heading_title = sprintf( '%s %s', __( 'Search results for: ', 'thim-elementor-kit' ), esc_html( $_GET['c_search'] ) );
+			$heading_title = sprintf( '%s %s', __( 'Search results for: ', 'thim-elementor-kit' ),
+				esc_html( $_GET['c_search'] ) );
 		} else {
 			$heading_title = get_the_archive_title();
 		}

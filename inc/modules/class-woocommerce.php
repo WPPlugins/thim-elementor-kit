@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -89,7 +90,8 @@ class WooCommerce {
 
 	public function render_cart_subtotal() {
 		?>
-		<span class="cart-items-number"><?php echo esc_html( is_object( WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0 ); ?></span>
+		<span class="cart-items-number"><?php
+			echo esc_html( is_object( WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0 ); ?></span>
 		<?php
 	}
 }

@@ -33,7 +33,6 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'section_layout_style',
 			array(
@@ -535,8 +534,10 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 			$custom_image_size     = array( $image_size_custom_dis['width'], $image_size_custom_dis['height'] );
 		}
 
-		$image_size    = apply_filters( 'woocommerce_gallery_image_size', $crop_thumbnail || $main_image ? $custom_image_size : $thumbnail_size );
-		$full_size     = apply_filters( 'woocommerce_gallery_full_size', apply_filters( 'woocommerce_product_thumbnails_large_size', 'full' ) );
+		$image_size    = apply_filters( 'woocommerce_gallery_image_size',
+			$crop_thumbnail || $main_image ? $custom_image_size : $thumbnail_size );
+		$full_size     = apply_filters( 'woocommerce_gallery_full_size',
+			apply_filters( 'woocommerce_product_thumbnails_large_size', 'full' ) );
 		$thumbnail_src = wp_get_attachment_image_src( $attachment_id, $thumbnail_size );
 		$full_src      = wp_get_attachment_image_src( $attachment_id, $full_size );
 		$alt_text      = trim( wp_strip_all_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
@@ -547,8 +548,10 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 			apply_filters(
 				'woocommerce_gallery_image_html_attachment_image_params',
 				array(
-					'title'                   => _wp_specialchars( get_post_field( 'post_title', $attachment_id ), ENT_QUOTES, 'UTF-8', true ),
-					'data-caption'            => _wp_specialchars( get_post_field( 'post_excerpt', $attachment_id ), ENT_QUOTES, 'UTF-8', true ),
+					'title'                   => _wp_specialchars( get_post_field( 'post_title', $attachment_id ),
+						ENT_QUOTES, 'UTF-8', true ),
+					'data-caption'            => _wp_specialchars( get_post_field( 'post_excerpt', $attachment_id ),
+						ENT_QUOTES, 'UTF-8', true ),
 					'data-src'                => esc_url( $full_src[0] ),
 					'data-large_image'        => esc_url( $full_src[0] ),
 					'data-large_image_width'  => esc_attr( $full_src[1] ),
@@ -574,21 +577,26 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 			array(
 				'woocommerce-product-gallery',
 				'ekits-product-gallery--' . ( $post_thumbnail_id ? 'with-images' : 'without-images' ),
-				'ekits-product-' . $settings['thumb_style'] . '__' . $settings[$settings['thumb_style'] . '_options'],
+				'ekits-product-' . $settings['thumb_style'] . '__' . $settings[ $settings['thumb_style'] . '_options' ],
 				'images',
 			)
 		);
 		?>
-		<div class="<?php echo esc_attr( implode( ' ', array_map( 'sanitize_html_class', $wrapper_classes ) ) ); ?>">
+		<div class="<?php
+		echo esc_attr( implode( ' ', array_map( 'sanitize_html_class', $wrapper_classes ) ) ); ?>">
 			<div
-				class="ekits-product-<?php echo esc_attr( $settings['thumb_style'] ) ?>__wrapper">
-				<ul class="<?php echo esc_attr( $settings['thumb_style'] ) ?>">
+				class="ekits-product-<?php
+				echo esc_attr( $settings['thumb_style'] ) ?>__wrapper">
+				<ul class="<?php
+				echo esc_attr( $settings['thumb_style'] ) ?>">
 					<?php
 					if ( $post_thumbnail_id ) {
 						$html = $this->ekits_get_gallery_image_html( $post_thumbnail_id, true );
 					} else {
 						$html = '<li class="woocommerce-product-gallery__image--placeholder">';
-						$html .= sprintf( '<img src="%s" alt="%s" class="wp-post-image" />', esc_url( wc_placeholder_img_src( 'woocommerce_single' ) ), esc_html__( 'Awaiting product image', 'woocommerce' ) );
+						$html .= sprintf( '<img src="%s" alt="%s" class="wp-post-image" />',
+							esc_url( wc_placeholder_img_src( 'woocommerce_single' ) ),
+							esc_html__( 'Awaiting product image', 'woocommerce' ) );
 						$html .= '</li>';
 					}
 
@@ -622,98 +630,101 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 			$this->ekits_js_slider();
 		}
 	}
-	
+
 	function ekits_get_thumbnail_image( $product ) {
 		$attachment_ids = $product->get_gallery_image_ids();
 		if ( $attachment_ids && $product->get_image_id() ) {
 			foreach ( $attachment_ids as $attachment_id ) {
-				echo apply_filters( 'woocommerce_single_product_image_thumbnail_html', $this->ekits_get_gallery_image_html( $attachment_id ), $attachment_id );
+				echo apply_filters( 'woocommerce_single_product_image_thumbnail_html',
+					$this->ekits_get_gallery_image_html( $attachment_id ), $attachment_id );
 			}
 		}
 	}
 
 	function ekits_js_slider() { ?>
 		<script type="text/javascript">
-			jQuery(document).ready(function ($) {
-				jQuery('.ekits-product-gallery--with-images').each(function () {
-					var $galleryWrapper = jQuery(this);
-					var $gallery = $galleryWrapper.find('.ekits-product-slides__wrapper');
-					var $thumbnails = $galleryWrapper.find('.ekits-product-thumbnails__wrapper');
+			jQuery( document ).ready( function( $ ) {
+				jQuery( '.ekits-product-gallery--with-images' ).each( function() {
+					var $galleryWrapper = jQuery( this );
+					var $gallery = $galleryWrapper.find( '.ekits-product-slides__wrapper' );
+					var $thumbnails = $galleryWrapper.find( '.ekits-product-thumbnails__wrapper' );
 
 					var direction = 'horizontal';
 					if (jQuery().flexslider) {
 						if ($thumbnails.length !== 0) {
-							direction = $thumbnails.data('direction');
-							var marginItem = 0, width_item = $thumbnails.innerWidth();
+							direction = $thumbnails.data( 'direction' );
+							var marginItem = 0,
+								width_item = $thumbnails.innerWidth();
 							if (direction === 'vertical') {
-								$thumbnails.css("height", $gallery.find('li').height());
+								$thumbnails.css( 'height', $gallery.find( 'li' ).height() );
 							} else {
-								var itemShow = $thumbnails.data('itemshow'),
-									itemshowtablet = $thumbnails.data('itemshowtablet'),
-									itemshowmobile = $thumbnails.data('itemshowmobile');
+								var itemShow = $thumbnails.data( 'itemshow' ),
+									itemshowtablet = $thumbnails.data( 'itemshowtablet' ),
+									itemshowmobile = $thumbnails.data( 'itemshowmobile' );
 
-								if (jQuery(window).outerWidth() < 1024 && itemshowtablet !== undefined) {
+								if (jQuery( window ).outerWidth() < 1024 && itemshowtablet !== undefined) {
 									itemShow = itemshowtablet;
 								}
-								if (jQuery(window).outerWidth() < 767 && itemshowmobile !== undefined) {
+								if (jQuery( window ).outerWidth() < 767 && itemshowmobile !== undefined) {
 									itemShow = itemshowmobile;
 								}
 
-								marginItem = $thumbnails.data('marginitem'),
-									width_item = (width_item - (marginItem * (itemShow - 1))) / itemShow;
+								marginItem = $thumbnails.data( 'marginitem' ),
+									width_item = ( width_item - ( marginItem * ( itemShow - 1 ) ) ) / itemShow;
 							}
 							createThumbnails();
 							ThumbnailsSlider();
 						}
 
-						$gallery.flexslider({
-							animation    : "slide",
+						$gallery.flexslider( {
+							animation: 'slide',
 							animationLoop: false,
-							controlNav   : false,
-							slideshow    : false,
-							prevText     : "",
-							nextText     : "",
-							touch        : true,
-							sync         : $thumbnails
-						});
+							controlNav: false,
+							slideshow: false,
+							prevText: '',
+							nextText: '',
+							touch: true,
+							sync: $thumbnails,
+						} );
 					}
 
 					function createThumbnails() {
 						var html = '<ul class="slides">';
-						$gallery.find('.woocommerce-product-gallery__image').each(function () {
-							var $this = jQuery(this);
-							var image = $this.data('thumb'),
-								alt = $this.find('a img').attr('alt'),
-								title = $this.find('a img').attr('title');
+						$gallery.find( '.woocommerce-product-gallery__image' ).each( function() {
+							var $this = jQuery( this );
+							var image = $this.data( 'thumb' ),
+								alt = $this.find( 'a img' ).attr( 'alt' ),
+								title = $this.find( 'a img' ).attr( 'title' );
 
-							if (!title) {
-								title = $this.find('a picture').attr('title');
+							if (! title) {
+								title = $this.find( 'a picture' ).attr( 'title' );
 							}
 
 							html += '<li class="product-image-thumbnail"><img alt="' + alt + '" title="' + title + '" src="' + image + '" /></li>';
-						});
+						} );
 						html += '</ul>';
 						$thumbnails.empty();
-						$thumbnails.append(html);
+						$thumbnails.append( html );
 					}
 
 					function ThumbnailsSlider() {
-						$thumbnails.flexslider({
-							animation    : "slide",
-							direction    : direction,
-							controlNav   : false,
+						$thumbnails.flexslider( {
+							animation: 'slide',
+							direction: direction,
+							controlNav: false,
 							animationLoop: true,
-							slideshow    : false,
-							itemWidth    : width_item,
-							itemMargin   : marginItem,
-							asNavFor     : $gallery,
-							prevText     : "",
-							nextText     : "",
+							slideshow: false,
+							itemWidth: width_item,
+							itemMargin: marginItem,
+							asNavFor: $gallery,
+							prevText: '',
+							nextText: '',
 							// useCSS       : true,
-						});
+						} );
 					}
-				});
-			})
+				} );
+			} );
 		</script>
-	<?php }
+	<?php
+	}
 }

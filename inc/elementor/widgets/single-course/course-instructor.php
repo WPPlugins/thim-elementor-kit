@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -39,9 +40,9 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 		$this->add_control(
 			'title',
 			array(
-				'label'   => esc_html__( 'Title', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::TEXT,
- 			)
+				'label' => esc_html__( 'Title', 'thim-elementor-kit' ),
+				'type'  => Controls_Manager::TEXT,
+			)
 		);
 		$this->add_control(
 			'show_avatar',
@@ -131,7 +132,7 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 					),
 				),
 				'separator'    => 'before',
-				'condition' => array(
+				'condition'    => array(
 					'show_avatar' => 'yes',
 				),
 				'prefix_class' => 'thim-ekit-single-course__instructor--avatar-position-',
@@ -203,7 +204,8 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 			'notice',
 			array(
 				'type'            => Controls_Manager::RAW_HTML,
-				'raw'             => esc_html__( 'You can set link for Social in LearnPress Profile.', 'thim-elementor-kit' ),
+				'raw'             => esc_html__( 'You can set link for Social in LearnPress Profile.',
+					'thim-elementor-kit' ),
 				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 			)
 		);
@@ -245,7 +247,7 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 					),
 				),
 				'title_field' => '<span style="text-transform: capitalize;">{{{ key }}}</span>',
-				'condition' => array(
+				'condition'   => array(
 					'show_social' => 'yes',
 				),
 			)
@@ -303,8 +305,8 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_instructor',
 			array(
-				'label' => esc_html__( 'Image', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Image', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'show_avatar' => 'yes',
 				),
@@ -340,7 +342,7 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-course__instructor' => 'column-gap: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .thim-ekit-single-course__instructor'                                                                  => 'column-gap: {{SIZE}}{{UNIT}}',
 					'{{WRAPPER}}.thim-ekit-single-course__instructor--avatar-position-top .thim-ekit-single-course__instructor__avatar' => 'margin-bottom: {{SIZE}}{{UNIT}}',
 				),
 			)
@@ -483,8 +485,8 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_social',
 			array(
-				'label' => esc_html__( 'Socials', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Socials', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'show_social' => 'yes',
 				),
@@ -527,7 +529,7 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 					'icon_color_type' => 'custom',
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-course__instructor__socials i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-course__instructor__socials i'   => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekit-single-course__instructor__socials svg' => 'fill: {{VALUE}};',
 				),
 			)
@@ -622,56 +624,80 @@ class Thim_Ekit_Widget_Course_Instructor extends Widget_Base {
 
 		$instructor = $course->get_instructor();
 		$socials    = learn_press_get_user_extra_profile_info( $instructor->get_id() );
- 		?>
-		<?php if ( $settings['title'] ) { ?>
+		?>
+		<?php
+		if ( $settings['title'] ) { ?>
 			<div class="thim-ekit-single-course__instructor_title">
-				<?php echo esc_html( $settings['title'] ); ?>
+				<?php
+				echo esc_html( $settings['title'] ); ?>
 			</div>
-		<?php } ?>
+		<?php
+		} ?>
 		<div class="thim-ekit-single-course__instructor">
 
 
-			<?php if ( $settings['show_avatar'] === 'yes' ) : ?>
+			<?php
+			if ( $settings['show_avatar'] === 'yes' ) : ?>
 				<div class="thim-ekit-single-course__instructor__avatar">
-					<?php echo wp_kses_post( $instructor->get_profile_picture() ); ?>
+					<?php
+					echo wp_kses_post( $instructor->get_profile_picture() ); ?>
 				</div>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 
 			<div class="thim-ekit-single-course__instructor__content">
-				<?php if ( $settings['show_name'] === 'yes' ) : ?>
-					<<?php Utils::print_validated_html_tag( $settings['author_name_tag'] ); ?> class="thim-ekit-single-course__instructor__title">
-						<?php echo wp_kses_post( $course->get_instructor_html() ); ?>
-					</<?php Utils::print_validated_html_tag( $settings['author_name_tag'] ); ?>>
-				<?php endif; ?>
+				<?php
+				if ( $settings['show_name'] === 'yes' ) : ?>
+				<<?php
+				Utils::print_validated_html_tag( $settings['author_name_tag'] ); ?>
+				class="thim-ekit-single-course__instructor__title">
+				<?php
+				echo wp_kses_post( $course->get_instructor_html() ); ?>
+			</<?php
+		Utils::print_validated_html_tag( $settings['author_name_tag'] ); ?>>
+		<?php
+		endif; ?>
 
-				<?php if ( $settings['show_description'] === 'yes' ) : ?>
-					<div class="thim-ekit-single-course__instructor__description">
-						<?php do_action( 'learn-press/begin-course-instructor-description', $instructor ); ?>
-						<?php echo wp_kses_post( $instructor->get_description() ); ?>
-						<?php do_action( 'learn-press/end-course-instructor-description', $instructor ); ?>
-					</div>
-				<?php endif; ?>
+			<?php
+			if ( $settings['show_description'] === 'yes' ) : ?>
+				<div class="thim-ekit-single-course__instructor__description">
+					<?php
+					do_action( 'learn-press/begin-course-instructor-description', $instructor ); ?>
+					<?php
+					echo wp_kses_post( $instructor->get_description() ); ?>
+					<?php
+					do_action( 'learn-press/end-course-instructor-description', $instructor ); ?>
+				</div>
+			<?php
+			endif; ?>
 
-				<?php if ( $socials && $settings['show_social'] === 'yes' ) : ?>
-					<div class="thim-ekit-single-course__instructor__socials">
-						<?php
-						foreach ( $settings['icon_list'] as $item ) {
-							foreach ( $socials as $key => $social ) {
-								if ( empty( $social ) || $item['key'] !== $key ) {
-									continue;
-								}
-								?>
-								<a class="<?php echo esc_attr( $settings['icon_color_type'] === 'default' ? 'elementor-social-icon-' . esc_attr( $item['key'] ) : '' ); ?>" href="<?php echo esc_url( $social ); ?>">
-									<span class="elementor-screen-only"><?php echo esc_html( ucwords( $item['key'] ) ); ?></span>
-									<?php Icons_Manager::render_icon( $item['icon'] ); ?>
-								</a>
-								<?php
+			<?php
+			if ( $socials && $settings['show_social'] === 'yes' ) : ?>
+				<div class="thim-ekit-single-course__instructor__socials">
+					<?php
+					foreach ( $settings['icon_list'] as $item ) {
+						foreach ( $socials as $key => $social ) {
+							if ( empty( $social ) || $item['key'] !== $key ) {
+								continue;
 							}
+							?>
+							<a class="<?php
+							echo esc_attr( $settings['icon_color_type'] === 'default' ? 'elementor-social-icon-' . esc_attr( $item['key'] ) : '' ); ?>"
+							   href="<?php
+							   echo esc_url( $social ); ?>">
+								<span class="elementor-screen-only"><?php
+									echo esc_html( ucwords( $item['key'] ) ); ?></span>
+								<?php
+								Icons_Manager::render_icon( $item['icon'] ); ?>
+							</a>
+							<?php
 						}
-						?>
-					</div>
-				<?php endif; ?>
-			</div>
+					}
+					?>
+				</div>
+			<?php
+			endif; ?>
+		</div>
 		</div>
 
 		<?php

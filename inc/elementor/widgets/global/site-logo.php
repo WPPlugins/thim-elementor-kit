@@ -54,7 +54,8 @@ class Thim_Ekit_Widget_Site_Logo extends Widget_Base {
 					'site'   => esc_html__( 'Site Logo', 'thim-elementor-kit' ),
 					'upload' => esc_html__( 'Upload Logo', 'thim-elementor-kit' ),
 				),
-				'description' => esc_html__( 'You can upload or change "Site Logo" in Customize.', 'thim-elementor-kit' ),
+				'description' => esc_html__( 'You can upload or change "Site Logo" in Customize.',
+					'thim-elementor-kit' ),
 			)
 		);
 
@@ -424,13 +425,19 @@ class Thim_Ekit_Widget_Site_Logo extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-site-logo">
-			<?php if ( ! empty( $logo_link ) ) : ?>
-				<a href="<?php echo esc_url( $logo_link ); ?>" rel="home">
-					<?php echo wp_kses_post( $logo_html ); ?>
+			<?php
+			if ( ! empty( $logo_link ) ) : ?>
+				<a href="<?php
+				echo esc_url( $logo_link ); ?>" rel="home">
+					<?php
+					echo wp_kses_post( $logo_html ); ?>
 				</a>
-			<?php else : ?>
-				<?php echo wp_kses_post( $logo_html ); ?>
-			<?php endif; ?>
+			<?php
+			else : ?>
+				<?php
+				echo wp_kses_post( $logo_html ); ?>
+			<?php
+			endif; ?>
 		</div>
 
 		<?php

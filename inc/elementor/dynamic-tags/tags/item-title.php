@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor\DynamicTags\Tags;
 
 use \Elementor\Core\DynamicTags\Tag as Tag_Base;
@@ -25,6 +26,6 @@ class Item_Title extends Tag_Base {
 	}
 
 	public function render() {
-		echo wp_kses_post( get_the_title(get_the_ID()) );
+		echo wp_kses_post( get_the_title( get_the_ID() ) );
 	}
 }

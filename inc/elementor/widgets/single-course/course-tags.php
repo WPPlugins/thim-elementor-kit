@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -180,9 +181,11 @@ class Thim_Ekit_Widget_Course_Tags extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-course__tags">
-			<span class="thim-ekit-single-course__tags__label"><?php echo esc_html( $label ); ?></span>
+			<span class="thim-ekit-single-course__tags__label"><?php
+				echo esc_html( $label ); ?></span>
 			<span class="thim-ekit-single-course__tags__content">
-				<?php echo wp_kses_post( $tags ); ?>
+				<?php
+				echo wp_kses_post( $tags ); ?>
 			</span>
 		</div>
 

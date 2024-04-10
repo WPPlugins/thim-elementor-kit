@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\Slider;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -22,13 +23,18 @@ class Taxonomy_Metabox {
 	public function add_taxonomy_metabox( $taxonomy ) {
 		wp_nonce_field( 'thim_ekits_slider_taxonomy_nonce', 'thim_ekits_slider_taxonomy_nonce', false, true );
 		?>
-		<h2><?php esc_html_e( 'Slider Settings', 'thim-elementor-kit' ); ?></h2>
+		<h2><?php
+			esc_html_e( 'Slider Settings', 'thim-elementor-kit' ); ?></h2>
 		<div class="form-field term-group">
-			<label for="thim-ekit-slider-type"><?php esc_html_e( 'Slider Type', 'thim-elementor-kit' ); ?></label>
+			<label for="thim-ekit-slider-type"><?php
+				esc_html_e( 'Slider Type', 'thim-elementor-kit' ); ?></label>
 			<select name="thim_ekit_slider_type" id="thim-ekit-slider-type">
-				<option value=""><?php esc_html_e( 'Select Slider Type', 'thim-elementor-kit' ); ?></option>
-				<option value="carousel"><?php esc_html_e( 'Carousel', 'thim-elementor-kit' ); ?></option>
-				<option value="slider"><?php esc_html_e( 'Slider', 'thim-elementor-kit' ); ?></option>
+				<option value=""><?php
+					esc_html_e( 'Select Slider Type', 'thim-elementor-kit' ); ?></option>
+				<option value="carousel"><?php
+					esc_html_e( 'Carousel', 'thim-elementor-kit' ); ?></option>
+				<option value="slider"><?php
+					esc_html_e( 'Slider', 'thim-elementor-kit' ); ?></option>
 			</select>
 		</div>
 		<?php
@@ -44,17 +50,24 @@ class Taxonomy_Metabox {
 		$thim_ekit_slider_type = get_term_meta( $term->term_id, 'thim_ekit_slider_type', true );
 		?>
 
-		<?php wp_nonce_field( 'thim_ekits_slider_taxonomy_nonce', 'thim_ekits_slider_taxonomy_nonce', false, true ); ?>
+		<?php
+		wp_nonce_field( 'thim_ekits_slider_taxonomy_nonce', 'thim_ekits_slider_taxonomy_nonce', false, true ); ?>
 
 		<tr class="form-field term-group-wrap">
 			<th scope="row">
-				<label for="thim-ekit-slider-type"><?php esc_html_e( 'Slider Type', 'thim-elementor-kit' ); ?></label>
+				<label for="thim-ekit-slider-type"><?php
+					esc_html_e( 'Slider Type', 'thim-elementor-kit' ); ?></label>
 			</th>
 			<td>
 				<select name="thim_ekit_slider_type" id="thim-ekit-slider-type">
-					<option value=""><?php esc_html_e( 'Select Slider Type', 'thim-elementor-kit' ); ?></option>
-					<option value="carousel" <?php selected( $thim_ekit_slider_type, 'carousel' ); ?>><?php esc_html_e( 'Carousel', 'thim-elementor-kit' ); ?></option>
-					<option value="slider" <?php selected( $thim_ekit_slider_type, 'slider' ); ?>><?php esc_html_e( 'Slider', 'thim-elementor-kit' ); ?></option>
+					<option value=""><?php
+						esc_html_e( 'Select Slider Type', 'thim-elementor-kit' ); ?></option>
+					<option value="carousel" <?php
+					selected( $thim_ekit_slider_type, 'carousel' ); ?>><?php
+						esc_html_e( 'Carousel', 'thim-elementor-kit' ); ?></option>
+					<option value="slider" <?php
+					selected( $thim_ekit_slider_type, 'slider' ); ?>><?php
+						esc_html_e( 'Slider', 'thim-elementor-kit' ); ?></option>
 				</select>
 			</td>
 		</tr>
@@ -62,7 +75,8 @@ class Taxonomy_Metabox {
 	}
 
 	public function save_taxonomy_metabox( $term_id ) {
-		if ( ! isset( $_POST['thim_ekits_slider_taxonomy_nonce'] ) || ! wp_verify_nonce( $_POST['thim_ekits_slider_taxonomy_nonce'], 'thim_ekits_slider_taxonomy_nonce' ) ) {
+		if ( ! isset( $_POST['thim_ekits_slider_taxonomy_nonce'] ) || ! wp_verify_nonce( $_POST['thim_ekits_slider_taxonomy_nonce'],
+				'thim_ekits_slider_taxonomy_nonce' ) ) {
 			return;
 		}
 
@@ -71,4 +85,5 @@ class Taxonomy_Metabox {
 		update_term_meta( $term_id, 'thim_ekit_slider_type', $slider_type );
 	}
 }
+
 Taxonomy_Metabox::instance();

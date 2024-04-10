@@ -59,7 +59,9 @@ class Thim_Ekit_Widget_Course_Related extends Thim_Ekits_Course_Base {
 				'label'     => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SELECT2,
 				'default'   => '0',
-				'options'   => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
+				'options'   => array(
+								   '0' => esc_html__( 'None', 'thim-elementor-kit' )
+							   ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
 				//				'frontend_available' => true,
 				'condition' => array(
 					'build_loop_item' => 'yes',
@@ -89,7 +91,6 @@ class Thim_Ekit_Widget_Course_Related extends Thim_Ekits_Course_Base {
 		$this->end_controls_section();
 
 		parent::register_controls();
-
 	}
 
 	public function render() {

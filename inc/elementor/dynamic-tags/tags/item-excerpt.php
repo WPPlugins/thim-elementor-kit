@@ -51,7 +51,6 @@ class Item_Excerpt extends Tag_Base {
 
 
 	public function render() {
-
 		$settings     = $this->get_settings_for_display();
 		$max_length   = (int) $settings['max_length'];
 		$excerpt      = get_the_excerpt( get_the_ID() );

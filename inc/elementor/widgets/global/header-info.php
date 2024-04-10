@@ -39,7 +39,6 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'section_tab_content',
 			array(
@@ -52,7 +51,7 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 			'icons',
 			array(
 				'label'       => esc_html__( 'Icon', 'thim-elementor-kit' ),
- 				'type'        => Controls_Manager::ICONS,
+				'type'        => Controls_Manager::ICONS,
 				'skin'        => 'inline',
 				'label_block' => false,
 				'default'     => array(
@@ -69,6 +68,8 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 				'label_block' => true,
 				'type'        => Controls_Manager::TEXT,
 				'default'     => 'Over 7 million students',
+				'description' => esc_html__( '"Focused Title" Settings will be worked, If you use this {{something}} format',
+					'thim-elementor-kit' ),
 				'dynamic'     => array(
 					'active' => true,
 				),
@@ -82,8 +83,8 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 				'placeholder'   => esc_html__( 'https://example.com', 'thim-elementor-kit' ),
 				'show_external' => true,
 				'default'       => array(
-					'url'         => '',
- 				),
+					'url' => '',
+				),
 				'dynamic'       => array(
 					'active' => true,
 				),
@@ -308,7 +309,7 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-header-info > li i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-header-info > li i'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-header-info > li svg path' => 'stroke: {{VALUE}}; fill: {{VALUE}};',
 				),
 			)
@@ -357,7 +358,7 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-header-info > li i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-header-info > li i'   => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .thim-header-info > li svg' => 'max-width: {{SIZE}}{{UNIT}}; height: auto',
 				),
 			)
@@ -378,13 +379,56 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-header-info > li i, {{WRAPPER}} .thim-header-info > li svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-header-info > li i,body:not(.rtl) {{WRAPPER}} .thim-header-info > li svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-header-info > li i,body.rtl {{WRAPPER}} .thim-header-info > li svg'             => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
 
 		$this->end_controls_section();
+		$this->register_section_style_focused_text();
+	}
 
+	protected function register_section_style_focused_text() {
+		$this->start_controls_section(
+			'focused_style',
+			[
+				'label' => esc_html__( 'Focused text', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'focused_color',
+			[
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .thim-header-info > li .focused-text' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'focused_typography',
+				'selector' => '{{WRAPPER}} .thim-header-info > li .focused-text',
+			]
+		);
+		$this->add_responsive_control(
+			'focused_padding',
+			array(
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .thim-header-info > li .focused-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->end_controls_section();
 	}
 
 	protected function render() {
@@ -400,19 +444,30 @@ class Thim_Ekit_Widget_Header_Info extends Widget_Base {
 						}
 						?>
 						<li>
-							<?php if ( ! empty( $item['link']['url'] ) ) : ?>
-								<a <?php $this->print_render_attribute_string( 'button-' . esc_attr( $key ) ); ?>>
-							<?php endif; ?>
 							<?php
-							if ( ! empty( $item['icons']['value'] ) ) : ?>
-								<span>
-									<?php Icons_Manager::render_icon( $item['icons'], array( 'aria-hidden' => 'true' ) ); ?>
+							if ( ! empty( $item['link']['url'] ) ) : ?>
+							<a <?php
+							$this->print_render_attribute_string( 'button-' . esc_attr( $key ) ); ?>>
+								<?php
+								endif; ?>
+								<?php
+								if ( ! empty( $item['icons']['value'] ) ) : ?>
+									<span>
+									<?php
+									Icons_Manager::render_icon( $item['icons'], array( 'aria-hidden' => 'true' ) ); ?>
 								</span>
-							<?php endif; ?>
-								<?php echo esc_html( $item['text'] ); ?>
-							<?php if ( ! empty( $item['link']['url'] ) ) : ?>
-								</a>
-							<?php endif; ?>
+								<?php
+								endif; ?>
+
+								<?php
+								echo str_replace( array( '{{', '}}' ),
+									array( '<span class="focused-text">', '</span>' ), $item['text'] ); ?>
+
+								<?php
+								if ( ! empty( $item['link']['url'] ) ) : ?>
+							</a>
+						<?php
+						endif; ?>
 						</li>
 						<?php
 					}

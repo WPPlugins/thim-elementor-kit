@@ -68,7 +68,6 @@ class Thim_Ekit_Widget_Login_Popup extends Widget_Base {
 
 
 		if ( get_option( 'users_can_register' ) ) {
-
 			$this->add_control(
 				'text_register', [
 					'label'       => esc_html__( 'Register Label', 'thim-elementor-kit' ),
@@ -184,7 +183,8 @@ class Thim_Ekit_Widget_Login_Popup extends Widget_Base {
 		$this->register_style_setting_label();
 
 		if ( get_option( 'users_can_register' ) ) {
-			$this->register_style_setting_label_register( esc_html__( 'Register Label', 'thim-elementor-kit' ), 'register' );
+			$this->register_style_setting_label_register( esc_html__( 'Register Label', 'thim-elementor-kit' ),
+				'register' );
 		}
 
 		$this->register_style_setting_label_register( esc_html__( 'Login Label', 'thim-elementor-kit' ), 'login' );
@@ -193,7 +193,6 @@ class Thim_Ekit_Widget_Login_Popup extends Widget_Base {
 	}
 
 	protected function register_style_setting_label() {
-
 		$this->start_controls_section(
 			'settings_style_tabs',
 			[
@@ -278,11 +277,9 @@ class Thim_Ekit_Widget_Login_Popup extends Widget_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function register_style_setting_label_register( $label, $class ) {
-
 		$this->start_controls_section(
 			$class . '_settings_style_tabs',
 			[
@@ -463,14 +460,14 @@ class Thim_Ekit_Widget_Login_Popup extends Widget_Base {
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
 		$settings       = $this->get_settings_for_display();
 		$class_sub_info = isset( $settings['sub_info'] ) && $settings['sub_info'] ? ' has_sub_info' : '';
 		?>
-		<div class="thim-login-icon<?php echo esc_attr( $class_sub_info ); ?>">
+		<div class="thim-login-icon<?php
+		echo esc_attr( $class_sub_info ); ?>">
 			<?php
 			//			$layout               = isset( $settings['layout'] ) ? $settings['layout'] : 'base';
 			$registration_enabled = get_option( 'users_can_register' );
@@ -490,7 +487,7 @@ class Thim_Ekit_Widget_Login_Popup extends Widget_Base {
 				}
 			} else {
 				if ( $registration_enabled && ( isset( $settings['text_register'] ) && $settings['text_register'] )
-					|| ( ! empty( $settings['register_icons']['library'] ) ) ) {
+					 || ( ! empty( $settings['register_icons']['library'] ) ) ) {
 					echo '<a class="register" href="' . esc_url( $settings['url_register'] ) . '">';
 					Icons_Manager::render_icon( $settings['register_icons'], [ 'aria-hidden' => 'true' ] );
 					echo esc_html( $settings['text_register'] );

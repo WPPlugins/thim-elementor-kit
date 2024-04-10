@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -529,61 +530,89 @@ class Thim_Ekit_Widget_Course_Item_Nav extends Widget_Base {
 
 		<div class="thim-ekit-single-course-item__navigation">
 			<div class="thim-ekit-single-course-item__navigation__prev thim-ekit-single-course-item__navigation__link">
-				<?php if ( $prev_item ) : ?>
-					<a href="<?php echo esc_url_raw( $prev_item->get_permalink() ); ?>" rel="prev">
-						<?php if ( 'yes' === $settings['show_arrow'] ) : ?>
-							<span class="thim-ekit-single-course-item__navigation__arrow thim-ekit-single-course-item__navigation__arrow--prev">
-								<?php echo wp_kses_post( $prev_icon_html ); ?>
+				<?php
+				if ( $prev_item ) : ?>
+					<a href="<?php
+					echo esc_url_raw( $prev_item->get_permalink() ); ?>" rel="prev">
+						<?php
+						if ( 'yes' === $settings['show_arrow'] ) : ?>
+							<span
+								class="thim-ekit-single-course-item__navigation__arrow thim-ekit-single-course-item__navigation__arrow--prev">
+								<?php
+								echo wp_kses_post( $prev_icon_html ); ?>
 								<span class="elementor-screen-only">
-									<?php echo esc_html__( 'Prev', 'thim-elementor-kit' ); ?>
+									<?php
+									echo esc_html__( 'Prev', 'thim-elementor-kit' ); ?>
 								</span>
 							</span>
-						<?php endif; ?>
+						<?php
+						endif; ?>
 
 						<span class="thim-ekit-single-course-item__navigation__link__content">
-							<?php if ( 'yes' === $settings['show_label'] ) : ?>
+							<?php
+							if ( 'yes' === $settings['show_label'] ) : ?>
 								<span class="thim-ekit-single-course-item__navigation__link__content--label">
-									<?php echo esc_html( $settings['prev_label'] ); ?>
+									<?php
+									echo esc_html( $settings['prev_label'] ); ?>
 								</span>
-							<?php endif; ?>
+							<?php
+							endif; ?>
 
-							<?php if ( 'yes' === $settings['show_title'] ) : ?>
+							<?php
+							if ( 'yes' === $settings['show_title'] ) : ?>
 								<span class="thim-ekit-single-course-item__navigation__link__content--title">
-									<?php  echo esc_html( $prev_item->get_title() ); ?>
+									<?php
+									echo esc_html( $prev_item->get_title() ); ?>
 								</span>
-							<?php endif; ?>
+							<?php
+							endif; ?>
 						</span>
 					</a>
-				<?php endif; ?>
+				<?php
+				endif; ?>
 			</div>
 
 			<div class="thim-ekit-single-course-item__navigation__next thim-ekit-single-course-item__navigation__link">
-				<?php if ( $next_item ) : ?>
-					<a href="<?php echo esc_url_raw( $next_item->get_permalink() ); ?>" rel="next">
+				<?php
+				if ( $next_item ) : ?>
+					<a href="<?php
+					echo esc_url_raw( $next_item->get_permalink() ); ?>" rel="next">
 						<span class="thim-ekit-single-course-item__navigation__link__content">
-							<?php if ( 'yes' === $settings['show_label'] ) : ?>
+							<?php
+							if ( 'yes' === $settings['show_label'] ) : ?>
 								<span class="thim-ekit-single-course-item__navigation__link__content--label">
-									<?php echo esc_html( $settings['next_label'] ); ?>
+									<?php
+									echo esc_html( $settings['next_label'] ); ?>
 								</span>
-							<?php endif; ?>
+							<?php
+							endif; ?>
 
-							<?php if ( 'yes' === $settings['show_title'] ) : ?>
+							<?php
+							if ( 'yes' === $settings['show_title'] ) : ?>
 								<span class="thim-ekit-single-course-item__navigation__link__content--title">
-									<?php  echo esc_html( $next_item->get_title() ); ?>
+									<?php
+									echo esc_html( $next_item->get_title() ); ?>
 								</span>
-							<?php endif; ?>
+							<?php
+							endif; ?>
 						</span>
 
-						<?php if ( 'yes' === $settings['show_arrow'] ) : ?>
-							<span class="thim-ekit-single-course-item__navigation__arrow thim-ekit-single-course-item__navigation__arrow--next">
-								<?php echo wp_kses_post( $next_icon_html ); ?>
+						<?php
+						if ( 'yes' === $settings['show_arrow'] ) : ?>
+							<span
+								class="thim-ekit-single-course-item__navigation__arrow thim-ekit-single-course-item__navigation__arrow--next">
+								<?php
+								echo wp_kses_post( $next_icon_html ); ?>
 								<span class="elementor-screen-only">
-									<?php echo esc_html__( 'Next', 'thim-elementor-kit' ); ?>
+									<?php
+									echo esc_html__( 'Next', 'thim-elementor-kit' ); ?>
 								</span>
 							</span>
-						<?php endif; ?>
+						<?php
+						endif; ?>
 					</a>
-				<?php endif; ?>
+				<?php
+				endif; ?>
 			</div>
 		</div>
 

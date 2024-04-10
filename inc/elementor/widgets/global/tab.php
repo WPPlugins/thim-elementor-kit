@@ -179,7 +179,8 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Tab Content', 'thim-elementor-kit' ),
 				'type'    => Controls_Manager::WYSIWYG,
-				'default' => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut vehicula lacus nibh, quis egestas ex tincidunt eu. Nunc et sem luctus, ultricies orci sit amet, gravida dui.', 'thim-elementor-kit' ),
+				'default' => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut vehicula lacus nibh, quis egestas ex tincidunt eu. Nunc et sem luctus, ultricies orci sit amet, gravida dui.',
+					'thim-elementor-kit' ),
 			]
 		);
 
@@ -248,7 +249,6 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 
 
 	protected function register_controls_style_title() {
-
 		$this->start_controls_section(
 			'title_settings',
 			[
@@ -354,7 +354,7 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .thim-tabs-nav' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-tabs-nav'       => 'gap: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .tab-accordion-title' => 'margin-top: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -502,7 +502,6 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 
 		$this->end_controls_tabs();
 		$this->end_controls_section();
-
 	}
 
 	protected function register_controls_style_content() {
@@ -598,7 +597,6 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 			]
 		);
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -616,7 +614,8 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 		}
 		?>
 
-		<div <?php echo $this->get_render_attribute_string( 'thim_tab_wrapper' ); ?>>
+		<div <?php
+		echo $this->get_render_attribute_string( 'thim_tab_wrapper' ); ?>>
 			<ul class="thim-tabs-nav" role="tablist">
 				<?php
 				foreach ( $settings['tabs'] as $index => $tab ) :
@@ -630,12 +629,13 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 						'aria-controls' => $prefix_tab_id . $tab_count,
 					] );
 					?>
-					<li <?php $this->print_render_attribute_string( $tab_title_setting_key ); ?>>
+					<li <?php
+					$this->print_render_attribute_string( $tab_title_setting_key ); ?>>
 						<?php
 						if ( empty( $settings['tab_title_icon'] ) ) {
 							Icons_Manager::render_icon( $tab['tab_title_icon'] );
 						}
-						echo $tab['tab_title'];
+						echo wp_kses_post( $tab['tab_title'] );
 						?>
 					</li>
 				<?php
@@ -659,24 +659,31 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 						'aria-controls' => $prefix_tab_id . $tab_count,
 					] );
 					?>
-					<div <?php $this->print_render_attribute_string( $tab_title_setting_key_mobile ); ?>>
+					<div <?php
+					$this->print_render_attribute_string( $tab_title_setting_key_mobile ); ?>>
 						<?php
 						if ( empty( $settings['tab_title_icon'] ) ) {
 							Icons_Manager::render_icon( $tab['tab_title_icon'] );
 						}
-						echo $tab['tab_title'];
+						echo wp_kses_post( $tab['tab_title'] );
 						?>
 					</div>
 
-					<div id="<?php echo esc_attr( $prefix_tab_id . $tab_count ); ?>" role="tabpanel"
-						 aria-labelledby="<?php echo esc_attr( $prefix_tab_id . $tab_count ); ?>"
-						 tabindex="<?php echo esc_attr( 1 === $tab_count ? '0' : '-1' ); ?>" <?php echo esc_attr( 1 != $tab_count ? 'hidden' : '' ); ?>>
-						<?php echo $tab['tab_content']; ?>
+					<div id="<?php
+					echo esc_attr( $prefix_tab_id . $tab_count ); ?>" role="tabpanel"
+						 aria-labelledby="<?php
+						 echo esc_attr( $prefix_tab_id . $tab_count ); ?>"
+						 tabindex="<?php
+						 echo esc_attr( 1 === $tab_count ? '0' : '-1' ); ?>" <?php
+					echo esc_attr( 1 != $tab_count ? 'hidden' : '' ); ?>>
+						<?php
+						echo wp_kses_post( $tab['tab_content'] ); ?>
 					</div>
 				<?php
 				endforeach;
 				?>
 			</div>
 		</div>
-	<?php }
+	<?php
+	}
 }

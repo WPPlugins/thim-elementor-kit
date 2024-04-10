@@ -87,8 +87,8 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		$this->add_control(
 			'rows',
 			array(
-				'label' => esc_html__('Rows', 'thim-elementor-kit'),
-				'type' => Controls_Manager::NUMBER,
+				'label'   => esc_html__( 'Rows', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::NUMBER,
 				'default' => '',
 			)
 		);
@@ -96,9 +96,9 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 		$this->add_control(
 			'limit',
 			array(
-				'label' => esc_html__('Limit', 'thim-elementor-kit'),
-				'type' => Controls_Manager::NUMBER,
-				'default' => '-1',
+				'label'     => esc_html__( 'Limit', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => '-1',
 				'condition' => array(
 					'rows' => '',
 				),
@@ -187,16 +187,24 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 
 		$settings = $this->get_settings_for_display();
 
-		$shortcode = $this->get_shortcode_object( $settings );
+		$shortcode        = $this->get_shortcode_object( $settings );
 		$this->query_args = $shortcode->get_query_args();
-		
-		if(isset($_GET['post_type']) && $_GET['post_type'] == 'product'){
+		if ( isset( $_GET['post_type'] ) && $_GET['post_type'] == 'product' ) {
 			// $this->query_args['post_type'] = 'product';
-			if(!empty($_GET['s'])){
+			if ( ! empty( $_GET['s'] ) ) {
 				$this->query_args['s'] = $_GET['s'];
 			}
 		}
-		$query = new \WP_Query( $this->query_args );
+		if ( null !== get_queried_object_id() && ! empty( get_queried_object_id() ) ) {
+			$this->query_args['tax_query'] = array(
+				array(
+					'taxonomy' => 'product_visibility',
+					'field'    => "term_taxonomy_id",
+					'terms'    => get_queried_object_id(),
+				),
+			);
+		}
+		$query = new \WP_Query( apply_filters( 'thim_kits/archive_product/query_args', $this->query_args ) );
 
 		$paginated = ! $query->get( 'no_found_rows' );
 
@@ -233,11 +241,12 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 				echo '<ul class="products columns-' . esc_attr( wc_get_loop_prop( 'columns' ) ) . '">';
 				if ( wc_get_loop_prop( 'total' ) ) {
 					foreach ( $results->ids as $product_id ) {
-						if ( get_post_type( $product_id ) === 'product' ) { 
+						if ( get_post_type( $product_id ) === 'product' ) {
 							$GLOBALS['post'] = get_post( $product_id );
 							setup_postdata( $GLOBALS['post'] );
 							?>
-							<li <?php wc_product_class( '', $product_id ); ?>>
+							<li <?php
+							wc_product_class( '', $product_id ); ?>>
 								<?php
 								// render product
 								parent::render_item_product( $settings );

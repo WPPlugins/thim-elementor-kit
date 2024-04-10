@@ -23,9 +23,9 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				),
 			)
 		);
-			$this->_register_style_content();
-			$this->_register_style_meta_data();
-			$this->_register_style_read_more();
+		$this->_register_style_content();
+		$this->_register_style_meta_data();
+		$this->_register_style_read_more();
 
 		$this->end_controls_section();
 	}
@@ -413,9 +413,9 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 		$repeater->add_responsive_control(
 			'meta_data_border',
 			array(
-				'label'     => esc_html__( 'Border Top Type', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SELECT,
-				'options'   => array(
+				'label'   => esc_html__( 'Border Top Type', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => array(
 					'none'   => esc_html__( 'None', 'thim-elementor-kit' ),
 					'solid'  => esc_html_x( 'Solid', 'Border Control', 'thim-elementor-kit' ),
 					'double' => esc_html_x( 'Double', 'Border Control', 'thim-elementor-kit' ),
@@ -1046,7 +1046,6 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 	}
 
 	protected function _register_style_content() {
-
 		$this->add_responsive_control(
 			'content_align',
 			array(
@@ -1206,7 +1205,6 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				),
 			)
 		);
-
 	}
 
 	protected function _register_style_meta_data() {
@@ -1332,7 +1330,7 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__meta span:before, {{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__meta i' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__meta svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__meta svg path'                                                                    => 'fill: {{VALUE}};',
 				),
 			)
 		);
@@ -1364,7 +1362,6 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				),
 			)
 		);
-
 	}
 
 	protected function _register_style_read_more() {
@@ -1396,8 +1393,9 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more i,{WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more'                                                                                                          => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more i,body:not(.rtl) {WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more i,body.rtl {WRAPPER}} .thim-ekits-post__thumbnail .thim-ekits-post__read-more svg'             => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -1474,7 +1472,7 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more i'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more svg path' => 'fill: {{VALUE}};',
 				),
 			)
@@ -1528,7 +1526,7 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				'label'     => esc_html__( 'Icon Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more:hover i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more:hover i'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekits-post__article .thim-ekits-post__read-more:hover svg path' => 'fill: {{VALUE}};',
 				),
 			)
@@ -1576,13 +1574,15 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 
 	public function render_post( $settings, $class_item ) {
 		?>
-		<div <?php post_class( array( $class_item ) ); ?>>
+		<div <?php
+		post_class( array( $class_item ) ); ?>>
 			<?php
 			if ( $settings['build_loop_item'] == 'yes' ) {
 				\Thim_EL_Kit\Utilities\Elementor::instance()->render_loop_item_content( $settings['template_id'] );
 			} else {
 				?>
-				<?php $this->render_thumbnail( $settings ); ?>
+				<?php
+				$this->render_thumbnail( $settings ); ?>
 
 				<?php
 				$this->render_text_header();
@@ -1608,7 +1608,8 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 
 				$this->render_text_footer();
 				?>
-			<?php } ?>
+			<?php
+			} ?>
 		</div>
 		<?php
 	}
@@ -1644,13 +1645,16 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 		?>
 		<div class="thim-ekits-post__thumbnail">
 			<a class="post-thumbnail"
-			   href="<?php echo esc_url( $this->current_permalink ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>>
+			   href="<?php
+			   echo esc_url( $this->current_permalink ); ?>" <?php
+			Utils::print_unescaped_internal_string( $attributes_html ); ?>>
 				<?php
 				echo wp_kses_post( $thumbnail_html );
 				Icons_Manager::render_icon( $settings['icon_hover_inner_image'], array( 'aria-hidden' => 'true' ) );
 				?>
 			</a>
-			<?php $this->render_meta_data_inner_image( $settings ); ?>
+			<?php
+			$this->render_meta_data_inner_image( $settings ); ?>
 		</div>
 		<?php
 	}
@@ -1658,11 +1662,16 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 	protected function render_title( $settings, $item ) {
 		$attributes_html = $this->get_optional_link_attributes_html( $settings );
 		?>
-		<<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?> class="thim-ekits-post__title">
-		<a href="<?php echo esc_url( $this->current_permalink ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>>
-			<?php the_title(); ?>
+		<<?php
+		Utils::print_validated_html_tag( $item['title_tag'] ); ?> class="thim-ekits-post__title">
+		<a href="<?php
+		echo esc_url( $this->current_permalink ); ?>" <?php
+		Utils::print_unescaped_internal_string( $attributes_html ); ?>>
+			<?php
+			the_title(); ?>
 		</a>
-		</<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?>>
+		</<?php
+		Utils::print_validated_html_tag( $item['title_tag'] ); ?>>
 		<?php
 	}
 
@@ -1676,7 +1685,9 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 		?>
 
 		<div class="thim-ekits-post__excerpt">
-			<?php echo wp_kses_post( wp_trim_words( get_the_excerpt(), absint( $item['excerpt_lenght'] ), esc_html( $item['excerpt_more'] ) ) ); ?>
+			<?php
+			echo wp_kses_post( wp_trim_words( get_the_excerpt(), absint( $item['excerpt_lenght'] ),
+				esc_html( $item['excerpt_more'] ) ) ); ?>
 		</div>
 
 		<?php
@@ -1687,7 +1698,9 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 		?>
 
 		<div
-			class="thim-ekits-post__meta elementor-repeater-item-<?php echo esc_attr( $item['_id'] ); ?><?php echo ' m-psi-' . esc_attr( $item['meta_data_display'] ); ?>">
+			class="thim-ekits-post__meta elementor-repeater-item-<?php
+			echo esc_attr( $item['_id'] ); ?><?php
+			echo ' m-psi-' . esc_attr( $item['meta_data_display'] ); ?>">
 			<?php
 			if ( in_array( 'author', $meta_data ) ) {
 				$this->render_author( $item['author_icon_meta_data'] );
@@ -1723,8 +1736,10 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 		if ( in_array( 'date', $meta_data_inner_image ) ) {
 			?>
 			<span class="thim-ekits-post__date">
-				<span class="day"><?php echo esc_html( get_the_date( 'd' ) ); ?></span>
-				<span class="month"><?php echo esc_html( get_the_date( 'M' ) ); ?></span>
+				<span class="day"><?php
+					echo esc_html( get_the_date( 'd' ) ); ?></span>
+				<span class="month"><?php
+					echo esc_html( get_the_date( 'M' ) ); ?></span>
 			</span>
 			<?php
 		}
@@ -1736,8 +1751,10 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 	protected function render_author( $icon ) {
 		?>
 		<span class="thim-ekits-post__author">
-			<?php Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) ); ?>
-			<?php the_author(); ?>
+			<?php
+			Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) ); ?>
+			<?php
+			the_author(); ?>
 		</span>
 		<?php
 	}
@@ -1752,7 +1769,8 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 				Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) );
 			}
 			?>
-			<?php echo esc_html( apply_filters( 'the_date', $date, get_option( 'date_format' ), '', '' ) ); ?>
+			<?php
+			echo esc_html( apply_filters( 'the_date', $date, get_option( 'date_format' ), '', '' ) ); ?>
 		</span>
 
 		<?php
@@ -1761,8 +1779,10 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 	protected function render_comments( $icon ) {
 		?>
 		<span class="thim-ekits-post__comments">
-			<?php Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) ); ?>
-			<?php comments_number(); ?>
+			<?php
+			Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) ); ?>
+			<?php
+			comments_number(); ?>
 		</span>
 		<?php
 	}
@@ -1774,11 +1794,16 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 		}
 		?>
 		<span class="thim-ekits-blog__categories">
-			<?php Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) ); ?>
-			<a class="<?php echo esc_attr( $categories[0]->slug ); ?>"
-			   href="<?php echo esc_url( get_category_link( $categories[0]->term_id ) ); ?>"
-			   title="<?php echo esc_attr( $categories[0]->cat_name ); ?>">
-				<?php echo esc_html( $categories[0]->cat_name ); ?>
+			<?php
+			Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) ); ?>
+			<a class="<?php
+			echo esc_attr( $categories[0]->slug ); ?>"
+			   href="<?php
+			   echo esc_url( get_category_link( $categories[0]->term_id ) ); ?>"
+			   title="<?php
+			   echo esc_attr( $categories[0]->cat_name ); ?>">
+				<?php
+				echo esc_html( $categories[0]->cat_name ); ?>
 			</a>
 		</span>
 		<?php
@@ -1788,8 +1813,11 @@ abstract class Thim_Ekit_Widget_List_Base extends Widget_Base {
 		$attributes_html = $this->get_optional_link_attributes_html( $settings );
 		?>
 		<a class="thim-ekits-post__read-more"
-		   href="<?php echo esc_url( $this->current_permalink ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>>
-			<?php echo esc_html( $text_read_more ); ?>
+		   href="<?php
+		   echo esc_url( $this->current_permalink ); ?>" <?php
+		Utils::print_unescaped_internal_string( $attributes_html ); ?>>
+			<?php
+			echo esc_html( $text_read_more ); ?>
 			<?php
 			if ( $icon && ! empty( $settings['read_more_icon_inner_image'] ) ) {
 				Icons_Manager::render_icon( $settings['read_more_icon_inner_image'], array( 'aria-hidden' => 'true' ) );

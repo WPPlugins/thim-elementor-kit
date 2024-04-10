@@ -45,7 +45,7 @@ class Thim_Ekit_Widget_Loop_Product_Price extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			)
 		);
- 		$this->add_control(
+		$this->add_control(
 			'price_color',
 			array(
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
@@ -75,7 +75,8 @@ class Thim_Ekit_Widget_Loop_Product_Price extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER }} .price del' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER }} .price del' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER }} .price del'       => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);

@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 class Settings {
@@ -27,8 +28,10 @@ class Settings {
 
 		$file_info = include THIM_EKIT_PLUGIN_PATH . 'build/settings.asset.php';
 
-		wp_enqueue_script( 'thim-ekit-settings', THIM_EKIT_PLUGIN_URL . 'build/settings.js', $file_info['dependencies'], $file_info['version'], true );
-		wp_enqueue_style( 'thim-ekit-settings', THIM_EKIT_PLUGIN_URL . 'build/settings.css', array( 'wp-components' ), $file_info['version'] );
+		wp_enqueue_script( 'thim-ekit-settings', THIM_EKIT_PLUGIN_URL . 'build/settings.js', $file_info['dependencies'],
+			$file_info['version'], true );
+		wp_enqueue_style( 'thim-ekit-settings', THIM_EKIT_PLUGIN_URL . 'build/settings.css', array( 'wp-components' ),
+			$file_info['version'] );
 	}
 
 	public function add_admin_menu() {
@@ -38,7 +41,7 @@ class Settings {
 			esc_html__( 'Settings', 'thim-elementor-kit' ),
 			'manage_options',
 			self::MENU_SLUG,
-			function() {
+			function () {
 				echo '<div id="thim-ekit-settings-app"></div>';
 			}
 		);
@@ -103,7 +106,7 @@ class Settings {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_widget_settings' ),
-				'permission_callback' => function() {
+				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
 				},
 			)
@@ -115,7 +118,7 @@ class Settings {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'save_widget_settings' ),
-				'permission_callback' => function() {
+				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
 				},
 			)
@@ -127,7 +130,7 @@ class Settings {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_advanced_settings' ),
-				'permission_callback' => function() {
+				'permission_callback' => function () {
 					return current_user_can( 'manage_options' );
 				},
 			)
@@ -153,13 +156,13 @@ class Settings {
 				'system' => $system_items,
 				'custom' => $custom_items,
 			);
- 			return rest_ensure_response(
+
+			return rest_ensure_response(
 				array(
-					'colors'  =>  apply_filters( 'thim_ekits_system_color_dark_mode', $color_system ),
- 					'advanced' => $advanced,
+					'colors'   => apply_filters( 'thim_ekits_system_color_dark_mode', $color_system ),
+					'advanced' => $advanced,
 				)
 			);
-
 		} catch ( \Throwable $th ) {
 			return rest_ensure_response(
 				array(
@@ -224,8 +227,8 @@ class Settings {
 	}
 
 	public function save_widget_settings( $request ) {
-		$widgets = $request->get_param( 'widgets' );
-		$modules = $request->get_param( 'modules' );
+		$widgets  = $request->get_param( 'widgets' );
+		$modules  = $request->get_param( 'modules' );
 		$advanced = $request->get_param( 'advanced' );
 
 		if ( $widgets !== null ) {

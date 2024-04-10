@@ -16,7 +16,7 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_content',
 			array(
-				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Content', 'thim-elementor-kit' ),
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -96,9 +96,9 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				'multiple'    => true,
 				'sortable'    => true,
 				'options'     => apply_filters( 'thim-kits/meta-data-item/product', array(
-						'rating'     => esc_html__( 'Rating', 'thim-elementor-kit' ),
- 						'cart'       => esc_html__( 'Icon Cart', 'thim-elementor-kit' ),
- 						'price'      => esc_html__( 'Price', 'thim-elementor-kit' ),
+						'rating' => esc_html__( 'Rating', 'thim-elementor-kit' ),
+						'cart'   => esc_html__( 'Icon Cart', 'thim-elementor-kit' ),
+						'price'  => esc_html__( 'Price', 'thim-elementor-kit' ),
 					)
 				),
 				'condition'   => array(
@@ -138,7 +138,6 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 			)
 		);
 		$this->end_controls_section();
-
 	}
 
 	protected function register_content_image_thumbnail() {
@@ -209,8 +208,8 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_image',
 			array(
-				'label' => esc_html__( 'Image', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Image', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -240,9 +239,11 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thumbnail-position-left .product-image'  => 'margin-left: {{SIZE}}{{UNIT}};margin-bottom: 0px;',
-					'{{WRAPPER}} .thumbnail-position-right .product-image' => 'margin-right: {{SIZE}}{{UNIT}};margin-bottom: 0px;',
-					'{{WRAPPER}} .thumbnail-position-top .product-image'   => 'margin-bottom: {{SIZE}}{{UNIT}}',
+					'body:not(.rtl) {{WRAPPER}} .thumbnail-position-left .product-image'  => 'margin-left: {{SIZE}}{{UNIT}};margin-bottom: 0px;',
+					'body:not(.rtl) {{WRAPPER}} .thumbnail-position-right .product-image' => 'margin-right: {{SIZE}}{{UNIT}};margin-bottom: 0px;',
+					'body.rtl {{WRAPPER}} .thumbnail-position-left .product-image'        => 'margin-right: {{SIZE}}{{UNIT}};margin-bottom: 0px;',
+					'body.rtl {{WRAPPER}} .thumbnail-position-right .product-image'       => 'margin-left: {{SIZE}}{{UNIT}};margin-bottom: 0px;',
+					'{{WRAPPER}} .thumbnail-position-top .product-image'                  => 'margin-bottom: {{SIZE}}{{UNIT}}',
 				),
 				'default'   => array(
 					'size' => 20,
@@ -277,8 +278,8 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_content',
 			array(
-				'label' => esc_html__( 'Content', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Content', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -306,7 +307,7 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				'default'   => 'left',
 				'toggle'    => true,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-product .wrapper-content-item'       => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-product .wrapper-content-item'              => 'text-align: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekits-product .wrapper-content-item .star-rating' => 'justify-content: {{VALUE}};float:unset;display: inline-block;',
 				),
 			)
@@ -470,8 +471,8 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-product .product .price'             => 'color: {{VALUE}}',
-					'{{WRAPPER}} .thim-ekits-product .product .price ins'         => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekits-product .product .price'         => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekits-product .product .price ins'     => 'color: {{VALUE}}',
 					'{{WRAPPER}} .thim-ekits-product .product .price .amount' => 'color: {{VALUE}}',
 				),
 			)
@@ -517,7 +518,7 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-product .price del'         => 'color: {{VALUE}}',
+					'{{WRAPPER}} .thim-ekits-product .price del'                                  => 'color: {{VALUE}}',
 					'{{WRAPPER}} .thim-ekits-product .price del .woocommerce-Price-amount.amount' => 'color: {{VALUE}}',
 				),
 			)
@@ -655,8 +656,8 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array(
 					'px' => [
-						'min' => 0,
-						'max' => 250,
+						'min'  => 0,
+						'max'  => 250,
 						'step' => 5,
 					],
 				),
@@ -802,8 +803,8 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_product',
 			array(
-				'label' => esc_html__( 'Product', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Product', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
 					'build_loop_item!' => 'yes',
 				)
@@ -998,9 +999,11 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 					),
 				),
 				'selectors'      => array(
-					'{{WRAPPER}}.thim-ekit-archive-product--pagination--align--left nav.woocommerce-pagination ul li'   => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.thim-ekit-archive-product--pagination--align--right nav.woocommerce-pagination ul li'  => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.thim-ekit-archive-product--pagination--align--center nav.woocommerce-pagination ul li' => 'margin-left: calc( {{SIZE}}{{UNIT}} / 2 ); margin-right: calc( {{SIZE}}{{UNIT}} / 2 );',
+					'body:not(.rtl) {{WRAPPER}}.thim-ekit-archive-product--pagination--align--left nav.woocommerce-pagination ul li'  => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}}.thim-ekit-archive-product--pagination--align--right nav.woocommerce-pagination ul li' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}}.thim-ekit-archive-product--pagination--align--left nav.woocommerce-pagination ul li'        => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}}.thim-ekit-archive-product--pagination--align--right nav.woocommerce-pagination ul li'       => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.thim-ekit-archive-product--pagination--align--center nav.woocommerce-pagination ul li'               => 'margin-left: calc( {{SIZE}}{{UNIT}} / 2 ); margin-right: calc( {{SIZE}}{{UNIT}} / 2 );',
 				),
 			)
 		);
@@ -1154,9 +1157,9 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				'condition' => array(
 					'show_onsale_flash' => 'yes',
 					'show_image'        => 'yes',
-					'build_loop_item!' => 'yes',
+					'build_loop_item!'  => 'yes',
 				),
- 			)
+			)
 		);
 
 		$this->add_control(
@@ -1277,14 +1280,18 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 
 	protected function render_item_product( $settings ) {
 		?>
-		<?php if ( ! empty( $settings['build_loop_item'] ) && $settings['build_loop_item'] == 'yes' ) {
+		<?php
+		if ( ! empty( $settings['build_loop_item'] ) && $settings['build_loop_item'] == 'yes' ) {
 			\Thim_EL_Kit\Utilities\Elementor::instance()->render_loop_item_content( $settings['template_id'] );
 		} else { ?>
 
-			<?php $class_item = $settings['thumbnail_position'] ? ' thumbnail-position-' . $settings['thumbnail_position'] : ''; ?>
+			<?php
+			$class_item = $settings['thumbnail_position'] ? ' thumbnail-position-' . $settings['thumbnail_position'] : ''; ?>
 
-			<div class="inner-item-product<?php echo $class_item; ?>">
-				<?php $this->render_image_product( $settings ); ?>
+			<div class="inner-item-product<?php
+			echo $class_item; ?>">
+				<?php
+				$this->render_image_product( $settings ); ?>
 
 				<?php
 				if ( $settings['repeater'] ) {
@@ -1313,7 +1320,8 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				?>
 			</div>
 
-		<?php } ?>
+		<?php
+		} ?>
 
 		<?php
 	}
@@ -1325,16 +1333,21 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 		$attributes_html = ( isset( $settings['open_new_tab'] ) && $settings['open_new_tab'] == 'yes' ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 		?>
 		<div class="product-image">
-			<?php do_action( 'thim-ekit/before-product-image' ); ?>
+			<?php
+			do_action( 'thim-ekit/before-product-image' ); ?>
 
-			<a href="<?php echo esc_url( the_permalink() ) ?>" title="<?php the_title(); ?>"<?php echo
-			$attributes_html; ?> ><?php echo woocommerce_get_product_thumbnail( $settings['thumbnail_size_size'] ); ?></a>
+			<a href="<?php
+			echo esc_url( the_permalink() ) ?>" title="<?php
+			the_title(); ?>"<?php
+			echo
+			$attributes_html; ?> ><?php
+				echo woocommerce_get_product_thumbnail( $settings['thumbnail_size_size'] ); ?></a>
 
 			<?php
 			if ( $settings['show_onsale_flash'] == 'yes' ) {
 				woocommerce_show_product_loop_sale_flash();
 			}
- 			do_action( 'thim-ekit/after-product-image' );
+			do_action( 'thim-ekit/after-product-image' );
 			?>
 		</div>
 		<?php
@@ -1343,14 +1356,15 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 	protected function render_meta_data( $item ) {
 		$meta_data = $item['meta_data_pr'];
 		?>
-		<div class="product-item-meta elementor-repeater-item-<?php echo esc_attr( $item['_id'] ); ?>">
+		<div class="product-item-meta elementor-repeater-item-<?php
+		echo esc_attr( $item['_id'] ); ?>">
 			<?php
 			foreach ( $meta_data as $key => $data ) {
 				switch ( $data ) {
 					case 'price':
 						$this->render_price();
 						break;
- 					case'cart':
+					case'cart':
 						$this->render_cart();
 						break;
 					case'rating':
@@ -1368,14 +1382,21 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 		$attributes_html = ( isset( $settings['open_new_tab'] ) && $settings['open_new_tab'] == 'yes' ) ? 'target="_blank" rel="noopener noreferrer"' : '';
 		?>
 		<h2 class="woocommerce-loop-product_title">
-			<a href="<?php echo esc_url( the_permalink() ) ?>"
-			   title="<?php the_title(); ?>"<?php echo $attributes_html; ?> ><?php the_title(); ?></a>
+			<a href="<?php
+			echo esc_url( the_permalink() ) ?>"
+			   title="<?php
+			   the_title(); ?>"<?php
+			echo $attributes_html; ?> ><?php
+				the_title(); ?></a>
 		</h2>
-	<?php }
+	<?php
+	}
 
 	protected function render_excerpt( $item ) { ?>
 		<div class="product-excerpt">
-			<?php echo wp_kses_post( wp_trim_words( get_the_excerpt(), absint( $item['excerpt_lenght'] ), esc_html( $item['excerpt_more'] ) ) ); ?>
+			<?php
+			echo wp_kses_post( wp_trim_words( get_the_excerpt(), absint( $item['excerpt_lenght'] ),
+				esc_html( $item['excerpt_more'] ) ) ); ?>
 		</div>
 		<?php
 	}

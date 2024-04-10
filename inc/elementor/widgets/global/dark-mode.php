@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Thim_EL_Kit\Settings;
@@ -30,7 +31,6 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'content_section',
 			[
@@ -45,12 +45,12 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'label'   => esc_html__( 'Style', 'thim-elementor-kit' ),
 				'default' => 'default',
 				'options' => [
-					'default'    	=> esc_html__( 'Default', 'thim-elementor-kit' ),
-					'light-bulb' 	=> esc_html__( 'Lightbulb', 'thim-elementor-kit' ),
-					'horizon' 		=> esc_html__( 'Horizon', 'thim-elementor-kit' ),
-					'dark-side' 	=> esc_html__( 'Dark Side', 'thim-elementor-kit' ),
+					'default'       => esc_html__( 'Default', 'thim-elementor-kit' ),
+					'light-bulb'    => esc_html__( 'Lightbulb', 'thim-elementor-kit' ),
+					'horizon'       => esc_html__( 'Horizon', 'thim-elementor-kit' ),
+					'dark-side'     => esc_html__( 'Dark Side', 'thim-elementor-kit' ),
 					'button-switch' => esc_html__( 'Button Switch', 'thim-elementor-kit' ),
- 				],
+				],
 			]
 		);
 
@@ -75,7 +75,6 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 		 * style icon
 		 */
 		$this->register_style_icon();
-
 	}
 
 	protected function register_style_icon() {
@@ -97,8 +96,8 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 						'max' => 500,
 					),
 				),
- 				'selectors'  => array(
-					'{{WRAPPER}} .dark-mode-toggle > svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
+				'selectors'  => array(
+					'{{WRAPPER}} .dark-mode-toggle > svg'              => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .dark-mode-toggle__button-switch svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};'
 				),
 			)
@@ -114,10 +113,10 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 						'max' => 100,
 					),
 				),
- 				'selectors'  => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .dark-mode-toggle__button-switch' => 'width: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => [
+				'condition'  => [
 					'icon_style' => 'button-switch',
 				]
 			)
@@ -133,10 +132,10 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 						'max' => 50,
 					),
 				),
- 				'selectors'  => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .dark-mode-toggle__button-switch' => 'height: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => [
+				'condition'  => [
 					'icon_style' => 'button-switch',
 				]
 			)
@@ -152,10 +151,10 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 						'max' => 100,
 					),
 				),
- 				'selectors'  => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .dark-mode-toggle__button-switch > span' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => [
+				'condition'  => [
 					'icon_style' => 'button-switch',
 				]
 			)
@@ -176,7 +175,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'default'   => '#333',
 				'selectors' => array(
 					'{{WRAPPER}} .dark-mode-toggle  > svg, {{WRAPPER}} .dark-mode-toggle span' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .dark-mode-toggle__button-switch svg' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle__button-switch svg'                         => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -188,7 +187,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'default'   => '',
 				'selectors' => array(
 					'{{WRAPPER}} .dark-mode-toggle:hover > svg, {{WRAPPER}} .dark-mode-toggle:hover span' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .dark-mode-toggle__button-switch:hover svg' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle__button-switch:hover svg'                              => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -199,7 +198,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#000927',
 				'selectors' => array(
-					'{{WRAPPER}} .dark-mode-toggle__button-switch ' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .dark-mode-toggle__button-switch '         => 'background-color: {{VALUE}};',
 					'{{WRAPPER}} .dark-mode-toggle__button-switch svg path' => 'stroke: {{VALUE}};',
 				),
 				'condition' => [
@@ -222,7 +221,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'default'   => '#ccc',
 				'selectors' => array(
 					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle > svg, .thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle span' => 'color: {{VALUE}};',
-					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch svg' => 'background-color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch svg'                                             => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -234,7 +233,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'default'   => '',
 				'selectors' => array(
 					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle:hover > svg, .thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle:hover span' => 'color: {{VALUE}};',
-					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch:hover svg' => 'background-color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch:hover svg'                                                   => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -245,7 +244,7 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#000927',
 				'selectors' => array(
-					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch ' => 'background-color: {{VALUE}};',
+					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch '         => 'background-color: {{VALUE}};',
 					'.thim-ekit-dark-mode {{WRAPPER}} .dark-mode-toggle__button-switch svg path' => 'stroke: {{VALUE}};',
 				),
 				'condition' => [
@@ -265,14 +264,13 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
 				'selectors'  => [
 					'{{WRAPPER}} .dark-mode-toggle__button-switch' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
-				'condition' => [
+				'condition'  => [
 					'icon_style' => 'button-switch',
 				]
 			]
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -337,13 +335,13 @@ class Thim_Ekit_Widget_Dark_Mode extends Widget_Base {
     			<path d="M16 .5C7.4.5.5 7.4.5 16S7.4 31.5 16 31.5 31.5 24.6 31.5 16 24.6.5 16 .5zm0 28.1V3.4C23 3.4 28.6 9 28.6 16S23 28.6 16 28.6z" />
   			</svg>';
 		} elseif ( $settings['icon_style'] == 'button-switch' ) {
-			return '<div class="dark-mode-toggle__button-switch"><span class="dark">'. esc_html__( 'Off', 'thim-elementor-kit' ) .'</span><span class="light">'. esc_html__( 'On', 'thim-elementor-kit' ) .'</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+			return '<div class="dark-mode-toggle__button-switch"><span class="dark">' . esc_html__( 'Off',
+					'thim-elementor-kit' ) . '</span><span class="light">' . esc_html__( 'On', 'thim-elementor-kit' ) . '</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 			<path d="M14 8.52667C13.8951 9.66147 13.4692 10.7429 12.7722 11.6445C12.0751 12.5461 11.1357 13.2305 10.0638 13.6177C8.99194 14.0049 7.83199 14.0787 6.71966 13.8307C5.60734 13.5827 4.58866 13.023 3.78281 12.2172C2.97697 11.4113 2.41729 10.3927 2.16927 9.28033C1.92125 8.16801 1.99514 7.00806 2.3823 5.9362C2.76946 4.86434 3.45388 3.92491 4.35547 3.22784C5.25706 2.53076 6.33853 2.10487 7.47333 2C6.80894 2.89884 6.48923 4.0063 6.57235 5.12094C6.65547 6.23559 7.1359 7.28337 7.92626 8.07373C8.71662 8.86409 9.76441 9.34452 10.8791 9.42765C11.9937 9.51077 13.1012 9.19106 14 8.52667Z" stroke="#000927" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 			</svg></div>';
 		}
 	}
 
 	protected function content_template() {
-
 	}
 }

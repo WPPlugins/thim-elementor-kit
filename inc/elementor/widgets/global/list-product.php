@@ -17,7 +17,6 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
-
 	}
 
 	public function get_name() {
@@ -73,7 +72,6 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'slider_show_arrow' => 'yes',
 			)
 		);
-
 	}
 
 	protected function register_product_setting() {
@@ -102,7 +100,9 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				'label'   => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
 				'type'    => Controls_Manager::SELECT2,
 				'default' => '0',
-				'options' => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'product' ),
+				'options' => array(
+								 '0' => esc_html__( 'None', 'thim-elementor-kit' )
+							 ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'product' ),
 			)
 		);
 
@@ -278,13 +278,16 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 				$this->render_nav_pagination_slider( $settings );
 			}
 			?>
-			<div class="<?php echo esc_attr( $class ); ?>">
-				<div class="<?php echo esc_attr( $class_inner ); ?>">
+			<div class="<?php
+			echo esc_attr( $class ); ?>">
+				<div class="<?php
+				echo esc_attr( $class_inner ); ?>">
 					<?php
 					while ( $the_query->have_posts() ) {
 						$the_query->the_post();
 						?>
-						<div <?php wc_product_class( $class_item ); ?>>
+						<div <?php
+						wc_product_class( $class_item ); ?>>
 							<?php
 							if ( ! empty( $settings['template_id'] ) ) {
 								\Thim_EL_Kit\Utilities\Elementor::instance()->render_loop_item_content( $settings['template_id'] );
@@ -334,7 +337,8 @@ class Thim_Ekit_Widget_List_Product extends Thim_Ekit_Products_Base {
 			</div>
 			<?php
 		} else {
-			echo '<div class="message-info">' . __( 'No data were found matching your selection, you need to create Post or select Category of Widget.', 'thim-elementor-kit' ) . '</div>';
+			echo '<div class="message-info">' . __( 'No data were found matching your selection, you need to create Post or select Category of Widget.',
+					'thim-elementor-kit' ) . '</div>';
 		}
 
 		wp_reset_postdata();

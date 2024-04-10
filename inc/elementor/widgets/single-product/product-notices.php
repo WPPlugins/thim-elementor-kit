@@ -97,7 +97,8 @@ class Thim_Ekit_Widget_Product_Notices extends Widget_Base {
 			?>
 			<div class="woocommerce-notices-wrapper">
 				<div class="woocommerce-info woocommerce-message">
-					<?php echo esc_html__( 'This is an example of a WooCommerce notice', 'thim-elemntor-kit' ); ?>
+					<?php
+					echo esc_html__( 'This is an example of a WooCommerce notice', 'thim-elemntor-kit' ); ?>
 				</div>
 			</div>
 			<?php

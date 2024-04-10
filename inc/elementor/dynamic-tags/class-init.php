@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor\DynamicTags;
 
 use LearnPress;
@@ -48,14 +49,16 @@ class Init {
 
 	/** @var \Elementor\Core\DynamicTags\Manager $dynamic_tags_manager */
 	public function register_tags( $dynamic_tags_manager ) {
-		$dynamic_tags_manager->register_group( 'thim-ekit', array( 'title' => esc_html__( 'Thim Elementor Kit', 'thim-elementor-kit' ) ) );
+		$dynamic_tags_manager->register_group( 'thim-ekit',
+			array( 'title' => esc_html__( 'Thim Elementor Kit', 'thim-elementor-kit' ) ) );
 
 		$tag_classes_names = $this->get_tag_classes_names();
 
 		foreach ( $tag_classes_names as $tag_class_name ) {
 			$tag = 'Thim_EL_Kit\\Elementor\\DynamicTags\\Tags\\' . $tag_class_name;
-
-			$dynamic_tags_manager->register( new $tag() );
+			if ( class_exists( $tag ) ) {
+				$dynamic_tags_manager->register( new $tag() );
+			}
 		}
 	}
 }

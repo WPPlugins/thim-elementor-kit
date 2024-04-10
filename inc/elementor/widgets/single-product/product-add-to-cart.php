@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -255,7 +256,7 @@ class Thim_Ekit_Widget_Product_Add_To_Cart extends Widget_Base {
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
 					'body:not(.rtl) {{WRAPPER}} .quantity + .button' => 'margin-left: {{SIZE}}{{UNIT}}',
-					'body.rtl {{WRAPPER}} .quantity + .button' => 'margin-right: {{SIZE}}{{UNIT}}',
+					'body.rtl {{WRAPPER}} .quantity + .button'       => 'margin-right: {{SIZE}}{{UNIT}}',
 				),
 			)
 		);
@@ -558,9 +559,8 @@ class Thim_Ekit_Widget_Product_Add_To_Cart extends Widget_Base {
 		add_filter( 'woocommerce_get_stock_html', '__return_empty_string' );
 		?>
 
-		<div class="thim-ekit-single-product__add-to-cart">
-			<?php woocommerce_template_single_add_to_cart(); ?>
-		</div>
+		<div class="thim-ekit-single-product__add-to-cart"><?php
+			woocommerce_template_single_add_to_cart(); ?></div>
 
 		<?php
 		remove_filter( 'woocommerce_get_stock_html', '__return_empty_string' );

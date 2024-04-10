@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Upgrade;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -66,7 +67,17 @@ class DB_Updates {
 			)
 		);
 
-		$lists = array( 'entire', 'archive', 'archiveList', 'singular', 'singularList', 'page', 'pageList', '404', 'realpress-agent' );
+		$lists = array(
+			'entire',
+			'archive',
+			'archiveList',
+			'singular',
+			'singularList',
+			'page',
+			'pageList',
+			'404',
+			'realpress-agent'
+		);
 
 		if ( ! empty( $posts ) ) {
 			foreach ( $posts as $post ) {

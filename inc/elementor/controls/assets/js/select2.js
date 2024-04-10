@@ -18,9 +18,9 @@ jQuery( window ).on( 'elementor:init', function() {
 				lockedOptions = this.model.get( 'lockedOptions' );
 
 			// If any non-deletable options are passed, remove the 'x' element from the template for selected items.
-			if ( lockedOptions ) {
+			if (lockedOptions) {
 				defaultOptions.templateSelection = ( data, container ) => {
-					if ( lockedOptions.includes( data.id ) ) {
+					if (lockedOptions.includes( data.id )) {
 						jQuery( container ).addClass( 'e-non-deletable' ).find( '.select2-selection__choice__remove' ).remove();
 					}
 
@@ -36,7 +36,7 @@ jQuery( window ).on( 'elementor:init', function() {
 		},
 
 		updatePlaceholder() {
-			if ( this.getControlPlaceholder() ) {
+			if (this.getControlPlaceholder()) {
 				this.select2Instance.parent().find( '.select2-selection__placeholder' ).addClass( 'e-select2-placeholder' );
 			}
 		},
@@ -50,12 +50,12 @@ jQuery( window ).on( 'elementor:init', function() {
 				elementSelect2Data = select.data( 'select2' );
 
 			// Checking if the element itself was initiated with select2 functionality in case of multiple renders.
-			if ( ! elementSelect2Data ) {
+			if (! elementSelect2Data) {
 				this.select2Instance = select.select2( {
 					$element: select,
 					options: this.getSelect2Options(),
 				} ).on( 'select2:select', function( evt ) {
-					if ( isMultiple ) {
+					if (isMultiple) {
 						const id = evt.params.data.id;
 
 						const element = select.children( 'option[value=' + id + ']' );
@@ -77,7 +77,7 @@ jQuery( window ).on( 'elementor:init', function() {
 			}
 
 			// sortables
-			if ( isSortable && isMultiple ) {
+			if (isSortable && isMultiple) {
 				const select2Rendered = this.select2Instance.parent().find( 'ul.select2-selection__rendered' );
 
 				select2Rendered.sortable( {
@@ -107,9 +107,9 @@ jQuery( window ).on( 'elementor:init', function() {
 		handleLockedOptions() {
 			const lockedOptions = this.model.get( 'lockedOptions' );
 
-			if ( lockedOptions ) {
+			if (lockedOptions) {
 				this.ui.select.on( 'select2:unselecting', ( event ) => {
-					if ( lockedOptions.includes( event.params.args.data.id ) ) {
+					if (lockedOptions.includes( event.params.args.data.id )) {
 						event.preventDefault();
 					}
 				} );
@@ -147,7 +147,7 @@ jQuery( window ).on( 'elementor:init', function() {
 
 	const onSortUpdateCallbacks = ControlRepeaterItemView.prototype.onSortUpdate;
 	ControlRepeaterItemView.prototype.onSortUpdate = function( event, ui ) {
-		if ( event.target !== this.ui.fieldContainer[ 0 ] ) {
+		if (event.target !== this.ui.fieldContainer[0]) {
 			return;
 		}
 

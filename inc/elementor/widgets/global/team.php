@@ -43,7 +43,6 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'section_content',
 			array(
@@ -162,7 +161,8 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 			array(
 				'label'   => esc_html__( 'Member Description', 'thim-elementor-kit' ),
 				'type'    => Controls_Manager::TEXTAREA,
-				'default' => esc_html__( 'I came to Eduma ten years ago. I really enjoy teaching here as it’s...', 'thim-elementor-kit' ),
+				'default' => esc_html__( 'I came to Eduma ten years ago. I really enjoy teaching here as it’s...',
+					'thim-elementor-kit' ),
 
 			)
 		);
@@ -322,7 +322,6 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		$this->register_style_social();
 		$this->_register_setting_slider_dot_style();
 		$this->_register_setting_slider_nav_style();
-
 	}
 
 	protected function register_style_layout() {
@@ -333,6 +332,44 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 
 			)
+		);
+		$repeater_design = new \Elementor\Repeater();
+		$repeater_design->add_control(
+			'pos_item',
+			[
+				'label'   => esc_html__( 'Type', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::HIDDEN,
+				'default' => 'member_name',
+			]
+		);
+		$this->add_control(
+			'pos_content',
+			[
+				'label'        => esc_html__( 'Position Item of Content', 'thim-elementor-kit' ),
+				'type'         => \Elementor\Controls_Manager::REPEATER,
+				'fields'       => $repeater_design->get_controls(),
+				'item_actions' => [
+					'add'       => false,
+					'duplicate' => false,
+					'remove'    => false,
+					'sort'      => true,
+				],
+				'default'      => [
+					[
+						'pos_item' => 'member_name',
+					],
+					[
+						'pos_item' => 'member_position',
+					],
+					[
+						'pos_item' => 'rating',
+					],
+					[
+						'pos_item' => 'member_description',
+					],
+				],
+				'title_field'  => '<span style="text-transform: capitalize;">{{{ pos_item.replace("_", " ") }}}</span>',
+			]
 		);
 
 		$this->add_responsive_control(
@@ -352,6 +389,7 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 				'selectors' => array(
 					'{{WRAPPER}}' => '--thim-ekits-team-column-gap: {{SIZE}}{{UNIT}}',
 				),
+				'separator' => 'before',
 				'condition' => array(
 					'team_layout' => 'default',
 				),
@@ -965,7 +1003,21 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 				),
 			)
 		);
-
+		$this->add_control(
+			'rating_position',
+			array(
+				'label'     => esc_html__( 'Position', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
+					'static'   => esc_html__( 'Default', 'thim-elementor-kit' ),
+					'absolute' => esc_html_x( 'Absolute', 'thim-elementor-kit' )
+				),
+				'default'   => 'absolute',
+				'selectors' => array(
+					'{{WRAPPER}} .thim-ekit-team__member-rating' => 'position: {{VALUE}};',
+				),
+			)
+		);
 		$this->add_control(
 			'rating_offset_position_v',
 			array(
@@ -991,6 +1043,9 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 				'selectors'   => array(
 					'{{WRAPPER}} .thim-ekit-team__member-rating' => 'top:{{VALUE}}%;',
 				),
+				'condition'   => array(
+					'rating_position' => 'absolute',
+				),
 			)
 		);
 		$this->add_responsive_control(
@@ -1004,6 +1059,9 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 				'step'        => 1,
 				'selectors'   => array(
 					'{{WRAPPER}} .thim-ekit-team__member-rating' => '-webkit-transform: translateY({{VALUE}}px); -ms-transform: translateY({{SIZE}}px); transform: translateY({{SIZE}}px);',
+				),
+				'condition'   => array(
+					'rating_position' => 'absolute',
 				),
 			)
 		);
@@ -1270,28 +1328,48 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		}
 		?>
 
-		<div class="<?php echo esc_attr( $class ); ?>">
-			<div class="<?php echo esc_attr( $class_inner ); ?>">
+		<div class="<?php
+		echo esc_attr( $class ); ?>">
+			<div class="<?php
+			echo esc_attr( $class_inner ); ?>">
 				<?php
-
+				$pos_items = $settings['pos_content'];
+				// fix default position content
+				if ( ! $pos_items ) {
+					$pos_items = array(
+						0 => [ 'pos_item' => 'member_name' ],
+						1 => [ 'pos_item' => 'member_position' ],
+						2 => [ 'pos_item' => 'rating' ],
+						3 => [ 'pos_item' => 'member_description' ],
+					);
+				}
 
 				if ( $settings['repeater'] ) {
 					foreach ( $settings['repeater'] as $key => $item ) {
 						?>
-						<div <?php post_class( array( $class_item ) ); ?>>
+						<div <?php
+						post_class( array( $class_item ) ); ?>>
 							<?php
 							$this->render_thumbnail( $settings, $item, $key );
 
 							$this->render_text_header();
 
-							$this->render_member_name( $settings, $item );
-
-							$this->render_member_position( $settings, $item );
-
-							$this->render_member_rating( $settings, $item );
-
-							$this->render_member_description( $settings, $item );
-
+							foreach ( $pos_items as $pos_item ) {
+								switch ( $pos_item["pos_item"] ) {
+									case 'rating':
+										$this->render_member_rating( $settings, $item );
+										break;
+									case 'member_position':
+										$this->render_member_position( $settings, $item );
+										break;
+									case 'member_name' :
+										$this->render_member_name( $settings, $item );
+										break;
+									case 'member_description':
+										$this->render_member_description( $settings, $item );
+										break;
+								}
+							}
 							$this->render_text_footer();
 							?>
 						</div>
@@ -1307,8 +1385,9 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 
 	protected function render_thumbnail( $settings, $item, $key ) {
 		$settings['thumbnail_id'] = $item['member_image'];
-		$thumbnail_html           = Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail_size', 'thumbnail_id' );
-		$op_tag = $cl_tag = '';
+		$thumbnail_html           = Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail_size',
+			'thumbnail_id' );
+		$op_tag                   = $cl_tag = '';
 		if ( $settings['enable_link_member'] == 'yes' ) {
 			$member_link     = $settings['link_member']['url'] ? $settings['link_member']['url'] : '#';
 			$attributes_html = 'on' === $settings['link_member']['is_external'] ? 'target="_blank" rel="noopener noreferrer"' : '';
@@ -1321,13 +1400,15 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		}
 		?>
 		<div class="thim-ekit-team__thumbnail">
-			<?php echo wp_kses_post( $op_tag ); ?>
+			<?php
+			echo wp_kses_post( $op_tag ); ?>
 			<div class="thim-ekit-team__image">
 				<?php
- 				echo wp_kses_post( $thumbnail_html );
- 				?>
+				echo wp_kses_post( $thumbnail_html );
+				?>
 			</div>
-			<?php echo wp_kses_post( $cl_tag ); ?>
+			<?php
+			echo wp_kses_post( $cl_tag ); ?>
 			<?php
 			if ( apply_filters( 'thim-kits-team/thumbnail-social', true ) ) {
 				echo $this->render_member_social( $item, $key );
@@ -1371,7 +1452,8 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		if ( ! empty( $item['member_position'] ) ) {
 			?>
 			<div class="thim-ekit-team__member-position">
-				<?php echo esc_html( $item['member_position'] ); ?>
+				<?php
+				echo esc_html( $item['member_position'] ); ?>
 			</div>
 			<?php
 		}
@@ -1381,7 +1463,9 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 		if ( ! empty( $item['member_description'] ) ) {
 			?>
 			<div class="thim-ekit-team__member-description">
-				<?php echo wp_kses_post( wp_trim_words( $item['member_description'], absint( $settings['description_lenght'] ), $settings['description_more'] ) ); ?>
+				<?php
+				echo wp_kses_post( wp_trim_words( $item['member_description'],
+					absint( $settings['description_lenght'] ), $settings['description_more'] ) ); ?>
 			</div>
 			<?php
 		}
@@ -1420,12 +1504,12 @@ class Thim_Ekit_Widget_Team extends Widget_Base {
 
 		$html = '<div class="thim-ekit-team__list-social">';
 		foreach ( $list_social as $key_list => $value ) :
-			if ( ! empty( $item[$value . '_link']['url'] ) ) {
-				$this->add_link_attributes( 'link-' . esc_attr( $key . '_' . $key_list ), $item[$value . '_link'] );
+			if ( ! empty( $item[ $value . '_link' ]['url'] ) ) {
+				$this->add_link_attributes( 'link-' . esc_attr( $key . '_' . $key_list ), $item[ $value . '_link' ] );
 			}
 			$html .= '<div class="thim-ekit-team__social">';
 			$html .= '<a ' . $this->get_render_attribute_string( 'link-' . esc_attr( $key . '_' . $key_list ) ) . '>';
-			$html .= '<i class="' . esc_attr( $icons[$value] ) . '" aria-hidden="true"></i>';
+			$html .= '<i class="' . esc_attr( $icons[ $value ] ) . '" aria-hidden="true"></i>';
 			$html .= '</a>
 				</div>';
 		endforeach;

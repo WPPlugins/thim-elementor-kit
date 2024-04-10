@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -237,7 +238,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 				'label'       => esc_html__( 'Text', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
-				'dynamic' => [
+				'dynamic'     => [
 					'active' => true,
 				],
 				'condition'   => array(
@@ -252,7 +253,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 				'label'     => esc_html__( 'Custom Link', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'   => 'yes',
-				'dynamic' => [
+				'dynamic'   => [
 					'active' => true,
 				],
 				'condition' => array(
@@ -422,7 +423,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-post__info i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-single-post__info i'   => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekit-single-post__info svg' => 'fill: {{VALUE}};',
 				),
 			)
@@ -434,7 +435,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 				'label'     => esc_html__( 'Size', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekit-single-post__info i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekit-single-post__info i'   => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .thim-ekit-single-post__info svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 			)
@@ -451,10 +452,8 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-post__info i,
-					body:not(.rtl) {{WRAPPER}} .thim-ekit-single-post__info svg' => 'margin-right: {{SIZE}}{{UNIT}}',
-					'body.rtl {{WRAPPER}} .thim-ekit-single-post__info i,
-					body.rtl {{WRAPPER}} .thim-ekit-single-post__info svg' => 'margin-left: {{SIZE}}{{UNIT}}',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-post__info i, body:not(.rtl) {{WRAPPER}} .thim-ekit-single-post__info svg' => 'margin-right: {{SIZE}}{{UNIT}}',
+					'body.rtl {{WRAPPER}} .thim-ekit-single-post__info i, body.rtl {{WRAPPER}} .thim-ekit-single-post__info svg'             => 'margin-left: {{SIZE}}{{UNIT}}',
 				),
 			)
 		);
@@ -488,8 +487,8 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 					),
 				),
 				'selectors' => array(
-					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-post__info__content a' => 'margin-left: {{SIZE}}{{UNIT}}',
-					'body.rtl {{WRAPPER}} .thim-ekit-single-post__info__content a' => 'margin-right: {{SIZE}}{{UNIT}}',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekit-single-post__info__content a' => 'margin-right: {{SIZE}}{{UNIT}}',
+					'body.rtl {{WRAPPER}} .thim-ekit-single-post__info__content a'       => 'margin-left: {{SIZE}}{{UNIT}}',
 				),
 			)
 		);
@@ -607,7 +606,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$this->add_control(
 			'text_padding',
 			array(
-				'label'     => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
@@ -619,7 +618,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$this->add_control(
 			'text_radius',
 			array(
-				'label'     => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
@@ -680,10 +679,10 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$link        = $repeater_item['custom_url'];
 
 		$show_icon = $repeater_item['show_icon'];
-		$icon = '';
+		$icon      = '';
 
 		ob_start();
-		Icons_Manager::render_icon( $repeater_item['selected_icon'], ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] );
 		$render_icon = ob_get_contents();
 		ob_end_clean();
 
@@ -698,20 +697,30 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		?>
 
 		<span class="thim-ekit-single-post__info__custom">
-			<?php if ( ! empty( $icon ) ) : ?>
-				<?php echo $icon; ?>
-			<?php endif; ?>
+			<?php
+			if ( ! empty( $icon ) ) : ?>
+				<?php
+				echo $icon; ?>
+			<?php
+			endif; ?>
 
 			<span class="thim-ekit-single-post__info__content">
-				<?php if ( $enable_link === 'yes' && ! empty( $link['url'] ) ) : ?>
-					<a href="<?php echo esc_url( $link['url'] ); ?>" <?php echo wp_kses_post( $link_target ); ?>>
-				<?php endif; ?>
+				<?php
+				if ( $enable_link === 'yes' && ! empty( $link['url'] ) ) : ?>
+					<a href="<?php
+					echo esc_url( $link['url'] ); ?>" <?php
+					echo wp_kses_post( $link_target ); ?>>
+				<?php
+				endif; ?>
 
-					<?php echo wp_kses_post( $text ); ?>
+				<?php
+				echo wp_kses_post( $text ); ?>
 
-				<?php if ( $enable_link === 'yes' && ! empty( $link['url'] ) ) : ?>
+				<?php
+				if ( $enable_link === 'yes' && ! empty( $link['url'] ) ) : ?>
 					</a>
-				<?php endif; ?>
+				<?php
+				endif; ?>
 			</span>
 		</span>
 
@@ -725,7 +734,8 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 			return;
 		}
 
-		$terms = get_the_term_list( '', $taxonomy, $repeater_item['taxonomy_before'], $repeater_item['taxonomy_sep'], $repeater_item['taxonomy_after'] );
+		$terms = get_the_term_list( '', $taxonomy, $repeater_item['taxonomy_before'], $repeater_item['taxonomy_sep'],
+			$repeater_item['taxonomy_after'] );
 
 		if ( empty( $terms ) ) {
 			return;
@@ -734,7 +744,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$icon = '';
 
 		ob_start();
-		Icons_Manager::render_icon( $repeater_item['selected_icon'], ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] );
 		$render_icon = ob_get_contents();
 		ob_end_clean();
 
@@ -748,12 +758,16 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		?>
 
 		<span class="thim-ekit-single-post__info__terms">
-			<?php if ( ! empty( $icon ) ) : ?>
-				<?php echo $icon; ?>
-			<?php endif; ?>
+			<?php
+			if ( ! empty( $icon ) ) : ?>
+				<?php
+				echo $icon; ?>
+			<?php
+			endif; ?>
 
 			<span class="thim-ekit-single-post__info__content">
-				<?php echo wp_kses_post( $terms ); ?>
+				<?php
+				echo wp_kses_post( $terms ); ?>
 			</span>
 		</span>
 
@@ -770,7 +784,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$icon = '';
 
 		ob_start();
-		Icons_Manager::render_icon( $repeater_item['selected_icon'], ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] );
 		$render_icon = ob_get_contents();
 		ob_end_clean();
 
@@ -783,12 +797,16 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		?>
 
 		<span class="thim-ekit-single-post__info__comments">
-			<?php if ( ! empty( $icon ) ) : ?>
-				<?php echo $icon; ?>
-			<?php endif; ?>
+			<?php
+			if ( ! empty( $icon ) ) : ?>
+				<?php
+				echo $icon; ?>
+			<?php
+			endif; ?>
 
 			<span class="thim-ekit-single-post__info__content">
-				<?php comments_number(); ?>
+				<?php
+				comments_number(); ?>
 			</span>
 		</span>
 
@@ -813,7 +831,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$icon = '';
 
 		ob_start();
-		Icons_Manager::render_icon( $repeater_item['selected_icon'], ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] );
 		$render_icon = ob_get_contents();
 		ob_end_clean();
 
@@ -825,12 +843,16 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		?>
 
 		<span class="thim-ekit-single-post__info__time">
-			<?php if ( ! empty( $icon ) ) : ?>
-				<?php echo $icon; ?>
-			<?php endif; ?>
+			<?php
+			if ( ! empty( $icon ) ) : ?>
+				<?php
+				echo $icon; ?>
+			<?php
+			endif; ?>
 
 			<span class="thim-ekit-single-post__info__content">
-				<?php echo esc_html( $text ); ?>
+				<?php
+				echo esc_html( $text ); ?>
 			</span>
 		</span>
 
@@ -854,7 +876,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$icon = '';
 
 		ob_start();
-		Icons_Manager::render_icon( $repeater_item['selected_icon'], ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] );
 		$render_icon = ob_get_contents();
 		ob_end_clean();
 
@@ -877,17 +899,26 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$avatar = get_avatar_url( $user_id, 96 );
 		?>
 
-		<<?php echo esc_html( $tag_name ) . wp_kses_post( $tag_attrs ); ?>>
-			<?php if ( $repeater_item['show_avatar'] ) : ?>
-				<span><img src="<?php echo esc_url( $avatar ); ?>" alt="<?php echo esc_attr( $user->display_name ); ?>"></span>
-			<?php elseif ( ! empty( $icon ) ) : ?>
-				<?php echo $icon; ?>
-			<?php endif; ?>
+		<<?php
+		echo esc_html( $tag_name ) . wp_kses_post( $tag_attrs ); ?>>
+		<?php
+		if ( $repeater_item['show_avatar'] ) : ?>
+			<span><img src="<?php
+				echo esc_url( $avatar ); ?>" alt="<?php
+				echo esc_attr( $user->display_name ); ?>"></span>
+		<?php
+		elseif ( ! empty( $icon ) ) : ?>
+			<?php
+			echo $icon; ?>
+		<?php
+		endif; ?>
 
-			<span class="thim-ekit-single-post__info__content">
-				<?php echo esc_html( $user->display_name ); ?>
+		<span class="thim-ekit-single-post__info__content">
+				<?php
+				echo esc_html( $user->display_name ); ?>
 			</span>
-		</<?php echo esc_html( $tag_name ); ?>>
+		</<?php
+		echo esc_html( $tag_name ); ?>>
 
 		<?php
 	}
@@ -911,7 +942,7 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		$icon = '';
 
 		ob_start();
-		Icons_Manager::render_icon( $repeater_item['selected_icon'], ['aria-hidden' => 'true'] );
+		Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] );
 		$render_icon = ob_get_contents();
 		ob_end_clean();
 
@@ -923,12 +954,16 @@ class Thim_Ekit_Widget_Post_Info extends Widget_Base {
 		?>
 
 		<span class="thim-ekit-single-post__info__date">
-			<?php if ( ! empty( $icon ) ) : ?>
-				<?php echo $icon; ?>
-			<?php endif; ?>
+			<?php
+			if ( ! empty( $icon ) ) : ?>
+				<?php
+				echo $icon; ?>
+			<?php
+			endif; ?>
 
 			<span class="thim-ekit-single-post__info__content">
-				<?php echo esc_html( $text ); ?>
+				<?php
+				echo esc_html( $text ); ?>
 			</span>
 		</span>
 

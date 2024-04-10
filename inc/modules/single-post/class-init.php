@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\SinglePost;
 
 use Thim_EL_Kit\Modules\Modules;

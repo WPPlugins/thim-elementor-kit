@@ -16,7 +16,6 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
-
 	}
 
 	public function get_name() {
@@ -119,8 +118,8 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER }}.thim-ekit-btn-icon_tooltip'          => '--thim-ekit-icon-size: {{SIZE}}{{UNIT}};', 
- 				),
+					'{{WRAPPER }}.thim-ekit-btn-icon_tooltip' => '--thim-ekit-icon-size: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 		$this->add_control(
@@ -130,7 +129,7 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}}.thim-ekit-btn-icon_tooltip'          => '--thim-ekit-icon-color: {{VALUE}};',
+					'{{WRAPPER}}.thim-ekit-btn-icon_tooltip' => '--thim-ekit-icon-color: {{VALUE}};',
 				),
 			)
 		);
@@ -141,7 +140,7 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => array(
-					'{{WRAPPER}}'          => '--thim-ekit-icon-color-hover: {{VALUE}};',
+					'{{WRAPPER}}' => '--thim-ekit-icon-color-hover: {{VALUE}};',
 				),
 			)
 		);
@@ -165,7 +164,7 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-h-align-left',
 					),
-                    'top'  => array(
+					'top'   => array(
 						'title' => esc_html__( 'Top', 'thim-elementor-kit' ),
 						'icon'  => 'eicon-v-align-top',
 					),
@@ -217,12 +216,11 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 			)
 		);
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$product = wc_get_product( false );
+		$product  = wc_get_product( false );
 
 		if ( ! $product ) {
 			return;

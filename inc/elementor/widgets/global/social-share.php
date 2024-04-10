@@ -91,7 +91,8 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 					'size' => 5,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} a > i' => 'padding-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} a > i' => 'padding-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} a > i'       => 'padding-left: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
 					'social_icon_style'               => 'both',
@@ -118,7 +119,8 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 					'size' => 5,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} a > i' => 'padding-left: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} a > i' => 'padding-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} a > i'       => 'padding-right: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
 					'social_icon_style'               => 'both',
@@ -258,8 +260,10 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .share-toggle-icon i'   => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .share-toggle-icon svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .share-toggle-icon i'   => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .share-toggle-icon svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .share-toggle-icon i'         => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .share-toggle-icon svg'       => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 
 			)
@@ -732,7 +736,8 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 				),
 				'size_units' => array( 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .btn-clipboard' => 'margin-left: {{SIZE}}{{UNIT}} !important;',
+					'body:not(.rtl) {{WRAPPER}} .btn-clipboard' => 'margin-left: {{SIZE}}{{UNIT}} !important;',
+					'body.rtl {{WRAPPER}} .btn-clipboard'       => 'margin-right: {{SIZE}}{{UNIT}} !important;',
 				),
 			)
 		);
@@ -844,7 +849,7 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 					'twitter'   => esc_html__( 'Twitter', 'thim-elementor-kit' ),
 					'linkedin'  => esc_html__( 'Linkedin', 'thim-elementor-kit' ),
 					'pinterest' => esc_html__( 'Pinterest', 'thim-elementor-kit' ),
-					'instagram' => esc_html__( 'Instagram', 'thim-elementor-kit' ),
+//					'instagram' => esc_html__( 'Instagram', 'thim-elementor-kit' ),
 				),
 			)
 		);
@@ -885,21 +890,23 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 	protected function render() {
 		$settings = $this->get_settings();
 		?>
-		<div class="social-swapper social-share-<?php echo esc_attr( $settings['social_icon_style'] ); ?>">
+		<div class="social-swapper social-share-<?php
+		echo esc_attr( $settings['social_icon_style'] ); ?>">
 			<?php
 			if ( $settings['social_icon_style'] == 'toggle' ) {
 				echo '<div class="share-toggle-icon">';
 				Icons_Manager::render_icon( $settings['share_icon'], array( 'aria-hidden' => 'true' ) );
-				echo '<label class="share-label">' . $settings['share_label'] . '</label>';
+				echo '<label class="share-label">' . wp_kses_post( $settings['share_label'] ) . '</label>';
 				echo '</div>';
 				echo '<div class="wrapper-content-widget"><div class="content-widget-social-share">';
 				if ( $settings['share_label'] ) {
-					echo '<h4 class="title-share">' . $settings['share_label'] . '</h4>';
+					echo '<h4 class="title-share">' . wp_kses_post( $settings['share_label'] ) . '</h4>';
 				}
 				$this->render_raw();
 				if ( $settings['show_url_copy'] == 'yes' ) {
 					echo '<div class="clipboard-post"><input class="clipboard-value" type="text" value="' . get_permalink() . '">';
-					echo '<button class="btn-clipboard" data-copied="' . esc_html__( 'Copied!', 'thim-elementor-kit' ) . '">' . esc_html__( 'Copy', 'thim-elementor-kit' ) . '
+					echo '<button class="btn-clipboard" data-copied="' . esc_html__( 'Copied!',
+							'thim-elementor-kit' ) . '">' . esc_html__( 'Copy', 'thim-elementor-kit' ) . '
 							<span class="tooltip">' . esc_html__( 'Copy to Clipboard', 'thim-elementor-kit' ) . '</span>
 						</button>';
 					echo '</div>';
@@ -917,7 +924,8 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 		$settings = $this->get_settings();
 		?>
 		<ul class="thim-social-media">
-			<?php foreach ( $settings['social_icon_add_icons'] as $key => $icon ) : ?>
+			<?php
+			foreach ( $settings['social_icon_add_icons'] as $key => $icon ) : ?>
 				<?php
 				if ( $icon['social_icon_icons'] != '' ) :
 
@@ -936,20 +944,34 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 							break;
 					}
 					?>
-					<li class="elementor-repeater-item-<?php echo esc_attr( $icon['_id'] ); ?>">
-						<a target="_blank" href="<?php echo $link_share; ?>"
-						   title="<?php echo esc_html( $icon['social_icon_label'] ); ?>">
-							<?php if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'before' ) : ?>
-								<?php Icons_Manager::render_icon( $icon['social_icon_icons'], array( 'aria-hidden' => 'true' ) ); ?>
-							<?php endif; ?>
+					<li class="elementor-repeater-item-<?php
+					echo esc_attr( $icon['_id'] ); ?>">
+						<a target="_blank" href="<?php
+						echo $link_share; ?>"
+						   title="<?php
+						   echo esc_html( $icon['social_icon_label'] ); ?>">
+							<?php
+							if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'before' ) : ?>
+								<?php
+								Icons_Manager::render_icon( $icon['social_icon_icons'],
+									array( 'aria-hidden' => 'true' ) ); ?>
+							<?php
+							endif; ?>
 
-							<?php if ( $settings['social_icon_style'] == 'text' || $settings['social_icon_style'] == 'both' ) : ?>
-								<?php echo esc_html( $icon['social_icon_label'] ); ?>
-							<?php endif; ?>
+							<?php
+							if ( $settings['social_icon_style'] == 'text' || $settings['social_icon_style'] == 'both' ) : ?>
+								<?php
+								echo esc_html( $icon['social_icon_label'] ); ?>
+							<?php
+							endif; ?>
 
-							<?php if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'after' ) : ?>
-								<?php Icons_Manager::render_icon( $icon['social_icon_icons'], array( 'aria-hidden' => 'true' ) ); ?>
-							<?php endif; ?>
+							<?php
+							if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'after' ) : ?>
+								<?php
+								Icons_Manager::render_icon( $icon['social_icon_icons'],
+									array( 'aria-hidden' => 'true' ) ); ?>
+							<?php
+							endif; ?>
 						</a>
 						<?php
 						if ( $settings['social_icon_style'] == 'toggle' && $icon['social_icon_label'] ) {
@@ -957,8 +979,10 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 						}
 						?>
 					</li>
-				<?php endif; ?>
-			<?php endforeach; ?>
+				<?php
+				endif; ?>
+			<?php
+			endforeach; ?>
 		</ul>
 		<?php
 	}

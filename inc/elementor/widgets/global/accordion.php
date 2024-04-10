@@ -58,7 +58,8 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Content', 'thim-elementor-kit' ),
 				'type'    => Controls_Manager::WYSIWYG,
-				'default' => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut vehicula lacus nibh, quis egestas ex tincidunt eu. Nunc et sem luctus, ultricies orci sit amet, gravida dui.', 'thim-elementor-kit' ),
+				'default' => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut vehicula lacus nibh, quis egestas ex tincidunt eu. Nunc et sem luctus, ultricies orci sit amet, gravida dui.',
+					'thim-elementor-kit' ),
 			]
 		);
 
@@ -148,11 +149,9 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 		$this->register_controls_style_title();
 
 		$this->register_controls_style_content();
-
 	}
 
 	protected function register_controls_style_item() {
-
 		$this->start_controls_section(
 			'item_settings',
 			[
@@ -202,11 +201,9 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function register_controls_style_title() {
-
 		$this->start_controls_section(
 			'title_settings',
 			[
@@ -288,7 +285,7 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 				'name'     => 'acc_border',
 				'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
 				'selector' => '{{WRAPPER}} .accordion-section .accordion-title',
-				'exclude'=> ['color']
+				'exclude'  => [ 'color' ]
 			]
 		);
 
@@ -357,7 +354,7 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 				'default'   => '#333',
 				'selectors' => [
 					'{{WRAPPER}} .accordion-section .accordion-title:hover,{{WRAPPER}} .accordion-section .accordion-title[aria-selected=true]' => 'background-color: {{VALUE}};',
- 				],
+				],
 			]
 		);
 
@@ -404,7 +401,6 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 
 		$this->end_controls_tabs();
 		$this->end_controls_section();
-
 	}
 
 	protected function register_controls_style_content() {
@@ -478,7 +474,7 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 				'name'     => 'content_border',
 				'label'    => esc_html__( 'Border', 'thim-elementor-kit' ),
 				'selector' => '{{WRAPPER}} .accordion-section .accordion-content',
- 			]
+			]
 		);
 		$this->add_responsive_control(
 			'content_border_radius',
@@ -500,7 +496,6 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 			]
 		);
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -510,12 +505,13 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 			'thim_acc_wrapper',
 			[
 				'id'    => "thim-accordions-{$this->get_id()}",
-				'class' => [ 'thim-ekit-tablist'],
+				'class' => [ 'thim-ekit-tablist' ],
 			]
 		);
 		?>
 
-		<div <?php echo $this->get_render_attribute_string( 'thim_acc_wrapper' ); ?>>
+		<div <?php
+		echo $this->get_render_attribute_string( 'thim_acc_wrapper' ); ?>>
 			<div class="thim-accordion-sections" role="tablist">
 				<?php
 				foreach ( $settings['tabs'] as $index => $tab ) :
@@ -531,31 +527,40 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 					?>
 
 					<div class="accordion-section">
-						<div <?php $this->print_render_attribute_string( $acc_title_setting_key ); ?>>
+						<div <?php
+						$this->print_render_attribute_string( $acc_title_setting_key ); ?>>
 							<?php
-							echo $tab['acc_title'];
+							echo wp_kses_post( $tab['acc_title'] );
 
 							if ( ! empty( $settings['icon'] ) || ! empty( $settings['icon_active'] ) ) {
 								?>
 								<span class="accordion-icon">
 									<span
-										class="accordion-icon-closed"><?php Icons_Manager::render_icon( $settings['icon'] ); ?></span>
+										class="accordion-icon-closed"><?php
+										Icons_Manager::render_icon( $settings['icon'] ); ?></span>
 									<span
-										class="accordion-icon-opened"><?php Icons_Manager::render_icon( $settings['icon_active'] ); ?></span>
+										class="accordion-icon-opened"><?php
+										Icons_Manager::render_icon( $settings['icon_active'] ); ?></span>
 								</span>
-							<?php } ?>
+							<?php
+							} ?>
 						</div>
 
-						<div class="accordion-content" id="<?php echo esc_attr( $prefix_acc_id . $acc_count ); ?>"
+						<div class="accordion-content" id="<?php
+						echo esc_attr( $prefix_acc_id . $acc_count ); ?>"
 							 role="tabpanel"
-							 aria-labelledby="<?php echo esc_attr( $prefix_acc_id . $acc_count ); ?>"
-							 tabindex="<?php echo esc_attr( 1 === $acc_count ? '0' : '-1' ); ?>" <?php echo esc_attr( 1 != $acc_count ? 'hidden' : '' ); ?>>
-							<?php echo $tab['acc_content']; ?>
+							 aria-labelledby="<?php
+							 echo esc_attr( $prefix_acc_id . $acc_count ); ?>"
+							 tabindex="<?php
+							 echo esc_attr( 1 === $acc_count ? '0' : '-1' ); ?>" <?php
+						echo esc_attr( 1 != $acc_count ? 'hidden' : '' ); ?>>
+							<?php
+							echo wp_kses_post( $tab['acc_content'] ); ?>
 						</div>
-
 					</div>
 
-				<?php endforeach; ?>
+				<?php
+				endforeach; ?>
 			</div>
 			<?php
 			if ( isset( $settings['faq_schema'] ) && 'yes' === $settings['faq_schema'] ) {
@@ -576,8 +581,11 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 					];
 				}
 				?>
-				<script type="application/ld+json"><?php echo wp_json_encode( $json ); ?></script>
-			<?php } ?>
+				<script type="application/ld+json"><?php
+					echo wp_json_encode( $json ); ?></script>
+			<?php
+			} ?>
 		</div>
-	<?php }
+	<?php
+	}
 }

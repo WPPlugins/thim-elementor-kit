@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 use Elementor\Controls_Manager;
@@ -7,14 +8,14 @@ use Thim_EL_Kit\Elementor\Controls\Controls_Manager as Thim_Controls_Manager;
 class Elementor {
 	use SingletonTrait;
 
-	const CATEGORY                    = 'thim_ekit';
-	const CATEGORY_RECOMMENDED        = 'thim_ekit_recommended';
-	const CATEGORY_ARCHIVE_POST       = 'thim_ekit_archive_post';
-	const CATEGORY_SINGLE_POST        = 'thim_ekit_single_post';
-	const CATEGORY_ARCHIVE_PRODUCT    = 'thim_ekit_archive_product';
-	const CATEGORY_SINGLE_PRODUCT     = 'thim_ekit_single_product';
-	const CATEGORY_ARCHIVE_COURSE     = 'thim_ekit_archive_course';
-	const CATEGORY_SINGLE_COURSE      = 'thim_ekit_single_course';
+	const CATEGORY = 'thim_ekit';
+	const CATEGORY_RECOMMENDED = 'thim_ekit_recommended';
+	const CATEGORY_ARCHIVE_POST = 'thim_ekit_archive_post';
+	const CATEGORY_SINGLE_POST = 'thim_ekit_single_post';
+	const CATEGORY_ARCHIVE_PRODUCT = 'thim_ekit_archive_product';
+	const CATEGORY_SINGLE_PRODUCT = 'thim_ekit_single_product';
+	const CATEGORY_ARCHIVE_COURSE = 'thim_ekit_archive_course';
+	const CATEGORY_SINGLE_COURSE = 'thim_ekit_single_course';
 	const CATEGORY_SINGLE_COURSE_ITEM = 'thim_ekit_single_course_items';
 
 	public function __construct() {
@@ -29,7 +30,16 @@ class Elementor {
 		add_filter( 'lp/rest/ajax/allow_callback', [ $this, 'register_callback_ajax' ] );
 		// Additional Animations
 		add_filter( 'elementor/controls/animations/additional_animations', [ $this, 'extra_animations' ], 10 );
- 	}
+
+		add_action( 'elementor/element/section/section_advanced/after_section_end',
+			[ $this, 'register_extral_animation_controls' ] );
+		add_action( 'elementor/element/common/_section_style/after_section_end',
+			[ $this, 'register_extral_animation_controls' ] );
+		add_action( 'elementor/element/column/section_advanced/after_section_end',
+			[ $this, 'register_extral_animation_controls' ] );
+		add_action( 'elementor/element/container/section_layout/after_section_end',
+			[ $this, 'register_extral_animation_controls' ] );
+	}
 
 	public function includes() {
 		// Widgets
@@ -43,6 +53,9 @@ class Elementor {
 
 		// Custom Css Control
 		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/custom-css/class-custom-css.php';
+
+		// Motion Effects Control
+		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/motion-effects/class-init.php';
 
 		// Library
 		include_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/library/class-init.php';
@@ -244,14 +257,14 @@ class Elementor {
 	}
 
 	public static function register_option_dynamic_tags_item_terms() {
-		$options             = [ '' => esc_html__( 'Select...', 'thim-elementor-kit' ), ];
+		$options = [ '' => esc_html__( 'Select...', 'thim-elementor-kit' ), ];
 
 		$options['category'] = esc_html__( 'Categories', 'thim-elementor-kit' );
 		$options['tags']     = esc_html__( 'Tags', 'thim-elementor-kit' );
 
 		if ( class_exists( 'LearnPress' ) ) {
 			$options['course_category'] = esc_html__( 'Course categories', 'thim-elementor-kit' );
-			$options['course_tag'] = esc_html__( 'Course tags', 'thim-elementor-kit' );
+			$options['course_tag']      = esc_html__( 'Course tags', 'thim-elementor-kit' );
 		}
 
 		if ( class_exists( 'WooCommerce' ) ) {
@@ -268,7 +281,7 @@ class Elementor {
 			'curriculum' => esc_html__( 'Curriculum', 'thim-elementor-kit' ),
 			'faqs'       => esc_html__( 'FAQs', 'thim-elementor-kit' ),
 			'instructor' => esc_html__( 'Instructor', 'thim-elementor-kit' ),
- 			'materials'     => esc_html__( 'Materials', 'learnpress' ),
+			'materials'  => esc_html__( 'Materials', 'learnpress' ),
 		);
 
 		if ( class_exists( '\LP_Addon_Announcements' ) ) {
@@ -292,6 +305,7 @@ class Elementor {
 
 	public function register_callback_ajax( $callbacks ) {
 		$callbacks[] = 'Elementor\Thim_Ekit_Widget_Archive_Course:render_courses';
+
 		return $callbacks;
 	}
 
@@ -301,7 +315,7 @@ class Elementor {
 	 * @since  1.0.0
 	 * @access public
 	 */
-	public function extra_animations( $animations = array() ) {
+	public function extra_animations() {
 		$extra_animations = array(
 			__( 'Thim eKit Animations', 'thim-elementor-kit' ) => [
 				'ekit--scale'       => __( 'Scale', 'thim-elementor-kit' ),
@@ -313,7 +327,147 @@ class Elementor {
 			]
 		);
 
-		return array_merge( $animations, $extra_animations );
+		return $extra_animations;
+	}
+
+	public function register_extral_animation_controls( $element ) {
+		$element->start_controls_section(
+			'animation_section',
+			[
+				'label' => __( 'Thim: Animation', 'thim-elementor-kit' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED
+			]
+		);
+		$element->add_control(
+			'animation_type',
+			[
+				'label'       => __( 'Animation Type', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::SELECT,
+				'label_block' => true,
+				'default'     => '',
+				'options'     => [
+					''                   => __( 'None', 'thim-elementor-kit' ),
+					'transform-animated' => __( 'Transform Animated', 'thim-elementor-kit' ),
+					'infinite-animation' => __( 'Infinite Animation', 'thim-elementor-kit' ),
+				]
+			]
+		);
+		$element->add_control(
+			'transform_animated_type',
+			[
+				'label'     => __( 'Type', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '',
+				'options'   => [
+					''                          => __( 'Select Animation', 'thim-elementor-kit' ),
+					'ekit-animated-transform-1' => __( 'Transform 1', 'thim-elementor-kit' ),
+					'ekit-animated-transform-2' => __( 'Transform 2', 'thim-elementor-kit' ),
+					'ekit-animated-transform-3' => __( 'Transform 3', 'thim-elementor-kit' ),
+					'ekit-animated-transform-4' => __( 'Transform 4', 'thim-elementor-kit' ),
+					'ekit-animated-transform-5' => __( 'Transform 5', 'thim-elementor-kit' )
+				],
+				'selectors' => [
+					'{{WRAPPER}} > div' => '-webkit-animation: {{VALUE}}; -moz-animation: {{VALUE}}; -ms-animation: {{VALUE}}; -o-animation: {{VALUE}}; animation: {{VALUE}}; overflow: hidden; --e-con-transform-transition-duration: 0.3s;'
+				],
+				'condition' => [
+					'animation_type' => 'transform-animated'
+				]
+			]
+		);
+
+		$element->add_control(
+			'infinite_animation_type',
+			[
+				'label'     => __( 'Infinite Type', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => [
+					''                        => __( 'Select Animation', 'thim-elementor-kit' ),
+					'ekit-circle-small'       => __( 'Circle Small', 'thim-elementor-kit' ),
+					'ekit-circle-medium'      => __( 'Circle Medium', 'thim-elementor-kit' ),
+					'ekit-circle-large'       => __( 'Circle Large', 'thim-elementor-kit' ),
+					'ekit-fade-in-out'        => __( 'Fade In Out', 'thim-elementor-kit' ),
+					'ekit-flipX'              => __( 'flipX', 'thim-elementor-kit' ),
+					'ekit-flipY'              => __( 'flipY', 'thim-elementor-kit' ),
+					'ekit-vsm-y-move'         => __( 'Move Y Very Small', 'thim-elementor-kit' ),
+					'ekit-vsm-y-reverse-move' => __( 'Move Y Very Small ( Reverse )', 'thim-elementor-kit' ),
+					'ekit-sm-y-move'          => __( 'Move Y Small', 'thim-elementor-kit' ),
+					'ekit-md-y-move'          => __( 'Move Y Medium', 'thim-elementor-kit' ),
+					'ekit-lg-y-move'          => __( 'Move Y Large', 'thim-elementor-kit' ),
+					'ekit-sm-x-mover'         => __( 'Move X Small', 'thim-elementor-kit' ),
+					'ekit-md-x-move'          => __( 'Move X Medium', 'thim-elementor-kit' ),
+					'ekit-lg-x-move'          => __( 'Move X Large', 'thim-elementor-kit' ),
+					'ekit-sm-xy-move'         => __( 'Move XY Small', 'thim-elementor-kit' ),
+					'ekit-md-xy-move'         => __( 'Move XY Medium', 'thim-elementor-kit' ),
+					'ekit-lg-xy-move'         => __( 'Move XY Large', 'thim-elementor-kit' ),
+					'ekit-sm-yx-move'         => __( 'Move YX Small', 'thim-elementor-kit' ),
+					// 5s alternate infinite linear
+					'ekit-md-yx-move'         => __( 'Move YX Medium', 'thim-elementor-kit' ),
+					'ekit-lg-yx-move'         => __( 'Move YX Large', 'thim-elementor-kit' ),
+					'ekit-rotate-x'           => __( 'Rotate X', 'thim-elementor-kit' ),
+					'ekit-rotate-y'           => __( 'Rotate Y', 'thim-elementor-kit' ),
+					'ekit-swing'              => __( 'Swing', 'thim-elementor-kit' ),
+					'ekit-zoom-in-out'        => __( 'Zoom In Out', 'thim-elementor-kit' )
+				],
+				'selectors' => [
+					'{{WRAPPER}} > div' => '-webkit-animation: {{VALUE}}; -moz-animation: {{VALUE}}; -ms-animation: {{VALUE}}; -o-animation: {{VALUE}}; animation: {{VALUE}};'
+				],
+				'condition' => [
+					'animation_type' => 'infinite-animation'
+				]
+			]
+		);
+		$element->add_control(
+			'enable_custom_duration',
+			[
+				'label'     => __( 'Custom Animation Duration', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'label_on'  => __( 'Enable', 'thim-elementor-kit' ),
+				'label_off' => __( 'Disable', 'thim-elementor-kit' ),
+				'condition' => [
+					'animation_type' => 'infinite-animation'
+				]
+			]
+		);
+
+		$element->add_responsive_control(
+			'custom_duration',
+			[
+				'label'       => __( 'Set Animation Duration', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::SLIDER,
+				'range'       => [
+					'px' => [
+						'min'  => 1,
+						'max'  => 35,
+						'step' => 1
+					]
+				],
+				'description' => __( 'Set custom animation duration in second( unit ).', 'thim-elementor-kit' ),
+				'selectors'   => [
+					'{{WRAPPER}} > div' => '-webkit-animation-duration: {{SIZE}}s; -moz-animation-duration: {{SIZE}}s; -ms-animation-duration: {{SIZE}}s; -o-animation-duration: {{SIZE}}s; animation-duration: {{SIZE}}s;'
+				],
+				'condition'   => [
+					'animation_type'         => 'infinite-animation',
+					'enable_custom_duration' => 'yes',
+				]
+			]
+		);
+		$element->add_responsive_control(
+			'item_opacity',
+			[
+				'label'     => __( 'Opacity', 'edublink-core' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
+					'px' => [
+						'max'  => 1,
+						'step' => 0.01
+					]
+				],
+				'selectors' => [
+					'{{WRAPPER}} > div' => 'opacity: {{SIZE}}'
+				]
+			]
+		);
+		$element->end_controls_section();
 	}
 }
 

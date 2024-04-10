@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -204,49 +205,69 @@ class Thim_Ekit_Widget_Product_Meta extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 
 		$sku         = $product->get_sku();
-		$sku_caption = ! empty( $settings['sku_caption'] ) ? $settings['sku_caption'] : esc_html__( 'SKU', 'thim-elementor-kit' );
-		$sku_missing = ! empty( $settings['sku_missing_caption'] ) ? $settings['sku_missing_caption'] : esc_html__( 'N/A', 'thim-elementor-kit' );
+		$sku_caption = ! empty( $settings['sku_caption'] ) ? $settings['sku_caption'] : esc_html__( 'SKU',
+			'thim-elementor-kit' );
+		$sku_missing = ! empty( $settings['sku_missing_caption'] ) ? $settings['sku_missing_caption'] : esc_html__( 'N/A',
+			'thim-elementor-kit' );
 
-		$category_label = ! empty( $settings['category_singular'] ) ? $settings['category_singular'] : esc_html__( 'Category', 'thim-elementor-kit' );
+		$category_label = ! empty( $settings['category_singular'] ) ? $settings['category_singular'] : esc_html__( 'Category',
+			'thim-elementor-kit' );
 		$category_count = count( $product->get_category_ids() );
 
 		if ( $category_count > 1 ) {
-			$category_label = ! empty( $settings['category_plural'] ) ? $settings['category_plural'] : esc_html__( 'Categories', 'thim-elementor-kit' );
+			$category_label = ! empty( $settings['category_plural'] ) ? $settings['category_plural'] : esc_html__( 'Categories',
+				'thim-elementor-kit' );
 		}
 
-		$tag_label = ! empty( $settings['tags_singular'] ) ? $settings['tags_singular'] : esc_html__( 'Tag', 'thim-elementor-kit' );
+		$tag_label = ! empty( $settings['tags_singular'] ) ? $settings['tags_singular'] : esc_html__( 'Tag',
+			'thim-elementor-kit' );
 		$tag_count = count( $product->get_tag_ids() );
 
 		if ( $tag_count > 1 ) {
-			$tag_label = ! empty( $settings['tags_plural'] ) ? $settings['tags_plural'] : esc_html__( 'Tags', 'thim-elementor-kit' );
+			$tag_label = ! empty( $settings['tags_plural'] ) ? $settings['tags_plural'] : esc_html__( 'Tags',
+				'thim-elementor-kit' );
 		}
 		?>
 
 		<div class="thim-ekit-single-product__meta">
-			<?php do_action( 'woocommerce_product_meta_start' ); ?>
+			<?php
+			do_action( 'woocommerce_product_meta_start' ); ?>
 
-			<?php if ( wc_product_sku_enabled() && ( $sku || $product->is_type( 'variable' ) ) ) : ?>
+			<?php
+			if ( wc_product_sku_enabled() && ( $sku || $product->is_type( 'variable' ) ) ) : ?>
 				<span class="sku_wrapper thim-ekit-single-product__meta__sku">
-					<span class="thim-ekit-single-product__meta__label"><?php echo esc_html( $sku_caption ); ?></span>
-					<span class="sku thim-ekit-single-product__meta__content"><?php echo esc_html( $sku ? $sku : $sku_missing ); ?></span>
+					<span class="thim-ekit-single-product__meta__label"><?php
+						echo esc_html( $sku_caption ); ?></span>
+					<span class="sku thim-ekit-single-product__meta__content"><?php
+						echo esc_html( $sku ? $sku : $sku_missing ); ?></span>
 				</span>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 
-			<?php if ( $category_count ) : ?>
+			<?php
+			if ( $category_count ) : ?>
 				<span class="posted_in thim-ekit-single-product__meta__categories">
-					<span class="thim-ekit-single-product__meta__label"><?php echo esc_html( $category_label ); ?></span>
-					<span class="thim-ekit-single-product__meta__content"><?php echo wp_kses_post( get_the_term_list( $product->get_id(), 'product_cat', '', ', ' ) ); ?></span>
+					<span class="thim-ekit-single-product__meta__label"><?php
+						echo esc_html( $category_label ); ?></span>
+					<span class="thim-ekit-single-product__meta__content"><?php
+						echo wp_kses_post( get_the_term_list( $product->get_id(), 'product_cat', '', ', ' ) ); ?></span>
 				</span>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 
-			<?php if ( $tag_count ) : ?>
+			<?php
+			if ( $tag_count ) : ?>
 				<span class="tagged_as thim-ekit-single-product__meta__tags">
-					<span class="thim-ekit-single-product__meta__label"><?php echo esc_html( $tag_label ); ?></span>
-					<span class="thim-ekit-single-product__meta__content"><?php echo wp_kses_post( get_the_term_list( $product->get_id(), 'product_tag', '', ', ' ) ); ?></span>
+					<span class="thim-ekit-single-product__meta__label"><?php
+						echo esc_html( $tag_label ); ?></span>
+					<span class="thim-ekit-single-product__meta__content"><?php
+						echo wp_kses_post( get_the_term_list( $product->get_id(), 'product_tag', '', ', ' ) ); ?></span>
 				</span>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 
-			<?php do_action( 'woocommerce_product_meta_end' ); ?>
+			<?php
+			do_action( 'woocommerce_product_meta_end' ); ?>
 		</div>
 
 		<?php

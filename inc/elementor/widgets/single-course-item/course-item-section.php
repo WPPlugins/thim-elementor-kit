@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Controls_Manager;
@@ -41,32 +42,32 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 	protected function get_default_children_elements() {
 		return [
 			[
-				'elType' => 'container',
+				'elType'   => 'container',
 				'settings' => [
-					'_title' => __( 'Header', 'thim-elementor-kit' ),
-					'css_classes'=> 'ekit-popup-header'
+					'_title'      => __( 'Header', 'thim-elementor-kit' ),
+					'css_classes' => 'ekit-popup-header'
 				],
 			],
 			[
-				'elType' => 'container',
+				'elType'   => 'container',
 				'settings' => [
-					'_title' => __( 'Sidebar', 'thim-elementor-kit' ),
-					'css_classes'=> 'ekit-popup-sidebar'
+					'_title'      => __( 'Sidebar', 'thim-elementor-kit' ),
+					'css_classes' => 'ekit-popup-sidebar'
 				],
 			],
 			[
-				'elType' => 'container',
+				'elType'   => 'container',
 				'settings' => [
-					'_title' => __( 'Content', 'thim-elementor-kit' ),
-					'_element_id'=> 'popup-content',
-					'css_classes'=> 'ekit-popup-content'
+					'_title'      => __( 'Content', 'thim-elementor-kit' ),
+					'_element_id' => 'popup-content',
+					'css_classes' => 'ekit-popup-content'
 				],
 			],
 			[
-				'elType' => 'container',
+				'elType'   => 'container',
 				'settings' => [
-					'_title' => __( 'Footer', 'thim-elementor-kit' ),
-					'css_classes'=> 'ekit-popup-footer'
+					'_title'      => __( 'Footer', 'thim-elementor-kit' ),
+					'css_classes' => 'ekit-popup-footer'
 				],
 			],
 		];
@@ -94,8 +95,8 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 		$repeater->add_control(
 			'popup_type',
 			[
-				'label' => esc_html__( 'Type', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::HIDDEN,
+				'label'   => esc_html__( 'Type', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::HIDDEN,
 				'default' => 'sidebar',
 			]
 		);
@@ -115,7 +116,7 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 				'selectors'  => [
 					'{{WRAPPER}} .thim-ekit-course-items' => '--thim-width-sidebar-items: {{SIZE}}{{UNIT}};',
 				],
-				'condition' => array(
+				'condition'  => array(
 					'popup_type' => 'sidebar',
 				),
 			]
@@ -123,16 +124,16 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 		$this->add_control(
 			'popup_items',
 			[
-				'label' => esc_html__( 'Popup', 'thim-elementor-kit' ),
-				'type' => Control_Nested_Repeater::CONTROL_TYPE,
-				'fields' => $repeater->get_controls(),
+				'label'        => esc_html__( 'Popup', 'thim-elementor-kit' ),
+				'type'         => Control_Nested_Repeater::CONTROL_TYPE,
+				'fields'       => $repeater->get_controls(),
 				'item_actions' => [
 					'add'       => false,
 					'duplicate' => false,
 					'remove'    => false,
 					'sort'      => false,
 				],
-				'default' => [
+				'default'      => [
 					[
 						'popup_type' => 'header',
 					],
@@ -147,7 +148,7 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 					],
 				],
 //				'frontend_available' => true,
-				'title_field' => '<span style="text-transform: capitalize;">{{{ popup_type.replace("_", " ") }}}</span>',
+				'title_field'  => '<span style="text-transform: capitalize;">{{{ popup_type.replace("_", " ") }}}</span>',
 			]
 		);
 
@@ -158,10 +159,10 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 		$settings    = $this->get_settings_for_display();
 		$popup_items = $settings['popup_items'];
 		?>
- 		<div id="popup-course" class="course-summary thim-ekit-course-items">
+		<div id="popup-course" class="course-summary thim-ekit-course-items">
 			<?php
 			$this->print_child( 1 );
- 			// group popup-header, popup-content, popup-footer
+			// group popup-header, popup-content, popup-footer
 			echo '<div class="wrapper-popup-content-right">';
 			foreach ( $popup_items as $index => $item ) {
 				if ( $index == 1 ) {
@@ -172,14 +173,14 @@ class Thim_Ekit_Widget_Course_Item_Section extends Widget_Nested_Base {
 			echo '</div>';
 			?>
 		</div>
- 		<?php
+		<?php
 	}
 
 	protected function content_template() {
 		?>
-			<# if ( settings['popup_items'] ) { #>
-				<div id="popup-course" class="course-summary thim-ekit-course-items"></div>
-			<# } #>
+		<# if ( settings['popup_items'] ) { #>
+		<div id="popup-course" class="course-summary thim-ekit-course-items"></div>
+		<# } #>
 		<?php
 	}
 

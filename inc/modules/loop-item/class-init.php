@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\LoopItem;
 
 use Thim_EL_Kit\Modules\Modules;
@@ -15,13 +16,16 @@ class Init extends Modules {
 
 		add_action( 'thim_ekit/rest_api/create_template/before', array( $this, 'before_create_template' ), 10 );
 		add_action( 'thim_ekit/rest_api/create_template/after', array( $this, 'create_template' ), 10, 2 );
-		add_action( 'manage_' . Custom_Post_Type::CPT . '_posts_columns', array( $this, 'remove_columns_conditions' ), 10 );
+		add_action( 'manage_' . Custom_Post_Type::CPT . '_posts_columns', array( $this, 'remove_columns_conditions' ),
+			10 );
 		add_filter( 'elementor/document/wrapper_attributes', array( $this, 'elementor_wrapper_attributes' ), 10, 2 );
-		add_action( 'elementor/documents/register_controls', array( $this, 'elementor_document_register_controls' ), 100 );
+		add_action( 'elementor/documents/register_controls', array( $this, 'elementor_document_register_controls' ),
+			100 );
 		add_action( 'elementor/preview/enqueue_scripts', array( $this, 'enqueue_inline_editor_styles' ) );
 		add_filter( 'body_class', array( $this, 'body_editor_class' ), 10 );
-		add_filter( 'thim_ekit/elementor/documents/preview_item', array( $this, 'document_preview_item_settings' ), 10, 2 );
-		add_filter( 'elementor/css-file/dynamic/should_enqueue', array( $this, 'prevent_dynamic_enqueue_css'), 10, 2 );
+		add_filter( 'thim_ekit/elementor/documents/preview_item', array( $this, 'document_preview_item_settings' ), 10,
+			2 );
+		add_filter( 'elementor/css-file/dynamic/should_enqueue', array( $this, 'prevent_dynamic_enqueue_css' ), 10, 2 );
 	}
 
 	public function add_admin_tabs( $tabs ) {
@@ -170,6 +174,7 @@ class Init extends Modules {
 		if ( $this->is_loop_theme_builder() ) {
 			$class[] = 'thim-kit-loop-template-canvas';
 		}
+
 		return $class;
 	}
 
@@ -230,11 +235,11 @@ class Init extends Modules {
 		if ( $type === 'loop_item' ) {
 			$preview_id = $this->get_preview_id();
 			$post_type  = get_post_meta( get_the_ID(), 'thim_loop_item_post_type', true );
-			$args = array(
+			$args       = array(
 				'p'         => absint( $preview_id ),
 				'post_type' => $post_type,
-			);	
-			if(post_type_exists($post_type)){
+			);
+			if ( post_type_exists( $post_type ) ) {
 				if ( $preview_id ) {
 					$query = $args;
 				} else {
@@ -252,9 +257,9 @@ class Init extends Modules {
 						);
 					}
 				}
-			}else{
-				$query = apply_filters('thim-kits/data-loop-item/custom-query',$args);
-			}	
+			} else {
+				$query = apply_filters( 'thim-kits/data-loop-item/custom-query', $args );
+			}
 			if ( ! empty( $query ) ) {
 				\Elementor\Plugin::instance()->db->switch_to_query( $query, true );
 			}
@@ -262,7 +267,7 @@ class Init extends Modules {
 	}
 
 	// Prevent enqueue default dynamic CSS for loop item templates.
-	public function prevent_dynamic_enqueue_css ( $should_enqueue, $post_id ) {
+	public function prevent_dynamic_enqueue_css( $should_enqueue, $post_id ) {
 		$type = get_post_meta( $post_id, Custom_Post_Type::TYPE, true );
 
 		if ( $type === 'loop_item' ) {
@@ -277,7 +282,10 @@ class Init extends Modules {
 			$is_active = \Elementor\Plugin::instance()->experiments->is_feature_active( NestedElementsModule::EXPERIMENT_NAME );
 
 			if ( ! $is_active ) {
-				throw new \Exception( sprintf( __( 'Please enable <b>Flexbox Container</b> in Elementor > Settings > Features: %s', 'thim-elementor-kit' ), '<a href="' . admin_url( 'admin.php?page=elementor#tab-experiments' ) . '" target="_blank" rel="noopener">' . __( 'Go to Settings', 'thim-elementor-kit' ) . '</a>' ) );
+				throw new \Exception( sprintf( __( 'Please enable <b>Flexbox Container</b> in Elementor > Settings > Features: %s',
+					'thim-elementor-kit' ),
+					'<a href="' . admin_url( 'admin.php?page=elementor#tab-experiments' ) . '" target="_blank" rel="noopener">' . __( 'Go to Settings',
+						'thim-elementor-kit' ) . '</a>' ) );
 			}
 		}
 	}

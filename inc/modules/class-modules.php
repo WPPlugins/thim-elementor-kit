@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules;
 
 use Thim_EL_Kit\Custom_Post_Type;
@@ -27,7 +28,7 @@ abstract class Modules {
 
 		add_action(
 			'elementor/widget/before_render_content',
-			function( $widget_base ) {
+			function ( $widget_base ) {
 				if ( $this->is_editor_preview() || $this->is_modules_view() ) {
 					return $this->before_editor_preview_query();
 				}
@@ -35,7 +36,7 @@ abstract class Modules {
 		);
 		add_filter(
 			'elementor/widget/render_content',
-			function( $widget_content, $widget_base ) {
+			function ( $widget_content, $widget_base ) {
 				if ( $this->is_editor_preview() || $this->is_modules_view() ) {
 					$this->after_editor_preview_query();
 				}
@@ -65,7 +66,8 @@ abstract class Modules {
 	}
 
 	public function add_localization_admin( $localize ) {
-		$localize['list_conditions'][ $this->tab ] = apply_filters( 'thim_ekit/modules/list_conditions', $this->get_conditions(), $this->tab );
+		$localize['list_conditions'][ $this->tab ] = apply_filters( 'thim_ekit/modules/list_conditions',
+			$this->get_conditions(), $this->tab );
 
 		return $localize;
 	}
@@ -122,15 +124,16 @@ abstract class Modules {
 				$template = $this->elementor_template( $template, $post_id );
 
 				// Add structured data for single product.
-				if ($this->tab === 'single-product' && function_exists( 'WC' ) && is_object( WC()->structured_data ) ) {
+				if ( $this->tab === 'single-product' && function_exists( 'WC' ) && is_object( WC()->structured_data ) ) {
 					the_post();
 
 					WC()->structured_data->generate_product_data();
 				}
 
 				$elementor_modules->set_print_callback(
-					function() use ( $post_id ) {
+					function () use ( $post_id ) {
 						echo \Elementor\Plugin::instance()->frontend->get_builder_content( absint( $post_id ), false );
+
 						return true;
 					}
 				);
@@ -146,8 +149,9 @@ abstract class Modules {
 	 * Added class to body
 	 *
 	 * @param $classes
-	 * @since 1.1.6
+	 *
 	 * @return mixed
+	 * @since 1.1.6
 	 */
 	public function body_class( $classes ) {
 		if ( ! empty( $this->template_include ) && ! empty( $this->get_layout_id( $this->tab ) ) ) {
@@ -187,7 +191,7 @@ abstract class Modules {
 					$is = function () use ( $condition ) {
 						return apply_filters( 'thim_ekit/modules/is', $this->is( $condition ), $condition, $this->tab );
 					};
-					if (  $is() && 'publish' === $post->post_status ) {
+					if ( $is() && 'publish' === $post->post_status ) {
 						$sorted_data[ $layout_id ][ $condition['comparison'] ][] = $this->priority( $condition['type'] );
 					}
 				}
@@ -229,7 +233,8 @@ abstract class Modules {
 		return array();
 	}
 
-	public function add_meta_box() {}
+	public function add_meta_box() {
+	}
 
 	public function render_meta_box( $post ) {
 		wp_nonce_field( 'thim_ekit_meta_box', 'thim_ekit_meta_box_nonce' );
@@ -255,7 +260,8 @@ abstract class Modules {
 		$this->save_meta_box( $post_id );
 	}
 
-	public function save_meta_box( $post_id ) {}
+	public function save_meta_box( $post_id ) {
+	}
 
 	public function before_editor_preview_query() {
 		$current_post_id = get_the_ID();

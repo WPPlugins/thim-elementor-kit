@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -89,10 +90,11 @@ class Thim_Ekit_Widget_Course_Description extends Widget_Base {
 
 	public function render() {
 		do_action( 'thim-ekit/modules/single-course/before-preview-query' );
- 		?>
+		?>
 
 		<div class="thim-ekit-single-course__short-description">
-			<?php the_excerpt(); ?>
+			<?php
+			the_excerpt(); ?>
 		</div>
 
 		<?php

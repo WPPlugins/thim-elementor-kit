@@ -1,10 +1,12 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 trait SingletonTrait {
 	protected static $instance = null;
 
-	protected function __construct() {}
+	protected function __construct() {
+	}
 
 	final public static function instance() {
 		if ( null === static::$instance ) {
@@ -17,7 +19,8 @@ trait SingletonTrait {
 	/**
 	 * Prevent cloning.
 	 */
-	private function __clone() {}
+	private function __clone() {
+	}
 
 	/**
 	 * Prevent unserializing.

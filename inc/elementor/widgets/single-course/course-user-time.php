@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -220,11 +221,16 @@ class Thim_Ekit_Widget_Course_User_Time extends Widget_Base {
 
 		$settings = $this->get_settings_for_display();
 
-		$start_label = ! empty( $settings['start_label'] ) ? $settings['start_label'] : esc_html__( 'You started on:', 'thim-elementor-kit' );
-		$end_label   = ! empty( $settings['end_label'] ) ? $settings['end_label'] : esc_html__( 'You finished on:', 'thim-elementor-kit' );
-		$explanation = ! empty( $settings['explanation_label'] ) ? $settings['explanation_label'] : esc_html__( 'Course will end:', 'thim-elementor-kit' );
-		$duration    = ! empty( $settings['duaration_label'] ) ? $settings['duaration_label'] : esc_html__( 'Duration:', 'thim-elementor-kit' );
-		$lifetime    = ! empty( $settings['duaration_value'] ) ? $settings['duaration_value'] : esc_html__( 'Lifetime', 'thim-elementor-kit' );
+		$start_label = ! empty( $settings['start_label'] ) ? $settings['start_label'] : esc_html__( 'You started on:',
+			'thim-elementor-kit' );
+		$end_label   = ! empty( $settings['end_label'] ) ? $settings['end_label'] : esc_html__( 'You finished on:',
+			'thim-elementor-kit' );
+		$explanation = ! empty( $settings['explanation_label'] ) ? $settings['explanation_label'] : esc_html__( 'Course will end:',
+			'thim-elementor-kit' );
+		$duration    = ! empty( $settings['duaration_label'] ) ? $settings['duaration_label'] : esc_html__( 'Duration:',
+			'thim-elementor-kit' );
+		$lifetime    = ! empty( $settings['duaration_value'] ) ? $settings['duaration_value'] : esc_html__( 'Lifetime',
+			'thim-elementor-kit' );
 
 		$custom_date_format = empty( $repeater_item['custom_date_format'] ) ? 'F j, Y' : $repeater_item['custom_date_format'];
 
@@ -242,27 +248,45 @@ class Thim_Ekit_Widget_Course_User_Time extends Widget_Base {
 
 		<div class="thim-ekit-single-course__user-time">
 			<div class="thim-ekit-single-course__user-time__row">
-				<strong><?php echo esc_html( $start_label ); ?></strong>
-				<time class="thim-ekit-single-course__user-time__entry-date thim-ekit-single-course__user-time__enrolled"><?php echo wp_kses_post( $start_time->format( $format ) ); ?></time>
+				<strong><?php
+					echo esc_html( $start_label ); ?></strong>
+				<time
+					class="thim-ekit-single-course__user-time__entry-date thim-ekit-single-course__user-time__enrolled"><?php
+					echo wp_kses_post( $start_time->format( $format ) ); ?></time>
 			</div>
-			<?php if ( in_array( $status, array( learn_press_user_item_in_progress_slug(), 'enrolled' ) ) ) : ?>
-				<?php if ( $expiration_time ) : ?>
+			<?php
+			if ( in_array( $status, array( learn_press_user_item_in_progress_slug(), 'enrolled' ) ) ) : ?>
+				<?php
+				if ( $expiration_time ) : ?>
 					<div class="thim-ekit-single-course__user-time__row">
-						<strong><?php echo esc_html( $explanation ); ?></strong>
-						<time class="thim-ekit-single-course__user-time__entry-date thim-ekit-single-course__user-time__expire"><?php echo wp_kses_post( $expiration_time->format( $format ) ); ?></time>
+						<strong><?php
+							echo esc_html( $explanation ); ?></strong>
+						<time
+							class="thim-ekit-single-course__user-time__entry-date thim-ekit-single-course__user-time__expire"><?php
+							echo wp_kses_post( $expiration_time->format( $format ) ); ?></time>
 					</div>
-				<?php else : ?>
+				<?php
+				else : ?>
 					<div class="thim-ekit-single-course__user-time__row">
-						<strong><?php echo esc_html( $duration ); ?></strong>
-						<span class="thim-ekit-single-course__user-time__entry-date thim-ekit-single-course__user-time__lifetime"><?php echo esc_html( $lifetime ); ?></span>
+						<strong><?php
+							echo esc_html( $duration ); ?></strong>
+						<span
+							class="thim-ekit-single-course__user-time__entry-date thim-ekit-single-course__user-time__lifetime"><?php
+							echo esc_html( $lifetime ); ?></span>
 					</div>
-				<?php endif; ?>
-			<?php elseif ( $status === 'finished' && $end_time ) : ?>
+				<?php
+				endif; ?>
+			<?php
+			elseif ( $status === 'finished' && $end_time ) : ?>
 				<div class="thim-ekit-single-course__user-time__row">
-					<strong><?php echo esc_html( $end_label ); ?></strong>
-					<time class="thim-ekit-single-course__user-time__entry-date entry-date thim-ekit-single-course__user-time__finished"><?php echo wp_kses_post( $end_time->format( $format ) ); ?></time>
+					<strong><?php
+						echo esc_html( $end_label ); ?></strong>
+					<time
+						class="thim-ekit-single-course__user-time__entry-date entry-date thim-ekit-single-course__user-time__finished"><?php
+						echo wp_kses_post( $end_time->format( $format ) ); ?></time>
 				</div>
-			<?php endif; ?>
+			<?php
+			endif; ?>
 		</div>
 
 		<?php

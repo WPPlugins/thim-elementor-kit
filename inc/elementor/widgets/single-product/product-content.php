@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -104,7 +105,8 @@ class Thim_Ekit_Widget_Product_Content extends Widget_Base {
 		?>
 
 		<div class="thim-ekit-single-product__content">
-			<?php the_content(); ?>
+			<?php
+			the_content(); ?>
 		</div>
 
 		<?php

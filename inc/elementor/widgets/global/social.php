@@ -94,7 +94,8 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 					'size' => 5,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} a > i' => 'padding-right: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} a > i' => 'padding-right: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} a > i'       => 'padding-left: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
 					'social_icon_style'               => 'both',
@@ -121,7 +122,8 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 					'size' => 5,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} a > i' => 'padding-left: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} a > i' => 'padding-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} a > i'       => 'padding-right: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
 					'social_icon_style'               => 'both',
@@ -166,8 +168,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 	}
 
 	protected function register_social_repeater_controls() {
-
-
 		$social_repeater = new Repeater();
 
 		$social_repeater->add_control(
@@ -313,7 +313,6 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				'title_field' => '{{{ social_icon_label }}}',
 			)
 		);
-
 	}
 
 	protected function register_style_controls() {
@@ -454,9 +453,9 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			array(
 				'name'      => 'socialicon_list_typography',
 				'label'     => esc_html__( 'Typography', 'thim-elementor-kit' ),
-				'selector'  => '{{WRAPPER}} .thim-social-media > li > a', 
+				'selector'  => '{{WRAPPER}} .thim-social-media > li > a',
 				'condition' => array(
-					'social_icon_style!' => ['icon','toggle'],
+					'social_icon_style!' => [ 'icon', 'toggle' ],
 				),
 			)
 		);
@@ -465,7 +464,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 			array(
 				'name'      => 'socialicon_toggle_list_typography_',
 				'label'     => esc_html__( 'Typography', 'thim-elementor-kit' ),
-				'selector'  => '{{WRAPPER}} .text-label', 
+				'selector'  => '{{WRAPPER}} .text-label',
 				'condition' => array(
 					'social_icon_style' => 'toggle',
 				),
@@ -510,7 +509,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				),
 				'condition'  => array(
 					'socialicon_list_style_use_height_and_width' => 'yes',
-					'social_icon_style'                          => ['icon','toggle'],
+					'social_icon_style'                          => [ 'icon', 'toggle' ],
 				),
 			)
 		);
@@ -541,7 +540,7 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 				),
 				'condition'  => array(
 					'socialicon_list_style_use_height_and_width' => 'yes',
-					'social_icon_style'                          => ['icon','toggle'],
+					'social_icon_style'                          => [ 'icon', 'toggle' ],
 				),
 			)
 		);
@@ -625,7 +624,8 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 	protected function render() {
 		?>
 		<div class="social-swapper">
-			<?php $this->render_raw(); ?>
+			<?php
+			$this->render_raw(); ?>
 		</div>
 		<?php
 	}
@@ -635,30 +635,46 @@ class Thim_Ekit_Widget_Social extends Widget_Base {
 		?>
 
 		<ul class="thim-social-media">
-			<?php foreach ( $settings['social_icon_add_icons'] as $key => $icon ) : ?>
+			<?php
+			foreach ( $settings['social_icon_add_icons'] as $key => $icon ) : ?>
 				<?php
 				if ( $icon['social_icon_icons'] != '' ) :
 					if ( ! empty( $icon['social_icon_link']['url'] ) ) {
 						$this->add_link_attributes( 'button-' . esc_attr( $key ), $icon['social_icon_link'] );
 					}
 					?>
-					<li class="elementor-repeater-item-<?php echo esc_attr( $icon['_id'] ); ?>">
-						<a <?php $this->print_render_attribute_string( 'button-' . esc_attr( $key ) ); ?>>
-							<?php if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'before' ) : ?>
-								<?php Icons_Manager::render_icon( $icon['social_icon_icons'], array( 'aria-hidden' => 'true' ) ); ?>
-							<?php endif; ?>
+					<li class="elementor-repeater-item-<?php
+					echo esc_attr( $icon['_id'] ); ?>">
+						<a <?php
+						$this->print_render_attribute_string( 'button-' . esc_attr( $key ) ); ?>>
+							<?php
+							if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'before' ) : ?>
+								<?php
+								Icons_Manager::render_icon( $icon['social_icon_icons'],
+									array( 'aria-hidden' => 'true' ) ); ?>
+							<?php
+							endif; ?>
 
-							<?php if ( $settings['social_icon_style'] != 'icon' ) : ?>
-								<?php echo esc_html( $icon['social_icon_label'] ); ?>
-							<?php endif; ?>
+							<?php
+							if ( $settings['social_icon_style'] != 'icon' ) : ?>
+								<?php
+								echo esc_html( $icon['social_icon_label'] ); ?>
+							<?php
+							endif; ?>
 
-							<?php if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'after' ) : ?>
-								<?php Icons_Manager::render_icon( $icon['social_icon_icons'], array( 'aria-hidden' => 'true' ) ); ?>
-							<?php endif; ?>
+							<?php
+							if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'after' ) : ?>
+								<?php
+								Icons_Manager::render_icon( $icon['social_icon_icons'],
+									array( 'aria-hidden' => 'true' ) ); ?>
+							<?php
+							endif; ?>
 						</a>
 					</li>
-				<?php endif; ?>
-			<?php endforeach; ?>
+				<?php
+				endif; ?>
+			<?php
+			endforeach; ?>
 		</ul>
 		<?php
 	}

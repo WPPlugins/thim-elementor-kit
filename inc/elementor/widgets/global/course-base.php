@@ -455,7 +455,6 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 				),
 			)
 		);
-
 	}
 
 	protected function _register_content() {
@@ -1271,7 +1270,6 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$this->_register_style_read_more();
 
 		$this->end_controls_section();
-
 	}
 
 	protected function _register_style_meta_data() {
@@ -1444,7 +1442,6 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function _register_style_price() {
@@ -1606,7 +1603,6 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 				),
 			)
 		);
-
 	}
 
 	protected function _register_style_read_more() {
@@ -1848,12 +1844,15 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 	public function render_course( $settings, $class_item ) {
 		$course = learn_press_get_course();
 		?>
-		<div <?php post_class( array( $class_item ) ); ?>>
-			<?php if ( ! empty( $settings['build_loop_item'] ) && $settings['build_loop_item'] == 'yes' ) {
+		<div <?php
+		post_class( array( $class_item ) ); ?>>
+			<?php
+			if ( ! empty( $settings['build_loop_item'] ) && $settings['build_loop_item'] == 'yes' ) {
 				\Thim_EL_Kit\Utilities\Elementor::instance()->render_loop_item_content( $settings['template_id'] );
 			} else { ?>
 
-				<?php $this->render_thumbnail( $settings, $course ); ?>
+				<?php
+				$this->render_thumbnail( $settings, $course ); ?>
 
 				<?php
 				$this->render_text_header();
@@ -1874,7 +1873,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 								$this->render_meta_data( $settings, $item, $course );
 								break;
 							case 'read_more':
-								$this->render_read_more( $settings, $item['read_more_text'], $item['read_more_icon'], $course );
+								$this->render_read_more( $settings, $item['read_more_text'], $item['read_more_icon'],
+									$course );
 								break;
 						}
 					}
@@ -1883,11 +1883,11 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 				$this->render_text_footer();
 				?>
 
-			<?php } ?>
+			<?php
+			} ?>
 
 		</div>
 		<?php
-
 	}
 
 	protected function render_text_header() {
@@ -1927,11 +1927,15 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$attributes_html = $this->get_optional_link_attributes_html( $settings );
 		?>
 		<div class="thim-ekits-course__thumbnail">
-			<a href="<?php echo esc_url( $course->get_permalink() ); ?>" <?php Utils::print_unescaped_internal_string( $attributes_html ); ?>
+			<a href="<?php
+			echo esc_url( $course->get_permalink() ); ?>" <?php
+			Utils::print_unescaped_internal_string( $attributes_html ); ?>
 			   class="course-thumbnail">
-				<?php echo wp_kses_post( $thumbnail_html ); ?>
+				<?php
+				echo wp_kses_post( $thumbnail_html ); ?>
 			</a>
-			<?php $this->render_meta_data_inner_image( $settings, $course ); ?>
+			<?php
+			$this->render_meta_data_inner_image( $settings, $course ); ?>
 		</div>
 		<?php
 	}
@@ -1953,7 +1957,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$singleCourseTemplate = SingleCourseTemplate::instance();
 		$attributes_html      = $this->get_optional_link_attributes_html( $settings );
 		?>
-		<<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?> class="thim-ekits-course__title">
+		<<?php
+		Utils::print_validated_html_tag( $item['title_tag'] ); ?> class="thim-ekits-course__title">
 		<?php
 		echo sprintf(
 			'<a href="%s" %s>%s</a>',
@@ -1962,7 +1967,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			$singleCourseTemplate->html_title( $course )
 		);
 		?>
-		</<?php Utils::print_validated_html_tag( $item['title_tag'] ); ?>>
+		</<?php
+		Utils::print_validated_html_tag( $item['title_tag'] ); ?>>
 		<?php
 	}
 
@@ -1981,11 +1987,17 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			$class_price = 'inner_price inner_price__has_sale';
 		}
 		?>
-		<?php if ( $price_html ) : ?>
-			<<?php Utils::print_validated_html_tag( $tag_html ); ?> class="thim-ekits-course__price">
-			<?php echo wp_kses_post( apply_filters( 'thim-kits-widget-get-price', '<' . Utils::validate_html_tag( $tag_html ) . ' class="' . esc_attr( $class_price ) . '">' . wp_kses_post( $price_html ) . '</' . Utils::validate_html_tag( $tag_html ) . '>' ) ); ?>
-			</<?php Utils::print_validated_html_tag( $tag_html ); ?>>
-		<?php endif; ?>
+		<?php
+		if ( $price_html ) : ?>
+			<<?php
+			Utils::print_validated_html_tag( $tag_html ); ?> class="thim-ekits-course__price">
+			<?php
+			echo wp_kses_post( apply_filters( 'thim-kits-widget-get-price',
+				'<' . Utils::validate_html_tag( $tag_html ) . ' class="' . esc_attr( $class_price ) . '">' . wp_kses_post( $price_html ) . '</' . Utils::validate_html_tag( $tag_html ) . '>' ) ); ?>
+			</<?php
+			Utils::print_validated_html_tag( $tag_html ); ?>>
+		<?php
+		endif; ?>
 		<?php
 	}
 
@@ -1999,7 +2011,9 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 	protected function render_excerpt( $settings, $item, $course ) {
 		?>
 		<div class="thim-ekits-course__excerpt">
-			<?php echo wp_kses_post( wp_trim_words( get_the_excerpt( $course->get_id() ), absint( $item['excerpt_lenght'] ), esc_html( $item['excerpt_more'] ) ) ); ?>
+			<?php
+			echo wp_kses_post( wp_trim_words( get_the_excerpt( $course->get_id() ), absint( $item['excerpt_lenght'] ),
+				esc_html( $item['excerpt_more'] ) ) ); ?>
 		</div>
 		<?php
 	}
@@ -2008,7 +2022,9 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$meta_data = $item['meta_data'];
 		?>
 		<div
-			class="thim-ekits-course__meta elementor-repeater-item-<?php echo esc_attr( $item['_id'] ); ?><?php echo ' m-psi-' . esc_attr( $item['meta_data_display'] ); ?>">
+			class="thim-ekits-course__meta elementor-repeater-item-<?php
+			echo esc_attr( $item['_id'] ); ?><?php
+			echo ' m-psi-' . esc_attr( $item['meta_data_display'] ); ?>">
 			<?php
 			foreach ( $meta_data as $key => $data ) {
 				switch ( $data ) {
@@ -2061,7 +2077,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			$this->render_price( $course );
 		}
 		if ( in_array( 'read_more', $meta_data_inner_image ) ) {
-			$this->render_read_more( $settings, $settings['read_more_text_inner_image'], $settings['read_more_icon_inner_image'], $course );
+			$this->render_read_more( $settings, $settings['read_more_text_inner_image'],
+				$settings['read_more_icon_inner_image'], $course );
 		}
 	}
 
@@ -2104,12 +2121,16 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 	protected function render_instructor( $settings, $course ) {
 		?>
 		<span class="thim-ekits-course__instructor">
-			<?php if ( $settings['instructor_avatar'] != 'none' ) : ?>
+			<?php
+			if ( $settings['instructor_avatar'] != 'none' ) : ?>
 				<span
-					class="thim-ekits-course__instructor__avatar"><?php echo wp_kses_post( $course->get_instructor()->get_profile_picture() ); ?></span>
-			<?php endif; ?>
+					class="thim-ekits-course__instructor__avatar"><?php
+					echo wp_kses_post( $course->get_instructor()->get_profile_picture() ); ?></span>
+			<?php
+			endif; ?>
 			<span
-				class="thim-ekits-course__instructor__content"><?php echo wp_kses_post( $course->get_instructor_html() ); ?></span>
+				class="thim-ekits-course__instructor__content"><?php
+				echo wp_kses_post( $course->get_instructor_html() ); ?></span>
 		</span>
 		<?php
 	}
@@ -2182,7 +2203,8 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			if ( isset( $settings['label_meta_data'] ) && $settings['label_meta_data'] ) {
 				echo absint( $students );
 			} else {
-				printf( _n( '%d student', '%d students', absint( $students ), 'thim-elementor-kit' ), absint( $students ) );
+				printf( _n( '%d student', '%d students', absint( $students ), 'thim-elementor-kit' ),
+					absint( $students ) );
 			}
 			?>
 			</span>
@@ -2227,7 +2249,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			return;
 		}
 
-		$html_tags            = $singleCourseTemplate->html_tags( $course );
+		$html_tags = $singleCourseTemplate->html_tags( $course );
 
 		if ( empty( $html_tags ) ) {
 			return;
@@ -2254,7 +2276,9 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		$attributes_html = $this->get_optional_link_attributes_html( $settings );
 		?>
 		<a class="thim-ekits-course__read-more"
-		   href="<?php echo esc_url( $course->get_permalink() ); ?>" <?php echo wp_kses_post( $attributes_html ); ?>>
+		   href="<?php
+		   echo esc_url( $course->get_permalink() ); ?>" <?php
+		echo wp_kses_post( $attributes_html ); ?>>
 			<?php
 			echo esc_html( $text_read_more );
 

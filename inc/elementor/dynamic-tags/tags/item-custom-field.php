@@ -36,10 +36,10 @@ class Item_Custom_Field extends Tag_Base {
 		$this->add_control(
 			'key',
 			[
-				'label'   => esc_html__( 'Key', 'thim-elementor-kit' ),
+				'label'       => esc_html__( 'Key', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::SELECT2,
 				'label_block' => true,
- 				'options' => $this->get_custom_field(),
+				'options'     => $this->get_custom_field(),
 			]
 		);
 
@@ -54,7 +54,6 @@ class Item_Custom_Field extends Tag_Base {
 				],
 			]
 		);
-
 	}
 
 	public function render() {
@@ -70,7 +69,7 @@ class Item_Custom_Field extends Tag_Base {
 
 		$value = get_post_meta( get_the_ID(), $key, true );
 
-		echo  wp_kses_post( $value );
+		echo wp_kses_post( $value );
 	}
 
 	private function get_custom_field() {

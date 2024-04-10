@@ -63,7 +63,8 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 				],
 				'placeholder' => 'F j, Y',
 				'description' => sprintf(
-					__( '<a href="%s">Documentation on date and time formatting.</a>', 'thim-elementor-kit' ), 'https://wordpress.org/documentation/article/customize-date-and-time-format/'
+					__( '<a href="%s">Documentation on date and time formatting.</a>', 'thim-elementor-kit' ),
+					'https://wordpress.org/documentation/article/customize-date-and-time-format/'
 				),
 				'condition'   => array(
 					'type' => 'date',
@@ -201,7 +202,7 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 				],
 				'default'   => ', ',
 				'condition' => array(
-					'type' => 'terms',
+					'type'      => 'terms',
 					'show_one!' => 'yes',
 				),
 			)
@@ -277,7 +278,6 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 				),
 			)
 		);
-
 	}
 
 	protected function register_controls() {
@@ -344,13 +344,16 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 
 		if ( ! empty( $settings['icon_list'] ) ) {
 			?>
-			<ul <?php $this->print_render_attribute_string( 'icon_list' ); ?>>
+			<ul <?php
+			$this->print_render_attribute_string( 'icon_list' ); ?>>
 				<?php
 				foreach ( $settings['icon_list'] as $repeater_item ) {
 					?>
-					<li <?php $this->print_render_attribute_string( 'list_item' ); ?>>
+					<li <?php
+					$this->print_render_attribute_string( 'list_item' ); ?>>
 
-						<?php $this->render_item( $repeater_item ); ?>
+						<?php
+						$this->render_item( $repeater_item ); ?>
 
 					</li>
 					<?php
@@ -392,13 +395,15 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 			$link_key = 'link_' . $repeater_item['_id'];
 			$this->add_link_attributes( $link_key, $repeater_item['custom_url'] );
 			?>
-			<a <?php $this->print_render_attribute_string( $link_key ); ?> class="elementor-icon-list-text">
-				<?php echo wp_kses_post( $repeater_item['text'] ); ?>
+			<a <?php
+			$this->print_render_attribute_string( $link_key ); ?> class="elementor-icon-list-text">
+				<?php
+				echo wp_kses_post( $repeater_item['text'] ); ?>
 			</a>
 			<?php
 		} else {
-			echo wp_kses_post( '<span class="elementor-icon-list-text">'. $repeater_item['text'] .'</span>' );
- 		}
+			echo wp_kses_post( '<span class="elementor-icon-list-text">' . $repeater_item['text'] . '</span>' );
+		}
 	}
 
 	protected function render_terms( $repeater_item ) {
@@ -420,9 +425,9 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 
 		foreach ( $terms as $term ) {
 			if ( 'yes' == $repeater_item['show_link'] ) {
-				$terms_list[] = '<a href="' . esc_url( get_term_link( $term ) ) . '" class="loop-item-term">' . esc_html( $term->name ) . '</a>';
+				$terms_list[] = '<a href="' . esc_url( get_term_link( $term ) ) . '" class="loop-item-term term-' . esc_html( $term->slug ) . '">' . esc_html( $term->name ) . '</a>';
 			} else {
-				$terms_list[] = '<span class="loop-item-term">' . esc_html( $term->name ) . '</span>';
+				$terms_list[] = '<span class="loop-item-term term-' . esc_html( $term->slug ) . '">' . esc_html( $term->name ) . '</span>';
 			}
 		}
 
@@ -432,8 +437,8 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 			$value = implode( $repeater_item['term_separator'], $terms_list );
 		}
 
-		echo wp_kses_post( '<span class="elementor-icon-list-text">'. $value .'</span>' );
- 	}
+		echo wp_kses_post( '<span class="elementor-icon-list-text">' . $value . '</span>' );
+	}
 
 	protected function render_comments( $repeater_item ) {
 		if ( ! comments_open() ) {
@@ -457,13 +462,14 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 		// check render icon
 		$this->render_icon( $repeater_item );
 
-		echo wp_kses_post( '<span class="elementor-icon-list-text">'. $count .'</span>' );
+		echo wp_kses_post( '<span class="elementor-icon-list-text">' . $count . '</span>' );
 	}
 
 	protected function render_author( $repeater_item ) {
 		$author_name = '';
 		if ( 'yes' === $repeater_item['show_avatar'] ) {
-			$author_name .= '<span class="elementor-icon-list-icon author-avatar"><img src="' . get_avatar_url( get_the_author_meta( 'ID' ), 96 ) . '"></span>';
+			$author_name .= '<span class="elementor-icon-list-icon author-avatar"><img src="' . get_avatar_url( get_the_author_meta( 'ID' ),
+					96 ) . '"></span>';
 		}
 
 		$author_name .= get_the_author_meta( 'display_name' );
@@ -473,13 +479,13 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 		}
 
 		if ( 'yes' === $repeater_item['show_link'] ) {
-			$author_name = sprintf( '<a href="%s">%s</a>', esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ), $author_name );
+			$author_name = sprintf( '<a href="%s">%s</a>',
+				esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ), $author_name );
 		}
 		// check render icon
 		$this->render_icon( $repeater_item );
 
- 		echo wp_kses_post( '<span class="elementor-icon-list-text">'. $author_name .'</span>' );
-
+		echo wp_kses_post( '<span class="elementor-icon-list-text">' . $author_name . '</span>' );
 	}
 
 	protected function render_date( $repeater_item ) {
@@ -490,8 +496,9 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 		// check render icon
 		$this->render_icon( $repeater_item );
 
-		echo wp_kses_post( '<span class="elementor-icon-list-text">'. get_the_time( $format_date ) .'</span>' );
- 	}
+		echo wp_kses_post( '<span class="elementor-icon-list-text">' . apply_filters( 'the_date',
+				get_the_time( $format_date ) ) . '</span>' );
+	}
 
 	protected function render_icon( $repeater_item ) {
 		// type custom text empty
@@ -501,9 +508,11 @@ class Thim_Ekit_Widget_Loop_Item_Info extends Widget_Icon_List {
 
 		if ( ! empty( $repeater_item['selected_icon']['value'] ) ) : ?>
 			<span class="elementor-icon-list-icon">
-				<?php Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+				<?php
+				Icons_Manager::render_icon( $repeater_item['selected_icon'], [ 'aria-hidden' => 'true' ] ); ?>
 			</span>
-		<?php endif;
+		<?php
+		endif;
 	}
 
 	protected function content_template() {

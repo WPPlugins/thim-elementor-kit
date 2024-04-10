@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -235,7 +236,9 @@ class Thim_Ekit_Widget_Product_Upsell extends Thim_Ekit_Products_Base {
 		?>
 
 		<div class="thim-ekit-single-product__upsells">
-			<?php Utils::print_unescaped_internal_string( str_replace( '<ul class="products', '<ul class="products thim-ekit-archive-product__grid', $html ) ); ?>
+			<?php
+			Utils::print_unescaped_internal_string( str_replace( '<ul class="products',
+				'<ul class="products thim-ekit-archive-product__grid', $html ) ); ?>
 		</div>
 
 		<?php

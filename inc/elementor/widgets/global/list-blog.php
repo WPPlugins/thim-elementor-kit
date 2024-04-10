@@ -75,11 +75,13 @@ class Thim_Ekit_Widget_List_Blog extends Thim_Ekit_Widget_List_Base {
 		$this->add_control(
 			'template_id',
 			array(
-				'label'   => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SELECT2,
-				'default' => '0',
-				'options' => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'post' ),
-				'condition'   => array(
+				'label'     => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT2,
+				'default'   => '0',
+				'options'   => array(
+								   '0' => esc_html__( 'None', 'thim-elementor-kit' )
+							   ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'post' ),
+				'condition' => array(
 					'build_loop_item' => 'yes',
 				),
 			)
@@ -91,7 +93,8 @@ class Thim_Ekit_Widget_List_Blog extends Thim_Ekit_Widget_List_Base {
 				'label'   => esc_html__( 'Select Category', 'thim-elementor-kit' ),
 				'default' => 'all',
 				'type'    => Controls_Manager::SELECT,
-				'options' => \Thim_EL_Kit\Elementor::get_cat_taxonomy( 'category', array( 'all' => esc_html__( 'All', 'thim-elementor-kit' ) ) ),
+				'options' => \Thim_EL_Kit\Elementor::get_cat_taxonomy( 'category',
+					array( 'all' => esc_html__( 'All', 'thim-elementor-kit' ) ) ),
 			)
 		);
 
@@ -272,15 +275,17 @@ class Thim_Ekit_Widget_List_Blog extends Thim_Ekit_Widget_List_Base {
 		if ( $query_vars->have_posts() ) { // It's the global `wp_query` it self. and the loop was started from the theme.
 			if ( isset( $settings['blog_layout'] ) && $settings['blog_layout'] == 'slider' ) {
 				$swiper_class = \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
-				$class       .= ' thim-ekits-sliders ' . $swiper_class;
+				$class        .= ' thim-ekits-sliders ' . $swiper_class;
 				$class_inner  = 'swiper-wrapper';
-				$class_item  .= ' swiper-slide';
+				$class_item   .= ' swiper-slide';
 
 				$this->render_nav_pagination_slider( $settings );
 			}
 			?>
-			<div class="<?php echo esc_attr( $class ); ?>">
-				<div class="<?php echo esc_attr( $class_inner ); ?>">
+			<div class="<?php
+			echo esc_attr( $class ); ?>">
+				<div class="<?php
+				echo esc_attr( $class_inner ); ?>">
 					<?php
 					while ( $query_vars->have_posts() ) {
 						$query_vars->the_post();
@@ -293,7 +298,8 @@ class Thim_Ekit_Widget_List_Blog extends Thim_Ekit_Widget_List_Base {
 
 			<?php
 		} else {
-			echo '<div class="message-info">' . __( 'No data were found matching your selection, you need to create Post or select Category of Widget.', 'thim-elementor-kit' ) . '</div>';
+			echo '<div class="message-info">' . __( 'No data were found matching your selection, you need to create Post or select Category of Widget.',
+					'thim-elementor-kit' ) . '</div>';
 		}
 
 		wp_reset_postdata();

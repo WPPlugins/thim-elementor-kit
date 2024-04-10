@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\ArchiveProduct;
 
 use Thim_EL_Kit\Modules\Modules;
@@ -40,6 +41,7 @@ class Init extends Modules {
 			case 'product_term':
 				$object      = get_queried_object();
 				$taxonomy_id = is_object( $object ) && property_exists( $object, 'term_id' ) ? $object->term_id : false;
+
 				return (int) $taxonomy_id === (int) $condition['query'] && ! is_search();
 		}
 

@@ -3,9 +3,9 @@ Author URI: https://thimpress.com
 Contributors: thimpress
 Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
-Tested up to: 6.4.2
+Tested up to: 6.5.2
 Requires PHP: 7.4
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,16 @@ Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LM
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.1.9 (2024-04-10) =
+- Added: Draw SVG for icon svg of widget Icon Box
+- Added: Widget Comments for single lesson.
+- Added: New widget CountDown
+- Added: New widget Draw SVG
+- Added: Options config Animation for widget
+- Fixed: security.
+- Fixed: Show number item of widget Instagram feed
+- Fixed: Some minor bugs CSS
 
 = 1.1.8 (2024-01-29) =
 - Added: options choose icon svg for widget add to cart.

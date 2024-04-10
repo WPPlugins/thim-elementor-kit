@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -14,6 +15,7 @@ if ( ! class_exists( '\Elementor\Thim_Ekits_Course_Base' ) ) {
 
 class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 	use GroupControlTrait;
+
 	protected $current_permalink;
 
 	public $is_skeleton = false;
@@ -47,15 +49,16 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 
 		$this->_register_topbar_header();
 
- 		$this->_register_style_topbar_header();
+		$this->_register_style_topbar_header();
 
 		parent::register_controls();
 
 		$this->register_navigation_archive();
 
 
-		$this->register_style_pagination_archive('.thim-ekits-archive-course__pagination');
+		$this->register_style_pagination_archive( '.thim-ekits-archive-course__pagination' );
 	}
+
 	protected function _register_options_archive() {
 		$this->start_controls_section(
 			'section_options',
@@ -90,7 +93,9 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 				'label'         => esc_html__( 'Choose a template', 'thim-elementor-kit' ),
 				'type'          => Controls_Manager::SELECT2,
 				'default'       => '0',
-				'options'       => array( '0' => esc_html__( 'None', 'thim-elementor-kit' ) ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
+				'options'       => array(
+									   '0' => esc_html__( 'None', 'thim-elementor-kit' )
+								   ) + \Thim_EL_Kit\Functions::instance()->get_pages_loop_item( 'lp_course' ),
 				//				'frontend_available' => true,
 				'prevent_empty' => false,
 				'condition'     => array(
@@ -122,7 +127,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 			)
 		);
 
- 		$this->end_controls_section();
+		$this->end_controls_section();
 	}
 
 	protected function _register_topbar_header() {
@@ -130,7 +135,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 			'section_archive_topbar',
 			array(
 				'label' => esc_html__( 'Top Bar', 'thim-elementor-kit' ),
- 			)
+			)
 		);
 		$repeater_header = new \Elementor\Repeater();
 
@@ -141,9 +146,9 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'order',
 				'options' => array(
- 					'result'    => 'Result Count',
-					'order'     => 'Order',
-					'search'    => 'Search',
+					'result' => 'Result Count',
+					'order'  => 'Order',
+					'search' => 'Search',
 				),
 			)
 		);
@@ -184,7 +189,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater_header->get_controls(),
 				'default'     => array(
- 					array(
+					array(
 						'header_key' => 'result',
 					),
 					array(
@@ -468,7 +473,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 				'label'     => esc_html__( 'Button Spacing', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__topbar__search button' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body:not(.rtl) {{WRAPPER}} .thim-ekits-archive-course__topbar__search button' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'body.rtl {{WRAPPER}} .thim-ekits-archive-course__topbar__search button'       => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -482,7 +488,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 					'size' => 50,
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .thim-ekits-archive-course__topbar__search button' => 'min-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-ekits-archive-course__topbar__search button'               => 'min-width: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .thim-ekits-archive-course__topbar__search input[type="search"]' => 'padding-left: calc( {{SIZE}}{{UNIT}} / 3 );padding-right: calc( {{SIZE}}{{UNIT}} / 3 );',
 				),
 			)
@@ -700,8 +706,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 					'pagination_numbers_shorten' => $settings['pagination_numbers_shorten'],
 					'pagination_prev_label'      => $settings['pagination_prev_label'],
 					'pagination_next_label'      => $settings['pagination_next_label'],
-					'build_loop_item' 		  => $settings['build_loop_item'],
-					'template_id' 			  => $settings['template_id'],
+					'build_loop_item'            => $settings['build_loop_item'],
+					'template_id'                => $settings['template_id'],
 				),
 			);
 			$data_attr         = ' data-atts="' . htmlentities( json_encode( $data_atts ) ) . '"';
@@ -730,13 +736,15 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		}
 		?>
 
-		<div class="thim-ekits-archive-course thim-ekits-course <?php echo esc_attr( $this->is_skeleton ? 'thim-ekits-archive-course__skeleton' : '' ); ?>"<?php echo wp_kses_post( $data_attr ); ?>>
+		<div class="thim-ekits-archive-course thim-ekits-course <?php
+		echo esc_attr( $this->is_skeleton ? 'thim-ekits-archive-course__skeleton' : '' ); ?>"<?php
+		echo wp_kses_post( $data_attr ); ?>>
 
 			<?php
-				if ( ! empty( $courses ) ) {
-					$this->render_topbar( $filter, $total_rows, $settings );
-				}
-				?>
+			if ( ! empty( $courses ) ) {
+				$this->render_topbar( $filter, $total_rows, $settings );
+			}
+			?>
 
 			<div class="thim-ekits-course__inner">
 				<?php
@@ -749,8 +757,9 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 							$this->current_permalink = get_permalink();
 							$this->render_course( $settings, 'thim-ekits-course__item' );
 						}
-					}else{
-						echo '<div class="courses-not-found"><span>'.__('No courses found','thim-elementor-kit').'</span></div>';
+					} else {
+						echo '<div class="courses-not-found"><span>' . __( 'No courses found',
+								'thim-elementor-kit' ) . '</span></div>';
 					}
 				}
 
@@ -775,7 +784,7 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 				<?php
 				foreach ( $settings['thim_header_repeater'] as $item ) {
 					switch ( $item['header_key'] ) {
- 						case 'result':
+						case 'result':
 							$this->render_result_count( $filter, $total_rows, $item );
 							break;
 						case 'order':
@@ -807,10 +816,12 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 					echo esc_html__( 'Showing only one result', 'thim-elementor-kit' );
 				} else {
 					if ( $from == $to ) {
-						echo sprintf( esc_html__( 'Showing last course of %s results', 'thim-elementor-kit' ), $total_rows );
+						echo sprintf( esc_html__( 'Showing last course of %s results', 'thim-elementor-kit' ),
+							$total_rows );
 					} else {
 						$from_to = absint( $from ) . '-' . absint( $to );
-						echo sprintf( esc_html__( 'Showing %1$s of %2$s results', 'thim-elementor-kit' ), $from_to, absint( $total_rows ) );
+						echo sprintf( esc_html__( 'Showing %1$s of %2$s results', 'thim-elementor-kit' ), $from_to,
+							absint( $total_rows ) );
 					}
 				}
 			}
@@ -836,10 +847,16 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		}
 		?>
 		<form class="thim-ekits-archive-course__topbar__orderby " method="get">
-			<select name="order_by" class="orderby courses-order-by" aria-label="<?php esc_attr_e( 'Course order', 'thim-elementor-kit' ); ?>">
-				<?php foreach ( $catalog_orderby_options as $id => $name ) : ?>
-					<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $orderby, $id ); ?>><?php echo esc_html( $name ); ?></option>
-				<?php endforeach; ?>
+			<select name="order_by" class="orderby courses-order-by" aria-label="<?php
+			esc_attr_e( 'Course order', 'thim-elementor-kit' ); ?>">
+				<?php
+				foreach ( $catalog_orderby_options as $id => $name ) : ?>
+					<option value="<?php
+					echo esc_attr( $id ); ?>" <?php
+					selected( $orderby, $id ); ?>><?php
+						echo esc_html( $name ); ?></option>
+				<?php
+				endforeach; ?>
 			</select>
 			<input type="hidden" name="paged" value="1">
 		</form>
@@ -849,16 +866,20 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 	public function render_search( $settings ) {
 		?>
 		<form class="thim-ekits-archive-course__topbar__search" method="get">
-			<input type="search" name="c_search" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php echo esc_attr( $settings['placeholder'] ); ?>">
+			<input type="search" name="c_search" value="<?php
+			echo esc_attr( get_search_query() ); ?>" placeholder="<?php
+			echo esc_attr( $settings['placeholder'] ); ?>">
 			<button type="submit">
-				<?php Icons_Manager::render_icon( $settings['search_icon'] ); ?>
+				<?php
+				Icons_Manager::render_icon( $settings['search_icon'] ); ?>
 			</button>
 		</form>
 		<?php
 	}
 
 	public function render_loop_footer( $filter, $total_rows, $settings ) {
-		$ajax_pagination = in_array( $settings['pagination_type'], array( 'load_more_on_click', 'load_more_infinite_scroll' ), true );
+		$ajax_pagination = in_array( $settings['pagination_type'],
+			array( 'load_more_on_click', 'load_more_infinite_scroll' ), true );
 
 		if ( '' === $settings['pagination_type'] ) {
 			return;
@@ -882,10 +903,11 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		}
 
 		$current_page = $this->get_current_page( $settings );
-		$next_page = intval( $current_page ) + 1;
+		$next_page    = intval( $current_page ) + 1;
 
 		if ( $ajax_pagination ) {
 			$this->render_load_more_pagination( $settings, $load_more_type, $paged, $page_limit, $next_page );
+
 			return;
 		}
 
@@ -898,7 +920,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 				'total'              => $page_limit,
 				'prev_next'          => false,
 				'show_all'           => 'yes' !== $settings['pagination_numbers_shorten'],
-				'before_page_number' => '<span class="elementor-screen-only">' . esc_html__( 'Page', 'thim-elementor-kit' ) . '</span>',
+				'before_page_number' => '<span class="elementor-screen-only">' . esc_html__( 'Page',
+						'thim-elementor-kit' ) . '</span>',
 			);
 
 			if ( is_singular() && ! is_front_page() ) {
@@ -921,8 +944,10 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 			$links[] = $prev_next['next'];
 		}
 		?>
-		<nav class="thim-ekits-archive-course__pagination" aria-label="<?php esc_attr_e( 'Pagination', 'thim-elementor-kit' ); ?>">
-			<?php echo wp_kses_post( implode( PHP_EOL, $links ) ); ?>
+		<nav class="thim-ekits-archive-course__pagination" aria-label="<?php
+		esc_attr_e( 'Pagination', 'thim-elementor-kit' ); ?>">
+			<?php
+			echo wp_kses_post( implode( PHP_EOL, $links ) ); ?>
 		</nav>
 		<?php
 	}
@@ -944,7 +969,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 				$next_page = 1;
 			}
 
-			$return['prev'] = sprintf( $link_template, 'prev', $this->get_wp_link_page( $next_page ), $settings['pagination_prev_label'] );
+			$return['prev'] = sprintf( $link_template, 'prev', $this->get_wp_link_page( $next_page ),
+				$settings['pagination_prev_label'] );
 		} else {
 			$return['prev'] = sprintf( $disabled_template, 'prev', $settings['pagination_prev_label'] );
 		}
@@ -952,7 +978,8 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		$next_page = intval( $paged ) + 1;
 
 		if ( $next_page <= $page_limit ) {
-			$return['next'] = sprintf( $link_template, 'next', $this->get_wp_link_page( $next_page ), $settings['pagination_next_label'] );
+			$return['next'] = sprintf( $link_template, 'next', $this->get_wp_link_page( $next_page ),
+				$settings['pagination_next_label'] );
 		} else {
 			$return['next'] = sprintf( $disabled_template, 'next', $settings['pagination_next_label'] );
 		}
@@ -980,10 +1007,12 @@ class Thim_Ekit_Widget_Archive_Course extends Thim_Ekits_Course_Base {
 		$url        = get_permalink();
 
 		if ( $i > 1 ) {
-			if ( '' === get_option( 'permalink_structure' ) || in_array( $post->post_status, array( 'draft', 'pending' ) ) ) {
+			if ( '' === get_option( 'permalink_structure' ) || in_array( $post->post_status,
+					array( 'draft', 'pending' ) ) ) {
 				$url = add_query_arg( 'page', $i, $url );
 			} elseif ( get_option( 'show_on_front' ) === 'page' && (int) get_option( 'page_on_front' ) === $post->ID ) {
-				$url = trailingslashit( $url ) . user_trailingslashit( "$wp_rewrite->pagination_base/" . $i, 'single_paged' );
+				$url = trailingslashit( $url ) . user_trailingslashit( "$wp_rewrite->pagination_base/" . $i,
+						'single_paged' );
 			} else {
 				$url = trailingslashit( $url ) . user_trailingslashit( $i, 'single_paged' );
 			}

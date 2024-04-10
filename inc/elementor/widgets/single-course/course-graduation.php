@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -150,8 +151,10 @@ class Thim_Ekit_Widget_Course_Graduation extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		?>
 
-		<div class="thim-ekit-single-course__graduation <?php echo esc_attr( $graduation === 'passed' ? 'thim-ekit-single-course__graduation--passed' : ( $graduation === 'failed' ? 'thim-ekit-single-course__graduation--failed' : '' ) ); ?>">
-			<span><?php learn_press_course_grade_html( $graduation ); ?></span>
+		<div class="thim-ekit-single-course__graduation <?php
+		echo esc_attr( $graduation === 'passed' ? 'thim-ekit-single-course__graduation--passed' : ( $graduation === 'failed' ? 'thim-ekit-single-course__graduation--failed' : '' ) ); ?>">
+			<span><?php
+				learn_press_course_grade_html( $graduation ); ?></span>
 		</div>
 
 		<?php

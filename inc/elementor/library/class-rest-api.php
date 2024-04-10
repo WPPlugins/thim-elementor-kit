@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor\Library;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -19,7 +20,7 @@ class Rest_API {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_templates' ),
-				'permission_callback' => function() {
+				'permission_callback' => function () {
 					return current_user_can( 'edit_posts' );
 				},
 			)
@@ -31,7 +32,7 @@ class Rest_API {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'import' ),
-				'permission_callback' => function() {
+				'permission_callback' => function () {
 					return current_user_can( 'edit_posts' );
 				},
 			)
@@ -143,4 +144,5 @@ class Rest_API {
 		}
 	}
 }
+
 Rest_API::instance();

@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 class Structured_Data {

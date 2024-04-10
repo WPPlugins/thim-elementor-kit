@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\SingleCourseItem;
 
 use Thim_EL_Kit\Custom_Post_Type;
@@ -196,7 +197,10 @@ class Init extends Modules {
 			$is_active = \Elementor\Plugin::instance()->experiments->is_feature_active( NestedElementsModule::EXPERIMENT_NAME );
 
 			if ( ! $is_active ) {
-				throw new \Exception( sprintf( __( 'Please enable <b>Nested Elements</b> in Elementor > Settings > Features: %s', 'thim-elementor-kit' ), '<a href="' . admin_url( 'admin.php?page=elementor#tab-experiments' ) . '" target="_blank" rel="noopener">' . __( 'Go to Settings', 'thim-elementor-kit' ) . '</a>' ) );
+				throw new \Exception( sprintf( __( 'Please enable <b>Nested Elements</b> in Elementor > Settings > Features: %s',
+					'thim-elementor-kit' ),
+					'<a href="' . admin_url( 'admin.php?page=elementor#tab-experiments' ) . '" target="_blank" rel="noopener">' . __( 'Go to Settings',
+						'thim-elementor-kit' ) . '</a>' ) );
 			}
 		}
 	}
@@ -267,4 +271,5 @@ class Init extends Modules {
 		}
 	}
 }
+
 Init::instance();

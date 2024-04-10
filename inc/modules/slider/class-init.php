@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\Slider;
 
 use Thim_EL_Kit\SingletonTrait;

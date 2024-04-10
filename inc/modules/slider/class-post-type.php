@@ -95,7 +95,7 @@ class Post_Type {
 		$post_type = self::CPT;
 		$taxonomy  = self::TAXONOMY;
 		if ( $typenow == $post_type ) {
-			$selected      = isset( $_GET[$taxonomy] ) ? $_GET[$taxonomy] : '';
+			$selected      = isset( $_GET[ $taxonomy ] ) ? $_GET[ $taxonomy ] : '';
 			$info_taxonomy = get_taxonomy( $taxonomy );
 			wp_dropdown_categories( array(
 				'show_option_all' => sprintf( __( 'All %s', 'thim-elementor-kit' ), $info_taxonomy->label ),
@@ -114,9 +114,9 @@ class Post_Type {
 		$post_type = self::CPT;
 		$taxonomy  = self::TAXONOMY;
 		$q_vars    = &$query->query_vars;
-		if ( $pagenow == 'edit.php' && isset( $q_vars['post_type'] ) && $q_vars['post_type'] == $post_type && isset( $q_vars[$taxonomy] ) && is_numeric( $q_vars[$taxonomy] ) && $q_vars[$taxonomy] != 0 ) {
-			$term              = get_term_by( 'id', $q_vars[$taxonomy], $taxonomy );
-			$q_vars[$taxonomy] = $term->slug;
+		if ( $pagenow == 'edit.php' && isset( $q_vars['post_type'] ) && $q_vars['post_type'] == $post_type && isset( $q_vars[ $taxonomy ] ) && is_numeric( $q_vars[ $taxonomy ] ) && $q_vars[ $taxonomy ] != 0 ) {
+			$term                = get_term_by( 'id', $q_vars[ $taxonomy ], $taxonomy );
+			$q_vars[ $taxonomy ] = $term->slug;
 		}
 	}
 }

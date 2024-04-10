@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -88,10 +89,10 @@ class Thim_Ekit_Widget_Course_Close_Sidebar extends Widget_Base {
 				'default'   => 14,
 				'min'       => 0,
 				'step'      => 1,
- 				'selectors' => [
+				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-toggle-sidebar i'   => 'font-size: {{SIZE}}px;',
 					'{{WRAPPER}} .thim-ekit-toggle-sidebar svg' => 'width: {{SIZE}}px;',
- 				],
+				],
 			]
 		);
 
@@ -155,7 +156,7 @@ class Thim_Ekit_Widget_Course_Close_Sidebar extends Widget_Base {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .thim-ekit-toggle-sidebar i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-toggle-sidebar i'        => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekit-toggle-sidebar svg path' => 'stroke: {{VALUE}}; fill: {{VALUE}};',
 				],
 			]
@@ -251,17 +252,18 @@ class Thim_Ekit_Widget_Course_Close_Sidebar extends Widget_Base {
 
 		$this->end_controls_section();
 	}
+
 	public function render() {
 		do_action( 'thim-ekit/modules/single-course-item/before-preview-query' );
 
 		$settings = $this->get_settings_for_display();
 		echo '<label for="sidebar-toggle" class="thim-ekit-toggle-sidebar">';
-			echo '<span class="icon-open">';
-				Icons_Manager::render_icon( $settings['icon_open'], [ 'aria-hidden' => 'true' ] );
-			echo '</span>';
-			echo '<span class="icon-close">';
-				Icons_Manager::render_icon( $settings['icon_close'], [ 'aria-hidden' => 'true' ] );
-			echo '</span>';
+		echo '<span class="icon-open">';
+		Icons_Manager::render_icon( $settings['icon_open'], [ 'aria-hidden' => 'true' ] );
+		echo '</span>';
+		echo '<span class="icon-close">';
+		Icons_Manager::render_icon( $settings['icon_close'], [ 'aria-hidden' => 'true' ] );
+		echo '</span>';
 		echo '</label><input type="checkbox" id="sidebar-toggle" title="Show/Hide curriculum" />';
 
 		do_action( 'thim-ekit/modules/single-course-item/after-preview-query' );

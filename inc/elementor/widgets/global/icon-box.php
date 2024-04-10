@@ -3,11 +3,15 @@
 namespace Elementor;
 
 // Exit if accessed directly
+use Thim_EL_Kit\GroupControlTrait;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
+	use GroupControlTrait;
+
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
 	}
@@ -139,7 +143,6 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 	}
 
 	protected function register_style_icons() {
-
 		$this->start_controls_section(
 			'icon_group',
 			[
@@ -174,6 +177,7 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 				'default'     => 'icon',
 			]
 		);
+
 		$this->add_control(
 			'iconbox_image',
 			[
@@ -209,6 +213,7 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 				],
 			]
 		);
+
 		$this->add_responsive_control(
 			'icon_size',
 			[
@@ -251,7 +256,30 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 				],
 			]
 		);
+
+		$this->add_control(
+			'draw_icon',
+			[
+				'label'       => esc_html__( 'SVG Draw', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'label_on'    => esc_html__( 'Yes', 'thim-elementor-kit' ),
+				'label_off'   => esc_html__( 'No', 'thim-elementor-kit' ),
+				'default'     => 'no',
+				'description' => esc_html__( 'Working when icon is SVG', 'thim-elementor-kit' ),
+				'condition'   => [
+					'iconbox_img_icon' => 'icon',
+				],
+			]
+		);
+
 		$this->end_controls_section();
+		// Style for draw svg
+		$this->register_style_draw_icon(
+			[
+				'iconbox_img_icon' => 'icon',
+				'draw_icon'        => 'yes'
+			]
+		);
 
 		$this->start_controls_section(
 			'icon_setting',
@@ -474,6 +502,7 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 		$this->end_controls_section();
 	}
 
+
 	protected function register_style_link() {
 		$this->start_controls_section(
 			'read_more_group',
@@ -497,8 +526,8 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 				'placeholder'   => __( 'https://your-link.com', 'thim-elementor-kit' ),
 				'show_external' => true,
 				'default'       => [
-					'url'         => '',
- 				],
+					'url' => '',
+				],
 				'condition'     => [
 					'enable_link' => 'yes',
 				]
@@ -684,8 +713,31 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 		} else {
 			$html = $html_icon;
 		}
+		if ( isset( $settings['draw_icon'] ) && $settings['draw_icon'] ) {
+			$svg_options = [
+				'fill'      => $settings['svg_fill'] === 'after' ? 'fill-svg' : '',
+				'loop'      => $settings['svg_loop'] ? esc_attr( $settings['svg_loop'] ) : 'no',
+				'offset'    => esc_attr( $settings['svg_draw_offset'] ),
+				'direction' => esc_attr( $settings['svg_direction'] ),
+				'speed'     => esc_attr( $settings['svg_draw_speed'] ),
+			];
+			$this->add_render_attribute( 'boxes-icon', [
+					'class'         => [
+						'boxes-icon icon-svg-draw',
+						esc_attr( $settings['svg_animation_on'] ),
+						$settings['svg_fill'] === 'before' ? 'fill-svg' : ''
+					],
+					'data-settings' => wp_json_encode( $svg_options )
+				]
+			);
+		} else {
+			$this->add_render_attribute( 'boxes-icon', [
+					'class' => [ 'boxes-icon' ],
+				]
+			);
+		}
 
-		return $html ? '<div class="boxes-icon">' . $html . '</div>' : '';
+		return $html ? '<div ' . $this->get_render_attribute_string( 'boxes-icon' ) . '>' . $html . '</div>' : '';
 	}
 
 	protected function render_link() {
@@ -698,7 +750,7 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 		}
 
 		return $this->get_render_attribute_string( 'link-widget' ) ? '<a ' .
-			$this->get_render_attribute_string( 'link-widget' ) . '>' : '';
+		                                                             $this->get_render_attribute_string( 'link-widget' ) . '>' : '';
 	}
 
 	protected function render() {
@@ -718,10 +770,9 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 		parent::render_title( $settings, $open_link_title, $close_link_title );
 		// show button read more
 		if ( $settings['link_opt'] == 'read_more' && $this->render_link() && $settings['read_text'] ) {
-			echo '<div class="iconbox-read">' . $this->render_link() . $settings['read_text'] . '</a></div>';
+			echo '<div class="iconbox-read">' . $this->render_link() . wp_kses_post( $settings['read_text'] ) . '</a></div>';
 		}
 		echo '</div>';
 		echo '</div>';
-
 	}
 }

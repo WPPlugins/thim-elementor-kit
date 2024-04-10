@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 class Thim_Ekit_Widget_Course_Image extends Widget_Base {
@@ -367,8 +368,8 @@ class Thim_Ekit_Widget_Course_Image extends Widget_Base {
 
 		<div class="thim-ekit-single-course__image">
 			<?php
-				echo apply_filters( 'thim-ekit/single-course/thumbnail',  wp_kses_post( $thumbnail_html ));
-			 ?>
+			echo apply_filters( 'thim-ekit/single-course/thumbnail', wp_kses_post( $thumbnail_html ) );
+			?>
 		</div>
 
 		<?php

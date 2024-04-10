@@ -44,7 +44,8 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				'placeholder' => esc_html__( 'Add your {{text here}}', 'thim-elementor-kit' ),
 				'default'     => esc_html__( 'Add your {{text here}}', 'thim-elementor-kit' ),
 				'label_block' => true,
-				'description' => esc_html__( '"Focused Title" Settings will be worked, If you use this {{something}} format', 'thim-elementor-kit' ),
+				'description' => esc_html__( '"Focused Title" Settings will be worked, If you use this {{something}} format',
+					'thim-elementor-kit' ),
 			]
 		);
 
@@ -143,28 +144,7 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				'default' => 'after_title',
 			]
 		);
-		$this->add_control(
-			'sub_title_tag',
-			[
-				'label'     => esc_html__( 'Sub Title HTML Tag', 'thim-elementor-kit' ),
-				'type'      => Controls_Manager::SELECT,
-				'options'   => [
-					'h1'   => 'H1',
-					'h2'   => 'H2',
-					'h3'   => 'H3',
-					'h4'   => 'H4',
-					'h5'   => 'H5',
-					'h6'   => 'H6',
-					'div'  => 'div',
-					'span' => 'span',
-					'p'    => 'p',
-				],
-				'default'   => 'h3',
-				'condition' => [
-					'sub_title_show' => 'yes'
-				]
-			]
-		);
+
 		$this->end_controls_section();
 
 		//Title Description
@@ -194,7 +174,8 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 				],
 				'rows'        => 10,
 				'label_block' => true,
-				'default'     => esc_html__( 'A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradise ', 'thim-elementor-kit' ),
+				'default'     => esc_html__( 'A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradise ',
+					'thim-elementor-kit' ),
 				'placeholder' => esc_html__( 'Description', 'thim-elementor-kit' ),
 				'condition'   => [
 					'show_desc' => 'yes'
@@ -701,42 +682,42 @@ class Thim_Ekit_Widget_Heading extends Widget_Base {
 			$seperator .= '</span>';
 		}
 		//seperator
-		if ( $settings ['seperator_position'] == 'top' ) {
+		if ( $settings['seperator_position'] == 'top' ) {
 			print_r( $seperator );
 		}
-
+		$sub_tag = Utils::validate_html_tag($settings['sub_tag']);
 		if ( $settings['sub_position'] == 'before_title' && isset( $settings['sub_heading'] ) && $settings['sub_heading'] <> '' ) {
-			echo '<' . $settings['sub_tag'] . ' class="sub-heading">' . wp_kses_post( $settings['sub_heading'] ) . '</' .
-				$settings['sub_tag'] . '>';
+			echo sprintf('<%s class="sub-heading">%s</%s>', $sub_tag, wp_kses_post($settings['sub_heading']), $sub_tag);
 		}
 
 		if ( isset( $settings['title'] ) && $settings['title'] ) {
 			//seperator
-			if ( $settings ['seperator_position'] == 'before' ) {
+			if ( $settings['seperator_position'] == 'before' ) {
 				print_r( $seperator );
 			}
-
-			echo '<' . $settings['size'] . ' class="' . esc_attr( $class_title ) . '">' . $open_url . str_replace(
-					array( '{{', '}}' ), array( '<span>', '</span>' ), $settings['title'] ) . $close_url . '</' .
-				$settings['size']
-				. '>';
+			$size_tag = Utils::validate_html_tag($settings['size']);
+			echo sprintf('<%s class="%s">',$size_tag, esc_attr($class_title));
+			echo $open_url . str_replace( array( '{{', '}}' ), array( '<span>', '</span>' ),
+					wp_kses_post( $settings['title'] ) ) . $close_url;
+			echo sprintf('</%s>', $size_tag  );
 			//seperator
-			if ( $settings ['seperator_position'] == 'after' ) {
+			if ( $settings['seperator_position'] == 'after' ) {
 				print_r( $seperator );
 			}
 		}
 		if ( $settings['sub_position'] == 'after_title' && isset( $settings['sub_heading'] ) && $settings['sub_heading'] <> '' ) {
-			echo '<' . $settings['sub_tag'] . ' class="sub-heading">' . wp_kses_post( $settings['sub_heading'] ) . '</' . $settings['sub_tag'] . '>';
+			echo sprintf('<%s class="sub-heading">%s</%s>', $sub_tag, wp_kses_post($settings['sub_heading']), $sub_tag);
 		}
-
-		if ( ( ! empty( $settings['desc'] ) ) && ( $settings['show_desc'] == 'yes' ) ):
+		if ( ( ! empty( $settings['desc'] ) ) && ( $settings['show_desc'] == 'yes' ) ) :
 			?>
 			<div class='desc'>
-				<?php echo wp_kses_post( $settings['desc'] ); ?>
+				<?php
+				echo wp_kses_post( $settings['desc'] ); ?>
 			</div>
-		<?php endif;
+		<?php
+		endif;
 		//seperator
-		if ( $settings ['seperator_position'] == 'bottom' ) {
+		if ( $settings['seperator_position'] == 'bottom' ) {
 			print_r( $seperator );
 		}
 	}

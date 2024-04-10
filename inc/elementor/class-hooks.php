@@ -1,10 +1,12 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor;
 
 use Thim_EL_Kit\SingletonTrait;
 use Thim_EL_Kit\LoginRegisterTrait;
 use Thim_EL_Kit\Settings;
 use Elementor\Plugin;
+
 class Hooks {
 	use SingletonTrait;
 	use LoginRegisterTrait;
@@ -39,7 +41,8 @@ class Hooks {
 		// redirect if register success if not set auto login when register
 		add_action( 'register_new_user', array( $this, 'register_verify_mail_success_redirect' ), 999999 );
 
-		add_filter( 'wp_new_user_notification_email', array( $this, 'message_set_password_when_not_auto_login' ), 999999, 2 );
+		add_filter( 'wp_new_user_notification_email', array( $this, 'message_set_password_when_not_auto_login' ),
+			999999, 2 );
 		/*** End register user */
 
 		/*** Reset password */
@@ -49,7 +52,6 @@ class Hooks {
 
 		/*** Override message send mail with case auto-login */
 		add_filter( 'password_change_email', array( $this, 'message_when_user_register_auto_login' ), 999999, 1 );
-
 	}
 
 	public function add_dark_mode_styles() {
@@ -69,7 +71,7 @@ class Hooks {
 			}
 			if ( ! empty( $options['elementorThemeColors'] ) ) {
 				foreach ( $options['elementorThemeColors'] as $key => $value ) {
-					$styles .=  $key . ': ' . $value . ';';
+					$styles .= $key . ': ' . $value . ';';
 				}
 			}
 
@@ -86,7 +88,7 @@ class Hooks {
 			?>
 			<style>
 				.thim-ekit-dark-mode body {
-					<?php echo esc_html( $styles ); ?>
+				<?php echo esc_html( $styles ); ?>
 				}
 			</style>
 			<?php
@@ -102,18 +104,18 @@ class Hooks {
 		// Add script to head.
 		?>
 		<script>
-			(function () {
+			( function() {
 				'use strict';
 				var storageKey = 'thimEkitDarkMode';
 				var classNameDark = 'thim-ekit-dark-mode';
 				var classNameLight = 'thim-ekit-light-mode';
-				var darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+				var darkModeMediaQuery = window.matchMedia( '(prefers-color-scheme: dark)' );
 				var darkModeOn = darkModeMediaQuery.matches;
 				var rootElement = document.documentElement;
 				var localStorageTheme = null;
 
 				try {
-					localStorageTheme = localStorage.getItem(storageKey);
+					localStorageTheme = localStorage.getItem( storageKey );
 				} catch (err) {
 				}
 
@@ -124,30 +126,30 @@ class Hooks {
 				}
 
 				if (darkModeOn) {
-					rootElement.classList.add(classNameDark);
+					rootElement.classList.add( classNameDark );
 				} else {
-					rootElement.classList.add(classNameLight);
+					rootElement.classList.add( classNameLight );
 				}
 
 				function toggleDarkMode() {
-					if (rootElement.classList.contains(classNameDark)) {
-						rootElement.classList.remove(classNameDark);
-						rootElement.classList.add(classNameLight);
+					if (rootElement.classList.contains( classNameDark )) {
+						rootElement.classList.remove( classNameDark );
+						rootElement.classList.add( classNameLight );
 						try {
-							localStorage.setItem(storageKey, 'light');
+							localStorage.setItem( storageKey, 'light' );
 						} catch (err) {
 						}
 					} else {
-						rootElement.classList.remove(classNameLight);
-						rootElement.classList.add(classNameDark);
+						rootElement.classList.remove( classNameLight );
+						rootElement.classList.add( classNameDark );
 						try {
-							localStorage.setItem(storageKey, 'dark');
+							localStorage.setItem( storageKey, 'dark' );
 						} catch (err) {
 						}
 					}
 				}
 
-				function handleDarkModeChange(e) {
+				function handleDarkModeChange( e ) {
 					if (e.matches) {
 						toggleDarkMode();
 					} else {
@@ -155,23 +157,23 @@ class Hooks {
 					}
 				}
 
-				darkModeMediaQuery.addListener(handleDarkModeChange);
+				darkModeMediaQuery.addListener( handleDarkModeChange );
 
-				document.addEventListener('DOMContentLoaded', function () {
-					var darkModeToggle = document.querySelector('.dark-mode-toggle');
+				document.addEventListener( 'DOMContentLoaded', function() {
+					var darkModeToggle = document.querySelector( '.dark-mode-toggle' );
 					if (darkModeToggle) {
-						darkModeToggle.addEventListener('click', toggleDarkMode);
+						darkModeToggle.addEventListener( 'click', toggleDarkMode );
 					}
-				});
-			})();
+				} );
+			} )();
 		</script>
 		<?php
 	}
 
 	public function init_ajax_hooks() {
- 		add_action( 'wp_ajax_thim_load_content', array( $this, 'ajax_load_content_course' ) );
+		add_action( 'wp_ajax_thim_load_content', array( $this, 'ajax_load_content_course' ) );
 		add_action( 'wp_ajax_nopriv_thim_load_content', array( $this, 'ajax_load_content_course' ) );
- 	}
+	}
 
 	public function ajax_load_content_course() {
 		ob_start();
@@ -186,7 +188,8 @@ class Hooks {
 			include THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/list-course.php';
 		}
 		$list_course = new \Elementor\Thim_Ekit_Widget_List_Course();
-		$settings    = $this->get_widget_settings( intval( $params['page_id'] ), sanitize_text_field( $params['widget_id'] ) );
+		$settings    = $this->get_widget_settings( intval( $params['page_id'] ),
+			sanitize_text_field( $params['widget_id'] ) );
 		$list_course->render_data_content_tab( $settings, $cat_id );
 		$html = ob_get_contents();
 
@@ -196,7 +199,8 @@ class Hooks {
 
 		wp_die();
 	}
- 	public static function get_widget_settings( $page_id, $widget_id ) {
+
+	public static function get_widget_settings( $page_id, $widget_id ) {
 		$document = Plugin::$instance->documents->get( $page_id );
 		$settings = array();
 		if ( $document ) {
@@ -216,13 +220,12 @@ class Hooks {
 	/**
 	 * Get Widget data.
 	 *
-	 * @param array  $elements Element array.
-	 * @param string $form_id  Element ID.
+	 * @param array $elements Element array.
+	 * @param string $form_id Element ID.
 	 *
 	 * @return bool|array
 	 */
 	public static function element_recursive( $elements, $form_id ) {
-
 		foreach ( $elements as $element ) {
 			if ( $form_id === $element['id'] ) {
 				return $element;
@@ -240,4 +243,5 @@ class Hooks {
 		return false;
 	}
 }
+
 Hooks::instance();

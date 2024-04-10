@@ -72,7 +72,7 @@ class Custom_Post_Type {
 		<div id="thim-elementor-tabs-wrapper" class="nav-tab-wrapper">
 			<?php
 			foreach ( $tabs as $tab_id => $tab ) {
-				$active_tab = ( ( isset( $_GET[self::TYPE] ) && $tab_id === sanitize_text_field( wp_unslash( $_GET[self::TYPE] ) ) ) || ( ! isset( $_GET[self::TYPE] ) && 'templates' === $tab_id ) ) ? $tab_id : '';
+				$active_tab = ( ( isset( $_GET[ self::TYPE ] ) && $tab_id === sanitize_text_field( wp_unslash( $_GET[ self::TYPE ] ) ) ) || ( ! isset( $_GET[ self::TYPE ] ) && 'templates' === $tab_id ) ) ? $tab_id : '';
 
 				$active = ( $active_tab === $tab_id ) ? ' nav-tab-active' : '';
 
@@ -116,7 +116,10 @@ class Custom_Post_Type {
 					}
 				}
 
-				echo ! empty( $this->tabs[$type] ) ? sprintf( '<a href="%1s">%2s</a>', esc_url( $this->tabs[$type]['url'] ), esc_html( $this->tabs[$type]['name'] . $item_post_type )  ) : esc_html__( 'Unsupported', 'thim-elementor-kit' );
+				echo ! empty( $this->tabs[ $type ] ) ? sprintf( '<a href="%1s">%2s</a>',
+					esc_url( $this->tabs[ $type ]['url'] ),
+					esc_html( $this->tabs[ $type ]['name'] . $item_post_type ) ) : esc_html__( 'Unsupported',
+					'thim-elementor-kit' );
 
 				break;
 
@@ -138,12 +141,12 @@ class Custom_Post_Type {
 				?>
 				<span class="thim-ekit-shortcode-column">
 					<input type="text" onfocus="this.select();" readonly="readonly"
-						   value="<?php echo esc_attr( $shortcode ); ?>">
+						   value="<?php
+						   echo esc_attr( $shortcode ); ?>">
 				</span>
 				<?php
 				break;
 		}
-
 	}
 
 	public function admin_post_filter( $query ) {
@@ -151,10 +154,10 @@ class Custom_Post_Type {
 			return;
 		}
 
-		$current_tab = ! empty( $_REQUEST[self::TYPE] ) ? sanitize_text_field( wp_unslash( $_REQUEST[self::TYPE] ) ) : '';
+		$current_tab = ! empty( $_REQUEST[ self::TYPE ] ) ? sanitize_text_field( wp_unslash( $_REQUEST[ self::TYPE ] ) ) : '';
 
-		if ( isset( $query->query_vars[self::TYPE] ) && '-1' === $query->query_vars[self::TYPE] ) {
-			unset( $query->query_vars[self::TYPE] );
+		if ( isset( $query->query_vars[ self::TYPE ] ) && '-1' === $query->query_vars[ self::TYPE ] ) {
+			unset( $query->query_vars[ self::TYPE ] );
 		}
 
 		if ( empty( $current_tab ) ) {
@@ -180,10 +183,10 @@ class Custom_Post_Type {
 	public function change_admin_menu() {
 		global $submenu;
 
-		if ( ! isset( $submenu[self::ADMIN_MENU_SLUG] ) ) {
+		if ( ! isset( $submenu[ self::ADMIN_MENU_SLUG ] ) ) {
 			return;
 		}
-		$template_submenu = &$submenu[self::ADMIN_MENU_SLUG];
+		$template_submenu = &$submenu[ self::ADMIN_MENU_SLUG ];
 
 		// If current use can 'Add New' - move the menu to end, and add the '#add_new' anchor.
 		if ( isset( $template_submenu[10][2] ) ) {
@@ -206,7 +209,8 @@ class Custom_Post_Type {
 		if ( $post->post_type === self::CPT ) {
 			$elementor_modules  = \Elementor\Plugin::$instance->modules_manager->get_modules( 'page-templates' );
 			$elementor_template = $elementor_modules->get_template_path( $elementor_modules::TEMPLATE_CANVAS );
-			$elementor_template = apply_filters( 'thim_ekit/post_type/single_template/override', $elementor_template, $post );
+			$elementor_template = apply_filters( 'thim_ekit/post_type/single_template/override', $elementor_template,
+				$post );
 
 			if ( file_exists( $elementor_template ) ) {
 				return $elementor_template;

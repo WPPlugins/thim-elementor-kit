@@ -11,34 +11,61 @@ use Elementor\Icons_Manager;
 
 trait GroupControlTrait {
 
-	public function render_load_more_pagination( $settings, $load_more_type, $paged = 1, $page_limit = 1, $next_page = '' ) {
+	public function render_load_more_pagination(
+		$settings,
+		$load_more_type,
+		$paged = 1,
+		$page_limit = 1,
+		$next_page = ''
+	) {
 		?>
-			<div class="thim-ekits-archive__loadmore-data" data-page="<?php echo absint( $paged ); ?>" data-max-page="<?php echo absint( $page_limit ); ?>" data-next-page="<?php echo esc_url( $this->get_wp_link_page( $next_page ) ); ?>" data-infinity-scroll="<?php echo absint( $settings['pagination_type'] === 'load_more_infinite_scroll' ); ?>"></div>
-			<div class="thim-ekits-archive__loadmore-button">
-				<?php if ( 'load_more_on_click' === $load_more_type ) : ?>
-					<a class="thim-ekits-archive__loadmore-btn" href="#">
-						<?php if ( ! empty( $settings['load_more_selected_icon']['value'] ) && $settings['load_more_icon_align'] === 'left' ) : ?>
-							<span class="thim-ekits-archive__loadmore-icon">
-								<?php Icons_Manager::render_icon( $settings['load_more_selected_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+		<div class="thim-ekits-archive__loadmore-data" data-page="<?php
+		echo absint( $paged ); ?>"
+			 data-max-page="<?php
+			 echo absint( $page_limit ); ?>"
+			 data-next-page="<?php
+			 echo esc_url( $this->get_wp_link_page( $next_page ) ); ?>"
+			 data-infinity-scroll="<?php
+			 echo absint( $settings['pagination_type'] === 'load_more_infinite_scroll' ); ?>"></div>
+		<div class="thim-ekits-archive__loadmore-button">
+			<?php
+			if ( 'load_more_on_click' === $load_more_type ) : ?>
+				<a class="thim-ekits-archive__loadmore-btn" href="#">
+					<?php
+					if ( ! empty( $settings['load_more_selected_icon']['value'] ) && $settings['load_more_icon_align'] === 'left' ) : ?>
+						<span class="thim-ekits-archive__loadmore-icon">
+								<?php
+								Icons_Manager::render_icon( $settings['load_more_selected_icon'],
+									array( 'aria-hidden' => 'true' ) ); ?>
 							</span>
-						<?php endif; ?>
+					<?php
+					endif; ?>
 
-						<?php echo esc_html( $settings['load_more_button_text'] ); ?>
+					<?php
+					echo esc_html( $settings['load_more_button_text'] ); ?>
 
-						<?php if ( ! empty( $settings['load_more_selected_icon']['value'] ) && $settings['load_more_icon_align'] === 'right' ) : ?>
-							<span class="thim-ekits-archive__loadmore-icon">
-								<?php Icons_Manager::render_icon( $settings['load_more_selected_icon'], array( 'aria-hidden' => 'true' ) ); ?>
+					<?php
+					if ( ! empty( $settings['load_more_selected_icon']['value'] ) && $settings['load_more_icon_align'] === 'right' ) : ?>
+						<span class="thim-ekits-archive__loadmore-icon">
+								<?php
+								Icons_Manager::render_icon( $settings['load_more_selected_icon'],
+									array( 'aria-hidden' => 'true' ) ); ?>
 							</span>
-						<?php endif; ?>
-					</a>
-				<?php endif; ?>
+					<?php
+					endif; ?>
+				</a>
+			<?php
+			endif; ?>
 
-				<?php if ( ! empty( $settings['load_more_spinner']['value'] ) ) : ?>
-					<div class="thim-ekits-archive__loadmore-spinner hide">
-						<?php Icons_Manager::render_icon( $settings['load_more_spinner'], array( 'aria-hidden' => 'true' ) ); ?>
-					</div>
-				<?php endif; ?>
-			</div>
+			<?php
+			if ( ! empty( $settings['load_more_spinner']['value'] ) ) : ?>
+				<div class="thim-ekits-archive__loadmore-spinner hide">
+					<?php
+					Icons_Manager::render_icon( $settings['load_more_spinner'], array( 'aria-hidden' => 'true' ) ); ?>
+				</div>
+			<?php
+			endif; ?>
+		</div>
 		<?php
 	}
 
@@ -49,16 +76,23 @@ trait GroupControlTrait {
 			$hiden_nav_mobile = ' hidden-nav-mobile';
 			?>
 			<div
-				class="thim-slider-pagination <?php echo 'thim-' . esc_attr( $settings['slider_show_pagination'] ); ?>"></div>
-		<?php endif; ?>
+				class="thim-slider-pagination <?php
+				echo 'thim-' . esc_attr( $settings['slider_show_pagination'] ); ?>"></div>
+		<?php
+		endif; ?>
 
-		<?php if ( $settings['slider_show_arrow'] ) : ?>
-			<div class="thim-slider-nav thim-slider-nav-prev<?php echo esc_attr( $hiden_nav_mobile ); ?>">
-				<?php Icons_Manager::render_icon( $settings['slider_arrows_left'], array( 'aria-hidden' => 'true' ) ); ?>
+		<?php
+		if ( $settings['slider_show_arrow'] ) : ?>
+			<div class="thim-slider-nav thim-slider-nav-prev<?php
+			echo esc_attr( $hiden_nav_mobile ); ?>">
+				<?php
+				Icons_Manager::render_icon( $settings['slider_arrows_left'], array( 'aria-hidden' => 'true' ) ); ?>
 			</div>
 
-			<div class="thim-slider-nav thim-slider-nav-next<?php echo esc_attr( $hiden_nav_mobile ); ?>">
-				<?php Icons_Manager::render_icon( $settings['slider_arrows_right'], array( 'aria-hidden' => 'true' ) ); ?>
+			<div class="thim-slider-nav thim-slider-nav-next<?php
+			echo esc_attr( $hiden_nav_mobile ); ?>">
+				<?php
+				Icons_Manager::render_icon( $settings['slider_arrows_right'], array( 'aria-hidden' => 'true' ) ); ?>
 			</div>
 		<?php
 		endif;
@@ -642,7 +676,6 @@ trait GroupControlTrait {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
-
 	}
 
 	public function _register_setting_slider_nav_style( $condition = null ) {
@@ -839,7 +872,8 @@ trait GroupControlTrait {
 					'size' => 36,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .thim-slider-nav' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-slider-nav'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .thim-slider-nav svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -920,7 +954,8 @@ trait GroupControlTrait {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#fff',
 				'selectors' => array(
-					'{{WRAPPER}} .thim-slider-nav' => 'color: {{VALUE}};fill: {{VALUE}}',
+					'{{WRAPPER}} .thim-slider-nav'          => 'color: {{VALUE}};fill: {{VALUE}}',
+					'{{WRAPPER}} .thim-slider-nav svg path' => 'stroke: {{VALUE}};',
 				),
 			)
 		);
@@ -969,7 +1004,8 @@ trait GroupControlTrait {
 				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .thim-slider-nav:hover' => 'color: {{VALUE}};fill: {{VALUE}}',
+					'{{WRAPPER}} .thim-slider-nav:hover'          => 'color: {{VALUE}};fill: {{VALUE}}',
+					'{{WRAPPER}} .thim-slider-nav:hover svg path' => 'stroke: {{VALUE}};',
 				),
 			)
 		);
@@ -1010,7 +1046,7 @@ trait GroupControlTrait {
 	}
 
 	// Register style Page Navigation
-	public function register_navigation_archive (){
+	public function register_navigation_archive() {
 		$this->start_controls_section(
 			'section_pagination',
 			array(
@@ -1028,7 +1064,8 @@ trait GroupControlTrait {
 					''                          => esc_html__( 'None', 'thim-elementor-kit' ),
 					'numbers'                   => esc_html__( 'Numbers', 'thim-elementor-kit' ),
 					'prev_next'                 => esc_html__( 'Previous/Next', 'thim-elementor-kit' ),
-					'numbers_and_prev_next'     => esc_html__( 'Numbers', 'thim-elementor-kit' ) . ' + ' . esc_html__( 'Previous/Next', 'thim-elementor-kit' ),
+					'numbers_and_prev_next'     => esc_html__( 'Numbers',
+							'thim-elementor-kit' ) . ' + ' . esc_html__( 'Previous/Next', 'thim-elementor-kit' ),
 					'load_more_on_click'        => esc_html__( 'Load on Click', 'thim-elementor-kit' ),
 					'load_more_infinite_scroll' => esc_html__( 'Infinite Scroll', 'thim-elementor-kit' ),
 				),
@@ -1097,15 +1134,15 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_spinner',
 			[
-				'label' => esc_html__( 'Spinner', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::ICONS,
-				'fa4compatibility' => 'icon',
-				'default' => [
-					'value' => 'fas fa-spinner',
+				'label'                  => esc_html__( 'Spinner', 'thim-elementor-kit' ),
+				'type'                   => Controls_Manager::ICONS,
+				'fa4compatibility'       => 'icon',
+				'default'                => [
+					'value'   => 'fas fa-spinner',
 					'library' => 'fa-solid',
 				],
 				'exclude_inline_options' => [ 'svg' ],
-				'recommended' => [
+				'recommended'            => [
 					'fa-solid' => [
 						'spinner',
 						'cog',
@@ -1115,23 +1152,23 @@ trait GroupControlTrait {
 						'circle-notch',
 					],
 				],
-				'skin' => 'inline',
-				'label_block' => false,
-				'condition' => [
+				'skin'                   => 'inline',
+				'label_block'            => false,
+				'condition'              => [
 					'pagination_type' => [
 						'load_more_on_click',
 						'load_more_infinite_scroll',
 					],
 				],
-				'frontend_available' => true,
+				'frontend_available'     => true,
 			]
 		);
 
 		$this->add_control(
 			'load_more_button_heading',
 			[
-				'label' => esc_html__( 'Button', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::HEADING,
+				'label'     => esc_html__( 'Button', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',
@@ -1142,10 +1179,10 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_button_text',
 			[
-				'label' => esc_html__( 'Load More Text', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Load More', 'thim-elementor-kit' ),
-				'ai'          => [
+				'label'     => esc_html__( 'Load More Text', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => esc_html__( 'Load More', 'thim-elementor-kit' ),
+				'ai'        => [
 					'active' => false,
 				],
 				'condition' => [
@@ -1157,23 +1194,23 @@ trait GroupControlTrait {
 		$this->add_responsive_control(
 			'load_more_align',
 			[
-				'label' => esc_html__( 'Alignment', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'flex-start'    => [
+				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => [
+					'flex-start' => [
 						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
-						'icon' => 'eicon-text-align-left',
+						'icon'  => 'eicon-text-align-left',
 					],
-					'center' => [
+					'center'     => [
 						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
-						'icon' => 'eicon-text-align-center',
+						'icon'  => 'eicon-text-align-center',
 					],
-					'flex-end' => [
+					'flex-end'   => [
 						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
-						'icon' => 'eicon-text-align-right',
+						'icon'  => 'eicon-text-align-right',
 					],
 				],
-				'default' => 'center',
+				'default'   => 'center',
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',
 				],
@@ -1186,12 +1223,12 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_selected_icon',
 			[
-				'label' => esc_html__( 'Icon', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::ICONS,
+				'label'            => esc_html__( 'Icon', 'thim-elementor-kit' ),
+				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
-				'skin' => 'inline',
-				'label_block' => false,
-				'condition' => [
+				'skin'             => 'inline',
+				'label_block'      => false,
+				'condition'        => [
 					'pagination_type' => 'load_more_on_click',
 				],
 			]
@@ -1200,15 +1237,15 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_icon_align',
 			[
-				'label' => esc_html__( 'Icon Position', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::SELECT,
-				'default' => 'left',
-				'options' => [
-					'left' => esc_html__( 'Before', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Icon Position', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'left',
+				'options'   => [
+					'left'  => esc_html__( 'Before', 'thim-elementor-kit' ),
 					'right' => esc_html__( 'After', 'thim-elementor-kit' ),
 				],
 				'condition' => [
-					'pagination_type' => 'load_more_on_click',
+					'pagination_type'                 => 'load_more_on_click',
 					'load_more_selected_icon[value]!' => ''
 				],
 			]
@@ -1217,19 +1254,19 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_icon_indent',
 			[
-				'label' => esc_html__( 'Icon Spacing', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Icon Spacing', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'em', 'rem', 'custom' ],
-				'range' => [
+				'range'      => [
 					'px' => [
 						'max' => 50,
 					],
 				],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => '--thim-ekits-archive-loadmore-gap: {{SIZE}}{{UNIT}};',
 				],
-				'condition' => [
-					'pagination_type' => 'load_more_on_click',
+				'condition'  => [
+					'pagination_type'                 => 'load_more_on_click',
 					'load_more_selected_icon[value]!' => ''
 				],
 			]
@@ -1242,8 +1279,8 @@ trait GroupControlTrait {
 		$this->start_controls_section(
 			'section_style_pagination',
 			array(
-				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Pagination', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'pagination_type!' => [
 						'load_more_on_click',
@@ -1289,8 +1326,15 @@ trait GroupControlTrait {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'pagination_typography',
-				'selector' => '{{WRAPPER}} '. $class,
-				'exclude'  => array( 'letter_spacing', 'font_style', 'text_decoration', 'line_height', 'text_transform', 'word_spacing' ),
+				'selector' => '{{WRAPPER}} ' . $class,
+				'exclude'  => array(
+					'letter_spacing',
+					'font_style',
+					'text_decoration',
+					'line_height',
+					'text_transform',
+					'word_spacing'
+				),
 			)
 		);
 
@@ -1314,7 +1358,7 @@ trait GroupControlTrait {
 				'selectors'  => array(
 					"{{WRAPPER}} $class .page-numbers:not(.dots)" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
- 			)
+			)
 		);
 
 		$this->add_responsive_control(
@@ -1478,9 +1522,9 @@ trait GroupControlTrait {
 				),
 				'selectors' => array(
 					"body:not(.rtl) {{WRAPPER}} $class .page-numbers:not(:first-child)" => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
-					"body:not(.rtl) {{WRAPPER}} $class .page-numbers:not(:last-child)" => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
-					"body.rtl {{WRAPPER}} $class .page-numbers:not(:first-child)" => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
-					"body.rtl {{WRAPPER}} $class .page-numbers:not(:last-child)" => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
+					"body:not(.rtl) {{WRAPPER}} $class .page-numbers:not(:last-child)"  => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
+					"body.rtl {{WRAPPER}} $class .page-numbers:not(:first-child)"       => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
+					"body.rtl {{WRAPPER}} $class .page-numbers:not(:last-child)"        => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 );',
 				),
 			)
 		);
@@ -1490,8 +1534,8 @@ trait GroupControlTrait {
 		$this->start_controls_section(
 			'section_pagination_loadmore_style',
 			[
-				'label' => esc_html__( 'Pagination', 'thim-elementor-kit' ),
-				'tab' => Controls_Manager::TAB_STYLE,
+				'label'     => esc_html__( 'Pagination', 'thim-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'pagination_type' => [
 						'load_more_on_click',
@@ -1504,8 +1548,8 @@ trait GroupControlTrait {
 		$this->add_control(
 			'heading_load_more_style_button',
 			[
-				'label' => esc_html__( 'Button Load More', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::HEADING,
+				'label'     => esc_html__( 'Button Load More', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',
 				],
@@ -1515,8 +1559,8 @@ trait GroupControlTrait {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name' => 'heading_load_more_style_typography',
-				'selector' => '{{WRAPPER}} .thim-ekits-archive__loadmore-btn',
+				'name'      => 'heading_load_more_style_typography',
+				'selector'  => '{{WRAPPER}} .thim-ekits-archive__loadmore-btn',
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',
 				],
@@ -1532,7 +1576,7 @@ trait GroupControlTrait {
 		$this->start_controls_tab(
 			'load_more_tab_button_normal',
 			[
-				'label' => esc_html__( 'Normal', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Normal', 'thim-elementor-kit' ),
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',
 				]
@@ -1542,9 +1586,9 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_button_text_color',
 			[
-				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
-				'default' => '',
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'fill: {{VALUE}}; color: {{VALUE}};',
 				],
@@ -1557,9 +1601,9 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_button_bg_color',
 			[
-				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
-				'default' => '',
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'background-color: {{VALUE}};',
 				],
@@ -1574,7 +1618,7 @@ trait GroupControlTrait {
 		$this->start_controls_tab(
 			'load_more_tab_button_hover',
 			[
-				'label' => esc_html__( 'Hover', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Hover', 'thim-elementor-kit' ),
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',
 				],
@@ -1584,10 +1628,10 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_hover_color',
 			[
-				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn:hover, {{WRAPPER}} .thim-ekits-archive__loadmore-btn:focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn:hover, {{WRAPPER}} .thim-ekits-archive__loadmore-btn:focus'         => 'color: {{VALUE}};',
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn:hover svg, {{WRAPPER}} .thim-ekits-archive__loadmore-btn:focus svg' => 'fill: {{VALUE}};',
 				],
 				'condition' => [
@@ -1599,9 +1643,9 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_bg_hover_color',
 			[
-				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
-				'default' => '',
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn:hover, {{WRAPPER}} .thim-ekits-archive__loadmore-btn:focus' => 'background-color: {{VALUE}};',
 				],
@@ -1618,8 +1662,8 @@ trait GroupControlTrait {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			[
-				'name' => 'load_more_border',
-				'selector' => '{{WRAPPER}} .thim-ekits-archive__loadmore-btn',
+				'name'      => 'load_more_border',
+				'selector'  => '{{WRAPPER}} .thim-ekits-archive__loadmore-btn',
 				'separator' => 'before',
 				'condition' => [
 					'pagination_type' => 'load_more_on_click',
@@ -1630,13 +1674,13 @@ trait GroupControlTrait {
 		$this->add_control(
 			'load_more_border_radius',
 			[
-				'label' => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::DIMENSIONS,
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
-				'condition' => [
+				'condition'  => [
 					'pagination_type' => 'load_more_on_click',
 				],
 			]
@@ -1645,14 +1689,14 @@ trait GroupControlTrait {
 		$this->add_responsive_control(
 			'load_more_text_padding',
 			[
-				'label' => esc_html__( 'Padding', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::DIMENSIONS,
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
-				'separator' => 'before',
-				'condition' => [
+				'separator'  => 'before',
+				'condition'  => [
 					'pagination_type' => 'load_more_on_click',
 				],
 			]
@@ -1661,13 +1705,13 @@ trait GroupControlTrait {
 		$this->add_responsive_control(
 			'load_more_margin',
 			[
-				'label' => esc_html__( 'Margin', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::DIMENSIONS,
+				'label'      => esc_html__( 'Margin', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .thim-ekits-archive__loadmore-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
-				'condition' => [
+				'condition'  => [
 					'pagination_type' => 'load_more_on_click',
 				],
 			]
@@ -1675,9 +1719,9 @@ trait GroupControlTrait {
 
 		$this->end_controls_section();
 	}
-	// style for button
-	protected function register_button_style(string $prefix_name, string $selector) {
 
+	// style for button
+	protected function register_button_style( string $prefix_name, string $selector ) {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
@@ -1691,12 +1735,12 @@ trait GroupControlTrait {
 			array(
 				'name'     => "{$prefix_name}_border",
 				'selector' => "{{WRAPPER}} $selector",
-				'exclude'=>['color']
+				'exclude'  => [ 'color' ]
 			)
 		);
 
-		$this->add_control(
-			$prefix_name.'_border_radius',
+		$this->add_responsive_control(
+			$prefix_name . '_border_radius',
 			array(
 				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
 				'type'       => Controls_Manager::DIMENSIONS,
@@ -1710,7 +1754,7 @@ trait GroupControlTrait {
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
-				'name'     => $prefix_name.'_button_box_shadow',
+				'name'     => $prefix_name . '_button_box_shadow',
 				'selector' => "{{WRAPPER}} $selector",
 			)
 		);
@@ -1820,4 +1864,174 @@ trait GroupControlTrait {
 
 		$this->end_controls_tabs();
 	}
+
+	protected function register_style_draw_icon( $condition = null ) {
+		$section_args = [
+			'label' => esc_html__( 'SVG Draw', 'thim-elementor-kit' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		];
+		if ( is_array( $condition ) ) {
+			$section_args['condition'] = $condition;
+		}
+		$this->start_controls_section(
+			'draw_setting', $section_args
+		);
+
+		$this->add_control(
+			'svg_path_thickness',
+			[
+				'label'     => esc_html__( 'Path Thickness', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::NUMBER,
+				'step'      => .1,
+				'min'       => 0,
+				'max'       => 50,
+				'selectors' => [
+					'{{WRAPPER}} .icon-svg-draw svg path'    => 'stroke-width: {{SIZE}};',
+					'{{WRAPPER}} .icon-svg-draw svg circle'  => 'stroke-width: {{SIZE}};',
+					'{{WRAPPER}} .icon-svg-draw svg rect'    => 'stroke-width: {{SIZE}};',
+					'{{WRAPPER}} .icon-svg-draw svg polygon' => 'stroke-width: {{SIZE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'svg_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'thim-elementor-kit' ),
+				'selectors' => [
+					'{{WRAPPER}}  svg path'   => 'stroke:{{VALUE}};',
+					'{{WRAPPER}}  svg circle' => 'stroke:{{VALUE}};',
+					'{{WRAPPER}}  svg rect'   => 'stroke:{{VALUE}};',
+					'{{WRAPPER}} svg polygon' => 'stroke:{{VALUE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'svg_fill',
+			[
+				'label'     => esc_html__( 'SVG Fill Type', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'separator' => 'before',
+				'default'   => 'none',
+				'options'   => [
+					'none'   => esc_html__( 'None', 'thim-elementor-kit' ),
+					'after'  => esc_html__( 'Fill After Draw', 'thim-elementor-kit' ),
+					'before' => esc_html__( 'Fill Before Draw', 'thim-elementor-kit' ),
+				],
+			]
+		);
+		$this->add_control(
+			'svg_fill_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Fill Color', 'thim-elementor-kit' ),
+				'selectors' => [
+					'{{WRAPPER}}  .fill-svg svg path'                 => 'fill:{{VALUE}};',
+					'{{WRAPPER}} .icon-svg-draw.fill-svg svg path'    => 'fill:{{VALUE}};',
+					'{{WRAPPER}} .icon-svg-draw.fill-svg svg circle'  => 'fill:{{VALUE}};',
+					'{{WRAPPER}} .icon-svg-draw.fill-svg svg rect'    => 'fill:{{VALUE}};',
+					'{{WRAPPER}} .icon-svg-draw.fill-svg svg polygon' => 'fill:{{VALUE}};'
+				],
+				'condition' => [
+					'svg_fill!' => 'none'
+				]
+			]
+		);
+
+
+		$this->add_control(
+			'svg_fill_transition',
+			[
+				'label'       => esc_html__( 'Fill Transition', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 0,
+				'condition'   => [
+					'svg_fill!' => 'none'
+				],
+				'selectors'   => [
+					'{{WRAPPER}} .fill-svg svg path' => 'animation-duration: {{SIZE}}s;',
+				],
+				'description' => esc_html__( 'Duration on SVG fills (in seconds)', 'thim-elementor-kit' )
+			]
+		);
+		$this->add_control(
+			'svg_animation_on',
+			[
+				'label'     => esc_html__( 'Animation', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'page-load',
+				'options'   => [
+					'none'        => esc_html__( 'None', 'thim-elementor-kit' ),
+					'page-load'   => esc_html__( 'On Page Load', 'thim-elementor-kit' ),
+					'page-scroll' => esc_html__( 'On Page Scroll', 'thim-elementor-kit' ),
+					'hover'       => esc_html__( 'Mouse Hover', 'thim-elementor-kit' ),
+				],
+				'separator' => 'before'
+			]
+		);
+		$this->add_control(
+			'svg_draw_offset',
+			[
+				'label'       => esc_html__( 'Drawing Start Point', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'max'         => 1000,
+				'step'        => 1,
+				'default'     => 50,
+				'condition'   => [
+					'svg_animation_on' => [ 'page-scroll' ]
+				],
+				'description' => esc_html__( 'The point at which the drawing begins to animate as scrolls down (in pixels).',
+					'thim-elementor-kit' )
+			]
+		);
+
+		$this->add_control(
+			'svg_loop',
+			[
+				'label'        => esc_html__( 'Repeat Drawing', 'thim-elementor-kit' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'thim-elementor-kit' ),
+				'label_off'    => esc_html__( 'No', 'thim-elementor-kit' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'condition'    => [
+					'svg_animation_on' => [ 'page-load' ]
+				]
+			]
+		);
+		$this->add_control(
+			'svg_direction',
+			[
+				'label'     => esc_html__( 'Direction', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'reverse',
+				'options'   => [
+					'reverse' => esc_html__( 'Reverse', 'thim-elementor-kit' ),
+					'restart' => esc_html__( 'Restart', 'thim-elementor-kit' ),
+				],
+				'condition' => [
+					'svg_animation_on' => [ 'page-load' ]
+				]
+			]
+		);
+		$this->add_control(
+			'svg_draw_speed',
+			[
+				'label'     => esc_html__( 'Speed (in ms)', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::NUMBER,
+				'min'       => 1,
+				'max'       => 300,
+				'step'      => 1,
+				'default'   => 20,
+				'condition' => [
+					'svg_animation_on!' => [ 'page-scroll' ]
+				],
+			]
+		);
+
+
+		$this->end_controls_section();
+	}
+
 }

@@ -12,7 +12,7 @@ use \Elementor\Group_Control_Border;
 use \Elementor\Group_Control_Box_Shadow;
 use \Elementor\Group_Control_Typography;
 use \Elementor\Widget_Base;
-use \Elementor\Repeater;
+use \Elementor\Repeater; 
 
 
 class Thim_Ekit_Widget_Image_Accordion extends Widget_Base {
@@ -274,7 +274,6 @@ class Thim_Ekit_Widget_Image_Accordion extends Widget_Base {
 	}
 
 	protected function register_controls_thumbnail_style() {
-
 		$this->start_controls_section(
 			'thumbnail_settings',
 			[
@@ -355,7 +354,6 @@ class Thim_Ekit_Widget_Image_Accordion extends Widget_Base {
 	}
 
 	protected function register_controls_content_style() {
-
 		$this->start_controls_section(
 			'typography_settings',
 			[
@@ -644,50 +642,58 @@ class Thim_Ekit_Widget_Image_Accordion extends Widget_Base {
 		}
 		?>
 		<div class="thim-ekits-image-accordion">
-			<?php foreach ( $settings['img_accordions'] as $key => $img_accordion ): ?>
-				<?php
-				$this->add_render_attribute(
-					'image-accordion-item-' . $key,
-					[
-						'class' => 'thim-ekits-image-accordion__item',
-						'style' => "background-image: url(" . esc_url( $img_accordion['background_img']['url'] ) . ")",
-					]
-				);
-				if ( $img_accordion['is_active'] === 'yes' ) {
-					$this->add_render_attribute( 'image-accordion-item-' . $key, 'class', 'overlay-active' );
-				}
-				?>
-				<div <?php echo $this->get_render_attribute_string( 'image-accordion-item-' . $key ) ?>>
-					<div class="overlay">
-						<div class="overlay-inner">
-							<?php
-							if ( $img_accordion['tittle'] ) {
-								printf( '<%1$s class="title">%2$s</%1$s>', $settings['title_tag'], $img_accordion['tittle'] );
-							}
-							if ( $img_accordion['desc'] ) {
-								printf( '<div class="desc">%1$s</div>', $img_accordion['desc'] );
-							}
+		<?php
+		foreach ( $settings['img_accordions'] as $key => $img_accordion ) : ?>
+			<?php
+			$this->add_render_attribute(
+				'image-accordion-item-' . $key,
+				[
+					'class' => 'thim-ekits-image-accordion__item',
+					'style' => "background-image: url(" . esc_url( $img_accordion['background_img']['url'] ) . ")",
+				]
+			);
+			if ( $img_accordion['is_active'] === 'yes' ) {
+				$this->add_render_attribute( 'image-accordion-item-' . $key, 'class', 'overlay-active' );
+			}
+			?>
+			<div <?php
+			echo $this->get_render_attribute_string( 'image-accordion-item-' . $key ) ?>>
+				<div class="overlay">
+					<div class="overlay-inner">
+					<?php
+					
+					if ( $img_accordion['tittle'] ) {
+						$title_tag = Utils::validate_html_tag($settings['title_tag']);
+						echo sprintf('<%s class="title">%s</%s>', $title_tag, wp_kses_post($img_accordion['tittle']), $title_tag);	
+					}
+					if ( $img_accordion['desc'] ) {
+						printf( '<div class="desc">%1$s</div>', $img_accordion['desc'] );
+					}
 
-							if ( $img_accordion['show_link'] != '' ) {
-								$label_link = '';
-								if ( ! empty( $img_accordion['link']['url'] ) ) {
-									$this->add_link_attributes( 'link-' . $key, $img_accordion['link'] );
-								}
+					if ( $img_accordion['show_link'] != '' ) {
+						$label_link = '';
+						if ( ! empty( $img_accordion['link']['url'] ) ) {
+							$this->add_link_attributes( 'link-' . $key, $img_accordion['link'] );
+						}
 
-								if ( $img_accordion['show_link'] == 'read_more' ) {
-									$this->add_render_attribute( 'link-' . $key, 'class', 'button-read-more' );
-									$label_link = $img_accordion['label_link'];
-								} else {
-									$this->add_render_attribute( 'link-' . $key, 'class', 'read-more' );
-								}
-								?>
-								<a <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'link-' . esc_attr( $key ) ) ); ?>><?php echo esc_attr( $label_link ); ?></a>
-							<?php } ?>
-						</div>
-
-					</div>
+						if ( $img_accordion['show_link'] == 'read_more' ) {
+							$this->add_render_attribute( 'link-' . $key, 'class', 'button-read-more' );
+							$label_link = $img_accordion['label_link'];
+						} else {
+							$this->add_render_attribute( 'link-' . $key, 'class', 'read-more' );
+						}
+						?>
+						<a <?php
+						Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'link-' . esc_attr( $key ) ) ); ?>><?php
+							echo esc_attr( $label_link ); ?></a>
+					<?php
+					} ?>
 				</div>
-			<?php endforeach; ?>
+
+			</div>
+			</div>
+		<?php
+		endforeach; ?>
 		</div>
 		<?php
 	}

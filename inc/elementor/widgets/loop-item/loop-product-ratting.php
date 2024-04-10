@@ -53,7 +53,8 @@ class Thim_Ekit_Widget_Loop_Product_Ratting extends Widget_Base {
 				'label'     => esc_html__( 'Star Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}}.thim-ekits-loop-ratting .star-rating span:before' => 'color: {{VALUE}}',
+					'{{WRAPPER}}.thim-ekits-loop-ratting .star-rating:not(.star-rating-empty) span:before' => 'color: {{VALUE}};',
+					'{{WRAPPER}}.thim-ekits-loop-ratting .star-rating.star-rating-empty span:before'       => 'color: transparent;',
 				),
 			)
 		);
@@ -64,7 +65,7 @@ class Thim_Ekit_Widget_Loop_Product_Ratting extends Widget_Base {
 				'label'     => esc_html__( 'Empty Star Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}}.thim-ekits-loop-ratting .star-rating::before' => 'color: {{VALUE}}',
+					'{{WRAPPER}}.thim-ekits-loop-ratting .star-rating::before' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -132,7 +133,8 @@ class Thim_Ekit_Widget_Loop_Product_Ratting extends Widget_Base {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .number-ratting' => 'margin-left: {{SIZE}}{{UNIT}}',
+					'body:not(.rtl) {{WRAPPER}} .number-ratting' => 'margin-left: {{SIZE}}{{UNIT}}',
+					'body.rtl {{WRAPPER}} .number-ratting'       => 'margin-right: {{SIZE}}{{UNIT}}',
 				),
 				'condition'  => array(
 					'show_number' => 'yes',
@@ -158,28 +160,35 @@ class Thim_Ekit_Widget_Loop_Product_Ratting extends Widget_Base {
 
 		$product = wc_get_product( false );
 
- 		if ( ! $product ) {
+		if ( ! $product ) {
 			return;
 		}
 
-		if ( ! wc_review_ratings_enabled() ) {  
+		if ( ! wc_review_ratings_enabled() ) {
 			return;
 		}
 
 		$this->set_render_attribute( '_wrapper', 'class', 'thim-ekits-loop-ratting' );
+		$count_rating = $product->get_average_rating();
+		if ( $count_rating > 0 ) {
+			echo wc_get_rating_html( $count_rating );
+		} else {
+			echo $this->html_ratting_empty();
+		}
 
-		echo wc_get_rating_html( $product->get_average_rating() ); 
 
 		if ( $settings['show_number'] == 'yes' ) {
 			$count_review = $product->get_review_count();
-			if($count_review > 0){
-				echo '<span class="number-ratting">(';
-				printf( _n( '%s review', '%s reviews', $count_review, 'thim-elementor-kit' ), $count_review );
-				echo ')</span>';
-			}
+			// if($count_review > 0){
+			echo '<span class="number-ratting">(';
+			printf( _n( '%s review', '%s reviews', $count_review, 'thim-elementor-kit' ), $count_review );
+			echo ')</span>';
+			// }
 		}
 	}
 
-	public function render_plain_content() {
+	function html_ratting_empty() {
+		return '<div class="star-rating star-rating-empty" role="img">' . wc_get_star_rating_html( '5',
+				'5' ) . '</div>';
 	}
 }

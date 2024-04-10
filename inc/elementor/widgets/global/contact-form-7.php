@@ -54,7 +54,6 @@ class Thim_Ekit_Widget_Contact_Form_7 extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'contact_form_7_tab_content',
 			array(
@@ -201,9 +200,9 @@ class Thim_Ekit_Widget_Contact_Form_7 extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap input::-webkit-input-placeholder,{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap textarea::-webkit-input-placeholder' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap input::-moz-placeholder,{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap textarea::-moz-placeholder' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap input:-ms-input-placeholder,{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap textarea:-ms-input-placeholder' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap input:-moz-placeholder,{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap textarea:-moz-placeholder' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap input::-moz-placeholder,{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap textarea::-moz-placeholder'                   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap input:-ms-input-placeholder,{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap textarea:-ms-input-placeholder'           => 'color: {{VALUE}};',
+					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap input:-moz-placeholder,{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-form-control-wrap textarea:-moz-placeholder'                     => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -371,7 +370,7 @@ class Thim_Ekit_Widget_Contact_Form_7 extends Widget_Base {
 				'toggle'    => true,
 				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-wpcf7 .wpcf7-submit' => 'margin-left: auto; margin-right:auto; display: block;margin-{{VALUE}}: 0;',
- 				),
+				),
 			)
 		);
 
@@ -541,9 +540,10 @@ class Thim_Ekit_Widget_Contact_Form_7 extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		if ( ! empty( $settings['id_form'] ) ) : ?>
 			<div class="thim-ekit-wpcf7">
-				<?php Utils::print_unescaped_internal_string( do_shortcode( '[contact-form-7 id="' . absint( $settings['id_form'] ) . '"]' ) ); ?>
+				<?php
+				Utils::print_unescaped_internal_string( do_shortcode( '[contact-form-7 id="' . absint( $settings['id_form'] ) . '"]' ) ); ?>
 			</div>
-			<?php
+		<?php
 		endif;
 	}
 }

@@ -10,8 +10,6 @@ class Thim_Ekit_Widget_Archive_Description extends Widget_Base {
 
 	public function __construct( $data = array(), $args = null ) {
 		parent::__construct( $data, $args );
-
-
 	}
 
 	public function get_name() {
@@ -35,7 +33,7 @@ class Thim_Ekit_Widget_Archive_Description extends Widget_Base {
 	}
 
 	protected function register_controls() {
- 		$this->start_controls_section(
+		$this->start_controls_section(
 			'page_title_settings',
 			[
 				'label' => esc_html__( 'Setting', 'thim-elementor-kit' ),
@@ -75,7 +73,7 @@ class Thim_Ekit_Widget_Archive_Description extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
 				'type'      => Controls_Manager::COLOR,
- 				'selectors' => array(
+				'selectors' => array(
 					'{{WRAPPER}} .thim-ekit-archive-description' => 'color: {{VALUE}};',
 				),
 			)
@@ -96,7 +94,9 @@ class Thim_Ekit_Widget_Archive_Description extends Widget_Base {
 	public function render() {
 		echo '<div class="thim-ekit-archive-description">' . get_the_archive_description() . '</div>';
 	}
+
 	protected function content_template() {
-		echo '<div class="thim-ekit-archive-description">' . __('Description of archive','thim-elementor-kit'). '</div>';
+		echo '<div class="thim-ekit-archive-description">' . __( 'Description of archive',
+				'thim-elementor-kit' ) . '</div>';
 	}
 }

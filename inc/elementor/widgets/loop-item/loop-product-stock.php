@@ -40,7 +40,6 @@ class Thim_Ekit_Widget_Loop_Product_Stock extends Widget_Base {
 	}
 
 	protected function register_controls() {
-
 		if ( get_option( 'woocommerce_stock_format' ) == 'low_amount' ) {
 			$this->register_controls_progress_bar();
 		}
@@ -196,7 +195,8 @@ class Thim_Ekit_Widget_Loop_Product_Stock extends Widget_Base {
 				}
 			}
 			?>
-			<?php echo wc_get_stock_html( $product ); ?>
+			<?php
+			echo wc_get_stock_html( $product ); ?>
 		</div>
 		<?php
 		do_action( 'thim-ekit/modules/single-product/after-preview-query' );

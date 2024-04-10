@@ -1,4 +1,5 @@
 <?php
+
 use Elementor\Icons_Manager;
 
 if ( ! isset( $request ) || ! isset( $courses ) ) {
@@ -12,9 +13,9 @@ $class_item       = 'thim-ekits-course__item';
 $hiden_nav_mobile = '';
 
 if ( isset( $settings['course_skin'] ) && $settings['course_skin'] == 'slider' ) {
-	$class      .= ' thim-ekits-sliders swiper-container';
+	$class       .= ' thim-ekits-sliders swiper-container';
 	$class_inner = 'swiper-wrapper';
-	$class_item .= ' swiper-slide';
+	$class_item  .= ' swiper-slide';
 
 	if ( $settings['slider_show_pagination'] != 'none' ) :
 		$hiden_nav_mobile = ' hidden-nav-mobile';
@@ -27,21 +28,29 @@ if ( isset( $settings['course_skin'] ) && $settings['course_skin'] == 'slider' )
 			echo esc_attr( 'thim-' . $settings['slider_show_pagination'] );
 			?>
 			"></div>
-	<?php endif; ?>
+	<?php
+	endif; ?>
 
-	<?php if ( $settings['slider_show_arrow'] ) : ?>
-		<div class="thim-slider-nav thim-slider-nav-prev<?php echo esc_attr( $hiden_nav_mobile ); ?>">
-			<?php Icons_Manager::render_icon( $settings['slider_arrows_left'], array( 'aria-hidden' => 'true' ) ); ?>
+	<?php
+	if ( $settings['slider_show_arrow'] ) : ?>
+		<div class="thim-slider-nav thim-slider-nav-prev<?php
+		echo esc_attr( $hiden_nav_mobile ); ?>">
+			<?php
+			Icons_Manager::render_icon( $settings['slider_arrows_left'], array( 'aria-hidden' => 'true' ) ); ?>
 		</div>
-		<div class="thim-slider-nav thim-slider-nav-next<?php echo esc_attr( $hiden_nav_mobile ); ?>">
-			<?php Icons_Manager::render_icon( $settings['slider_arrows_right'], array( 'aria-hidden' => 'true' ) ); ?>
+		<div class="thim-slider-nav thim-slider-nav-next<?php
+		echo esc_attr( $hiden_nav_mobile ); ?>">
+			<?php
+			Icons_Manager::render_icon( $settings['slider_arrows_right'], array( 'aria-hidden' => 'true' ) ); ?>
 		</div>
-		<?php
+	<?php
 	endif;
 }
 ?>
-<div class="<?php echo esc_attr( $class ); ?>">
-	<div class="<?php echo esc_attr( $class_inner ); ?>">
+<div class="<?php
+echo esc_attr( $class ); ?>">
+	<div class="<?php
+	echo esc_attr( $class_inner ); ?>">
 		<?php
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/global/course-base.php';
 		require_once THIM_EKIT_PLUGIN_PATH . '/inc/elementor/widgets/global/list-course.php';

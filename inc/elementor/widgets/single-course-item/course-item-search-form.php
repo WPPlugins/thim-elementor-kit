@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -44,11 +45,11 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'placeholder',
 			[
-				'label' => esc_html__( 'Placeholder', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::TEXT,
+				'label'     => esc_html__( 'Placeholder', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::TEXT,
 				'separator' => 'before',
-				'default' => esc_html__( 'Search ...', 'thim-elementor-kit' ),
-				'dynamic' => [
+				'default'   => esc_html__( 'Search ...', 'thim-elementor-kit' ),
+				'dynamic'   => [
 					'active' => true,
 				],
 			]
@@ -57,8 +58,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'heading_button_content',
 			[
-				'label' => esc_html__( 'Button', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::HEADING,
+				'label'     => esc_html__( 'Button', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
 		);
@@ -66,8 +67,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'button_type',
 			[
-				'label' => esc_html__( 'Type', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::SELECT,
+				'label'   => esc_html__( 'Type', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::SELECT,
 				'default' => 'icon',
 				'options' => [
 					'icon' => esc_html__( 'Icon', 'thim-elementor-kit' ),
@@ -79,9 +80,9 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'button_text',
 			[
-				'label' => esc_html__( 'Text', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Search', 'thim-elementor-kit' ),
+				'label'     => esc_html__( 'Text', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => esc_html__( 'Search', 'thim-elementor-kit' ),
 				'condition' => [
 					'button_type' => 'text',
 				],
@@ -91,15 +92,15 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'icon',
 			[
-				'label' => esc_html__( 'Icon', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::ICONS,
+				'label'       => esc_html__( 'Icon', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::ICONS,
 				'default'     => array(
 					'value'   => 'fas fa-search',
 					'library' => 'fa-solid',
 				),
 				'skin'        => 'inline',
 				'label_block' => false,
-				'condition' => [
+				'condition'   => [
 					'button_type' => 'icon',
 				],
 			]
@@ -108,11 +109,11 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'icon_position',
 			[
-				'label' => esc_html__( 'Position', 'thim-elementor-kit' ),
-				'type'    => Controls_Manager::SELECT,
-				'default'     => 'out',
-				'options' => [
-					'in' => 'Inside',
+				'label'     => esc_html__( 'Position', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'out',
+				'options'   => [
+					'in'  => 'Inside',
 					'out' => 'Outside',
 				],
 				'condition' => [
@@ -124,39 +125,39 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'size',
 			[
-				'label' => esc_html__( 'Size', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Size', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'em', 'rem', 'custom' ],
-				'default' => [
+				'default'    => [
 					'size' => 50,
 				],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .search-course' => 'min-height: {{SIZE}}{{UNIT}} !important; height: {{SIZE}}{{UNIT}} !important',
-					'{{WRAPPER}} [type=submit]' => 'min-width: {{SIZE}}{{UNIT}}',
-					'{{WRAPPER}} [type=submit]' => 'padding-left: calc({{SIZE}}{{UNIT}} / 3); padding-right: calc({{SIZE}}{{UNIT}} / 3)',
+					'{{WRAPPER}} [type=submit]'  => 'min-width: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} [type=submit]'  => 'padding-left: calc({{SIZE}}{{UNIT}} / 3); padding-right: calc({{SIZE}}{{UNIT}} / 3)',
 				],
-				'separator' => 'before',
+				'separator'  => 'before',
 			]
 		);
 
 		$this->add_control(
 			'toggle_align',
 			[
-				'label' => esc_html__( 'Alignment', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => [
-					'left' => [
+				'label'     => esc_html__( 'Alignment', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => [
+					'left'   => [
 						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
-						'icon' => 'eicon-h-align-left',
+						'icon'  => 'eicon-h-align-left',
 					],
 					'center' => [
 						'title' => esc_html__( 'Center', 'thim-elementor-kit' ),
-						'icon' => 'eicon-h-align-center',
+						'icon'  => 'eicon-h-align-center',
 					],
-					'right' => [
+					'right'  => [
 						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
-						'icon' => 'eicon-h-align-right',
+						'icon'  => 'eicon-h-align-right',
 					],
 				],
 				'selectors' => [
@@ -178,9 +179,9 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name' => 'input_typography',
+				'name'     => 'input_typography',
 				'selector' => '{{WRAPPER}} .thim-ekit-single-course-item__search-form__input',
-				'global' => [
+				'global'   => [
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
 				],
 			]
@@ -198,9 +199,9 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'input_text_color',
 			[
-				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => [
 					'default' => Global_Colors::COLOR_TEXT,
 				],
 				'selectors' => [
@@ -212,8 +213,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'input_background_color',
 			[
-				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input' => 'background-color: {{VALUE}} !important',
 				],
@@ -223,8 +224,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'input_border_color',
 			[
-				'label' => esc_html__( 'Border Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input' => 'border-color: {{VALUE}} !important',
 				],
@@ -243,8 +244,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'input_text_color_focus',
 			[
-				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input:focus' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important',
 				],
@@ -254,8 +255,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'input_background_color_focus',
 			[
-				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input:focus' => 'background-color: {{VALUE}} !important',
 				],
@@ -265,8 +266,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'input_border_color_focus',
 			[
-				'label' => esc_html__( 'Border Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input:focus' => 'border-color: {{VALUE}} !important',
 				],
@@ -280,23 +281,23 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'button_border_width',
 			[
-				'label' => esc_html__( 'Border Width', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::DIMENSIONS,
+				'label'      => esc_html__( 'Border Width', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
 				],
-				'separator' => 'before',
+				'separator'  => 'before',
 			]
 		);
 
 		$this->add_control(
 			'input_padding',
 			[
-				'label' => esc_html__( 'Padding', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::DIMENSIONS,
+				'label'      => esc_html__( 'Padding', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
@@ -305,19 +306,19 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_responsive_control(
 			'border_radius',
 			[
-				'label' => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Border Radius', 'thim-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'range' => [
+				'range'      => [
 					'px' => [
 						'min' => 0,
 						'max' => 200,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'size' => 3,
 				],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__input' => 'border-radius: {{SIZE}}{{UNIT}} !important',
 				],
 			]
@@ -329,28 +330,28 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 			'section_button_style',
 			[
 				'label' => esc_html__( 'Button', 'thim-elementor-kit' ),
-				'tab' => Controls_Manager::TAB_STYLE,
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_control(
 			'button_align',
 			[
-				'label' => esc_html__( 'Alignment', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::CHOOSE,
-				'default' => 'left',
-				'options' => [
-					'left' => [
+				'label'       => esc_html__( 'Alignment', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::CHOOSE,
+				'default'     => 'left',
+				'options'     => [
+					'left'  => [
 						'title' => esc_html__( 'Left', 'thim-elementor-kit' ),
-						'icon' => 'eicon-h-align-left',
+						'icon'  => 'eicon-h-align-left',
 					],
 					'right' => [
 						'title' => esc_html__( 'Right', 'thim-elementor-kit' ),
-						'icon' => 'eicon-h-align-right',
+						'icon'  => 'eicon-h-align-right',
 					],
 				],
 				'render_type' => 'ui',
-				'condition' => [
+				'condition'   => [
 					'icon_position' => 'in',
 				]
 			]
@@ -362,13 +363,13 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 				'label'       => esc_html__( 'Offset', 'thim-elementor-kit' ),
 				'type'        => Controls_Manager::NUMBER,
 				'label_block' => false,
-				'min'         => -100,
+				'min'         => - 100,
 				'step'        => 1,
 				'default'     => 5,
 				'selectors'   => array(
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form.button-inside form button' => '{{button_align.VALUE}}:{{VALUE}}px',
 				),
-				'condition' => [
+				'condition'   => [
 					'icon_position' => 'in',
 				]
 			)
@@ -378,9 +379,9 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name' => 'button_typography',
-				'selector' => '{{WRAPPER}} .thim-ekit-single-course-item__search-form__submit',
-				'global' => [
+				'name'      => 'button_typography',
+				'selector'  => '{{WRAPPER}} .thim-ekit-single-course-item__search-form__submit',
+				'global'    => [
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
 				],
 				'condition' => [
@@ -401,8 +402,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'button_text_color',
 			[
-				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__submit' => 'color: {{VALUE}} !important',
 				],
@@ -412,9 +413,9 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'button_background_color',
 			[
-				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => [
 					'default' => Global_Colors::COLOR_SECONDARY,
 				],
 				'selectors' => [
@@ -435,8 +436,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'button_text_color_hover',
 			[
-				'label' => esc_html__( 'Text Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__submit:hover' => 'color: {{VALUE}} !important',
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__submit:focus' => 'color: {{VALUE}} !important',
@@ -447,8 +448,8 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_control(
 			'button_background_color_hover',
 			[
-				'label' => esc_html__( 'Background Color', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__submit:hover' => 'background-color: {{VALUE}} !important',
 					'{{WRAPPER}} .thim-ekit-single-course-item__search-form__submit:focus' => 'background-color: {{VALUE}} !important',
@@ -463,9 +464,9 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_responsive_control(
 			'icon_size',
 			[
-				'label' => esc_html__( 'Icon Size', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::SLIDER,
-				'range' => [
+				'label'     => esc_html__( 'Icon Size', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
 					'px' => [
 						'min' => 0,
 						'max' => 100,
@@ -484,12 +485,12 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 		$this->add_responsive_control(
 			'button_width',
 			[
-				'label' => esc_html__( 'Width', 'thim-elementor-kit' ),
-				'type' => Controls_Manager::SLIDER,
-				'range' => [
+				'label'     => esc_html__( 'Width', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
 					'px' => [
-						'min' => 1,
-						'max' => 10,
+						'min'  => 1,
+						'max'  => 10,
 						'step' => 0.1,
 					],
 				],
@@ -509,23 +510,32 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 
 		$class = '';
 
-		if ( !empty($settings['icon_position']) && 'in' === $settings['icon_position']) {
+		if ( ! empty( $settings['icon_position'] ) && 'in' === $settings['icon_position'] ) {
 			$class = 'button-inside';
 		}
 
 		// TODO: khong the xoa "search-course" vi js su dung class nay.
 		?>
 
-		<div class="thim-ekit-single-course-item__search-form <?php echo esc_attr($class) ?>">
+		<div class="thim-ekit-single-course-item__search-form <?php
+		echo esc_attr( $class ) ?>">
 			<form method="post" class="search-course">
-				<input class="thim-ekit-single-course-item__search-form__input" type="text" name="s" placeholder="<?php echo esc_attr( $settings['placeholder'] ); ?>">
-				<button class="thim-ekit-single-course-item__search-form__submit" type="submit" aria-label="<?php esc_attr_e( 'Search', 'thim-elementor-kit' ); ?>">
-					<?php if ( 'icon' === $settings['button_type'] ) : ?>
-						<?php $this->render_search_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); ?>
-						<span class="elementor-screen-only"><?php esc_html_e( 'Search', 'thim-elementor-kit' ); ?></span>
-					<?php elseif ( ! empty( $settings['button_text'] ) ) : ?>
-						<?php $this->print_unescaped_setting( 'button_text' ); ?>
-					<?php endif; ?>
+				<input class="thim-ekit-single-course-item__search-form__input" type="text" name="s" placeholder="<?php
+				echo esc_attr( $settings['placeholder'] ); ?>">
+				<button class="thim-ekit-single-course-item__search-form__submit" type="submit" aria-label="<?php
+				esc_attr_e( 'Search', 'thim-elementor-kit' ); ?>">
+					<?php
+					if ( 'icon' === $settings['button_type'] ) : ?>
+						<?php
+						$this->render_search_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+						<span class="elementor-screen-only"><?php
+							esc_html_e( 'Search', 'thim-elementor-kit' ); ?></span>
+					<?php
+					elseif ( ! empty( $settings['button_text'] ) ) : ?>
+						<?php
+						$this->print_unescaped_setting( 'button_text' ); ?>
+					<?php
+					endif; ?>
 				</button>
 			</form>
 		</div>
@@ -535,15 +545,17 @@ class Thim_Ekit_Widget_Course_Item_Search_Form extends Widget_Base {
 	}
 
 	private function render_search_icon( $icon, $attributes = [] ) {
-		if (  Plugin::$instance->experiments->is_feature_active( 'e_font_icon_svg' ) ) {
+		if ( Plugin::$instance->experiments->is_feature_active( 'e_font_icon_svg' ) ) {
 			$icon_html = Icons_Manager::render_font_icon( $icon, $attributes );
 
-			Utils::print_unescaped_internal_string( sprintf( '<div class="e-font-icon-svg-container">%s</div>', $icon_html ) );
+			Utils::print_unescaped_internal_string( sprintf( '<div class="e-font-icon-svg-container">%s</div>',
+				$icon_html ) );
 		} else {
 			$migration_allowed = Icons_Manager::is_migration_allowed();
 
 			if ( ! $migration_allowed || ! Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] ) ) {
-				Utils::print_unescaped_internal_string( sprintf( '<i %s aria-hidden="true"></i>', esc_attr( $this->get_render_attribute_string( 'icon' ) ) ) );
+				Utils::print_unescaped_internal_string( sprintf( '<i %s aria-hidden="true"></i>',
+					esc_attr( $this->get_render_attribute_string( 'icon' ) ) ) );
 			}
 		}
 	}

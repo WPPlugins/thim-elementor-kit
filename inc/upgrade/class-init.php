@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Upgrade;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -55,11 +56,13 @@ class Init {
 	private function needs_db_update() {
 		$current_db_version = get_option( 'thim_ekit_db_version', null );
 
-		return is_null( $current_db_version ) || version_compare( $current_db_version, max( array_keys( self::$db_updates ) ), '<' );
+		return is_null( $current_db_version ) || version_compare( $current_db_version,
+				max( array_keys( self::$db_updates ) ), '<' );
 	}
 
 	public function update_db_version() {
 		update_option( 'thim_ekit_db_version', THIM_EKIT_VERSION );
 	}
 }
+
 Init::instance();

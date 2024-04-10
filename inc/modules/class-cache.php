@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Modules;
 
 use Thim_EL_Kit\SingletonTrait;
@@ -66,7 +67,8 @@ class Cache {
 				'posts_per_page' => - 1,
 				'post_type'      => \Thim_EL_Kit\Custom_Post_Type::CPT,
 				'fields'         => 'ids',
-				'meta_key'       => self::CONDITION_META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_key'       => self::CONDITION_META_KEY,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			)
 		);
 

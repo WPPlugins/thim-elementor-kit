@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit\Elementor\Library;
 
 use Elementor\TemplateLibrary\Source_Local;
@@ -10,10 +11,11 @@ class Import extends Source_Local {
 	/**
 	 * Update post meta.
 	 *
-	 * @since 2.0.0
-	 * @param  integer $post_id Post ID.
-	 * @param  array   $data Elementor Data.
+	 * @param integer $post_id Post ID.
+	 * @param array $data Elementor Data.
+	 *
 	 * @return array   $data Elementor Imported Data.
+	 * @since 2.0.0
 	 */
 	public function import( $post_id = 0, $data = array() ) {
 		if ( ! empty( $post_id ) && ! empty( $data ) ) {

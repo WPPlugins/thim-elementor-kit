@@ -1,4 +1,5 @@
 <?php
+
 namespace Elementor;
 
 use Elementor\Plugin;
@@ -56,14 +57,17 @@ class Thim_Ekit_Widget_Post_Comment extends Widget_Base {
 	public function render() {
 		do_action( 'thim-ekit/modules/single-post/before-preview-query' );
 
-		$settings = $this->get_settings_for_display();
-		?>
 
-		<div class="thim-ekit-single-post__comment">
-			<?php comments_template(); ?>
-		</div>
+		if ( comments_open() || '0' != get_comments_number() ) :
+			?>
+
+			<div class="thim-ekit-single-post__comment">
+				<?php
+				comments_template(); ?>
+			</div>
 
 		<?php
+		endif;
 		do_action( 'thim-ekit/modules/single-post/after-preview-query' );
 	}
 }

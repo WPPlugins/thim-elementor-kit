@@ -1,9 +1,10 @@
 <?php
+
 namespace Thim_EL_Kit\Modules\MegaMenu;
 
 class Main_Walker extends \Walker_Nav_Menu {
 
-	public function thim_is_mega_menu( $menu_id ) : bool {
+	public function thim_is_mega_menu( $menu_id ): bool {
 		if ( ! class_exists( 'Elementor\Plugin' ) ) {
 			return false;
 		}
@@ -17,7 +18,7 @@ class Main_Walker extends \Walker_Nav_Menu {
 		return true;
 	}
 
-	public function thim_is_mega_menu_item( $menu_id, $menu_item_id ) : bool {
+	public function thim_is_mega_menu_item( $menu_id, $menu_item_id ): bool {
 		if ( ! $this->thim_is_mega_menu( $menu_id ) ) {
 			return false;
 		}
@@ -69,7 +70,7 @@ class Main_Walker extends \Walker_Nav_Menu {
 			$t = "\t";
 			$n = "\n";
 		}
-		$indent  = str_repeat( $t, $depth );
+		$indent = str_repeat( $t, $depth );
 		$output .= "$indent</ul>{$n}";
 	}
 
@@ -80,13 +81,14 @@ class Main_Walker extends \Walker_Nav_Menu {
 
 		$args = apply_filters( 'nav_menu_item_args', $args, $item, $depth );
 
-		$class_names  = implode( ' ', apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item, $args, $depth ) );
+		$class_names = implode( ' ',
+			apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item, $args, $depth ) );
 		$class_names .= ' nav-item';
 
 		$options           = $this->thim_get_options( $item->ID );
-		$menu_obj = wp_get_nav_menu_object($args->menu);
-		$menu_id  = $menu_obj ? $menu_obj->term_id : 0;
-		$is_mega_menu_item = $this->thim_is_mega_menu_item( absint( $menu_id), $item->ID );
+		$menu_obj          = wp_get_nav_menu_object( $args->menu );
+		$menu_id           = $menu_obj ? $menu_obj->term_id : 0;
+		$is_mega_menu_item = $this->thim_is_mega_menu_item( absint( $menu_id ), $item->ID );
 
 		if ( in_array( 'menu-item-has-children', $classes ) || $is_mega_menu_item ) {
 			$class_names .= ' thim-ekits-menu__has-dropdown';
@@ -148,7 +150,7 @@ class Main_Walker extends \Walker_Nav_Menu {
 		$attributes = '';
 		foreach ( $atts as $attr => $value ) {
 			if ( is_scalar( $value ) && '' !== $value && false !== $value ) {
-				$value       = ( 'href' === $attr ) ? esc_url( $value ) : esc_attr( $value );
+				$value      = ( 'href' === $attr ) ? esc_url( $value ) : esc_attr( $value );
 				$attributes .= ' ' . $attr . '="' . $value . '"';
 			}
 		}
@@ -157,7 +159,7 @@ class Main_Walker extends \Walker_Nav_Menu {
 
 		$title = apply_filters( 'nav_menu_item_title', $title, $item, $args, $depth );
 
-		$item_output  = $args->before;
+		$item_output = $args->before;
 		$item_output .= '<a' . wp_kses_post( $attributes ) . '>';
 
 		if ( $options['enableIcon'] ) {
@@ -171,7 +173,8 @@ class Main_Walker extends \Walker_Nav_Menu {
 				}
 
 				if ( ! empty( $options['iconSize'] ) ) {
-					$icon_style .= 'font-size: ' . esc_attr( empty( preg_replace( '/[0-9]+/', '', $options['iconSize'] ) ) ? absint( $options['iconSize'] ) . 'px' : $options['iconSize'] ) . ';';
+					$icon_style .= 'font-size: ' . esc_attr( empty( preg_replace( '/[0-9]+/', '',
+							$options['iconSize'] ) ) ? absint( $options['iconSize'] ) . 'px' : $options['iconSize'] ) . ';';
 				}
 
 				$item_output .= '<i class="' . esc_attr( $options['icon'] ) . '" style="' . esc_attr( $icon_style ) . '"></i>';
@@ -179,11 +182,13 @@ class Main_Walker extends \Walker_Nav_Menu {
 				$icon_style = '';
 
 				if ( ! empty( $options['iconWidth'] ) ) {
-					$icon_style .= 'width:' . esc_attr( empty( preg_replace( '/[0-9]+/', '', $options['iconWidth'] ) ) ? absint( $options['iconWidth'] ) . 'px' : $options['iconWidth'] ) . ';';
+					$icon_style .= 'width:' . esc_attr( empty( preg_replace( '/[0-9]+/', '',
+							$options['iconWidth'] ) ) ? absint( $options['iconWidth'] ) . 'px' : $options['iconWidth'] ) . ';';
 				}
 
 				if ( ! empty( $options['iconHeight'] ) ) {
-					$icon_style .= 'height:' . esc_attr( empty( preg_replace( '/[0-9]+/', '', $options['iconHeight'] ) ) ? absint( $options['iconHeight'] ) . 'px' : $options['iconHeight'] ) . ';';
+					$icon_style .= 'height:' . esc_attr( empty( preg_replace( '/[0-9]+/', '',
+							$options['iconHeight'] ) ) ? absint( $options['iconHeight'] ) . 'px' : $options['iconHeight'] ) . ';';
 				}
 
 				$item_output .= '<img src="' . esc_url( $options['iconUpload']['url'] ) . '" alt="" style="' . esc_attr( $icon_style ) . '" />';
@@ -206,7 +211,8 @@ class Main_Walker extends \Walker_Nav_Menu {
 			}
 
 			if ( ! empty( $options['badgeSize'] ) ) {
-				$badge_style .= 'font-size: ' . esc_attr( empty( preg_replace( '/[0-9]+/', '', $options['badgeSize'] ) ) ? absint( $options['badgeSize'] ) . 'px' : $options['badgeSize'] ) . ';';
+				$badge_style .= 'font-size: ' . esc_attr( empty( preg_replace( '/[0-9]+/', '',
+						$options['badgeSize'] ) ) ? absint( $options['badgeSize'] ) . 'px' : $options['badgeSize'] ) . ';';
 			}
 
 			$item_output .= ' <span class="thim-ekits-menu__badge" style="' . esc_attr( $badge_style ) . '">' . esc_html( $options['badgeText'] ) . '</span>';
@@ -228,9 +234,10 @@ class Main_Walker extends \Walker_Nav_Menu {
 		}
 
 		if ( $depth === 0 ) {
-			$menu_obj = wp_get_nav_menu_object($args->menu);
+			$menu_obj = wp_get_nav_menu_object( $args->menu );
 			$menu_id  = $menu_obj ? $menu_obj->term_id : 0;
-			if ( $this->thim_is_mega_menu_item( absint( $menu_id), $item->ID ) && class_exists( 'Elementor\Plugin' ) ) {
+			if ( $this->thim_is_mega_menu_item( absint( $menu_id ),
+					$item->ID ) && class_exists( 'Elementor\Plugin' ) ) {
 				$options      = $this->thim_get_options( $item->ID );
 				$mega_menu_id = get_post_meta( $item->ID, Rest_API::META_KEY, true );
 
@@ -258,7 +265,7 @@ class Main_Walker extends \Walker_Nav_Menu {
 				}
 
 				if ( ! empty( $options['menuType'] ) ) {
-					$classes       .= ' thim-ekits-menu__content--' . esc_attr( $options['menuType'] );
+					$classes        .= ' thim-ekits-menu__content--' . esc_attr( $options['menuType'] );
 					$data_container = apply_filters( 'thim_ekit/mega_menu/menu_container/class', '' );
 				}
 

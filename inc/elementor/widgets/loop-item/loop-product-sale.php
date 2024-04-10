@@ -84,7 +84,7 @@ class Thim_Ekit_Widget_Loop_Product_Sale extends Widget_Base {
 				'selector' => '{{WRAPPER }} .ekit-onsale',
 			)
 		);
- 		$this->end_controls_section();
+		$this->end_controls_section();
 	}
 
 	protected function render() {
@@ -98,12 +98,11 @@ class Thim_Ekit_Widget_Loop_Product_Sale extends Widget_Base {
 		if ( $product->is_on_sale() ) :
 			$percentage = '';
 			if ( $product->get_type() == 'variable' && $settings['display'] == 'percentage' ) {
-
 				$available_variations = $product->get_variation_prices();
 				$max_percentage       = 0;
 
 				foreach ( $available_variations['regular_price'] as $key => $regular_price ) {
-					$sale_price = $available_variations['sale_price'][$key];
+					$sale_price = $available_variations['sale_price'][ $key ];
 
 					if ( $sale_price < $regular_price ) {
 						$percentage = round( ( ( (float) $regular_price - (float) $sale_price ) / (float) $regular_price ) * 100 );
@@ -120,7 +119,8 @@ class Thim_Ekit_Widget_Loop_Product_Sale extends Widget_Base {
 			}
 
 			if ( $percentage ) {
-				echo '<span class="ekit-onsale">' . sprintf( _x( '-%d%%', 'sale percentage', 'thim-elementor-kit' ), $percentage ) . '</span>';
+				echo '<span class="ekit-onsale">' . sprintf( _x( '-%d%%', 'sale percentage', 'thim-elementor-kit' ),
+						$percentage ) . '</span>';
 			} else {
 				echo '<span class="ekit-onsale">' . $settings['label'] . '</span>';
 			}

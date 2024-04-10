@@ -1,4 +1,5 @@
 <?php
+
 namespace Thim_EL_Kit;
 
 use Thim_EL_Kit\SingletonTrait;
