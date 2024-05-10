@@ -353,7 +353,7 @@ class Thim_Ekit_Widget_Video extends Widget_Base {
 			$height = $settings['video_height'];
 		}
 
-		$popup_id = 'popup-id-' . $this->get_id();
+		$popup_id = 'popup-id-' . esc_attr($this->get_id());
 		?>
 		<div class="thim-video-popup">
 			<div class="video-info">

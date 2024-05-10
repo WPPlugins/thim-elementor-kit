@@ -5,7 +5,7 @@ Tags: page builder, elementor, elementorkit, thimpress.
 Requires at least: 5.2
 Tested up to: 6.5.2
 Requires PHP: 7.4
-Stable tag: 1.1.9
+Stable tag: 1.1.9.1
 License: GPL-2.0
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,11 @@ Especially for **<a href="https://1.envato.market/G5Ook">Eduma</a>** or other LM
 == Frequently Asked Questions ==
 
 == Changelog ==
+
+= 1.1.9.1 (2024-05-10) =
+~ Fixed: default draw icon svg.
+~ Fixed: security.
+
 
 = 1.1.9 (2024-04-10) =
 - Added: Draw SVG for icon svg of widget Icon Box

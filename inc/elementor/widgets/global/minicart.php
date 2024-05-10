@@ -1769,7 +1769,7 @@ class Thim_Ekit_Widget_Minicart extends Widget_Base {
 						<div class="thim-ekits-mini-cart__content-header">
 						<?php
 						$title_tag = Utils::validate_html_tag($settings['title_tag']);
-						echo sprintf('<%s class="ekits-mini-cart-header-title">%s</%s>', $title_tag, esc_html_e($settings['title_cart'], 'thim-elementor-kit'), $title_tag);	
+						echo sprintf('<%s class="ekits-mini-cart-header-title">%s</%s>', $title_tag, esc_html($settings['title_cart']), $title_tag);	
 					}
 					?>
 					<?php

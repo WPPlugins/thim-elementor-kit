@@ -195,7 +195,7 @@ class Thim_Ekit_Widget_Archive_Product extends Thim_Ekit_Products_Base {
 				$this->query_args['s'] = $_GET['s'];
 			}
 		}
-		if ( null !== get_queried_object_id() && ! empty( get_queried_object_id() ) ) {
+		if ( null !== get_queried_object_id() && ! empty( get_queried_object_id() ) && get_post_type() == 'product') {
 			$this->query_args['tax_query'] = array(
 				array(
 					'taxonomy' => 'product_visibility',

@@ -713,7 +713,7 @@ class Thim_Ekit_Widget_Icon_Box extends Thim_Ekit_Widget_Heading {
 		} else {
 			$html = $html_icon;
 		}
-		if ( isset( $settings['draw_icon'] ) && $settings['draw_icon'] ) {
+		if ( isset( $settings['draw_icon'] ) && $settings['draw_icon'] == 'yes' ) {
 			$svg_options = [
 				'fill'      => $settings['svg_fill'] === 'after' ? 'fill-svg' : '',
 				'loop'      => $settings['svg_loop'] ? esc_attr( $settings['svg_loop'] ) : 'no',

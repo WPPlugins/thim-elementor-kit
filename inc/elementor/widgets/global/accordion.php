@@ -498,9 +498,9 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-	protected function render() {
+	protected function render() { 
 		$settings      = $this->get_settings_for_display();
-		$prefix_acc_id = 'item-acc-' . $this->get_id() . '-';
+		$prefix_acc_id = 'item-acc-' .  esc_attr($this->get_id()) . '-';
 		$this->add_render_attribute(
 			'thim_acc_wrapper',
 			[

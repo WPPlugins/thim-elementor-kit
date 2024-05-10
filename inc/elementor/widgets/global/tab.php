@@ -601,7 +601,7 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 
 	protected function render() {
 		$settings      = $this->get_settings_for_display();
-		$prefix_tab_id = 'item-tab-' . $this->get_id() . '-';
+		$prefix_tab_id = 'item-tab-' . esc_attr($this->get_id()) . '-';
 		$this->add_render_attribute(
 			'thim_tab_wrapper',
 			[
