@@ -156,6 +156,40 @@ class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'progress_circle',
+			array(
+				'label'   => esc_html__( 'Progress Circle', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'no'
+			)
+		);
+
+		$this->add_control(
+			'progress_circle_text_color',
+			[
+				'label'     => esc_html__( 'Text Color', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .learn-press-progress__value' => 'color: {{VALUE}};',
+				],
+				'condition'   => array(
+					'progress_circle' => 'yes',
+				),
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'progress_circle_typography',
+				'selector' => '{{WRAPPER}} .learn-press-progress__value',
+				'condition'   => array(
+					'progress_circle' => 'yes',
+				),
+			]
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -342,7 +376,11 @@ class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 
 									break;
 								case 'progress_bar':
-									$this->render_progress_bar( $percentage );
+									if( $settings['progress_circle'] == 'yes' ) {
+										$this->render_progress_bar_circle( $percentage );
+									}else {
+										$this->render_progress_bar( $percentage );
+									}
 									break;
 							}
 						}
@@ -393,6 +431,16 @@ class Thim_Ekit_Widget_Course_Item_Progress extends Widget_Base {
 		<div class="learn-press-progress">
 			<div class="learn-press-progress__active" data-value="<?php
 			echo esc_attr( $percentage ); ?>%;">
+			</div>
+		</div>
+		<?php
+	}
+
+	protected function render_progress_bar_circle( $percentage ) {
+		?>
+		<div class="learn-press-progress circle" style ="--progress: <?php echo esc_attr( $percentage )?>%;">
+			<div class="learn-press-progress__value">
+				<?php echo $percentage ."%"; ?>
 			</div>
 		</div>
 		<?php

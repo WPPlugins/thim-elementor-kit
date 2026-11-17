@@ -541,6 +541,9 @@ class Thim_Ekit_Widget_Product_Image extends Widget_Base {
 		$thumbnail_src = wp_get_attachment_image_src( $attachment_id, $thumbnail_size );
 		$full_src      = wp_get_attachment_image_src( $attachment_id, $full_size );
 		$alt_text      = trim( wp_strip_all_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
+		if (!is_array($full_src) && empty($full_src[0])) {
+			return;
+		}
 		$image         = wp_get_attachment_image(
 			$attachment_id,
 			$image_size,

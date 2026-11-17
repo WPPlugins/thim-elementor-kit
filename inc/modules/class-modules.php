@@ -186,7 +186,7 @@ abstract class Modules {
 				continue;
 			}
 
-			if ( ! empty( $conditions ) ) {
+			if ( ! empty( $conditions ) && is_array($conditions)) {
 				foreach ( $conditions as $condition ) {
 					$is = function () use ( $condition ) {
 						return apply_filters( 'thim_ekit/modules/is', $this->is( $condition ), $condition, $this->tab );

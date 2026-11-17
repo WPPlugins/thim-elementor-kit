@@ -303,19 +303,19 @@ class Thim_Ekit_Widget_Back_To_Top extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		$svg_html = $class = '';
 		if ( $settings['circle_progress'] == 'yes' ) {
-			$class    = 'scroll-circle-progress';
+			$class    = ' scroll-circle-progress';
 			$svg_html = '<svg width="100%" height="100%" viewBox="-1 -1 102 102">
 				<path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
 			</svg>';
 		}
 		?>
 		<div class="back-to-top__swapper" id="back-to-top-kits">
-			<div class="back-to-top__button <?php
-			echo $class; ?>">
+			<div class="back-to-top__button<?php echo esc_attr( $class ); ?>">
 				<?php
-				echo $svg_html; ?>
-				<?php
-				Icons_Manager::render_icon( $settings['button_icons'], array( 'aria-hidden' => 'true' ) ); ?>
+				echo $svg_html;
+
+				Icons_Manager::render_icon( $settings['button_icons'], array( 'aria-hidden' => 'true' ) );
+				?>
 			</div>
 		</div>
 		<?php

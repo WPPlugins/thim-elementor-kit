@@ -109,6 +109,37 @@ class Thim_Ekit_Widget_Course_Rating extends Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'one_star',
+			array(
+				'label'        => esc_html__( 'One Star', 'thim-elementor-kit' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'On', 'thim-elementor-kit' ),
+				'label_off'    => esc_html__( 'Off', 'thim-elementor-kit' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+			)
+		);
+
+		$this->add_control(
+			'one_star_margin',
+			array(
+				'label'     => esc_html__( 'Space', 'thim-elementor-kit' ),
+				'type'      => Controls_Manager::NUMBER,
+				'min'       => 0,
+				'max'       => 100,
+				'step'      => 1,
+				'default'   => '',
+				'selectors' => array(
+					'body.rtl {{WRAPPER}} .course-rate__summary-value'       => 'margin-right: {{VALUE}}px;',
+					'body:not(.rtl) {{WRAPPER}} .course-rate__summary-value' => 'margin-left: {{VALUE}}px;',
+				),
+				'condition' => array(
+					'one_star' => 'yes',
+				),
+			)
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -282,23 +313,44 @@ class Thim_Ekit_Widget_Course_Rating extends Widget_Base {
 			<div class="course-rate__summary">
 
 				<?php
-				if ( $settings['show_total'] == 'yes' ) { ?>
-					<div class="course-rate__summary-value"><?php
-						echo esc_html( $rated ); ?></div>
-				<?php
-				} ?>
+				if ( $settings['one_star'] == 'yes' ) { 
+					?>
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#ffb60a" stroke="#ffb60a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star">
+						<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+					</svg>
+					<?php
+					if ( $settings['show_total'] == 'yes' ) { ?>
+						<div class="course-rate__summary-value"><?php
+							echo esc_html( $rated ); ?></div>
+					<?php
+					}
+					if ( $settings['show_number'] == 'yes' ) { ?>
+						<div class="course-rate__summary-text">
+							<?php
+							printf( _n( '/%d rating', '/%d ratings', $total,
+								'learnpress-course-rating' ), $total ); ?>
+						</div>
+					<?php
+					} 
+				}else {
+					if ( $settings['show_total'] == 'yes' ) { ?>
+						<div class="course-rate__summary-value"><?php
+							echo esc_html( $rated ); ?></div>
+					<?php
+					} ?>
 
-				<?php
-				learn_press_course_meta_primary_review(); ?>
+					<?php
+					learn_press_course_meta_primary_review(); ?>
 
-				<?php
-				if ( $settings['show_number'] == 'yes' ) { ?>
-					<div class="course-rate__summary-text">
-						<?php
-						printf( _n( '(<span>%d</span> rating)', '(<span>%d</span> ratings)', $total,
-							'learnpress-course-rating' ), $total ); ?>
-					</div>
-				<?php
+					<?php
+					if ( $settings['show_number'] == 'yes' ) { ?>
+						<div class="course-rate__summary-text">
+							<?php
+							printf( _n( '(<span>%d</span> rating)', '(<span>%d</span> ratings)', $total,
+								'learnpress-course-rating' ), $total ); ?>
+						</div>
+					<?php
+					} 
 				} ?>
 
 			</div>

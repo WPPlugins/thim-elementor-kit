@@ -433,7 +433,103 @@ class Rest_API {
 				$args['meta_input']['thim_elementor_type'] = $type;
 			}
 
+			if ( ! empty( $layout['id'] ) ) {
+				$theme = wp_get_theme();
+
+				if ( $theme->parent() ) {
+					$theme = $theme->parent();
+				}
+
+				$body = array(
+					'id'    => absint( $layout['id'] ),
+					'type'  => 'layouts',
+					'theme' => $layout['isPro'] ? $theme->get( 'TextDomain' ) : '',
+				);
+
+				// check with theme premium
+				$library_config = apply_filters(
+					'thim-el-kit/create-template/product-registration',
+					[
+						'class' => '\Thim_Product_Registration'
+					]
+				);
+
+				// check site_key on sever thimpress - old data
+				if ( class_exists( '\Thim_Product_Registration' ) ) {
+					$site_key = \Thim_Product_Registration::get_site_key();
+					$code     = thim_core_generate_code_by_site_key( $site_key );
+					if ( ! empty( $site_key ) ) {
+						$body['code'] = $code;
+					}
+				}
+				// Check active purchase code in theme premium
+
+				if ( is_callable( [ $library_config['class'], 'get_data_theme_register' ] ) ) {
+					$purchase_token         = call_user_func(
+						[ $library_config['class'], 'get_data_theme_register' ],
+						'purchase_token'
+					);
+					$body['purchase_token'] = $purchase_token ? $purchase_token : '';
+				}
+
+				// Get Url fetch
+				$fetch_url = 'https://updates.thimpress.com/wp-json/thim_em/v1/thim-kit/import-library';
+				if ( is_callable( [ $library_config['class'], 'get_url_fetch' ] ) ) {
+					$fetch_url = $library_config['class']::get_url_fetch();
+				}
+				$menu_admin = 'thim-license';
+				if ( is_callable( [ $library_config['class'], 'menu_admin_active_license' ] ) ) {
+					$menu_admin = $library_config['class']::menu_admin_active_license();
+				}
+
+				$fetch = wp_remote_post(
+					$fetch_url,
+					array(
+						'timeout' => 60,
+						'body'    => $body,
+					)
+				);
+
+				if ( ! is_wp_error( $fetch ) ) {
+					$api_body = json_decode( wp_remote_retrieve_body( $fetch ), true );
+
+					if ( isset( $api_body['code'] ) && $api_body['code'] === 'no_code' ) {
+						$mess_error = 'Please <a href="' . admin_url( '/admin.php?page=' . $menu_admin ) . '" target="_blank" rel="noopener">Active theme</a> to continue';
+					}
+
+					// go to thim license page.
+					if ( isset( $api_body['code'] ) &&($api_body['code'] === 'no_purchase_code' || $api_body['code'] === 'invalid_purchase_code' )  ) {
+						$mess_error = 'Please <a href="' . admin_url( '/admin.php?page=' . $menu_admin ) . '" target="_blank" rel="noopener">add purchase code</a> to continue.';
+					}
+
+ 					// if is error.
+					if ( ! empty( $api_body['code'] ) ) {
+						$mess_error = $api_body['message'] ?? 'Something went wrong';
+					}
+
+					if ( ! empty( $mess_error ) ) {
+						apply_filters( 'thim-el-kit/create-template/error', $mess_error, $api_body );
+						if ( $mess_error == 'Invalid purchase code' && class_exists( $library_config['class'] ) ) {
+							$library_config['class']::destroy_active();
+						}
+						if ( $mess_error != 'Something went wrong' ) {
+							$mess_error .= ' .Please <a href="' . admin_url( '/admin.php?page=' . $menu_admin ) . '" target="_blank" rel="noopener">add purchase code</a> to use this feature';
+						}
+						throw new \Exception( $mess_error );
+					}
+
+				} else {
+					throw new \Exception( $fetch->get_error_message() );
+				}
+			}
+
 			$id = wp_insert_post( $args );
+			// import content
+			if ( isset( $api_body['content'] ) && ! empty( $api_body['content'] ) ) {
+				$import = new Import();
+				$import->import( $id, $api_body['content'] );
+			}
+
 
 			if ( is_wp_error( $id ) ) {
 				throw new \Exception( esc_html__( 'Cannot insert template', 'thim-elementor-kit' ) );
@@ -476,71 +572,6 @@ class Rest_API {
 
 			$this->update_conditions( $id, $conditions );
 
-			if ( ! empty( $layout['id'] ) ) {
-				$theme = wp_get_theme();
-
-				if ( $theme->parent() ) {
-					$theme = $theme->parent();
-				}
-
-				$body = array(
-					'id'    => absint( $layout['id'] ),
-					'type'  => 'layouts',
-					'theme' => $layout['isPro'] ? $theme->get( 'TextDomain' ) : '',
-				);
-
-				if ( class_exists( '\Thim_Product_Registration' ) ) {
-					$site_key = \Thim_Product_Registration::get_site_key();
-					$code     = thim_core_generate_code_by_site_key( $site_key );
-
-					if ( ! empty( $site_key ) ) {
-						$body['code'] = $code ? $code : '';
-					} else {
-						$purchase_token = '';
-
-						if ( method_exists( '\Thim_Product_Registration', 'get_data_theme_register' ) ) {
-							$purchase_token = \Thim_Product_Registration::get_data_theme_register( 'purchase_token' );
-						}
-
-						$body['purchase_token'] = $purchase_token;
-					}
-				}
-
-				$fetch = wp_remote_post(
-					'https://updates.thimpress.com/wp-json/thim_em/v1/thim-kit/import-library',
-					array(
-						'timeout' => 60,
-						'body'    => $body,
-					)
-				);
-
-				if ( ! is_wp_error( $fetch ) ) {
-					$api_body = json_decode( wp_remote_retrieve_body( $fetch ), true );
-
-					if ( isset( $api_body['code'] ) && $api_body['code'] === 'no_code' ) {
-						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-dashboard' ) . '" target="_blank" rel="noopener">Active theme</a> to continue' : 'Please register your site to use this feature.' );
-					}
-
-					// go to thim license page.
-					if ( $api_body['code'] === 'no_purchase_code' ) {
-						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-license' ) . '" target="_blank" rel="noopener">add purchase code</a> to continue.' : 'Please register your site to use this feature.' );
-					}
-
-					if ( $api_body['code'] === 'invalid_purchase_code' ) {
-						throw new \Exception( class_exists( '\Thim_Product_Registration' ) ? 'Please <a href="' . admin_url( '/admin.php?page=thim-license' ) . '" target="_blank" rel="noopener">add valid purchase code</a> to continue.' : 'Please register your site to use this feature.' );
-					}
-
-					// if is error.
-					if ( ! empty( $api_body['code'] ) ) {
-						throw new \Exception( $api_body['message'] ?? 'Something went wrong.' );
-					}
-
-					if ( ! empty( $api_body['content'] ) ) {
-						$import = new Import();
-						$import->import( $id, $api_body['content'] );
-					}
-				}
-			}
 
 			do_action( 'thim_ekit/rest_api/create_template/after', $id, $request );
 

@@ -2231,7 +2231,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 			if ( $settings ) {
 				Icons_Manager::render_icon( $settings['category_icon_meta_data'], array( 'aria-hidden' => 'true' ) );
 			}
-			echo $html_categories;
+			echo wp_kses_post($html_categories);
 			?>
 		</span>
 		<?php
@@ -2258,7 +2258,7 @@ abstract class Thim_Ekits_Course_Base extends Widget_Base {
 		<span class="thim-ekits-course__tags">
 			<?php
 			Icons_Manager::render_icon( $settings['tag_icon_meta_data'], array( 'aria-hidden' => 'true' ) );
-			echo $html_tags;
+			echo wp_kses_post($html_tags);
 			?>
 		</span>
 		<?php

@@ -151,7 +151,6 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 					'default'   => '',
 					'condition' => [
 						'tab_key'     => 'instructor',
-						'tab_scroll!' => 'yes'
 					]
 				]
 			);
@@ -162,7 +161,7 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 					'type'        => Controls_Manager::WYSIWYG,
 					'label_block' => true,
 					'default'     => '<a href="{{instructor_url}}">{{instructor_display_name}}</a>
-										<div class="d-flex align-center gap-30">{{instructor_avatar}}
+										<div class="d-flex align-center gap-30 instructor-html">{{instructor_avatar}}
 											<div class="d-flex-column">{{instructor_total_students}}{{instructor_total_courses}}</div>
 										</div>
 										{{instructor_description}}
@@ -170,7 +169,6 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 					'description' => 'Sections: {{instructor_avatar}},{{instructor_description}}, {{instructor_url}}, {{instructor_display_name}}, {{instructor_total_courses}}, {{instructor_total_students}}, {{instructor_social}}',
 					'condition'   => [
 						'instructor_layout' => 'custom',
-						'tab_scroll!'       => 'yes'
 					]
 				]
 			);
@@ -1396,29 +1394,27 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 						 echo esc_attr( 'tab-' . $key ); ?>"
 						 tabindex="<?php
 						 echo esc_attr( $active_tab === $key ? 0 : - 1 ); ?>">
-							<span
-								class="ekits-course-tabs__icon"><?php
-								Icons_Manager::render_icon( $tab['icon'] ); ?></span>
-						<?php
-						echo esc_html( $tab['title'] ); ?>
+							<span class="ekits-course-tabs__icon">
+								<?php Icons_Manager::render_icon( $tab['icon'] ); ?>
+							</span>
+						<?php echo esc_html( $tab['title'] ); ?>
 					</div>
 				<?php
 				endforeach; ?>
 			</div>
-		<?php
+			<?php
 		} elseif ( $settings['layout'] == 'acc' ) {
 			$role  = ' role="tablist"';
 			$class = $settings['layout'] . ' thim-accordion-sections';
-		} ?>
+		}
+		?>
 
-		<div class="ekits-content-course-<?php
-		echo esc_attr( $class ); ?>"<?php
-		echo $role; ?>>
+		<div class="ekits-content-course-<?php echo esc_attr( $class ); ?>"<?php echo $role; ?>>
 			<?php
 			foreach ( $tabs
 
-			as $key => $tab ) : ?>
-			<?php
+			as $key => $tab ) :
+
 			$this->add_render_attribute( 'content_tab_' . $key, [
 					'id'    => 'panel-' . $key,
 					'class' => 'course-tab-panel-' . $key,
@@ -1444,31 +1440,21 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 			$this->add_render_attribute( 'tab_' . $key, [ 'class' => 'tab-item' ] );
 			?>
 
-			<?php
-			if ( $settings['layout'] != 'tabs' ) { ?>
+			<?php if ( $settings['layout'] != 'tabs' ) { ?>
 
-			<?php
-			$this->add_render_attribute( 'content_tab_' . $key, [ 'class' => 'ekits-content-course-tabs' ] ); ?>
+			<?php $this->add_render_attribute( 'content_tab_' . $key, [ 'class' => 'ekits-content-course-tabs' ] ); ?>
 
-			<div class="<?php
-			echo esc_attr( $settings['layout'] ); ?>-section ekits-course-tabs">
-				<div <?php
-				$this->print_render_attribute_string( 'tab_' . $key ); ?> >
-								<span class="ekits-course-tabs__icon">
-									<?php
-									Icons_Manager::render_icon( $tab['icon'] ); ?>
-								</span>
-					<?php
-					echo esc_html( $tab['title'] ); ?>
+			<div class="<?php echo esc_attr( $settings['layout'] ); ?>-section ekits-course-tabs">
+				<div <?php $this->print_render_attribute_string( 'tab_' . $key ); ?> >
+					<span class="ekits-course-tabs__icon">
+						<?php Icons_Manager::render_icon( $tab['icon'] ); ?>
+					</span>
+					<?php echo esc_html( $tab['title'] ); ?>
 				</div>
-				<?php
-				} ?>
+				<?php } ?>
 
-				<div <?php
-				$this->print_render_attribute_string( 'content_tab_' . $key ); ?> <?php
-				echo esc_attr( $hide ); ?>>
+				<div <?php $this->print_render_attribute_string( 'content_tab_' . $key ); ?> <?php echo esc_attr( $hide ); ?>>
 					<?php
-
 					if ( is_callable( $tab['callback'] ) ) {
 						if ( $key == 'instructor' && $tab['custom_html'] ) {
 							$this->render_course_instructor( $tab['custom_html'] );
@@ -1484,9 +1470,9 @@ class Thim_Ekit_Widget_Course_Tabs extends Widget_Base {
 				<?php
 				if ( $settings['layout'] != 'tabs' ) {
 					echo '</div>';
-				} ?>
-				<?php
-				endforeach; ?>
+				}
+				endforeach;
+				?>
 			</div>
 		</div>
 

@@ -944,34 +944,22 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 							break;
 					}
 					?>
-					<li class="elementor-repeater-item-<?php
-					echo esc_attr( $icon['_id'] ); ?>">
-						<a target="_blank" href="<?php
-						echo $link_share; ?>"
-						   title="<?php
-						   echo esc_html( $icon['social_icon_label'] ); ?>">
-							<?php
-							if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'before' ) : ?>
-								<?php
-								Icons_Manager::render_icon( $icon['social_icon_icons'],
-									array( 'aria-hidden' => 'true' ) ); ?>
-							<?php
-							endif; ?>
+					<li class="elementor-repeater-item-<?php echo esc_attr( $icon['_id'] ); ?>">
+						<a target="_blank" href="<?php echo esc_url( $link_share ); ?>"
+						   title="<?php echo esc_html( $icon['social_icon_label'] ); ?>">
+							<?php if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'before' ) : ?>
 
-							<?php
-							if ( $settings['social_icon_style'] == 'text' || $settings['social_icon_style'] == 'both' ) : ?>
-								<?php
-								echo esc_html( $icon['social_icon_label'] ); ?>
-							<?php
-							endif; ?>
+								<?php Icons_Manager::render_icon( $icon['social_icon_icons'], array( 'aria-hidden' => 'true' ) ); ?>
 
-							<?php
-							if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'after' ) : ?>
-								<?php
-								Icons_Manager::render_icon( $icon['social_icon_icons'],
-									array( 'aria-hidden' => 'true' ) ); ?>
-							<?php
-							endif; ?>
+							<?php endif; ?>
+
+							<?php if ( $settings['social_icon_style'] == 'text' || $settings['social_icon_style'] == 'both' ) : ?>
+								<?php echo esc_html( $icon['social_icon_label'] ); ?>
+							<?php endif; ?>
+
+							<?php if ( $settings['social_icon_style'] != 'text' && $settings['social_icon_style_icon_position'] == 'after' ) : ?>
+								<?php Icons_Manager::render_icon( $icon['social_icon_icons'], array( 'aria-hidden' => 'true' ) ); ?>
+							<?php endif; ?>
 						</a>
 						<?php
 						if ( $settings['social_icon_style'] == 'toggle' && $icon['social_icon_label'] ) {
@@ -979,10 +967,8 @@ class Thim_Ekit_Widget_Social_Share extends Thim_Ekit_Widget_Social {
 						}
 						?>
 					</li>
-				<?php
-				endif; ?>
-			<?php
-			endforeach; ?>
+				<?php endif; ?>
+			<?php endforeach; ?>
 		</ul>
 		<?php
 	}

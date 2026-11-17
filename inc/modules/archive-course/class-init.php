@@ -34,6 +34,10 @@ class Init extends Modules {
 			return $q;
 		}
 
+		if ( ! class_exists( '\LearnPress' ) ) {
+			return $q;
+		}
+
 		$is_archive_course = learn_press_is_courses() || learn_press_is_course_tag() || learn_press_is_course_category() || learn_press_is_search() || learn_press_is_course_tax();
 
 		if ( $is_archive_course && ! $this->is_editor_preview() && ! is_admin() && method_exists( $this,

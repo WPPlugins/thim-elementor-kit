@@ -12,7 +12,7 @@ use \Elementor\Group_Control_Border;
 use \Elementor\Group_Control_Box_Shadow;
 use \Elementor\Group_Control_Typography;
 use \Elementor\Widget_Base;
-use \Elementor\Repeater; 
+use \Elementor\Repeater;
 
 
 class Thim_Ekit_Widget_Image_Accordion extends Widget_Base {
@@ -656,15 +656,14 @@ class Thim_Ekit_Widget_Image_Accordion extends Widget_Base {
 				$this->add_render_attribute( 'image-accordion-item-' . $key, 'class', 'overlay-active' );
 			}
 			?>
-			<div <?php
-			echo $this->get_render_attribute_string( 'image-accordion-item-' . $key ) ?>>
+			<div <?php $this->print_render_attribute_string( 'image-accordion-item-' . $key ) ?>>
 				<div class="overlay">
 					<div class="overlay-inner">
 					<?php
-					
+
 					if ( $img_accordion['tittle'] ) {
 						$title_tag = Utils::validate_html_tag($settings['title_tag']);
-						echo sprintf('<%s class="title">%s</%s>', $title_tag, wp_kses_post($img_accordion['tittle']), $title_tag);	
+						echo sprintf('<%s class="title">%s</%s>', $title_tag, wp_kses_post($img_accordion['tittle']), $title_tag);
 					}
 					if ( $img_accordion['desc'] ) {
 						printf( '<div class="desc">%1$s</div>', $img_accordion['desc'] );
@@ -683,17 +682,15 @@ class Thim_Ekit_Widget_Image_Accordion extends Widget_Base {
 							$this->add_render_attribute( 'link-' . $key, 'class', 'read-more' );
 						}
 						?>
-						<a <?php
-						Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'link-' . esc_attr( $key ) ) ); ?>><?php
-							echo esc_attr( $label_link ); ?></a>
-					<?php
-					} ?>
+						<a <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'link-' . esc_attr( $key ) ) ); ?>>
+							<?php echo esc_attr( $label_link ); ?>
+						</a>
+					<?php } ?>
 				</div>
 
 			</div>
 			</div>
-		<?php
-		endforeach; ?>
+		<?php endforeach; ?>
 		</div>
 		<?php
 	}

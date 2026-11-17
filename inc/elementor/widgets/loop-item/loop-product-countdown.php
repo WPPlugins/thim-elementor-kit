@@ -197,8 +197,7 @@ class Thim_Ekit_Widget_Loop_Product_Countdown extends Thim_Ekit_Widget_Countdown
 					echo '<div class="thim-ekits-heading-countdown">' . $settings['heading_text'] . '</div>';
 				}
 				?>
-				<div class="thim-ekits-countdown-wrapper" data-date_end="<?php
-				echo $date_end; ?>">
+				<div class="thim-ekits-countdown-wrapper" data-date_end="<?php echo esc_attr($date_end); ?>">
 					<?php
 					$list_labels = [ 'days', 'hours', 'minutes', 'seconds' ];
 					foreach ( $list_labels as $label ) {

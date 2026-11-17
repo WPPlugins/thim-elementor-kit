@@ -28,6 +28,9 @@ class Elementor {
 	}
 
 	public function render_content( $id ) {
+		// For wpml translate
+		$id = apply_filters( 'wpml_object_id', $id, get_post_type( $id ), true );
+		// End wpml translate
 		return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $id );
 	}
 

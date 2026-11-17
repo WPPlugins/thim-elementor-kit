@@ -66,7 +66,33 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 		$this->add_control(
 			'icon_cart',
 			array(
-				'label'       => esc_html__( 'Choose Icon', 'thim-elementor-kit' ),
+				'label'       => esc_html__( 'Choose Icon Add to cart', 'thim-elementor-kit' ),
+				'type'        => Controls_Manager::ICONS,
+				'skin'        => 'inline',
+				'label_block' => false,
+				'condition'   => array(
+					'display' => 'icon_tooltip',
+				),
+				// 'exclude_inline_options' =>['svg']
+			)
+		);
+		$this->add_control(
+			'icon_read_more',
+			array(
+				'label'       => esc_html__('Choose Icon Read More', 'thim-elementor-kit'),
+				'type'        => Controls_Manager::ICONS,
+				'skin'        => 'inline',
+				'label_block' => false,
+				'condition'   => array(
+					'display' => 'icon_tooltip',
+				),
+				// 'exclude_inline_options' =>['svg']
+			)
+		);
+		$this->add_control(
+			'icon_select_options',
+			array(
+				'label'       => esc_html__('Choose Icon Select Options', 'thim-elementor-kit'),
 				'type'        => Controls_Manager::ICONS,
 				'skin'        => 'inline',
 				'label_block' => false,
@@ -261,11 +287,19 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 				$args['attributes']['aria-label'] = wp_strip_all_tags( $args['attributes']['aria-label'] );
 			}
 			if ( $settings['display'] == 'icon_tooltip' ) {
-				if ( $settings['icon_cart']['value'] ) {
-					ob_start();
-					Icons_Manager::render_icon( $settings['icon_cart'], [ 'aria-hidden' => 'true' ] );
-					$icon_html = ob_get_clean();
+				ob_start();
+				if ( $product->is_purchasable() && $product->is_in_stock() ) {
+					if ( $product->is_type( 'variable' ) ) {
+						Icons_Manager::render_icon( $settings['icon_select_options'], [ 'aria-hidden' => 'true' ] );
+					} else {
+						Icons_Manager::render_icon( $settings['icon_cart'], [ 'aria-hidden' => 'true' ] );
+					}
 				} else {
+					Icons_Manager::render_icon( $settings['icon_read_more'], [ 'aria-hidden' => 'true' ] );
+				}
+ 				$icon_html = ob_get_clean();
+
+				if ( empty( $icon_html ) ) {
 					$icon_html = '<i class="tk tk-shopping-cart-arrow-down"></i>';
 				}
 				$text_cart = $icon_html . '<span class="tooltip">' . esc_html( $product->add_to_cart_text() ) . '</span>';
@@ -286,10 +320,7 @@ class Thim_Ekit_Widget_Loop_Product_Button extends Widget_Base {
 				$product, $args
 			);
 		}
-		?>
-		<?php
 	}
-
 	public function render_plain_content() {
 	}
 }

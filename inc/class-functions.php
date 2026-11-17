@@ -24,7 +24,7 @@ class Functions {
 				continue;
 			}
 
-			if ( ! empty( $conditions ) ) {
+			if ( ! empty( $conditions ) && is_array($conditions)) {
 				foreach ( $conditions as $condition ) {
 					if ( 'publish' === $post->post_status ) {
 						$sorted_data[ $condition['type'] ][ $condition['comparison'] ][] = $layout_id;
@@ -59,6 +59,12 @@ class Functions {
 	}
 
 	public function get_pages_loop_item( $post_type = '' ) {
+		// Check not call on REST API
+		$request_uri = $_SERVER['REQUEST_URI'];
+		if ( false !== strpos( $request_uri, '/wp-json/' ) ) {
+			return [];
+		}
+
 		// Get all page with post type thim_elementor_kit and type loop_item and post type is $post_type
 		$args = array(
 			'post_type'      => 'thim_elementor_kit',

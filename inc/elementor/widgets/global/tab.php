@@ -601,7 +601,7 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 
 	protected function render() {
 		$settings      = $this->get_settings_for_display();
-		$prefix_tab_id = 'item-tab-' . esc_attr($this->get_id()) . '-';
+		$prefix_tab_id = 'item-tab-' . esc_attr( $this->get_id() ) . '-';
 		$this->add_render_attribute(
 			'thim_tab_wrapper',
 			[
@@ -614,8 +614,7 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 		}
 		?>
 
-		<div <?php
-		echo $this->get_render_attribute_string( 'thim_tab_wrapper' ); ?>>
+		<div <?php $this->print_render_attribute_string( 'thim_tab_wrapper' ); ?>>
 			<ul class="thim-tabs-nav" role="tablist">
 				<?php
 				foreach ( $settings['tabs'] as $index => $tab ) :
@@ -629,8 +628,7 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 						'aria-controls' => $prefix_tab_id . $tab_count,
 					] );
 					?>
-					<li <?php
-					$this->print_render_attribute_string( $tab_title_setting_key ); ?>>
+					<li <?php $this->print_render_attribute_string( $tab_title_setting_key ); ?>>
 						<?php
 						if ( empty( $settings['tab_title_icon'] ) ) {
 							Icons_Manager::render_icon( $tab['tab_title_icon'] );
@@ -638,9 +636,7 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 						echo wp_kses_post( $tab['tab_title'] );
 						?>
 					</li>
-				<?php
-				endforeach;
-				?>
+				<?php endforeach; ?>
 			</ul>
 
 			<div class="thim-tabs-content">
@@ -659,8 +655,7 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 						'aria-controls' => $prefix_tab_id . $tab_count,
 					] );
 					?>
-					<div <?php
-					$this->print_render_attribute_string( $tab_title_setting_key_mobile ); ?>>
+					<div <?php $this->print_render_attribute_string( $tab_title_setting_key_mobile ); ?>>
 						<?php
 						if ( empty( $settings['tab_title_icon'] ) ) {
 							Icons_Manager::render_icon( $tab['tab_title_icon'] );
@@ -669,21 +664,14 @@ class Thim_Ekit_Widget_Tab extends Widget_Base {
 						?>
 					</div>
 
-					<div id="<?php
-					echo esc_attr( $prefix_tab_id . $tab_count ); ?>" role="tabpanel"
-						 aria-labelledby="<?php
-						 echo esc_attr( $prefix_tab_id . $tab_count ); ?>"
-						 tabindex="<?php
-						 echo esc_attr( 1 === $tab_count ? '0' : '-1' ); ?>" <?php
-					echo esc_attr( 1 != $tab_count ? 'hidden' : '' ); ?>>
-						<?php
-						echo wp_kses_post( $tab['tab_content'] ); ?>
+					<div id="<?php echo esc_attr( $prefix_tab_id . $tab_count ); ?>" role="tabpanel"
+						 aria-labelledby="<?php echo esc_attr( $prefix_tab_id . $tab_count ); ?>"
+						 tabindex="<?php echo esc_attr( 1 === $tab_count ? '0' : '-1' ); ?>" <?php echo esc_attr( 1 != $tab_count ? 'hidden' : '' ); ?>>
+						<?php echo wp_kses_post( $tab['tab_content'] ); ?>
 					</div>
-				<?php
-				endforeach;
-				?>
+				<?php endforeach; ?>
 			</div>
 		</div>
-	<?php
+		<?php
 	}
 }

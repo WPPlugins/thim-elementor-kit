@@ -305,7 +305,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 			array(
 				'name'     => 'thim_kits_menu_item_typography',
 				'label'    => esc_html__( 'Typography', 'thim-elementor-kit' ),
-				'selector' => '{{WRAPPER}} .thim-ekits-menu__nav .thim-ekits-menu__dropdown  li > a,{{WRAPPER}} .thim-ekits-menu__nav .thim-ekits-menu__content  li > a',
+				'selector' => '{{WRAPPER}} .thim-ekits-menu__nav .thim-ekits-menu__dropdown  li > a,{{WRAPPER}} .thim-ekits-menu__nav .thim-ekits-menu__content  li > a,{{WRAPPER}} .thim-ekits-menu__icon-menu-back',
 			)
 		);
 
@@ -574,6 +574,14 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 			)
 		);
 		$this->add_control(
+			'effect_submenu',
+			array(
+				'label'   => esc_html__( 'Effect Sub Menu', 'thim-elementor-kit' ),
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'no',
+			)
+		);
+		$this->add_control(
 			'menu_mobile_bg_color',
 			array(
 				'label'     => esc_html__( 'Background color', 'thim-elementor-kit' ),
@@ -649,11 +657,26 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 
 	public function render() {
 		$settings         = $this->get_settings_for_display();
-		$btn_mobile_close = '<button class="thim-ekits-menu__mobile__close">
+		$classes 		  = '';
+		
+		if ( isset($settings['effect_submenu']) && $settings['effect_submenu'] == 'yes'  ) {
+			$btn_mobile_close   = '<div class="thim-ekits-menu__icon-wrapper">
+								<div class="thim-ekits-menu__icon-menu-back"><span>'. esc_html__('Back','thim-elementor-kit') .'</span></div>
+								<button class="thim-ekits-menu__mobile__close">
+									<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+									</svg>
+								</button>
+								</div>';
+			$classes = 'effect-submenu';
+		}else {
+			$btn_mobile_close = '<button class="thim-ekits-menu__mobile__close">
 									<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
 									</svg>
 								</button>';
+		}
+
 		$html_hamburger   = '<button class="thim-ekits-menu__mobile">
 								<span class="thim-ekits-menu__mobile__icon thim-ekits-menu__mobile__icon--open">
 									<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
@@ -663,7 +686,7 @@ class Thim_Ekit_Widget_Nav_Menu extends Widget_Base {
 									</svg>
 								</span>
 							</button>';
-		echo '<div class="thim-ekits-menu">';
+		echo '<div class="thim-ekits-menu '. esc_attr($classes) .'">';
 
 		if ( ! empty( $settings['menu_id'] ) && $settings['menu_id'] == 'custom_html' ) {
 			if ( $settings['custom_menu_html'] ) {

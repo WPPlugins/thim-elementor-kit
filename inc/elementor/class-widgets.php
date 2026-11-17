@@ -104,6 +104,7 @@ class Widgets {
 			'course-description',
 			'course-offer-end',
 			'course-comment',
+			'course-featured-review'
 		),
 		'single-course-item' => array(
 			'course-item-section',
@@ -129,6 +130,8 @@ class Widgets {
 			'loop-product-ratting',
 			'loop-product-stock',
 			'loop-product-sale',
+			'loop-course-rating',
+			//'loop-course-buttons'
 		),
 	);
 
@@ -137,41 +140,6 @@ class Widgets {
 		$widgets = self::WIDGETS;
 
 		global $post;
-
-		// Only register archive-post, post-title in Elementor Editor only template.
-		if ( $post && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			$type = get_post_meta( $post->ID, Custom_Post_Type::TYPE, true );
-
-			foreach ( $widgets as $key => $widget ) {
-				if ( $key === 'archive-post' && $type !== ArchivePost::instance()->tab ) {
-					unset( $widgets['archive-post'] );
-				}
-
-				if ( $key === 'single-post' && $type !== SinglePost::instance()->tab ) {
-					unset( $widgets['single-post'] );
-				}
-
-				if ( $key === 'archive-product' && ( ! class_exists( 'WooCommerce' ) || $type !== ArchiveProduct::instance()->tab ) ) {
-					unset( $widgets['archive-product'] );
-				}
-
-				if ( $key === 'single-product' && ( ! class_exists( 'WooCommerce' ) || $type !== SingleProduct::instance()->tab ) ) {
-					unset( $widgets['single-product'] );
-				}
-
-				if ( $key === 'archive-course' && ( ! class_exists( 'LearnPress' ) || $type !== ArchiveCourse::instance()->tab ) ) {
-					unset( $widgets['archive-course'] );
-				}
-
-				if ( $key === 'single-course' && ( ! class_exists( 'LearnPress' ) || $type !== SingleCourse::instance()->tab ) ) {
-					unset( $widgets['single-course'] );
-				}
-
-				if ( $key === 'single-course-item' && ( ! class_exists( 'LearnPress' ) || $type !== SingleCourseItem::instance()->tab ) ) {
-					unset( $widgets['single-course-item'] );
-				}
-			}
-		}
 
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			unset( $widgets['archive-product'] );
@@ -198,6 +166,46 @@ class Widgets {
 		}
 		if ( ! class_exists( 'WPCF7' ) ) {
 			unset( $widgets['global'][ array_search( 'contact-form-7', $widgets['global'] ) ] );
+		}
+
+		// Only register archive-post, post-title in Elementor Editor only template.
+		if ( $post && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			$type = get_post_meta( $post->ID, Custom_Post_Type::TYPE, true );
+
+			foreach ( $widgets as $key => $widget ) {
+				if ( $key === 'archive-post' && $type !== ArchivePost::instance()->tab ) {
+					unset( $widgets['archive-post'] );
+				}
+
+				if ( $key === 'single-post' && $type !== SinglePost::instance()->tab ) {
+					unset( $widgets['single-post'] );
+				}
+
+				if ( class_exists( 'Thim_EL_Kit\Modules\ArchiveProduct\Init' ) &&
+				     $key === 'archive-product' && $type !== ArchiveProduct::instance()->tab ) {
+					unset( $widgets['archive-product'] );
+				}
+
+				if ( class_exists( 'Thim_EL_Kit\Modules\SingleProduct\Init' ) &&
+				     $key === 'single-product' && $type !== SingleProduct::instance()->tab ) {
+					unset( $widgets['single-product'] );
+				}
+
+				if ( class_exists( 'Thim_EL_Kit\Modules\ArchiveCourse\Init' ) &&
+				     $key === 'archive-course' && $type !== ArchiveCourse::instance()->tab ) {
+					unset( $widgets['archive-course'] );
+				}
+
+				if ( class_exists( 'Thim_EL_Kit\Modules\SingleCourse\Init' ) &&
+				     $key === 'single-course' && $type !== SingleCourse::instance()->tab ) {
+					unset( $widgets['single-course'] );
+				}
+
+				if ( class_exists( 'Thim_EL_Kit\Modules\SingleCourseItem\Init' ) &&
+				     $key === 'single-course-item' && $type !== SingleCourseItem::instance()->tab ) {
+					unset( $widgets['single-course-item'] );
+				}
+			}
 		}
 
 		$widgets = apply_filters( 'thim_ekit/elementor/widgets/list', $widgets );
@@ -242,8 +250,10 @@ class Widgets {
 			$widget_file_url = $widget . '.php';
 
 			$file_function = function ( $file_url ) use ( $base, $widget ) {
-				$file       = apply_filters( 'thim_ekit/elementor/widget/file_path',
-					THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/' . $base . '/' . $file_url, $widget );
+				$file       = apply_filters(
+					'thim_ekit/elementor/widget/file_path',
+					THIM_EKIT_PLUGIN_PATH . 'inc/elementor/widgets/' . $base . '/' . $file_url, $widget
+				);
 				$file_theme = locate_template( 'thim-elementor-kit/' . $file_url );
 
 				if ( file_exists( $file_theme ) ) {

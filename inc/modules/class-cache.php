@@ -19,11 +19,17 @@ class Cache {
 	}
 
 	public function save() {
-		return update_option( self::OPTION_NAME, $this->conditions );
+		return update_option(
+			apply_filters( 'thim_ekit/cache/thim_ekits_option_conditions', self::OPTION_NAME ),
+			$this->conditions
+		);
 	}
 
 	public function refresh() {
-		$this->conditions = get_option( self::OPTION_NAME, array() );
+		$this->conditions = get_option(
+			apply_filters( 'thim_ekit/cache/thim_ekits_option_conditions', self::OPTION_NAME ),
+			array()
+		);
 	}
 
 	public function clear() {

@@ -498,7 +498,7 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-	protected function render() { 
+	protected function render() {
 		$settings      = $this->get_settings_for_display();
 		$prefix_acc_id = 'item-acc-' .  esc_attr($this->get_id()) . '-';
 		$this->add_render_attribute(
@@ -510,8 +510,7 @@ class Thim_Ekit_Widget_Accordion extends Widget_Base {
 		);
 		?>
 
-		<div <?php
-		echo $this->get_render_attribute_string( 'thim_acc_wrapper' ); ?>>
+		<div <?php $this->print_render_attribute_string( 'thim_acc_wrapper' ); ?>>
 			<div class="thim-accordion-sections" role="tablist">
 				<?php
 				foreach ( $settings['tabs'] as $index => $tab ) :

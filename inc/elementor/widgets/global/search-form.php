@@ -806,51 +806,38 @@ class Thim_Ekit_Widget_Search_Form extends Widget_Base {
 			if ( $settings['skin'] == 'toggle' ) {
 				echo '<a class="search-form-hoverbutton" href="javascript:;">';
 			} else {
-				echo '<a class="modalbutton" href="#ekits-search-' .  esc_attr($this->get_id()) . '">';
+				echo '<a class="modalbutton" href="#ekits-search-' . esc_attr( $this->get_id() ) . '">';
 			}
 			Icons_Manager::render_icon( $settings['modal_icon'], array( 'aria-hidden' => 'true' ) );
 			echo '</a>';
 		}
-
 		?>
-	<div class="thim-ekits-search-form <?php
-	echo $class_layout; ?>"
-		 id="ekits-search-<?php
-		 echo esc_attr($this->get_id()); ?>">
-		<?php
-	if ( $settings['layout'] == 'modal' ){ ?>
+	<div class="thim-ekits-search-form <?php echo esc_attr( $class_layout ); ?>"
+		 id="ekits-search-<?php echo esc_attr( $this->get_id() ); ?>">
+		<?php if ( $settings['layout'] == 'modal' ){ ?>
 		<div class="ekits-modal__overlay ModalOverlay"></div>
 		<div class="ekits-modal__container">
 		<button class="ekits-modal__close ModalClose">&#10005;</button>
-	<?php
-	} ?>
+	<?php } ?>
 
 		<form action="<?php
 		echo esc_url( home_url( '/' ) ); ?>"
-			  method="get" <?php
-		Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'search_form' ) ); ?>>
+			  method="get" <?php Utils::print_unescaped_internal_string( $this->get_render_attribute_string( 'search_form' ) ); ?>>
 			<div class="input-group">
-				<input type="text" placeholder="<?php
-				echo esc_attr( $settings['placeholder_text'] ); ?>"
-					   name="s"
+				<input type="text" placeholder="<?php echo esc_attr( $settings['placeholder_text'] ); ?>" name="s"
 					   class="thim-ekits-search"/>
-
-				<?php
-				if ( $settings['search_type'] != 'all' ) : ?>
-					<input type="hidden" name="post_type"
-						   value="<?php
-						   echo esc_attr( $settings['search_type'] ); ?>"/>
-				<?php
-				endif; ?>
+				<?php if ( $settings['search_type'] != 'all' ) : ?>
+					<input type="hidden" name="post_type" value="<?php echo esc_attr( $settings['search_type'] ); ?>"/>
+				<?php endif; ?>
 
 				<button type="submit" class="button-search">
-					<?php
-					Icons_Manager::render_icon( $settings['icon_button_search'], array( 'aria-hidden' => 'true' ) ); ?>
+					<?php Icons_Manager::render_icon( $settings['icon_button_search'], array( 'aria-hidden' => 'true' ) ); ?>
 
 					<?php
 					if ( ! empty( $settings['text_button_search'] ) && isset( $settings['text_button_search'] ) ) : ?>
-						<span class="text"><?php
-							echo esc_html( $settings['text_button_search'] ); ?></span>
+						<span class="text">
+							<?php echo esc_html( $settings['text_button_search'] ); ?>
+						</span>
 					<?php
 					endif; ?>
 				</button>

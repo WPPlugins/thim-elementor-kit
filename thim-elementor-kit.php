@@ -3,14 +3,15 @@
  * Plugin Name: Thim Elementor Kit
  * Description: It is page builder for the Elementor page builder.
  * Author: ThimPress
- * Version: 1.1.9.1
+ * Version: 1.2.3
  * Author URI: http://thimpress.com
  * Requires at least: 6.3
- * Tested up to: 6.5.2
+ * Tested up to: 6.5.5
  * Requires PHP: 7.4
  * Text Domain: thim-elementor-kit
  * Domain Path: /languages/
- * Elementor tested up to: 3.20.3
+ * Elementor tested up to: 3.22.3
+ * Requires Plugins: elementor
  */
 
 use Elementor\Core\Files\Manager as Files_Manager;
@@ -18,7 +19,7 @@ use Elementor\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'THIM_EKIT_VERSION', '1.1.9.1' );
+define( 'THIM_EKIT_VERSION', '1.2.3' );
 const THIM_EKIT_PLUGIN_FILE = __FILE__;
 define( 'THIM_EKIT_PLUGIN_PATH', plugin_dir_path( THIM_EKIT_PLUGIN_FILE ) );
 define( 'THIM_EKIT_PLUGIN_URL', plugin_dir_url( THIM_EKIT_PLUGIN_FILE ) );
@@ -75,11 +76,23 @@ if ( ! class_exists( 'Thim_EL_Kit' ) ) {
 			// Elementor
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/elementor/class-elementor.php';
 
-			// Modules
+			// Modules, must load on hook plugins_loaded to check class exists.
+			add_action( 'plugins_loaded', [ $this, 'included_files_when_plugins_loaded' ] );
+			// Include old, when all plugins extend move self to hook plugins_loaded will remove.
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-init.php';
 
 			// Upgrade.
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/upgrade/class-init.php';
+		}
+
+		/**
+		 * Include files when plugins loaded.
+		 *
+		 * @return void
+		 * @since 1.2.0
+		 */
+		public function included_files_when_plugins_loaded() {
+			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-init.php';
 		}
 
 		public function load_textdomain() {

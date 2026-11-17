@@ -1288,8 +1288,7 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 			<?php
 			$class_item = $settings['thumbnail_position'] ? ' thumbnail-position-' . $settings['thumbnail_position'] : ''; ?>
 
-			<div class="inner-item-product<?php
-			echo $class_item; ?>">
+			<div class="inner-item-product<?php echo esc_attr( $class_item ); ?>">
 				<?php
 				$this->render_image_product( $settings ); ?>
 
@@ -1320,7 +1319,7 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 				?>
 			</div>
 
-		<?php
+			<?php
 		} ?>
 
 		<?php
@@ -1379,17 +1378,15 @@ abstract class Thim_Ekit_Products_Base extends Widget_Base {
 	}
 
 	protected function render_title( $settings ) {
-		$attributes_html = ( isset( $settings['open_new_tab'] ) && $settings['open_new_tab'] == 'yes' ) ? 'target="_blank" rel="noopener noreferrer"' : '';
+		$attributes_html = ( isset( $settings['open_new_tab'] ) && $settings['open_new_tab'] == 'yes' ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 		?>
 		<h2 class="woocommerce-loop-product_title">
-			<a href="<?php
-			echo esc_url( the_permalink() ) ?>"
-			   title="<?php
-			   the_title(); ?>"<?php
-			echo $attributes_html; ?> ><?php
-				the_title(); ?></a>
+			<a href="<?php echo esc_url( the_permalink() ) ?>"
+			   title="<?php the_title(); ?>"<?php echo $attributes_html; ?>>
+				<?php the_title(); ?>
+			</a>
 		</h2>
-	<?php
+		<?php
 	}
 
 	protected function render_excerpt( $item ) { ?>

@@ -99,12 +99,12 @@ class Custom_CSS {
 	public function add_page_settings_css( $post_css ) {
 		$document   = \Elementor\Plugin::$instance->documents->get( $post_css->get_post_id() );
 		$custom_css = $document->get_settings( 'custom_css' );
-		$custom_css = trim( $custom_css );
+
 
 		if ( empty( $custom_css ) ) {
 			return;
 		}
-
+		$custom_css = trim( $custom_css );
 		$custom_css = str_replace( 'selector', $document->get_css_wrapper_selector(), $custom_css );
 
 		// Add a css comment

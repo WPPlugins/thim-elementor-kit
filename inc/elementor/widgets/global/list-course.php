@@ -473,8 +473,8 @@ class Thim_Ekit_Widget_List_Course extends Thim_Ekits_Course_Base {
 
 	public function render_course_tab( $settings, $query_args ) {
 		$params   = array(
-			'page_id'   => get_the_id(),
-			'widget_id' => $this->get_id(),
+			'page_id'   => esc_attr(get_the_id()),
+			'widget_id' => esc_attr($this->get_id()),
 		);
 		$list_tab = '';
 		if ( $settings['cat_id'] ) {

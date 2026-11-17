@@ -24,13 +24,22 @@ class Init {
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-post/class-init.php';
 		require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/slider/class-init.php';
 
-		if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+		$backtrace       = debug_backtrace();
+		$check_class_woo = true;
+		$check_class_lp  = true;
+		// For case write include code correct hook plugins_loaded.
+		if ( $backtrace[4]['function'] === 'included_files_when_plugins_loaded' ) {
+			$check_class_woo = class_exists( 'WooCommerce' );
+			$check_class_lp  = class_exists( 'LearnPress' );
+		}
+
+		if ( is_plugin_active( 'woocommerce/woocommerce.php' ) && $check_class_woo ) {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/class-woocommerce.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-product/class-init.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-product/class-init.php';
 		}
 
-		if ( is_plugin_active( 'learnpress/learnpress.php' ) ) {
+		if ( is_plugin_active( 'learnpress/learnpress.php' ) && $check_class_lp ) {
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-course/class-init.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/archive-course/class-rest-api.php';
 			require_once THIM_EKIT_PLUGIN_PATH . 'inc/modules/single-course/class-init.php';
